@@ -196,12 +196,15 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
   <div class="container">
     <!-- MOTIVATIONAL ANNOUNCEMENT BANNER -->
     <div id="motBanner" class="mot-banner" style="display:none">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
-        <strong id="motTitle" style="color:var(--gold-l);font-size:0.94rem"></strong>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+        <strong id="motTitle" style="color:var(--gold-l);font-size:0.95rem"></strong>
         <span class="tag">📢 الإدارة</span>
       </div>
-      <img id="motImg" style="width:100%;max-height:170px;object-fit:cover;border-radius:12px;margin:6px 0;display:none">
-      <div id="motText" style="font-size:0.82rem;color:#e2e8f0;line-height:1.65;white-space:pre-line"></div>
+      <img id="motImg" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:6px 0;display:none">
+      <video id="motVid" controls muted playsinline style="width:100%;max-height:220px;border-radius:12px;margin:6px 0;display:none;background:#000"></video>
+      <iframe id="motYt" style="width:100%;height:200px;border:0;border-radius:12px;margin:6px 0;display:none" allow="encrypted-media" allowfullscreen></iframe>
+      <div id="motText" style="font-size:0.84rem;color:#e2e8f0;line-height:1.65;white-space:pre-line"></div>
+      <a id="motLinkBtn" class="btn btn-gold btn-sm" target="_blank" rel="noopener" style="display:none;margin-top:10px;width:100%">🔗 فتح الرابط</a>
     </div>
 
     <!-- TAB 1: ACCOUNT + SMART LINK + WHATSAPP QR + UMRAH POSTER -->
@@ -412,9 +415,12 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
       <span id="motPopTitle">🌟 رسالة من الإدارة</span>
       <button class="pill-btn" onclick="closeModal('motModal')">✕</button>
     </div>
-    <img id="motPopImg" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-bottom:10px;display:none">
+    <img id="motPopImg" style="width:100%;max-height:230px;object-fit:cover;border-radius:14px;margin-bottom:10px;display:none">
+    <video id="motPopVid" controls muted playsinline style="width:100%;max-height:230px;border-radius:14px;margin-bottom:10px;display:none;background:#000"></video>
+    <iframe id="motPopYt" style="width:100%;height:210px;border:0;border-radius:14px;margin-bottom:10px;display:none" allow="encrypted-media" allowfullscreen></iframe>
     <div id="motPopText" style="font-size:0.9rem;line-height:1.75;color:#f1f5f9;white-space:pre-line"></div>
-    <button class="btn btn-gold" style="margin-top:14px" onclick="closeModal('motModal')">بالتوفيق! ابدأ العمل 🚀</button>
+    <a id="motPopLinkBtn" class="btn btn-green" target="_blank" rel="noopener" style="display:none;margin-top:12px">🔗 فتح الرابط</a>
+    <button class="btn btn-gold" style="margin-top:10px" onclick="closeModal('motModal')">بالتوفيق! ابدأ العمل 🚀</button>
   </div>
 </div>
 
@@ -531,23 +537,43 @@ function applyPartnerSettings() {
     st.textContent = SETTINGS.liveCss;
   }
 
-  // Motivational Board
+  // Motivational Board (Image / Video MP4 & YouTube / Custom Link Button)
+  const ytMatch = SETTINGS.motBoardVideo ? String(SETTINGS.motBoardVideo).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/) : null;
+  const motYtUrl = ytMatch ? ('https://www.youtube.com/embed/' + ytMatch[1] + '?rel=0') : '';
+  const mType = SETTINGS.motBoardMediaType || (SETTINGS.motBoardVideo && !SETTINGS.motBoardImg ? 'video' : 'image');
+  const showImg = (mType === 'image' || mType === 'both') && !!SETTINGS.motBoardImg;
+  const showVid = (mType === 'video' || mType === 'both') && !!SETTINGS.motBoardVideo;
+
   const mb = document.getElementById('motBanner');
-  if (SETTINGS.motBoardEnabled && (SETTINGS.motBoardTitle || SETTINGS.motBoardText)) {
+  if (SETTINGS.motBoardEnabled && (SETTINGS.motBoardTitle || SETTINGS.motBoardText || showImg || showVid)) {
     if (SETTINGS.motBoardMode === 'popup' && !sessionStorage.getItem('mot_shown')) {
       sessionStorage.setItem('mot_shown', '1');
       document.getElementById('motPopTitle').textContent = SETTINGS.motBoardTitle || 'رسالة الإدارة';
       document.getElementById('motPopText').textContent = SETTINGS.motBoardText || '';
-      const pi = document.getElementById('motPopImg');
-      if (SETTINGS.motBoardImg) { pi.src = SETTINGS.motBoardImg; pi.style.display = 'block'; } else pi.style.display = 'none';
+      const pi = document.getElementById('motPopImg'), pv = document.getElementById('motPopVid'), py = document.getElementById('motPopYt'), pl = document.getElementById('motPopLinkBtn');
+      pi.style.display = 'none'; pv.style.display = 'none'; py.style.display = 'none'; py.src = '';
+      if (showImg) { pi.src = SETTINGS.motBoardImg; pi.style.display = 'block'; }
+      if (showVid) {
+        if (motYtUrl) { py.src = motYtUrl; py.style.display = 'block'; }
+        else { pv.src = SETTINGS.motBoardVideo; pv.style.display = 'block'; }
+      }
+      if (SETTINGS.motBoardLink) { pl.href = SETTINGS.motBoardLink; pl.textContent = SETTINGS.motBoardBtnText || '🔗 فتح الرابط'; pl.style.display = 'inline-flex'; }
+      else pl.style.display = 'none';
       document.getElementById('motModal').classList.add('open');
     }
     mb.style.display = 'block';
     mb.style.borderColor = SETTINGS.motBoardColor || '#d4af37';
     document.getElementById('motTitle').textContent = SETTINGS.motBoardTitle || '';
     document.getElementById('motText').textContent = SETTINGS.motBoardText || '';
-    const mi = document.getElementById('motImg');
-    if (SETTINGS.motBoardImg) { mi.src = SETTINGS.motBoardImg; mi.style.display = 'block'; } else mi.style.display = 'none';
+    const mi = document.getElementById('motImg'), mv = document.getElementById('motVid'), my = document.getElementById('motYt'), ml = document.getElementById('motLinkBtn');
+    mi.style.display = 'none'; mv.style.display = 'none'; my.style.display = 'none'; my.src = '';
+    if (showImg) { mi.src = SETTINGS.motBoardImg; mi.style.display = 'block'; }
+    if (showVid) {
+      if (motYtUrl) { my.src = motYtUrl; my.style.display = 'block'; }
+      else { mv.src = SETTINGS.motBoardVideo; mv.style.display = 'block'; }
+    }
+    if (SETTINGS.motBoardLink) { ml.href = SETTINGS.motBoardLink; ml.textContent = SETTINGS.motBoardBtnText || '🔗 فتح الرابط'; ml.style.display = 'inline-flex'; }
+    else ml.style.display = 'none';
   } else {
     mb.style.display = 'none';
   }

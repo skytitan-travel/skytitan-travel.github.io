@@ -475,15 +475,16 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
     <!-- SPONSOR AD COUNTDOWN BOX -->
     <div id="sponsorAdBox" class="card" style="display:none;border-color:var(--gold);text-align:center">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
         <span class="tag">📢 إعلان راعٍ</span>
         <span id="adTimerBadge" class="tag amber">انتظر 5 ثوانٍ لعرض نتيجة طلبك...</span>
       </div>
-      <img id="adImgEl" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:none;margin-bottom:8px">
-      <video id="adVidEl" muted playsinline autoplay loop style="width:100%;max-height:220px;border-radius:14px;display:none;margin-bottom:8px"></video>
-      <div id="adTitleEl" style="font-weight:900;color:var(--gold-l);font-size:1rem"></div>
-      <div id="adTextEl" style="font-size:0.82rem;color:#cbd5e1;margin:6px 0 10px"></div>
-      <a id="adLinkBtn" class="btn btn-gold btn-sm" target="_blank" rel="noopener" style="display:none" onclick="trackAdClick()">🔗 تفاصيل العرض</a>
+      <img id="adImgEl" style="width:100%;max-height:260px;object-fit:cover;border-radius:14px;display:none;margin-bottom:8px;border:1px solid var(--border)">
+      <video id="adVidEl" controls muted playsinline autoplay loop style="width:100%;max-height:260px;border-radius:14px;display:none;margin-bottom:8px;background:#000"></video>
+      <iframe id="adYtEl" style="width:100%;height:230px;border:0;border-radius:14px;display:none;margin-bottom:8px" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <div id="adTitleEl" style="font-weight:900;color:var(--gold-l);font-size:1.02rem"></div>
+      <div id="adTextEl" style="font-size:0.84rem;color:#cbd5e1;margin:6px 0 12px;line-height:1.6;white-space:pre-line"></div>
+      <a id="adLinkBtn" class="btn btn-gold" target="_blank" rel="noopener" style="display:none;margin-top:4px" onclick="trackAdClick()">🔗 تفاصيل العرض</a>
     </div>
 
     <!-- TRACKING RESULT CARD -->
@@ -1172,6 +1173,12 @@ async function startTrackingFlow() {
   }
 }
 
+function toYoutubeEmbed(url) {
+  if (!url) return '';
+  const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/);
+  return m ? ('https://www.youtube.com/embed/' + m[1] + '?autoplay=1&mute=1&rel=0') : '';
+}
+
 function showSponsorAdThenReveal(secs) {
   const box = document.getElementById('sponsorAdBox');
   box.style.display = 'block';
@@ -1179,12 +1186,26 @@ function showSponsorAdThenReveal(secs) {
   document.getElementById('adTextEl').textContent = SETTINGS.sponsorAdText || '';
   const img = document.getElementById('adImgEl');
   const vid = document.getElementById('adVidEl');
-  img.style.display = 'none'; vid.style.display = 'none';
-  if (SETTINGS.sponsorAdVideo) { vid.src = SETTINGS.sponsorAdVideo; vid.style.display = 'block'; }
-  else if (SETTINGS.sponsorAdImg) { img.src = SETTINGS.sponsorAdImg; img.style.display = 'block'; }
+  const yt = document.getElementById('adYtEl');
+  img.style.display = 'none'; vid.style.display = 'none'; yt.style.display = 'none'; yt.src = '';
+
+  const mType = SETTINGS.sponsorAdMediaType || (SETTINGS.sponsorAdVideo && !SETTINGS.sponsorAdImg ? 'video' : 'image');
+  if ((mType === 'image' || mType === 'both') && SETTINGS.sponsorAdImg) {
+    img.src = SETTINGS.sponsorAdImg; img.style.display = 'block';
+  }
+  if ((mType === 'video' || mType === 'both') && SETTINGS.sponsorAdVideo) {
+    const ytUrl = toYoutubeEmbed(SETTINGS.sponsorAdVideo);
+    if (ytUrl) { yt.src = ytUrl; yt.style.display = 'block'; }
+    else { vid.src = SETTINGS.sponsorAdVideo; vid.style.display = 'block'; }
+  }
   const lnk = document.getElementById('adLinkBtn');
-  if (SETTINGS.sponsorAdLink) { lnk.href = SETTINGS.sponsorAdLink; lnk.style.display = 'inline-flex'; }
-  else lnk.style.display = 'none';
+  if (SETTINGS.sponsorAdLink) {
+    lnk.href = SETTINGS.sponsorAdLink;
+    lnk.textContent = SETTINGS.sponsorAdBtnText || '🔗 تفاصيل العرض';
+    lnk.style.display = 'inline-flex';
+  } else {
+    lnk.style.display = 'none';
+  }
 
   // Increment view stat
   db.collection('ad_stats').doc('sponsor').set({ views: firebase.firestore.FieldValue.increment(1) }, { merge: true }).catch(() => {});

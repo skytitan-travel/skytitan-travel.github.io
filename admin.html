@@ -491,19 +491,42 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
         <div class="card-h"><span>📢 إعلان الراعي الإجباري في صفحة التتبع</span><span id="adStatsBadge" class="tag green">0 مشاهدة • 0 نقرة</span></div>
         <div class="toggle-row"><span>تفعيل الإعلان قبل إظهار نتيجة تتبّع الطلب</span><input type="checkbox" id="sAdEnabled"></div>
         <div class="row2">
-          <div><label class="lbl">عنوان الإعلان</label><input id="sAdTitle"></div>
+          <div><label class="lbl">عنوان الإعلان</label><input id="sAdTitle" placeholder="مثال: عرض خاص من سكاي تورز"></div>
           <div><label class="lbl">مدة المشاهدة الإجبارية (ثوانٍ)</label><input id="sAdSecs" type="number" min="0" max="30"></div>
         </div>
         <label class="lbl">نص الإعلان</label>
-        <textarea id="sAdText" rows="2"></textarea>
-        <div class="row2">
-          <div><label class="lbl">رابط صورة الإعلان (أو رفع)</label><input id="sAdImg" dir="ltr"></div>
-          <div><label class="lbl">رابط فيديو قصير MP4 (اختياري)</label><input id="sAdVid" dir="ltr"></div>
-        </div>
-        <label class="lbl">رابط زر تفاصيل العرض</label>
-        <input id="sAdLink" dir="ltr" placeholder="https://wa.me/...">
+        <textarea id="sAdText" rows="2" placeholder="اكتب تفاصيل الإعلان أو العرض..."></textarea>
 
-        <div class="card-h" style="margin-top:16px"><span>💰 Google AdSense (قانوني أسفل التتبع والمقالات)</span></div>
+        <label class="lbl">نوع وسائط الإعلان (صورة أو فيديو أو كلاهما)</label>
+        <select id="sAdMediaType" onchange="toggleAdMediaInputs()">
+          <option value="image">🖼️ صورة فقط (رفع من الهاتف أو رابط)</option>
+          <option value="video">🎬 فيديو فقط (رابط MP4 أو يوتيوب / Shorts)</option>
+          <option value="both">🖼️+🎬 صورة وفيديو معاً</option>
+          <option value="text">📝 نص فقط بدون صورة أو فيديو</option>
+        </select>
+
+        <div id="sAdImgWrap" style="margin-top:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border)">
+          <label class="lbl" style="margin-top:0">🖼️ رفع صورة الإعلان من الهاتف مباشرة</label>
+          <input type="file" accept="image/*" onchange="uploadBrandImg(event,'sponsorAdImg')">
+          <label class="lbl">أو ألصق رابط صورة خارجي (اختياري)</label>
+          <input id="sAdImg" dir="ltr" placeholder="https://...">
+          <div id="sAdImgPrevWrap" style="display:none;margin-top:8px;text-align:center">
+            <img id="sAdImgPrev" style="max-height:140px;border-radius:10px;border:1px solid var(--gold)">
+            <div style="margin-top:6px"><button type="button" class="btn btn-red btn-sm" onclick="clearMediaField('sponsorAdImg','sAdImg','sAdImgPrevWrap')">🗑️ إزالة الصورة</button></div>
+          </div>
+        </div>
+
+        <div id="sAdVidWrap" style="margin-top:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border)">
+          <label class="lbl" style="margin-top:0">🎬 رابط فيديو الإعلان (يدعم MP4 المباشر أو رابط يوتيوب / Shorts)</label>
+          <input id="sAdVid" dir="ltr" placeholder="https://youtube.com/... أو https://.../ad.mp4">
+        </div>
+
+        <div class="row2" style="margin-top:6px">
+          <div><label class="lbl">🔗 نص زر الرابط أسفل الإعلان</label><input id="sAdBtnText" placeholder="مثال: تفاصيل العرض / تواصل الآن"></div>
+          <div><label class="lbl">🌐 رابط الزر أسفل الإعلان</label><input id="sAdLink" dir="ltr" placeholder="https://wa.me/..."></div>
+        </div>
+
+        <div class="card-h" style="margin-top:18px"><span>💰 Google AdSense (قانوني أسفل التتبع والمقالات)</span></div>
         <div class="toggle-row"><span>تفعيل إعلانات Google AdSense</span><input type="checkbox" id="sAdsEnabled"></div>
         <label class="lbl">معرّف الناشر (ca-pub-xxxxxxxxxxxxxxxx)</label>
         <input id="sAdsPub" dir="ltr" placeholder="ca-pub-...">
@@ -512,7 +535,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
         <label class="lbl">كود وحدة إعلان دليل المسافر (HTML)</label>
         <textarea id="sAdsGuide" rows="2" dir="ltr"></textarea>
 
-        <div class="card-h" style="margin-top:16px"><span>🌟 اللوحة التحفيزية للمسوقين (دعاء / مسابقة / إعلان)</span></div>
+        <div class="card-h" style="margin-top:18px"><span>🌟 اللوحة التحفيزية / الإعلانية للمسوقين (دعاء / مسابقة / إعلان)</span></div>
         <div class="toggle-row"><span>إظهار اللوحة في بوابة المسوقين</span><input type="checkbox" id="sMotEnabled"></div>
         <div class="row2">
           <div><label class="lbl">عنوان اللوحة</label><input id="sMotTitle"></div>
@@ -523,9 +546,39 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
         <label class="lbl">محتوى اللوحة (دعاء للعمل، شروط مسابقة، تحفيز...)</label>
         <textarea id="sMotText" rows="3"></textarea>
         <div class="row2">
+          <div>
+            <label class="lbl">نوع الوسائط للوحة المسوقين</label>
+            <select id="sMotMediaType" onchange="toggleAdMediaInputs()">
+              <option value="image">🖼️ صورة (رفع أو رابط)</option>
+              <option value="video">🎬 فيديو (MP4 أو يوتيوب)</option>
+              <option value="both">🖼️+🎬 صورة وفيديو معاً</option>
+              <option value="text">📝 نص فقط</option>
+            </select>
+          </div>
           <div><label class="lbl">لون الإطار</label><input id="sMotColor" type="color" style="height:42px;padding:3px"></div>
-          <div><label class="lbl">رابط صورة (اختياري)</label><input id="sMotImg" dir="ltr"></div>
         </div>
+
+        <div id="sMotImgWrap" style="margin-top:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border)">
+          <label class="lbl" style="margin-top:0">🖼️ رفع صورة للوحة المسوقين من الهاتف</label>
+          <input type="file" accept="image/*" onchange="uploadBrandImg(event,'motBoardImg')">
+          <label class="lbl">أو رابط صورة خارجي (اختياري)</label>
+          <input id="sMotImg" dir="ltr" placeholder="https://...">
+          <div id="sMotImgPrevWrap" style="display:none;margin-top:8px;text-align:center">
+            <img id="sMotImgPrev" style="max-height:140px;border-radius:10px;border:1px solid var(--gold)">
+            <div style="margin-top:6px"><button type="button" class="btn btn-red btn-sm" onclick="clearMediaField('motBoardImg','sMotImg','sMotImgPrevWrap')">🗑️ إزالة الصورة</button></div>
+          </div>
+        </div>
+
+        <div id="sMotVidWrap" style="margin-top:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border)">
+          <label class="lbl" style="margin-top:0">🎬 رابط فيديو للوحة المسوقين (MP4 أو يوتيوب / Shorts)</label>
+          <input id="sMotVid" dir="ltr" placeholder="https://youtube.com/... أو https://.../video.mp4">
+        </div>
+
+        <div class="row2" style="margin-top:6px">
+          <div><label class="lbl">🔗 نص زر الرابط أسفل اللوحة</label><input id="sMotBtnText" placeholder="مثال: شاهد التفاصيل / شارك الآن"></div>
+          <div><label class="lbl">🌐 رابط الزر أسفل اللوحة</label><input id="sMotLink" dir="ltr" placeholder="https://..."></div>
+        </div>
+
         <button class="btn btn-gold perm-brand" style="margin-top:12px" onclick="saveSettingsBlock()">💾 حفظ الإعلانات واللوحة التحفيزية</button>
       </div>
 
@@ -2216,10 +2269,15 @@ function syncSettingsToUI() {
     sImgQuality: SETTINGS.imageQualityMode || 'webp_hd',
     sRateSyp: (SETTINGS.rates && SETTINGS.rates.SYP) || 15000, sRateLbp: (SETTINGS.rates && SETTINGS.rates.LBP) || 89500, sRateJod: (SETTINGS.rates && SETTINGS.rates.JOD) || 0.71,
     sAdTitle: SETTINGS.sponsorAdTitle, sAdSecs: SETTINGS.sponsorAdSeconds != null ? SETTINGS.sponsorAdSeconds : 5,
-    sAdText: SETTINGS.sponsorAdText, sAdImg: SETTINGS.sponsorAdImg, sAdVid: SETTINGS.sponsorAdVideo, sAdLink: SETTINGS.sponsorAdLink,
+    sAdText: SETTINGS.sponsorAdText, sAdMediaType: SETTINGS.sponsorAdMediaType || (SETTINGS.sponsorAdVideo && !SETTINGS.sponsorAdImg ? 'video' : 'image'),
+    sAdImg: (SETTINGS.sponsorAdImg && !SETTINGS.sponsorAdImg.startsWith('data:')) ? SETTINGS.sponsorAdImg : '',
+    sAdVid: SETTINGS.sponsorAdVideo, sAdLink: SETTINGS.sponsorAdLink, sAdBtnText: SETTINGS.sponsorAdBtnText || '🔗 تفاصيل العرض',
     sAdsPub: SETTINGS.adsensePubId, sAdsTrack: SETTINGS.adsenseTrackSlot, sAdsGuide: SETTINGS.adsenseGuideSlot,
     sMotTitle: SETTINGS.motBoardTitle, sMotMode: SETTINGS.motBoardMode || 'banner', sMotText: SETTINGS.motBoardText,
-    sMotColor: SETTINGS.motBoardColor || '#d4af37', sMotImg: SETTINGS.motBoardImg,
+    sMotColor: SETTINGS.motBoardColor || '#d4af37',
+    sMotMediaType: SETTINGS.motBoardMediaType || (SETTINGS.motBoardVideo && !SETTINGS.motBoardImg ? 'video' : 'image'),
+    sMotImg: (SETTINGS.motBoardImg && !SETTINGS.motBoardImg.startsWith('data:')) ? SETTINGS.motBoardImg : '',
+    sMotVid: SETTINGS.motBoardVideo, sMotLink: SETTINGS.motBoardLink, sMotBtnText: SETTINGS.motBoardBtnText || '🔗 فتح الرابط',
     sBrandName: SETTINGS.brandName, sSecBrand: SETTINGS.secondaryBrand, sBrandSub: SETTINGS.brandSub, sColor: SETTINGS.primaryColor || '#d4af37',
     sLicNum: SETTINGS.licenseNumber, sRecTitle: SETTINGS.receiptTitle, sRecGreet: SETTINGS.receiptGreeting, sRecStamp: SETTINGS.receiptStamp, sRecFooter: SETTINGS.receiptFooter,
     sLiveCss: SETTINGS.liveCss, sTgToken: SETTINGS.telegramToken, sTgChat: SETTINGS.telegramChatId, sAiWorker: SETTINGS.aiWorkerUrl
@@ -2234,8 +2292,36 @@ function syncSettingsToUI() {
   document.getElementById('sShowFounders').checked = SETTINGS.showFoundersBg !== false;
   document.getElementById('sLicShow').checked = !!SETTINGS.licenseShow;
 
+  const adPrevW = document.getElementById('sAdImgPrevWrap');
+  if (SETTINGS.sponsorAdImg && adPrevW) { adPrevW.style.display = 'block'; document.getElementById('sAdImgPrev').src = SETTINGS.sponsorAdImg; }
+  else if (adPrevW) adPrevW.style.display = 'none';
+  const motPrevW = document.getElementById('sMotImgPrevWrap');
+  if (SETTINGS.motBoardImg && motPrevW) { motPrevW.style.display = 'block'; document.getElementById('sMotImgPrev').src = SETTINGS.motBoardImg; }
+  else if (motPrevW) motPrevW.style.display = 'none';
+  toggleAdMediaInputs();
   renderAdminServices();
   renderAdminPayMethods();
+}
+
+function toggleAdMediaInputs() {
+  const adT = (document.getElementById('sAdMediaType') && document.getElementById('sAdMediaType').value) || 'image';
+  const adIw = document.getElementById('sAdImgWrap'), adVw = document.getElementById('sAdVidWrap');
+  if (adIw) adIw.style.display = (adT === 'image' || adT === 'both') ? 'block' : 'none';
+  if (adVw) adVw.style.display = (adT === 'video' || adT === 'both') ? 'block' : 'none';
+
+  const mT = (document.getElementById('sMotMediaType') && document.getElementById('sMotMediaType').value) || 'image';
+  const mIw = document.getElementById('sMotImgWrap'), mVw = document.getElementById('sMotVidWrap');
+  if (mIw) mIw.style.display = (mT === 'image' || mT === 'both') ? 'block' : 'none';
+  if (mVw) mVw.style.display = (mT === 'video' || mT === 'both') ? 'block' : 'none';
+}
+
+async function clearMediaField(field, inputId, prevWrapId) {
+  if (!hasP('manageBranding')) return toast('⛔ ليس لديك صلاحية التعديل');
+  SETTINGS[field] = '';
+  const inp = document.getElementById(inputId); if (inp) inp.value = '';
+  const pw = document.getElementById(prevWrapId); if (pw) pw.style.display = 'none';
+  await db.collection('settings').doc('main').set({ [field]: '' }, { merge: true });
+  toast('🗑️ تم إزالة الصورة بنجاح');
 }
 
 async function saveSettingsBlock() {
@@ -2258,9 +2344,11 @@ async function saveSettingsBlock() {
     sponsorAdTitle: document.getElementById('sAdTitle').value.trim(),
     sponsorAdSeconds: Number(document.getElementById('sAdSecs').value || 0),
     sponsorAdText: document.getElementById('sAdText').value.trim(),
-    sponsorAdImg: document.getElementById('sAdImg').value.trim(),
+    sponsorAdMediaType: document.getElementById('sAdMediaType').value,
+    sponsorAdImg: document.getElementById('sAdImg').value.trim() || (SETTINGS.sponsorAdImg && SETTINGS.sponsorAdImg.startsWith('data:') ? SETTINGS.sponsorAdImg : ''),
     sponsorAdVideo: document.getElementById('sAdVid').value.trim(),
     sponsorAdLink: document.getElementById('sAdLink').value.trim(),
+    sponsorAdBtnText: document.getElementById('sAdBtnText').value.trim() || '🔗 تفاصيل العرض',
     adsenseEnabled: document.getElementById('sAdsEnabled').checked,
     adsensePubId: document.getElementById('sAdsPub').value.trim(),
     adsenseTrackSlot: document.getElementById('sAdsTrack').value.trim(),
@@ -2270,7 +2358,11 @@ async function saveSettingsBlock() {
     motBoardMode: document.getElementById('sMotMode').value,
     motBoardText: document.getElementById('sMotText').value.trim(),
     motBoardColor: document.getElementById('sMotColor').value,
-    motBoardImg: document.getElementById('sMotImg').value.trim(),
+    motBoardMediaType: document.getElementById('sMotMediaType').value,
+    motBoardImg: document.getElementById('sMotImg').value.trim() || (SETTINGS.motBoardImg && SETTINGS.motBoardImg.startsWith('data:') ? SETTINGS.motBoardImg : ''),
+    motBoardVideo: document.getElementById('sMotVid').value.trim(),
+    motBoardLink: document.getElementById('sMotLink').value.trim(),
+    motBoardBtnText: document.getElementById('sMotBtnText').value.trim() || '🔗 فتح الرابط',
     brandName: document.getElementById('sBrandName').value.trim(),
     secondaryBrand: document.getElementById('sSecBrand').value.trim(),
     brandSub: document.getElementById('sBrandSub').value.trim(),
