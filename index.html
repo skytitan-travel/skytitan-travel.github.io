@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>سكاي تايتن للسفر | Sky Titan Travel & Sky Tours — Titan V6.5 Ultimate</title>
+<title>سكاي تايتن للسفر | Sky Titan Travel & Sky Tours — Titan V7.0 Ultimate</title>
 <meta name="description" content="سكاي تايتن للسفر وسكاي تورز: حجز فوري مباشر، نقل بري VIP سوريا لبنان الأردن، تأشيرات عمرة ومبادرة المساجد، حجز طيران وتأشيرات وتتبع لحظي.">
 <meta name="theme-color" content="#d4af37">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -97,6 +99,85 @@ html[dir="ltr"] .portal-card.primary { text-align: left; }
 }
 .license-box img { width: 100%; max-height: 220px; object-fit: contain; border-radius: 12px; margin-top: 8px; }
 .footer { text-align: center; font-size: 0.75rem; color: var(--muted); margin-top: 14px; opacity: 0.85; }
+
+/* ==================== TITAN V7.0 LIQUID GLASS & MICA THEME ==================== */
+body {
+  background: #050811;
+  position: relative;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 85% 22%, rgba(59, 130, 246, 0.20) 0%, transparent 44%),
+    radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14) 0%, transparent 48%),
+    linear-gradient(160deg, #070b16 0%, #0b1224 52%, #060912 100%);
+}
+.util-bar {
+  background: rgba(16, 24, 42, 0.56) !important;
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.16);
+}
+.lang-btn {
+  background: linear-gradient(145deg, rgba(212,175,55,0.26), rgba(212,175,55,0.08)) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(246, 220, 130, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 12px rgba(0,0,0,0.24);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.lang-btn:active { transform: scale(0.96); }
+.hero {
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.22) !important;
+}
+.badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(246, 220, 130, 0.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.portal-card {
+  background: linear-gradient(155deg, rgba(22, 32, 54, 0.62), rgba(11, 17, 30, 0.56)) !important;
+  backdrop-filter: blur(22px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  border-radius: 22px !important;
+}
+.portal-card:hover, .portal-card:active {
+  border-color: rgba(246, 220, 130, 0.55) !important;
+  box-shadow: 0 16px 38px rgba(212, 175, 55, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+}
+.portal-card.primary {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(18, 28, 48, 0.68)) !important;
+  border-color: rgba(246, 220, 130, 0.48) !important;
+}
+.icon-box {
+  width: 52px !important; height: 52px !important; border-radius: 16px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(212, 175, 55, 0.08)) !important;
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.32);
+}
+.cta-pill {
+  background: linear-gradient(135deg, rgba(246, 220, 130, 0.94), rgba(212, 175, 55, 0.88)) !important;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.32), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+.wa-bar {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(11, 22, 34, 0.62)) !important;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.16);
+}
+
 </style>
 </head>
 <body>
@@ -116,7 +197,7 @@ html[dir="ltr"] .portal-card.primary { text-align: left; }
         </div>
       </div>
       <div class="badges">
-        <span class="badge">✨ Titan V6.5 Ultimate</span>
+        <span class="badge">✨ Titan V7.0 Ultimate</span>
         <span class="badge" data-i18n="b_vip">🚗 نقل بري VIP</span>
         <span class="badge" id="umrahBrandBadge">🕋 سكاي تورز — فيز عمرة ومبادرة المساجد</span>
         <span class="badge" data-i18n="b_flt">✈️ طيران وتأشيرات</span>
@@ -130,7 +211,7 @@ html[dir="ltr"] .portal-card.primary { text-align: left; }
         <div class="icon-box">✨</div>
         <div>
           <div class="card-title" data-i18n="c_book_t">احجز خدمتك الآن مباشرة</div>
-          <div class="card-desc" data-i18n="c_book_d">نقل بري سوريا ↔ لبنان ↔ الأردن • فيز عمرة • طيران • تأشيرات • شحن</div>
+          <div class="card-desc" data-i18n="c_book_d">نقل بري VIP • فيز عمرة • طيران • تأشيرات • تأسيس شركات (لبنان وسوريا) • شحن</div>
         </div>
       </div>
       <span class="cta-pill" data-i18n="c_book_cta">حجز فوري</span>
@@ -178,7 +259,7 @@ html[dir="ltr"] .portal-card.primary { text-align: left; }
     <span style="font-weight:800;font-size:.82rem;background:#10b981;color:#051b11;padding:6px 12px;border-radius:10px" data-i18n="wa_cta">مراسلة</span>
   </a>
 
-  <div class="footer">© 2026 <span id="footBrand">سكاي تايتن للسفر & سكاي تورز</span> — <span data-i18n="foot">جميع الحقوق محفوظة • نظام Titan V6.5 Ultimate</span></div>
+  <div class="footer">© 2026 <span id="footBrand">سكاي تايتن للسفر & سكاي تورز</span> — <span data-i18n="foot">جميع الحقوق محفوظة • نظام Titan V7.0 Ultimate</span></div>
 </div>
 
 <script>
@@ -224,23 +305,23 @@ try {
 const I18N_IDX = {
   ar: {
     b_vip: '🚗 نقل بري VIP', b_flt: '✈️ طيران وتأشيرات',
-    c_book_t: 'احجز خدمتك الآن مباشرة', c_book_d: 'نقل بري سوريا ↔ لبنان ↔ الأردن • فيز عمرة • طيران • تأشيرات • شحن', c_book_cta: 'حجز فوري',
+    c_book_t: 'احجز خدمتك الآن مباشرة', c_book_d: 'نقل بري VIP • فيز عمرة • طيران • تأشيرات • تأسيس شركات (لبنان وسوريا) • شحن', c_book_cta: 'حجز فوري',
     c_trk_t: 'تتبّع طلبك لحظياً', c_trk_d: 'معرفة حالة الحجز، الجواز، وتحميل الإيصال الرسمي',
     c_gui_t: 'دليل المسافر', c_gui_d: 'شروط العمرة، النقل البري، والتأشيرات المحدّثة',
     c_prt_t: 'بوابة الشركاء والمسوقين', c_prt_d: 'روابط الإحالة، مبادرة الجوامع، روابط الهاتف، والعمولات',
     c_adm_t: 'لوحة الإدارة والـ ERP', c_adm_d: 'إدارة الطلبات، المحاسبة، الذمم، والاستوديو الحي',
     wa_t: 'تواصل مباشر مع الإدارة عبر واتساب', wa_cta: 'مراسلة',
-    foot: 'جميع الحقوق محفوظة • نظام Titan V6.5 Ultimate'
+    foot: 'جميع الحقوق محفوظة • نظام Titan V7.0 Ultimate'
   },
   en: {
     b_vip: '🚗 VIP Ground Transport', b_flt: '✈️ Flights & Visas',
-    c_book_t: 'Book Your Service Now', c_book_d: 'Syria ↔ Lebanon ↔ Jordan Transport • Umrah Visas • Flights • Visas • Shipping', c_book_cta: 'Book Now',
+    c_book_t: 'Book Your Service Now', c_book_d: 'VIP Transport • Umrah • Flights • Visas • Company Formation (LB & SY) • Shipping', c_book_cta: 'Book Now',
     c_trk_t: 'Live Order Tracking', c_trk_d: 'Check booking status, passport custody & download official receipt',
     c_gui_t: 'Traveler Guide', c_gui_d: 'Updated Umrah, ground transport & visa requirements',
     c_prt_t: 'Partners & Marketers Portal', c_prt_d: 'Referral links, Mosque initiative, phone links & commissions',
     c_adm_t: 'Admin ERP Dashboard', c_adm_d: 'Orders, two-way accounting, statements & Live Studio',
     wa_t: 'Direct WhatsApp Support', wa_cta: 'Chat Now',
-    foot: 'All Rights Reserved • Titan V6.5 Ultimate'
+    foot: 'All Rights Reserved • Titan V7.0 Ultimate'
   }
 };
 function getLang() { return localStorage.getItem('st_lang') || 'ar'; }
