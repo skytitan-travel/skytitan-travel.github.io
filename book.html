@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>سكاي تايتن للسفر | حجز فوري وتتبع لحظي — Titan V6</title>
+<title>سكاي تايتن للسفر | حجز فوري وتتبع لحظي — Titan V6.5</title>
 <meta name="theme-color" content="#d4af37">
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -203,9 +203,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
     </div>
   </div>
   <div class="top-actions">
-    <button id="licenseTopBtn" class="pill-btn" style="display:none" onclick="openLicenseModal()">🛡️ الترخيص</button>
+    <button id="langBtn" class="pill-btn" onclick="toggleLang()">🌐 EN</button>
+    <button id="licenseTopBtn" class="pill-btn" style="display:none" onclick="openLicenseModal()">🛡️</button>
     <a class="pill-btn" href="index.html">🏠</a>
   </div>
+</div>
+<div style="max-width:580px;margin:6px auto 0;padding:0 14px;display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--gold-l)">
+  <span id="liveClock">🕒 --:--</span>
+  <span id="activeBrandStrip" style="color:var(--muted)">سكاي تايتن • سكاي تورز 🕋</span>
 </div>
 
 <div class="container">
@@ -228,7 +233,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
     <div class="card">
       <div class="card-h">
-        <span>✨ اختر الخدمة المطلوبة للحجز الفوري</span>
+        <span data-i18n="h_choose">✨ اختر الخدمة المطلوبة للحجز الفوري</span>
         <span class="tag">Titan V6</span>
       </div>
       <div id="servicesList" class="srv-grid"></div>
@@ -244,7 +249,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
   <div id="sec_book" class="section">
     <div class="card">
       <div class="card-h">
-        <span>📝 نموذج الحجز الذكي</span>
+        <span data-i18n="h_form">📝 نموذج الحجز الذكي</span>
         <span id="bookCatTag" class="tag">اختر خدمة</span>
       </div>
 
@@ -254,7 +259,15 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
       <!-- DYNAMIC: TRANSPORT FIELDS -->
       <div id="dyn_transport" style="display:none">
-        <label class="lbl">اتجاه ومسار الرحلة *</label>
+        <label class="lbl" data-i18n="lbl_quick_routes">⚡ مسارات يومية متكررة (اختيار بضغطة واحدة)</label>
+        <div class="recent-chips" style="margin-bottom:8px">
+          <button type="button" class="chip" onclick="applyQuickRoute('سوريا ➔ لبنان','دمشق - الكراجات / وسط المدينة','بيروت - مطار رفيق الحريري الدولي')">🇸🇾 دمشق ➔ مطار بيروت</button>
+          <button type="button" class="chip" onclick="applyQuickRoute('لبنان ➔ سوريا','بيروت - مطار رفيق الحريري الدولي','دمشق - الكراجات / وسط المدينة')">🇱🇧 مطار بيروت ➔ دمشق</button>
+          <button type="button" class="chip" onclick="applyQuickRoute('سوريا ➔ لبنان','دمشق - المزة / كفرسوسة','بيروت - الكولا / وسط بيروت')">🇸🇾 دمشق ➔ وسط بيروت</button>
+          <button type="button" class="chip" onclick="applyQuickRoute('سوريا ➔ الأردن','دمشق - الكراجات / وسط المدينة','عمّان - مطار الملكة علياء الدولي')">🇸🇾 دمشق ➔ عمّان</button>
+          <button type="button" class="chip" onclick="applyQuickRoute('سوريا ➔ لبنان','حمص - الكراج / وسط المدينة','بيروت - مطار رفيق الحريري الدولي')">🇸🇾 حمص ➔ بيروت</button>
+        </div>
+        <label class="lbl" data-i18n="lbl_dir">اتجاه ومسار الرحلة *</label>
         <div class="dir-pills" id="dirPills">
           <div class="dir-pill active" onclick="setDirection('سوريا ➔ لبنان', this)">🇸🇾 سوريا ➔ لبنان 🇱🇧</div>
           <div class="dir-pill" onclick="setDirection('لبنان ➔ سوريا', this)">🇱🇧 لبنان ➔ سوريا 🇸🇾</div>
@@ -283,14 +296,16 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
         <div class="row2">
           <div>
-            <label class="lbl">عدد الركاب *</label>
+            <label class="lbl" data-i18n="lbl_pax">عدد الركاب *</label>
             <input id="bPassengers" type="number" min="1" max="50" value="1">
           </div>
           <div>
-            <label class="lbl">تاريخ الرحلة *</label>
+            <label class="lbl" data-i18n="lbl_date">تاريخ الرحلة *</label>
             <input id="bDate" type="date">
           </div>
         </div>
+        <label class="lbl" data-i18n="lbl_time">🕒 الساعة / وقت الانطلاق المفضّل</label>
+        <input id="bTime" type="time">
       </div>
 
       <!-- DYNAMIC: VISAS / UMRAH FIELDS -->
@@ -462,10 +477,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
   <!-- TAB 3: INSTANT TRACKING + SPONSOR AD + CANCEL -->
   <div id="sec_track" class="section">
     <div class="card">
-      <div class="card-h"><span>🔍 تتبّع حالة طلبك لحظياً</span></div>
+      <div class="card-h"><span data-i18n="h_track">🔍 تتبّع حالة طلبك لحظياً</span></div>
       <div style="display:flex;gap:8px">
         <input id="tCodeInput" dir="ltr" placeholder="أدخل كود التتبع (مثال: ST-4829)" style="text-align:center;font-weight:800">
-        <button class="btn btn-gold btn-sm" onclick="startTrackingFlow()">بحث</button>
+        <button class="btn btn-gold btn-sm" onclick="startTrackingFlow()" data-i18n="btn_search">بحث</button>
       </div>
       <div id="recentOrdersWrap" style="margin-top:10px;display:none">
         <div style="font-size:0.75rem;color:var(--muted)">⚡ طلباتك الأخيرة على هذا الجهاز (اضغط للمتابعة فوراً):</div>
@@ -488,6 +503,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
     </div>
 
     <!-- TRACKING RESULT CARD -->
+    <div id="trackLoading" class="card" style="display:none;text-align:center;color:var(--gold-l);font-weight:800">⏳ جاري جلب تفاصيل طلبك...</div>
     <div id="trackResult" class="card" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
@@ -523,7 +539,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
   <div id="sec_guide" class="section">
     <div class="card">
       <div class="card-h">
-        <span>📖 دليل المسافر والفيزا والعمرة</span>
+        <span data-i18n="h_guide">📖 دليل المسافر والفيزا والعمرة</span>
         <span class="tag green">محدّث 2026</span>
       </div>
       <div id="articlesList"></div>
@@ -538,10 +554,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
 <!-- BOTTOM NAVIGATION -->
 <div class="bottom-nav">
-  <button id="nav_home" class="nav-btn active" onclick="switchTab('home')"><span class="ic">🏠</span>الرئيسية</button>
-  <button id="nav_book" class="nav-btn" onclick="switchTab('book')"><span class="ic">✨</span>احجز الآن</button>
-  <button id="nav_track" class="nav-btn" onclick="switchTab('track')"><span class="ic">🔍</span>تتبّع طلبي</button>
-  <button id="nav_guide" class="nav-btn" onclick="switchTab('guide')"><span class="ic">📖</span>دليل المسافر</button>
+  <button id="nav_home" class="nav-btn active" onclick="switchTab('home')"><span class="ic">🏠</span><span data-i18n="nav_home">الرئيسية</span></button>
+  <button id="nav_book" class="nav-btn" onclick="switchTab('book')"><span class="ic">✨</span><span data-i18n="nav_book">احجز الآن</span></button>
+  <button id="nav_track" class="nav-btn" onclick="switchTab('track')"><span class="ic">🔍</span><span data-i18n="nav_track">تتبّع طلبي</span></button>
+  <button id="nav_guide" class="nav-btn" onclick="switchTab('guide')"><span class="ic">📖</span><span data-i18n="nav_guide">دليل المسافر</span></button>
 </div>
 
 <!-- MAP PICKER MODAL -->
@@ -661,6 +677,48 @@ function toast(msg) {
 }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 function todayIso() { return new Date().toISOString().slice(0,10); }
+function toDateSafe(val) {
+  if (!val) return null;
+  if (typeof val === 'object' && typeof val.toDate === 'function') return val.toDate();
+  if (typeof val === 'object' && typeof val.seconds === 'number') return new Date(val.seconds * 1000);
+  const d = new Date(val);
+  return isNaN(d.getTime()) ? null : d;
+}
+function fmtDateTime(val) {
+  const d = toDateSafe(val) || new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  let h = d.getHours();
+  const min = String(d.getMinutes()).padStart(2, '0');
+  const ampm = (getLang() === 'en') ? (h >= 12 ? 'PM' : 'AM') : (h >= 12 ? 'م' : 'ص');
+  const h12 = String(h % 12 || 12).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd} • ${h12}:${min} ${ampm}`;
+}
+function getServiceBrand(s) {
+  if (!s) return SETTINGS.brandName || 'سكاي تايتن للسفر';
+  const isRel = s.category === 'umrah' || !!s.lockSkyTours;
+  if (isRel && SETTINGS.autoApplyReligiousBrand !== false) return SETTINGS.secondaryBrand || 'سكاي تورز 🕋';
+  return s.brand || SETTINGS.brandName || 'سكاي تايتن للسفر';
+}
+function applyQuickRoute(dir, pickup, dropoff) {
+  const pills = Array.from(document.querySelectorAll('#dirPills .dir-pill'));
+  const target = pills.find(p => p.getAttribute('onclick') && p.getAttribute('onclick').includes(dir));
+  setDirection(dir, target);
+  document.getElementById('bPickup').value = pickup;
+  document.getElementById('bDropoff').value = dropoff;
+  toast('✅ ' + pickup.split(' - ')[0] + ' ➔ ' + dropoff.split(' - ')[0]);
+}
+function nowDateTimeLocal() {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const min = String(d.getMinutes()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+}
+
 
 function initDatalists() {
   document.getElementById('countriesList').innerHTML = COUNTRIES.map(c => `<option value="${esc(c)}">`).join('');
@@ -668,6 +726,9 @@ function initDatalists() {
   ['bDate','bVisaDate','bFlightDate','bShipDate'].forEach(id => {
     const el = document.getElementById(id); if (el) el.value = todayIso();
   });
+  const _now = new Date();
+  const _bt = document.getElementById('bTime');
+  if (_bt) _bt.value = String(_now.getHours()).padStart(2,'0') + ':' + String(_now.getMinutes()).padStart(2,'0');
   generateRandomPin();
   detectUserRegion();
 }
@@ -768,7 +829,7 @@ function renderServices() {
     <div class="srv-item" onclick="chooseService('${esc(s.id)}')">
       <div class="srv-top">
         <span class="srv-name">${esc(s.name)}</span>
-        <span class="tag ${s.lockSkyTours?'green':''}">${esc(s.brand || SETTINGS.brandName)}</span>
+        <span class="tag ${s.lockSkyTours?'green':''}">${esc(getServiceBrand(s))}</span>
       </div>
       <div style="font-size:0.78rem;color:var(--muted);line-height:1.5">${esc(s.desc || '')}</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
@@ -811,7 +872,7 @@ function onServiceChange() {
 
   const info = document.getElementById('srvInfoBox');
   info.style.display = s.desc ? 'block' : 'none';
-  info.innerHTML = `<strong>${esc(s.brand || SETTINGS.brandName)}:</strong> ${esc(s.desc || '')}`;
+  info.innerHTML = `<strong>${esc(getServiceBrand(s))}:</strong> ${esc(s.desc || '')}`;
 
   document.getElementById('pdfNoticeBox').style.display = s.requirePdf ? 'block' : 'none';
   document.getElementById('escrowNoticeBox').style.display = s.requirePassportHold ? 'block' : 'none';
@@ -1058,10 +1119,10 @@ async function submitOrder() {
     const nowIso = new Date().toISOString();
     const orderData = {
       code, status: 'new',
-      brand: s.lockSkyTours ? (SETTINGS.secondaryBrand || 'سكاي تورز 🕋') : (SETTINGS.brandName || 'سكاي تايتن للسفر'),
+      brand: getServiceBrand(s),
       serviceId: s.id, serviceName: s.name, category: s.category,
       clientName: name, clientPhone: phone,
-      travelDate, month: travelDate.slice(0,7),
+      travelDate, travelTime: (document.getElementById('bTime') && document.getElementById('bTime').value) || '', month: travelDate.slice(0,7),
       details, notes: document.getElementById('bNotes').value.trim(),
       payFlow, payRule: s.payRule, txRef,
       receiptImg: receiptBase64 || '',
@@ -1085,7 +1146,7 @@ async function submitOrder() {
     await db.collection('public_tracking').doc(code).set({
       code, orderId: docRef.id, status: 'new',
       clientName: name, serviceName: s.name, category: s.category,
-      brand: orderData.brand, travelDate,
+      brand: orderData.brand, travelDate, travelTime: orderData.travelTime || '',
       details, payFlow, paymentConfirmed: false,
       requirePdf: !!s.requirePdf, pdfReceived: false,
       requirePassportHold: !!s.requirePassportHold,
@@ -1151,26 +1212,55 @@ function openTrackedOrder(code) {
   startTrackingFlow();
 }
 
+let sponsorAdShownOnce = false;
 async function startTrackingFlow() {
-  const code = document.getElementById('tCodeInput').value.trim().toUpperCase();
-  if (!code) return toast('أدخل كود التتبع أولاً');
+  const code = document.getElementById('tCodeInput').value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!code) return toast(getLang()==='en' ? 'Enter tracking code first' : 'أدخل كود التتبع أولاً');
+  document.getElementById('tCodeInput').value = code;
   document.getElementById('trackResult').style.display = 'none';
+  const ld = document.getElementById('trackLoading');
+  if (ld) ld.style.display = 'block';
 
   try {
-    const snap = await db.collection('public_tracking').doc(code).get();
-    if (!snap.exists) return toast('❌ لم يتم العثور على طلب بهذا الكود');
+    let snap = await db.collection('public_tracking').doc(code).get();
+    if (!snap.exists && !code.startsWith('ST-')) {
+      snap = await db.collection('public_tracking').doc('ST-' + code).get();
+    }
+    if (ld) ld.style.display = 'none';
+    if (!snap.exists) return toast(getLang()==='en' ? '❌ Order not found for this code' : '❌ لم يتم العثور على طلب بهذا الكود (' + code + ')');
     currentTrackedOrder = snap.data();
 
-    // Show Sponsor Ad Countdown if enabled
     const secs = Number(SETTINGS.sponsorAdSeconds || 0);
-    if (SETTINGS.sponsorAdEnabled && secs > 0 && (SETTINGS.sponsorAdTitle || SETTINGS.sponsorAdImg || SETTINGS.sponsorAdVideo)) {
+    const hasAd = SETTINGS.sponsorAdEnabled && (SETTINGS.sponsorAdTitle || SETTINGS.sponsorAdImg || SETTINGS.sponsorAdVideo);
+    if (hasAd && secs > 0 && !sponsorAdShownOnce) {
       showSponsorAdThenReveal(secs);
     } else {
-      renderTrackResult();
+      if (hasAd) showSponsorAdStatic();
+      renderTrackResult(true);
     }
   } catch(e) {
-    toast('تعذر جلب حالة الطلب، حاول مجدداً');
+    if (ld) ld.style.display = 'none';
+    console.error(e);
+    toast(getLang()==='en' ? 'Failed to fetch order, try again' : 'تعذر جلب حالة الطلب، حاول مجدداً');
   }
+}
+function showSponsorAdStatic() {
+  const box = document.getElementById('sponsorAdBox');
+  box.style.display = 'block';
+  document.getElementById('adTitleEl').textContent = SETTINGS.sponsorAdTitle || '';
+  document.getElementById('adTextEl').textContent = SETTINGS.sponsorAdText || '';
+  document.getElementById('adTimerBadge').textContent = getLang()==='en' ? '✅ Order loaded below' : '✅ تم عرض نتيجة طلبك بالأسفل';
+  const img = document.getElementById('adImgEl'), vid = document.getElementById('adVidEl'), yt = document.getElementById('adYtEl');
+  img.style.display = 'none'; vid.style.display = 'none'; yt.style.display = 'none';
+  const mType = SETTINGS.sponsorAdMediaType || (SETTINGS.sponsorAdVideo && !SETTINGS.sponsorAdImg ? 'video' : 'image');
+  if ((mType === 'image' || mType === 'both') && SETTINGS.sponsorAdImg) { img.src = SETTINGS.sponsorAdImg; img.style.display = 'block'; }
+  if ((mType === 'video' || mType === 'both') && SETTINGS.sponsorAdVideo) {
+    const ytUrl = toYoutubeEmbed(SETTINGS.sponsorAdVideo);
+    if (ytUrl) { yt.src = ytUrl; yt.style.display = 'block'; } else { vid.src = SETTINGS.sponsorAdVideo; vid.style.display = 'block'; }
+  }
+  const lnk = document.getElementById('adLinkBtn');
+  if (SETTINGS.sponsorAdLink) { lnk.href = SETTINGS.sponsorAdLink; lnk.textContent = SETTINGS.sponsorAdBtnText || '🔗 تفاصيل العرض'; lnk.style.display = 'inline-flex'; }
+  else lnk.style.display = 'none';
 }
 
 function toYoutubeEmbed(url) {
@@ -1218,8 +1308,9 @@ function showSponsorAdThenReveal(secs) {
     rem--;
     if (rem <= 0) {
       clearInterval(window._adInt);
-      badge.textContent = '✅ انتهى الإعلان — إليك نتيجة طلبك';
-      renderTrackResult();
+      sponsorAdShownOnce = true;
+      badge.textContent = getLang()==='en' ? '✅ Ready — scroll down or view below' : '✅ انتهى الإعلان — إليك نتيجة طلبك بالأسفل';
+      renderTrackResult(true);
     } else {
       badge.textContent = `⏳ شاهد الإعلان (${rem} ث) لعرض نتيجة طلبك`;
     }
@@ -1230,12 +1321,16 @@ function trackAdClick() {
   db.collection('ad_stats').doc('sponsor').set({ clicks: firebase.firestore.FieldValue.increment(1) }, { merge: true }).catch(() => {});
 }
 
-function renderTrackResult() {
+function renderTrackResult(shouldScroll) {
   const o = currentTrackedOrder;
   if (!o) return;
-  document.getElementById('trackResult').style.display = 'block';
-  document.getElementById('trCode').textContent = 'كود: ' + o.code;
-  document.getElementById('trService').textContent = `${o.serviceName} • ${o.travelDate || ''}`;
+  const trEl = document.getElementById('trackResult');
+  trEl.style.display = 'block';
+  document.getElementById('trCode').textContent = (getLang()==='en' ? 'Code: ' : 'كود: ') + o.code;
+  const tClock = o.travelTime ? (' ' + o.travelTime) : '';
+  const timeInfo = o.updatedAt ? ` • 🕒 ${fmtDateTime(o.updatedAt)}` : (o.createdAt ? ` • 🕒 ${fmtDateTime(o.createdAt)}` : '');
+  document.getElementById('trService').textContent = `${o.brand ? '['+o.brand+'] ' : ''}${o.serviceName} • 📅 ${o.travelDate || ''}${tClock}${timeInfo}`;
+  if (shouldScroll) setTimeout(() => trEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
 
   const stMap = {
     new: ['طلب جديد', 'blue', 1],
@@ -1383,7 +1478,8 @@ function generateReceiptPng(o) {
   const rows = [
     ['الخدمة المطلوبة', o.serviceName || ''],
     ['العلامة / القسم', o.brand || SETTINGS.brandName],
-    ['التاريخ المحدد', o.travelDate || ''],
+    ['التاريخ والوقت', (o.travelDate || '') + (o.travelTime ? (' • ' + o.travelTime) : '')],
+    ['وقت إصدار الإيصال', fmtDateTime(o.createdAt || new Date())],
     ['حالة الطلب', o.status === 'completed' ? 'تم الإصدار بنجاح' : (o.status === 'cancelled' ? 'ملغي' : 'مسجل وقيد المتابعة')],
     ['طريقة الدفع', o.payFlow === 'cod_driver' ? 'نقداً للسائق عند الوصول' : (o.paymentConfirmed ? 'تم تأكيد الدفع المسبق' : 'دفع مسبق / قيد المراجعة')]
   ];
@@ -1513,6 +1609,53 @@ if (URL_PARAMS.get('track')) {
   const t = URL_PARAMS.get('tab');
   if (['home','book','track','guide'].includes(t)) switchTab(t);
 }
+
+// LANGUAGE SWITCHER (AR / EN) & LIVE CLOCK
+const I18N_BOOK = {
+  ar: {
+    nav_home:'الرئيسية', nav_book:'احجز الآن', nav_track:'تتبّع طلبي', nav_guide:'دليل المسافر',
+    h_choose:'✨ اختر الخدمة المطلوبة للحجز الفوري', h_form:'📝 نموذج الحجز الذكي',
+    h_track:'🔍 تتبّع حالة طلبك لحظياً', h_guide:'📖 دليل المسافر والفيزا والعمرة',
+    btn_search:'بحث', lbl_quick_routes:'⚡ مسارات يومية متكررة (اختيار بضغطة واحدة)',
+    lbl_dir:'اتجاه ومسار الرحلة *', lbl_pax:'عدد الركاب *', lbl_date:'تاريخ الرحلة *',
+    lbl_time:'🕒 الساعة / وقت الانطلاق المفضّل'
+  },
+  en: {
+    nav_home:'Home', nav_book:'Book Now', nav_track:'Track Order', nav_guide:'Travel Guide',
+    h_choose:'✨ Choose Your Service to Book Instantly', h_form:'📝 Smart Booking Form',
+    h_track:'🔍 Live Order Tracking', h_guide:'📖 Traveler, Visa & Umrah Guide',
+    btn_search:'Search', lbl_quick_routes:'⚡ Frequent Daily Routes (One-Tap)',
+    lbl_dir:'Route Direction *', lbl_pax:'Passengers *', lbl_date:'Travel Date *',
+    lbl_time:'🕒 Preferred Departure Time'
+  }
+};
+function getLang() { return localStorage.getItem('st_lang') || 'ar'; }
+function applyLang() {
+  const l = getLang();
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+  const lb = document.getElementById('langBtn');
+  if (lb) lb.textContent = l === 'en' ? '🌐 عربي' : '🌐 EN';
+  const dict = I18N_BOOK[l] || I18N_BOOK.ar;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k]) el.textContent = dict[k];
+  });
+  updateClock();
+}
+function toggleLang() {
+  localStorage.setItem('st_lang', getLang() === 'en' ? 'ar' : 'en');
+  applyLang();
+  if (currentTrackedOrder) renderTrackResult(false);
+}
+function updateClock() {
+  const el = document.getElementById('liveClock');
+  if (el) el.textContent = '🕒 ' + fmtDateTime(new Date());
+  const abs = document.getElementById('activeBrandStrip');
+  if (abs) abs.textContent = `${SETTINGS.brandName || 'سكاي تايتن'} • ${SETTINGS.secondaryBrand || 'سكاي تورز 🕋'}`;
+}
+applyLang();
+setInterval(updateClock, 20000);
 </script>
 </body>
 </html>
