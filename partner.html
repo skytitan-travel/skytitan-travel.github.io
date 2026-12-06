@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  TITAN SYSTEM v5.0 ENTERPRISE — PARTNERS & MARKETERS PORTAL
+  Copyright (c) 2026 Titan System — Owned by Skndar (Sky Titan Travel).
+  All Rights Reserved. Unauthorized copying, redistribution, or resale
+  of this software is strictly prohibited.
+  =====================================================================
+-->
+<html lang="ar" dir="rtl" data-theme="gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0c12" />
+  <meta name="copyright" content="© 2026 Titan System. All Rights Reserved." />
+  <link rel="manifest" href="./manifest.json" />
+  <title>بوابة الشركاء والمسوقين | Sky Titan Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+
+:root, [data-theme="gold"] {
+  --bg: #0a0c12;
+  --bg-elev: #121621;
+  --bg-card: #171c2a;
+  --bg-input: #0e121b;
+  --border: rgba(212, 175, 55, 0.22);
+  --border-strong: rgba(212, 175, 55, 0.5);
+  --text: #f6f3eb;
+  --text-muted: #a6adbe;
+  --primary: #d4af37;
+  --primary-bright: #f5d77f;
+  --primary-text: #101218;
+  --accent: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #38bdf8;
+  --shadow: 0 12px 32px rgba(0,0,0,0.45);
+  --glow: 0 0 24px rgba(212, 175, 55, 0.18);
+  --nav-bg: rgba(12, 15, 24, 0.94);
+}
+[data-theme="power"] {
+  --bg: #0c1220;
+  --bg-elev: #131d31;
+  --bg-card: #19253d;
+  --bg-input: #0f172a;
+  --border: rgba(96, 165, 250, 0.24);
+  --border-strong: rgba(96, 165, 250, 0.55);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-bright: #60a5fa;
+  --primary-text: #ffffff;
+  --accent: #10b981;
+  --danger: #e11d48;
+  --warning: #f59e0b;
+  --info: #38bdf8;
+  --shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+  --glow: 0 0 24px rgba(59, 130, 246, 0.22);
+  --nav-bg: rgba(12, 18, 32, 0.95);
+}
+[data-theme="calm"] {
+  --bg: #f5f3ee;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f8f7f4;
+  --border: rgba(15, 118, 110, 0.18);
+  --border-strong: rgba(15, 118, 110, 0.45);
+  --text: #1c242b;
+  --text-muted: #5b6772;
+  --primary: #0f766e;
+  --primary-bright: #14b8a6;
+  --primary-text: #ffffff;
+  --accent: #059669;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --info: #0284c7;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --glow: 0 0 18px rgba(15, 118, 110, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  min-height: 100vh;
+  transition: background .25s ease, color .25s ease;
+}
+.container { max-width: 980px; margin: 0 auto; padding: 14px 14px 92px; }
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+}
+.topbar-inner {
+  max-width: 980px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand-box { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-logo {
+  width: 42px; height: 42px; border-radius: 12px;
+  object-fit: cover; border: 1.5px solid var(--primary);
+  background: var(--bg-card); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: var(--primary); flex-shrink: 0; overflow: hidden;
+}
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+.brand-title { font-weight: 800; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11px; color: var(--text-muted); }
+.theme-pills { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.theme-dot {
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px;
+  transition: transform .15s, border-color .15s;
+}
+.theme-dot.active { border-color: var(--text); transform: scale(1.1); }
+.t-gold { background: linear-gradient(135deg, #1b1710, #d4af37); color: #fff; }
+.t-power { background: linear-gradient(135deg, #0f172a, #3b82f6); color: #fff; }
+.t-calm { background: linear-gradient(135deg, #e7e5df, #0f766e); color: #fff; }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 16px; font-weight: 800; margin: 0 0 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 16px; border-radius: 12px; border: 1px solid transparent;
+  font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+  transition: opacity .15s, transform .12s; text-decoration: none;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+  color: var(--primary-text); box-shadow: var(--glow);
+}
+.btn-outline {
+  background: transparent; color: var(--text); border-color: var(--border-strong);
+}
+.btn-danger { background: rgba(239,68,68,.15); color: var(--danger); border-color: rgba(239,68,68,.35); }
+.btn-success { background: rgba(34,197,94,.16); color: var(--accent); border-color: rgba(34,197,94,.38); }
+.btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+.btn-block { width: 100%; }
+
+label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 5px; color: var(--text); }
+input, select, textarea {
+  width: 100%; padding: 11px 13px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--bg-input);
+  color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+  transition: border-color .15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+textarea { min-height: 78px; resize: vertical; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 600px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .grid-2-keep { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+@media (min-width: 601px) {
+  .grid-2-keep { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+
+.stat-card {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px; text-align: center;
+}
+.stat-val { font-size: 20px; font-weight: 900; color: var(--primary-bright); }
+.stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill-opt {
+  flex: 1; min-width: 95px; padding: 10px 8px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg-input);
+  color: var(--text); text-align: center; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .15s;
+}
+.pill-opt.selected {
+  border-color: var(--primary); background: rgba(212,175,55,.14); color: var(--primary-bright);
+  box-shadow: var(--glow);
+}
+[data-theme="calm"] .pill-opt.selected { background: rgba(15,118,110,.12); color: var(--primary); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+}
+.b-new { background: rgba(56,189,248,.16); color: var(--info); }
+.b-review { background: rgba(245,158,11,.16); color: var(--warning); }
+.b-confirmed, .b-progress { background: rgba(212,175,55,.18); color: var(--primary-bright); }
+.b-completed { background: rgba(34,197,94,.16); color: var(--accent); }
+.b-cancelled { background: rgba(239,68,68,.16); color: var(--danger); }
+
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
+  background: var(--nav-bg); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around; padding: 6px 4px 10px;
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: none; color: var(--text-muted); font-family: inherit;
+  font-size: 11px; font-weight: 700; cursor: pointer; padding: 5px 2px; border-radius: 10px;
+}
+.nav-item.active { color: var(--primary-bright); background: rgba(212,175,55,.1); }
+[data-theme="calm"] .nav-item.active { color: var(--primary); background: rgba(15,118,110,.1); }
+.nav-icon { font-size: 18px; }
+
+.view-toggle { display: inline-flex; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+.view-toggle button {
+  border: none; background: transparent; color: var(--text-muted); font-family: inherit;
+  font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.view-toggle button.active { background: var(--primary); color: var(--primary-text); }
+
+.service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.service-card {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s;
+}
+.service-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.service-img {
+  width: 100%; height: 118px; object-fit: cover; background: var(--bg-input);
+  display: flex; align-items: center; justify-content: center; font-size: 36px;
+}
+.service-img img { width: 100%; height: 100%; object-fit: cover; }
+.service-body { padding: 10px; }
+
+.diagram-flow {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;
+  margin-bottom: 14px;
+}
+.diagram-step {
+  background: var(--bg-elev); border: 1px dashed var(--border-strong);
+  border-radius: 14px; padding: 12px; position: relative;
+}
+.diagram-num {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--primary-text);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; margin-bottom: 6px;
+}
+
+.trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.trust-card {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
+  padding: 12px; text-align: center;
+}
+.trust-avatar {
+  width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 8px;
+  border: 2px solid var(--primary); overflow: hidden; background: var(--bg-input);
+  display: flex; align-items: center; justify-content: center; font-size: 28px;
+}
+.trust-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.switch-row:last-child { border-bottom: none; }
+.switch {
+  position: relative; width: 44px; height: 24px; flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; inset: 0; background: #475569; border-radius: 24px; cursor: pointer; transition: .2s;
+}
+.slider:before {
+  content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
+  background: #fff; border-radius: 50%; transition: .2s;
+}
+.switch input:checked + .slider { background: var(--primary); }
+.switch input:checked + .slider:before { transform: translateX(20px); }
+
+.img-preview {
+  max-width: 100%; max-height: 170px; border-radius: 12px; border: 1px solid var(--border);
+  margin-top: 8px; display: block; object-fit: contain; background: var(--bg-input);
+}
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  background: var(--bg-card); border: 1px solid var(--border-strong);
+  border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
+}
+.toast {
+  position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+  background: var(--primary); color: var(--primary-text); padding: 10px 18px;
+  border-radius: 999px; font-weight: 800; font-size: 13px; z-index: 120;
+  box-shadow: var(--shadow); display: none;
+}
+.hidden { display: none !important; }
+.muted { color: var(--text-muted); font-size: 12px; }
+.radar-bar {
+  background: linear-gradient(135deg, rgba(245,158,11,.18), rgba(239,68,68,.15));
+  border: 1px solid rgba(245,158,11,.45); border-radius: 14px; padding: 12px; margin-bottom: 14px;
+}
+.footer-titan {
+  margin-top: 24px; padding: 14px; border-radius: 16px;
+  background: var(--bg-elev); border: 1px solid var(--border); text-align: center;
+  font-size: 12px; color: var(--text-muted);
+}
+.tab-section { display: none; }
+.tab-section.active { display: block; }
+
+.qr-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+@media(max-width:520px){ .qr-grid{ grid-template-columns:1fr; } }
+.qr-card { background:var(--bg-elev); border:1px solid var(--border); border-radius:14px; padding:12px; text-align:center; }
+.qr-card img { max-width:165px; border-radius:10px; border:1px solid var(--border); margin:6px auto; display:block; }
+.order-card { background:var(--bg-elev); border:1px solid var(--border); border-radius:16px; padding:14px; margin-bottom:10px; }
+.utc-badge { display:inline-block; font-size:11px; color:var(--primary-bright); background:var(--bg-elev); border:1px solid var(--border); padding:3px 9px; border-radius:999px; margin-top:4px; }
+  </style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-box">
+      <div class="brand-logo" id="topLogo">ST</div>
+      <div style="min-width:0;">
+        <div class="brand-title" id="topBrandName">سكاي تايتن — بوابة الشركاء</div>
+        <div class="brand-sub">شركاء النجاح والمسوقون المعتمدون</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="theme-pills" id="themeSwitcher">
+        <button class="theme-dot t-gold active" data-theme-btn="gold" onclick="setTheme('gold')" title="الذهبي">★</button>
+        <button class="theme-dot t-power" data-theme-btn="power" onclick="setTheme('power')" title="القوة">⚡</button>
+        <button class="theme-dot t-calm" data-theme-btn="calm" onclick="setTheme('calm')" title="الهدوء">🌿</button>
+      </div>
+      <button id="btnLogout" class="btn btn-outline btn-sm hidden" onclick="handleLogout()">خروج</button>
+    </div>
+  </div>
+</header>
+
+<main id="loginGate" class="container" style="max-width:480px;padding-top:34px;">
+  <div class="card" style="text-align:center;padding:28px 20px;">
+    <div id="loginLogo" style="width:76px;height:76px;border-radius:20px;margin:0 auto 14px;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:var(--primary);overflow:hidden;background:var(--bg-elev);">ST</div>
+    <h2 style="margin:0 0 6px;">بوابة الشركاء والمسوقين</h2>
+    <p class="muted" style="line-height:1.8;margin-bottom:18px;">
+      سجّل دخولك بحساب Google لإرسال طلبات السفر والشحن، متابعة حالات عملائك لحظة بلحظة، واستلام رابط الإحالة الخاص بك بعمولة <strong>20% من صافي الربح</strong>.
+    </p>
+    <button class="btn btn-primary btn-block" onclick="handleGoogleLogin()">🔐 دخول الشركاء عبر Google</button>
+    <div id="loginErr" class="muted" style="color:var(--danger);margin-top:12px;font-weight:700;"></div>
+  </div>
+</main>
+
+<main id="appMain" class="container hidden">
+  <div id="suspendedBanner" class="card hidden" style="border-color:var(--danger);text-align:center;">
+    <h3 style="color:var(--danger);margin:0 0 6px;">⛔ حسابك مجمّد مؤقتاً من الإدارة</h3>
+    <p class="muted" style="margin:0;">تواصل مع إدارة سكاي تايتن لإعادة التفعيل.</p>
+  </div>
+
+  <!-- TAB 1: SERVICES + TRUST -->
+  <section id="tab-services" class="tab-section active">
+    <div class="card">
+      <div class="card-title">
+        <span>🧳 الخدمات المتاحة (سفر + شحن)</span>
+        <div class="view-toggle">
+          <button id="pViewGrid" class="active" onclick="setSrvView('grid')">🗂️ شبكة</button>
+          <button id="pViewDiagram" onclick="setSrvView('diagram')">🧭 مخطط توضيحي</button>
+        </div>
+      </div>
+
+      <div id="pDiagramBox" class="diagram-flow hidden">
+        <div class="diagram-step"><div class="diagram-num">1</div><div style="font-weight:800;font-size:13px;">اختر الخدمة</div><div class="muted">طيران، نقل بري، تأشيرات، أو شحن بضائع</div></div>
+        <div class="diagram-step"><div class="diagram-num">2</div><div style="font-weight:800;font-size:13px;">ارفع الطلب والإيصال</div><div class="muted">تاريخ التقويم العالمي + حالة جاهزية الدفع</div></div>
+        <div class="diagram-step"><div class="diagram-num">3</div><div style="font-weight:800;font-size:13px;">تنفيذ فوري</div><div class="muted">تتابع الإدارة التنفيذ وتصدر بطاقة الحجز</div></div>
+        <div class="diagram-step"><div class="diagram-num">4</div><div style="font-weight:800;font-size:13px;">عمولتك محفوظة</div><div class="muted">تُحسب حصتك تلقائياً من صافي ربح كل عملية</div></div>
+      </div>
+
+      <div id="partnerServicesGrid" class="service-grid"></div>
+    </div>
+
+    <!-- Trust: Management Photos -->
+    <div class="card" id="trustSection">
+      <div class="card-title">🤝 الإدارة والقيادة المعتمدة</div>
+      <div class="trust-grid" id="trustGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: NEW ORDER -->
+  <section id="tab-new" class="tab-section">
+    <div class="card" id="newOrderCard">
+      <div class="card-title">
+        <span>➕ إرسال طلب جديد للإدارة</span>
+        <span class="utc-badge" id="utcClockBadge">🌐 جاري مزامنة التوقيت العالمي...</span>
+      </div>
+
+      <label>نوع الطلب</label>
+      <div class="pill-group">
+        <button type="button" class="pill-opt selected" id="typeTravel" onclick="setOrderType('travel')">✈️ سفر وسياحة ونقل</button>
+        <button type="button" class="pill-opt" id="typeCargo" onclick="setOrderType('cargo')">📦 شحن بضائع وطرود</button>
+      </div>
+
+      <label>اختر الخدمة *</label>
+      <select id="fService"></select>
+
+      <div class="grid-2">
+        <div><label>اسم العميل الكامل *</label><input id="fName" placeholder="الاسم الثلاثي كما في الجواز"></div>
+        <div><label>رقم هاتف / واتساب العميل *</label><input id="fPhone" placeholder="مثال: 9639xxxxxxxx"></div>
+      </div>
+
+      <div class="grid-2">
+        <div><label>الجنسية *</label><input id="fNat" placeholder="سوري / لبناني ..."></div>
+        <div><label>الوجهة / المسار *</label><input id="fDest" placeholder="مثال: دمشق ← مطار بيروت"></div>
+      </div>
+
+      <label>التاريخ المتوقع (مرتبط بالتقويم والتوقيت العالمي UTC) *</label>
+      <input type="date" id="fDate">
+
+      <div id="cargoFields" class="hidden" style="background:var(--bg-elev);padding:12px;border-radius:14px;margin-top:10px;">
+        <div style="font-weight:800;font-size:13px;margin-bottom:6px;">📦 تفاصيل الشحنة</div>
+        <div class="grid-2">
+          <div><label style="margin-top:0;">الوزن التقريبي (كغ)</label><input id="fWeight" placeholder="مثال: 15 كغ"></div>
+          <div><label style="margin-top:0;">نوع البضاعة</label><input id="fCargoDesc" placeholder="ملابس / طرود / تجاري"></div>
+        </div>
+      </div>
+
+      <label>جاهزية العميل للدفع *</label>
+      <div class="pill-group">
+        <button type="button" class="pill-opt selected" data-pay="ready_now" onclick="setPayReady('ready_now')">💵 جاهز للدفع فوراً</button>
+        <button type="button" class="pill-opt" data-pay="deposit" onclick="setPayReady('deposit')">💳 دفع عربون</button>
+        <button type="button" class="pill-opt" data-pay="later" onclick="setPayReady('later')">⏳ سيدفع لاحقاً</button>
+      </div>
+
+      <div class="grid-2">
+        <div><label>السعر المتفق عليه مع العميل ($)</label><input type="number" id="fPrice" placeholder="أدخل السعر بالدولار" oninput="updateRemainingHint()"></div>
+        <div><label>العربون المدفوع حالياً ($)</label><input type="number" id="fPaid" value="0" oninput="updateRemainingHint()"></div>
+      </div>
+      <div id="remHint" class="muted" style="margin-top:4px;"></div>
+
+      <!-- Payment QR Codes -->
+      <div id="qrPaymentSection" class="card" style="background:var(--bg-elev);margin-top:12px;">
+        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">💳 أكواد التحويل المعتمدة (Whish Money & Sham Cash)</div>
+        <div class="qr-grid" id="qrGridBox"></div>
+      </div>
+
+      <!-- Uploads -->
+      <div id="uploadSection" class="grid-2" style="margin-top:10px;">
+        <div id="receiptUploadBox">
+          <label>🧾 رفع صورة إيصال التحويل / كود الدفع (اختياري)</label>
+          <input type="file" accept="image/*" onchange="handleFileUpload(event, 'receipt')">
+          <img id="prevReceipt" class="img-preview hidden">
+        </div>
+        <div id="passportUploadBox">
+          <label>🛂 رفع صورة جواز السفر / الهوية (سري للإدارة فقط)</label>
+          <input type="file" accept="image/*" onchange="handleFileUpload(event, 'passport')">
+          <img id="prevPassport" class="img-preview hidden">
+        </div>
+      </div>
+
+      <label>ملاحظات وتفاصيل إضافية</label>
+      <textarea id="fNotes" placeholder="مثال: الجواز ساري، عدد المسافرين، طلبات خاصة..."></textarea>
+
+      <button class="btn btn-primary btn-block" style="margin-top:14px;" id="btnSubmitOrder" onclick="submitPartnerOrder()">🚀 إرسال الطلب للإدارة فوراً</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: MY ORDERS -->
+  <section id="tab-orders" class="tab-section">
+    <div class="grid-2-keep" style="margin-bottom:12px;">
+      <div class="stat-card"><div class="stat-val" id="myOrdCount">0</div><div class="stat-lbl">طلباتي المرسلة</div></div>
+      <div class="stat-card" id="myProfitCard"><div class="stat-val" id="myProfitVal" style="color:var(--accent);">$0</div><div class="stat-lbl">أرباحي المعتمدة</div></div>
+    </div>
+    <div id="myOrdersList"></div>
+  </section>
+
+  <!-- TAB 4: MY ACCOUNT & REFERRAL LINK -->
+  <section id="tab-account" class="tab-section">
+    <div class="card">
+      <div class="card-title">👤 حسابي ورابط الإحالة الذكي</div>
+      <div id="accInfo" style="line-height:1.9;font-size:14px;"></div>
+      <div class="card" style="background:var(--bg-elev);margin-top:12px;">
+        <div style="font-weight:800;font-size:13px;margin-bottom:6px;">🔗 رابط الحجز المباشر الخاص بك للزبائن</div>
+        <p class="muted" style="margin-top:0;">أرسل هذا الرابط لعملائك أو ضعه في حساباتك؛ أي زبون يحجز عبره يُنسب لك تلقائياً وتُحسب عمولتك من صافي الربح!</p>
+        <input id="myRefLinkBox" readonly style="margin-bottom:8px;direction:ltr;text-align:left;">
+        <button class="btn btn-primary btn-block" onclick="copyMyRefLink()">📋 نسخ رابطي الذكي</button>
+      </div>
+    </div>
+    <div class="footer-titan">
+      <strong>© 2026 Titan System v5</strong> — مدعوم بواسطة نظام تايتن لـ سكاي تايتن للسفر والشحن.
+    </div>
+  </section>
+</main>
+
+<nav id="bottomNav" class="bottom-nav hidden">
+  <button class="nav-item active" data-tab="services" onclick="switchTab('services')"><span class="nav-icon">🛍️</span>الخدمات</button>
+  <button class="nav-item" data-tab="new" onclick="switchTab('new')"><span class="nav-icon">➕</span>طلب جديد</button>
+  <button class="nav-item" data-tab="orders" onclick="switchTab('orders')"><span class="nav-icon">📋</span>طلباتي</button>
+  <button class="nav-item" data-tab="account" onclick="switchTab('account')"><span class="nav-icon">👤</span>حسابي</button>
+</nav>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, setDoc, addDoc, onSnapshot, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyABmLgHucFPjyjVZ0JPK0Zw4duYfvo3kyE",
+  authDomain: "skytitan-system.firebaseapp.com",
+  projectId: "skytitan-system",
+  storageBucket: "skytitan-system.firebasestorage.app",
+  messagingSenderId: "149973635247",
+  appId: "1:149973635247:web:30ccf8b26ef3d738cb445a"
+};
+const SUPER_ADMIN_EMAIL = "skndartshello3@gmail.com";
+const TITAN_VERSION = "5.0 Enterprise";
+const ALLOWED_HOSTS = [
+  "skytitan-travel.github.io",
+  "skytitan-system.web.app",
+  "skytitan-system.firebaseapp.com",
+  "localhost",
+  "127.0.0.1",
+  "" // للسماح بالمعاينة المحلية المباشرة من الهاتف قبل الرفع (احذف هذا السطر عند البيع التجاري)
+];
+// عند الربط مع Netlify أضف رابطك هنا مثل: "skytitan-travel.netlify.app"
+
+
+function enforceTitanLicense() {
+  const host = (window.location.hostname || "").toLowerCase();
+  const isNetlifyAllowed = host.endsWith(".netlify.app") && host.includes("skytitan");
+  const isAllowed = ALLOWED_HOSTS.includes(host) || isNetlifyAllowed;
+  if (!isAllowed) {
+    document.body.innerHTML = `
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#090b10;color:#f5f0e6;font-family:Cairo,sans-serif;padding:24px;text-align:center;direction:rtl;">
+        <div style="max-width:460px;background:#141824;border:1px solid #d4af37;border-radius:20px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+          <div style="font-size:48px;margin-bottom:12px;">🛡️</div>
+          <h2 style="color:#f3d27a;margin:0 0 12px;">نطاق غير مرخّص — Titan System</h2>
+          <p style="color:#cbd5e1;line-height:1.8;font-size:14px;">
+            هذا النظام محمي بحقوق الملكية الفكرية لصالح <strong>Titan System — Sky Titan Travel</strong>.
+            تم إيقاف التشغيل تلقائياً لعدم وجود ترخيص للنطاق: <code style="color:#f87171;">${host}</code>
+          </p>
+          <p style="font-size:12px;color:#94a3b8;margin-top:16px;">© 2026 Titan System. All Rights Reserved.</p>
+        </div>
+      </div>`;
+    throw new Error("Titan System License Violation: Unauthorized Host " + host);
+  }
+}
+
+
+const DEPARTMENTS = {
+  management: "الإدارة العليا والشركاء",
+  flights: "قسم الطيران والتذاكر",
+  visas: "قسم التأشيرات والسياحة",
+  transport: "قسم النقل البري (سوريا - لبنان)",
+  cargo: "قسم الشحن والبضائع",
+  finance: "قسم المحاسبة والمالية",
+  sales: "قسم المبيعات وخدمة العملاء"
+};
+
+const STATUS_MAP = {
+  new: { label: "طلب جديد", cls: "b-new", step: 1 },
+  review: { label: "مراجعة الدفع", cls: "b-review", step: 2 },
+  confirmed: { label: "مؤكد / قيد التنفيذ", cls: "b-confirmed", step: 3 },
+  completed: { label: "تم الإصدار / التسليم", cls: "b-completed", step: 4 },
+  cancelled: { label: "ملغى", cls: "b-cancelled", step: 0 }
+};
+
+const PAY_READY_MAP = {
+  ready_now: "💵 جاهز للدفع فوراً",
+  deposit: "💳 دفع عربون",
+  later: "⏳ سيدفع لاحقاً"
+};
+
+const DEFAULT_BRANDING = {
+  brandName: "سكاي تايتن للسفر والشحن",
+  brandSub: "Sky Titan Travel & Cargo — Titan System",
+  logoBase64: "",
+  ownerName: "اسكندر (الإدارة العامة)",
+  ownerTitle: "المؤسس والمدير العام",
+  ownerPhoto: "",
+  partnerName: "حسين (الشريك الإعلاني والتسويق)",
+  partnerTitle: "شريك التسويق والعلاقات العامة",
+  partnerPhoto: "",
+  whatsappAdmin: "96100000000",
+  whishNumber: "",
+  whishQr: "",
+  shamCashNumber: "",
+  shamCashQr: "",
+  defaultTheme: "gold",
+  allowThemeSwitch: true,
+  customerPortalEnabled: true,
+  allowImageUploads: true,
+  showPaymentQRs: true,
+  allowPassportUpload: true,
+  titanSalesWhatsApp: "96100000000",
+  reviews: [
+    { name: "أبو محمد - دمشق", text: "سرعة عالية ومصداقية بالتعامل، استلمت الحجز بنفس اليوم.", stars: 5 },
+    { name: "سارة - بيروت", text: "أفضل خدمة نقل وحجز طيران، متابعة خطوة بخطوة حتى الوصول.", stars: 5 }
+  ],
+  services: [
+    { id: "srv_flight", name: "حجوزات تذاكر طيران", category: "travel", dept: "flights", price: "حسب الوجهة", desc: "حجوزات طيران لجميع الوجهات بأفضل الأسعار.", img: "" },
+    { id: "srv_transport", name: "نقل بري (سوريا - لبنان)", category: "travel", dept: "transport", price: "تواصل للتسعير", desc: "نقل مريح وآمن بسيارات حديثة بين دمشق وبيروت والمطار.", img: "" },
+    { id: "srv_visa", name: "تأشيرات وسياحة وفنادق", category: "travel", dept: "visas", price: "حسب الدولة", desc: "إصدار تأشيرات سياحية وحجوزات فندقية مؤكدة.", img: "" },
+    { id: "srv_cargo", name: "شحن بضائع وطرود دولي وبري", category: "cargo", dept: "cargo", price: "حسب الوزن", desc: "شحن سريع ومؤمّن للطرود والبضائع التجارية والشخصية.", img: "" }
+  ]
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 3000);
+}
+
+function getTodayUTC() {
+  const now = new Date();
+  const y = now.getUTCFullYear();
+  const m = String(now.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(now.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+async function syncUTCDateInput(inputEl, clockBadgeEl) {
+  let utcDateStr = getTodayUTC();
+  let sourceLabel = "UTC";
+  try {
+    const res = await fetch("https://worldtimeapi.org/api/timezone/Etc/UTC", { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.utc_datetime) {
+        utcDateStr = data.utc_datetime.slice(0, 10);
+        sourceLabel = "التوقيت العالمي الموثق (UTC)";
+      }
+    }
+  } catch (e) {
+    sourceLabel = "التوقيت العالمي (UTC)";
+  }
+  if (inputEl) {
+    inputEl.min = utcDateStr;
+    if (!inputEl.value || inputEl.value < utcDateStr) inputEl.value = utcDateStr;
+  }
+  if (clockBadgeEl) clockBadgeEl.textContent = `🌐 ${utcDateStr} — ${sourceLabel}`;
+  return utcDateStr;
+}
+
+function compressImageFile(file, maxW = 680, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve("");
+    const reader = new FileReader();
+    reader.onerror = () => reject("فشل قراءة الصورة");
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onerror = () => reject("ملف صورة غير صالح");
+      img.onload = () => {
+        const ratio = Math.min(1, maxW / img.width);
+        const w = Math.round(img.width * ratio);
+        const h = Math.round(img.height * ratio);
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        let dataUrl = canvas.toDataURL("image/jpeg", quality);
+        if (dataUrl.length > 260000) dataUrl = canvas.toDataURL("image/jpeg", 0.5);
+        resolve(dataUrl);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function generateTrackingCode() {
+  const num = Math.floor(1000 + Math.random() * 9000);
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const c = chars[Math.floor(Math.random() * chars.length)];
+  return `ST-${c}${num}`;
+}
+
+function applyTheme(theme, save = true) {
+  const valid = ["gold", "power", "calm"].includes(theme) ? theme : "gold";
+  document.documentElement.setAttribute("data-theme", valid);
+  if (save) localStorage.setItem("titan_theme", valid);
+  document.querySelectorAll(".theme-dot").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.themeBtn === valid);
+  });
+}
+
+function playNotificationBeep() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+}
+
+
+enforceTitanLicense();
+applyTheme(localStorage.getItem("titan_theme") || "gold", false);
+
+const app = initializeApp(FIREBASE_CONFIG);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+let userObj = null;
+let marketerDoc = { commissionRate: 20, suspended: false, permissions: { canSubmit:true, canSeePrices:true, canSeeProfit:true, canUpload:true } };
+let brandSettings = structuredClone(DEFAULT_BRANDING);
+let selectedOrderType = "travel";
+let selectedPayReady = "ready_now";
+let receiptB64 = "";
+let passportB64 = "";
+
+window.setTheme = (t) => {
+  if (brandSettings.allowThemeSwitch === false) return showToast("⚠️ الثيم مقفل من الإدارة");
+  applyTheme(t, true);
+};
+window.switchTab = (tab) => {
+  document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+  document.getElementById("tab-" + tab)?.classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+};
+window.setSrvView = (mode) => {
+  document.getElementById("pViewGrid").classList.toggle("active", mode === "grid");
+  document.getElementById("pViewDiagram").classList.toggle("active", mode === "diagram");
+  document.getElementById("pDiagramBox").classList.toggle("hidden", mode !== "diagram");
+};
+window.setOrderType = (t) => {
+  selectedOrderType = t;
+  document.getElementById("typeTravel").classList.toggle("selected", t === "travel");
+  document.getElementById("typeCargo").classList.toggle("selected", t === "cargo");
+  document.getElementById("cargoFields").classList.toggle("hidden", t !== "cargo");
+};
+window.setPayReady = (p) => {
+  selectedPayReady = p;
+  document.querySelectorAll("[data-pay]").forEach(el => el.classList.toggle("selected", el.dataset.pay === p));
+};
+window.updateRemainingHint = () => {
+  const pr = Number(document.getElementById("fPrice").value || 0);
+  const pd = Number(document.getElementById("fPaid").value || 0);
+  const rem = Math.max(0, pr - pd);
+  document.getElementById("remHint").textContent = pr > 0 ? `المتبقي على العميل بعد العربون: $${rem}` : "";
+};
+window.handleFileUpload = async (ev, kind) => {
+  const f = ev.target.files?.[0];
+  if (!f) return;
+  showToast("⏳ جاري ضغط الصورة...");
+  const b64 = await compressImageFile(f, 620, 0.72);
+  if (kind === "receipt") { receiptB64 = b64; const p = document.getElementById("prevReceipt"); p.src = b64; p.classList.remove("hidden"); }
+  else { passportB64 = b64; const p = document.getElementById("prevPassport"); p.src = b64; p.classList.remove("hidden"); }
+  showToast("✅ تم إرفاق الصورة");
+};
+
+window.handleGoogleLogin = async () => {
+  try { await signInWithPopup(auth, provider); }
+  catch (e) { document.getElementById("loginErr").textContent = "خطأ تسجيل الدخول: " + e.message; }
+};
+window.handleLogout = async () => { await signOut(auth); location.reload(); };
+
+onAuthStateChanged(auth, async (u) => {
+  if (!u) {
+    document.getElementById("loginGate").classList.remove("hidden");
+    document.getElementById("appMain").classList.add("hidden");
+    document.getElementById("bottomNav").classList.add("hidden");
+    document.getElementById("btnLogout").classList.add("hidden");
+    return;
+  }
+  userObj = u;
+  const mRef = doc(db, "marketers", u.uid);
+  const snap = await getDoc(mRef);
+  if (!snap.exists()) {
+    await setDoc(mRef, {
+      name: u.displayName || "شريك جديد",
+      email: (u.email || "").toLowerCase(),
+      commissionRate: 20,
+      suspended: false,
+      permissions: { canSubmit:true, canSeePrices:true, canSeeProfit:true, canUpload:true },
+      createdAt: serverTimestamp()
+    });
+  }
+  document.getElementById("loginGate").classList.add("hidden");
+  document.getElementById("appMain").classList.remove("hidden");
+  document.getElementById("bottomNav").classList.remove("hidden");
+  document.getElementById("btnLogout").classList.remove("hidden");
+  syncUTCDateInput(document.getElementById("fDate"), document.getElementById("utcClockBadge"));
+
+  const baseBook = location.href.replace(/[^/]*$/, "book.html");
+  document.getElementById("myRefLinkBox").value = `${baseBook}?ref=${u.uid}`;
+
+  onSnapshot(mRef, (s) => {
+    if (s.exists()) marketerDoc = s.data();
+    applyMarketerPermissions();
+  });
+
+  onSnapshot(doc(db, "settings", "global"), (s) => {
+    if (s.exists()) brandSettings = { ...structuredClone(DEFAULT_BRANDING), ...s.data() };
+    hydratePartnerBranding();
+  });
+
+  onSnapshot(query(collection(db, "orders"), where("marketerUid", "==", u.uid)), (s) => {
+    const orders = s.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b) => (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    renderMyOrders(orders);
+  });
+});
+
+function applyMarketerPermissions() {
+  const p = marketerDoc.permissions || { canSubmit:true, canSeePrices:true, canSeeProfit:true, canUpload:true };
+  const susp = marketerDoc.suspended === true;
+  document.getElementById("suspendedBanner").classList.toggle("hidden", !susp);
+  document.getElementById("btnSubmitOrder").disabled = susp || p.canSubmit === false;
+  document.getElementById("myProfitCard").classList.toggle("hidden", p.canSeeProfit === false);
+  document.getElementById("receiptUploadBox").classList.toggle("hidden", p.canUpload === false || brandSettings.allowImageUploads === false);
+  document.getElementById("passportUploadBox").classList.toggle("hidden", p.canUpload === false || brandSettings.allowPassportUpload === false);
+  document.getElementById("accInfo").innerHTML = `
+    <strong>الاسم:</strong> ${escapeHtml(marketerDoc.name || userObj.displayName)}<br>
+    <strong>البريد:</strong> ${escapeHtml(userObj.email)}<br>
+    <strong>نسبة صافي الربح المعتمدة:</strong> <span style="color:var(--primary-bright);font-weight:900;">${marketerDoc.commissionRate ?? 20}%</span>
+  `;
+  renderPartnerServices();
+}
+
+function hydratePartnerBranding() {
+  document.getElementById("topBrandName").textContent = (brandSettings.brandName || "سكاي تايتن") + " — الشركاء";
+  if (brandSettings.logoBase64) {
+    document.getElementById("topLogo").innerHTML = `<img src="${brandSettings.logoBase64}">`;
+    document.getElementById("loginLogo").innerHTML = `<img src="${brandSettings.logoBase64}" style="width:100%;height:100%;object-fit:cover;">`;
+  }
+  if (brandSettings.allowThemeSwitch === false) {
+    applyTheme(brandSettings.defaultTheme || "gold", false);
+    document.getElementById("themeSwitcher").classList.add("hidden");
+  } else {
+    document.getElementById("themeSwitcher").classList.remove("hidden");
+  }
+  // Trust cards
+  document.getElementById("trustGrid").innerHTML = `
+    <div class="trust-card">
+      <div class="trust-avatar">${brandSettings.ownerPhoto ? `<img src="${brandSettings.ownerPhoto}">` : "👤"}</div>
+      <div style="font-weight:800;font-size:13px;">${escapeHtml(brandSettings.ownerName || "اسكندر")}</div>
+      <div class="muted">${escapeHtml(brandSettings.ownerTitle || "المؤسس والمدير العام")}</div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-avatar">${brandSettings.partnerPhoto ? `<img src="${brandSettings.partnerPhoto}">` : "🤝"}</div>
+      <div style="font-weight:800;font-size:13px;">${escapeHtml(brandSettings.partnerName || "حسين")}</div>
+      <div class="muted">${escapeHtml(brandSettings.partnerTitle || "شريك التسويق")}</div>
+    </div>
+  `;
+  // QR Payment section
+  const showQR = brandSettings.showPaymentQRs !== false && (brandSettings.whishNumber || brandSettings.whishQr || brandSettings.shamCashNumber || brandSettings.shamCashQr);
+  document.getElementById("qrPaymentSection").classList.toggle("hidden", !showQR);
+  if (showQR) {
+    document.getElementById("qrGridBox").innerHTML = `
+      <div class="qr-card">
+        <div style="font-weight:800;color:var(--primary-bright);">Whish Money</div>
+        ${brandSettings.whishQr ? `<img src="${brandSettings.whishQr}">` : ""}
+        <div class="muted" style="margin-top:4px;font-weight:700;">${escapeHtml(brandSettings.whishNumber || "غير مضاف")}</div>
+      </div>
+      <div class="qr-card">
+        <div style="font-weight:800;color:var(--primary-bright);">Sham Cash</div>
+        ${brandSettings.shamCashQr ? `<img src="${brandSettings.shamCashQr}">` : ""}
+        <div class="muted" style="margin-top:4px;font-weight:700;">${escapeHtml(brandSettings.shamCashNumber || "غير مضاف")}</div>
+      </div>
+    `;
+  }
+  renderPartnerServices();
+}
+
+function renderPartnerServices() {
+  const list = brandSettings.services || [];
+  const showPrices = marketerDoc.permissions?.canSeePrices !== false;
+  document.getElementById("partnerServicesGrid").innerHTML = list.map((s) => `
+    <div class="service-card" onclick="pickService('${escapeHtml(s.name)}','${s.category}','${s.dept}')">
+      <div class="service-img">${s.img ? `<img src="${s.img}">` : (s.category === "cargo" ? "📦" : "✈️")}</div>
+      <div class="service-body">
+        <div style="font-weight:800;font-size:13px;">${escapeHtml(s.name)}</div>
+        ${showPrices ? `<div style="color:var(--primary-bright);font-size:12px;font-weight:700;">${escapeHtml(s.price || "")}</div>` : ""}
+        <div class="muted" style="margin-top:2px;">${escapeHtml(s.desc || "")}</div>
+      </div>
+    </div>
+  `).join("");
+  document.getElementById("fService").innerHTML = list.map(s => `<option value="${escapeHtml(s.name)}" data-dept="${s.dept || 'flights'}" data-cat="${s.category || 'travel'}">${escapeHtml(s.name)}</option>`).join("") + `<option value="خدمة خاصة أخرى" data-dept="sales" data-cat="travel">خدمة خاصة أخرى</option>`;
+}
+
+window.pickService = (name, cat, dept) => {
+  setOrderType(cat === "cargo" ? "cargo" : "travel");
+  document.getElementById("fService").value = name;
+  switchTab("new");
+};
+
+window.submitPartnerOrder = async () => {
+  if (marketerDoc.suspended || marketerDoc.permissions?.canSubmit === false) return showToast("⛔ غير مصرح لك بإرسال طلبات حالياً");
+  const name = document.getElementById("fName").value.trim();
+  const phone = document.getElementById("fPhone").value.trim();
+  if (!name || !phone) return showToast("⚠️ أدخل اسم وهاتف العميل");
+  const sel = document.getElementById("fService");
+  const opt = sel.options[sel.selectedIndex];
+  const trackingCode = generateTrackingCode();
+  const order = {
+    trackingCode,
+    orderType: selectedOrderType,
+    dept: selectedOrderType === "cargo" ? "cargo" : (opt?.dataset?.dept || "flights"),
+    serviceName: sel.value,
+    customerName: name,
+    customerPhone: phone,
+    nationality: document.getElementById("fNat").value.trim(),
+    destination: document.getElementById("fDest").value.trim(),
+    travelDate: document.getElementById("fDate").value || getTodayUTC(),
+    cargoWeight: document.getElementById("fWeight").value.trim(),
+    cargoDesc: document.getElementById("fCargoDesc").value.trim(),
+    payReady: selectedPayReady,
+    sellingPrice: Number(document.getElementById("fPrice").value || 0),
+    paidAmount: Number(document.getElementById("fPaid").value || 0),
+    receiptImage: receiptB64,
+    passportImage: passportB64,
+    notes: document.getElementById("fNotes").value.trim(),
+    source: "marketer",
+    marketerUid: userObj.uid,
+    marketerName: marketerDoc.name || userObj.displayName,
+    commissionRate: marketerDoc.commissionRate ?? 20,
+    status: "new",
+    createdAt: serverTimestamp()
+  };
+  await addDoc(collection(db, "orders"), order);
+  await setDoc(doc(db, "public_tracking", trackingCode), {
+    trackingCode, status: "new", serviceName: order.serviceName, travelDate: order.travelDate, updatedAt: serverTimestamp()
+  });
+  document.getElementById("fName").value = ""; document.getElementById("fPhone").value = "";
+  document.getElementById("fPrice").value = ""; document.getElementById("fPaid").value = "0";
+  document.getElementById("fNotes").value = ""; receiptB64 = ""; passportB64 = "";
+  document.getElementById("prevReceipt").classList.add("hidden");
+  document.getElementById("prevPassport").classList.add("hidden");
+  showToast(`🚀 تم إرسال الطلب بنجاح! كود التتبع: ${trackingCode}`);
+  switchTab("orders");
+};
+
+function renderMyOrders(orders) {
+  document.getElementById("myOrdCount").textContent = orders.length;
+  let totalProfit = 0;
+  const showProf = marketerDoc.permissions?.canSeeProfit !== false;
+  const el = document.getElementById("myOrdersList");
+  if (!orders.length) { el.innerHTML = `<div class="card" style="text-align:center;" class="muted">لم ترسل طلبات بعد.</div>`; return; }
+  el.innerHTML = orders.map(o => {
+    const st = STATUS_MAP[o.status] || STATUS_MAP.new;
+    const net = Number(o.sellingPrice||0) - Number(o.supplierCost||0);
+    const rate = Number(o.commissionRate ?? marketerDoc.commissionRate ?? 20);
+    const share = (o.supplierCost !== undefined && net > 0 && o.status !== "cancelled") ? +(net * rate / 100).toFixed(2) : 0;
+    if (o.status === "completed") totalProfit += share;
+    const locked = o.status !== "new";
+    return `
+      <div class="order-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <span class="badge ${st.cls}">${st.label}</span>
+            <span class="badge" style="background:var(--bg-input);color:var(--primary-bright);">${escapeHtml(o.trackingCode || "")}</span>
+          </div>
+          <span class="muted">${locked ? "🔒 معتمد من الإدارة" : "⏳ قيد المراجعة"}</span>
+        </div>
+        <div style="font-weight:800;margin-top:6px;">${escapeHtml(o.customerName)} — ${escapeHtml(o.serviceName)}</div>
+        <div class="muted">📅 ${escapeHtml(o.travelDate || "-")} | 📍 ${escapeHtml(o.destination || "-")} | ${PAY_READY_MAP[o.payReady] || ""}</div>
+        ${showProf && share > 0 ? `<div style="margin-top:6px;color:var(--accent);font-weight:800;font-size:13px;">💰 عمولتك (${rate}%): $${share}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+  document.getElementById("myProfitVal").textContent = "$" + totalProfit.toFixed(2);
+}
+
+window.copyMyRefLink = () => {
+  navigator.clipboard?.writeText(document.getElementById("myRefLinkBox").value);
+  showToast("📋 تم نسخ رابط الإحالة الخاص بك!");
+};
+</script>
+</body>
+</html>

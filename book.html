@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  TITAN SYSTEM v5.0 ENTERPRISE — DIRECT CUSTOMER BOOKING & TRACKING PORTAL
+  Copyright (c) 2026 Titan System — Owned by Skndar (Sky Titan Travel).
+  All Rights Reserved. Unauthorized copying, redistribution, or resale
+  of this software is strictly prohibited.
+  =====================================================================
+-->
+<html lang="ar" dir="rtl" data-theme="gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0c12" />
+  <meta name="copyright" content="© 2026 Titan System. All Rights Reserved." />
+  <link rel="manifest" href="./manifest.json" />
+  <title>احجز رحلتك أو شحنتك | Sky Titan Travel & Cargo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+
+:root, [data-theme="gold"] {
+  --bg: #0a0c12;
+  --bg-elev: #121621;
+  --bg-card: #171c2a;
+  --bg-input: #0e121b;
+  --border: rgba(212, 175, 55, 0.22);
+  --border-strong: rgba(212, 175, 55, 0.5);
+  --text: #f6f3eb;
+  --text-muted: #a6adbe;
+  --primary: #d4af37;
+  --primary-bright: #f5d77f;
+  --primary-text: #101218;
+  --accent: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #38bdf8;
+  --shadow: 0 12px 32px rgba(0,0,0,0.45);
+  --glow: 0 0 24px rgba(212, 175, 55, 0.18);
+  --nav-bg: rgba(12, 15, 24, 0.94);
+}
+[data-theme="power"] {
+  --bg: #0c1220;
+  --bg-elev: #131d31;
+  --bg-card: #19253d;
+  --bg-input: #0f172a;
+  --border: rgba(96, 165, 250, 0.24);
+  --border-strong: rgba(96, 165, 250, 0.55);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-bright: #60a5fa;
+  --primary-text: #ffffff;
+  --accent: #10b981;
+  --danger: #e11d48;
+  --warning: #f59e0b;
+  --info: #38bdf8;
+  --shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+  --glow: 0 0 24px rgba(59, 130, 246, 0.22);
+  --nav-bg: rgba(12, 18, 32, 0.95);
+}
+[data-theme="calm"] {
+  --bg: #f5f3ee;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f8f7f4;
+  --border: rgba(15, 118, 110, 0.18);
+  --border-strong: rgba(15, 118, 110, 0.45);
+  --text: #1c242b;
+  --text-muted: #5b6772;
+  --primary: #0f766e;
+  --primary-bright: #14b8a6;
+  --primary-text: #ffffff;
+  --accent: #059669;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --info: #0284c7;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --glow: 0 0 18px rgba(15, 118, 110, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  min-height: 100vh;
+  transition: background .25s ease, color .25s ease;
+}
+.container { max-width: 980px; margin: 0 auto; padding: 14px 14px 92px; }
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+}
+.topbar-inner {
+  max-width: 980px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand-box { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-logo {
+  width: 42px; height: 42px; border-radius: 12px;
+  object-fit: cover; border: 1.5px solid var(--primary);
+  background: var(--bg-card); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: var(--primary); flex-shrink: 0; overflow: hidden;
+}
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+.brand-title { font-weight: 800; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11px; color: var(--text-muted); }
+.theme-pills { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.theme-dot {
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px;
+  transition: transform .15s, border-color .15s;
+}
+.theme-dot.active { border-color: var(--text); transform: scale(1.1); }
+.t-gold { background: linear-gradient(135deg, #1b1710, #d4af37); color: #fff; }
+.t-power { background: linear-gradient(135deg, #0f172a, #3b82f6); color: #fff; }
+.t-calm { background: linear-gradient(135deg, #e7e5df, #0f766e); color: #fff; }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 16px; font-weight: 800; margin: 0 0 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 16px; border-radius: 12px; border: 1px solid transparent;
+  font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+  transition: opacity .15s, transform .12s; text-decoration: none;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+  color: var(--primary-text); box-shadow: var(--glow);
+}
+.btn-outline {
+  background: transparent; color: var(--text); border-color: var(--border-strong);
+}
+.btn-danger { background: rgba(239,68,68,.15); color: var(--danger); border-color: rgba(239,68,68,.35); }
+.btn-success { background: rgba(34,197,94,.16); color: var(--accent); border-color: rgba(34,197,94,.38); }
+.btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+.btn-block { width: 100%; }
+
+label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 5px; color: var(--text); }
+input, select, textarea {
+  width: 100%; padding: 11px 13px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--bg-input);
+  color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+  transition: border-color .15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+textarea { min-height: 78px; resize: vertical; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 600px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .grid-2-keep { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+@media (min-width: 601px) {
+  .grid-2-keep { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+
+.stat-card {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px; text-align: center;
+}
+.stat-val { font-size: 20px; font-weight: 900; color: var(--primary-bright); }
+.stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill-opt {
+  flex: 1; min-width: 95px; padding: 10px 8px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg-input);
+  color: var(--text); text-align: center; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .15s;
+}
+.pill-opt.selected {
+  border-color: var(--primary); background: rgba(212,175,55,.14); color: var(--primary-bright);
+  box-shadow: var(--glow);
+}
+[data-theme="calm"] .pill-opt.selected { background: rgba(15,118,110,.12); color: var(--primary); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+}
+.b-new { background: rgba(56,189,248,.16); color: var(--info); }
+.b-review { background: rgba(245,158,11,.16); color: var(--warning); }
+.b-confirmed, .b-progress { background: rgba(212,175,55,.18); color: var(--primary-bright); }
+.b-completed { background: rgba(34,197,94,.16); color: var(--accent); }
+.b-cancelled { background: rgba(239,68,68,.16); color: var(--danger); }
+
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
+  background: var(--nav-bg); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around; padding: 6px 4px 10px;
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: none; color: var(--text-muted); font-family: inherit;
+  font-size: 11px; font-weight: 700; cursor: pointer; padding: 5px 2px; border-radius: 10px;
+}
+.nav-item.active { color: var(--primary-bright); background: rgba(212,175,55,.1); }
+[data-theme="calm"] .nav-item.active { color: var(--primary); background: rgba(15,118,110,.1); }
+.nav-icon { font-size: 18px; }
+
+.view-toggle { display: inline-flex; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+.view-toggle button {
+  border: none; background: transparent; color: var(--text-muted); font-family: inherit;
+  font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.view-toggle button.active { background: var(--primary); color: var(--primary-text); }
+
+.service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.service-card {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s;
+}
+.service-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.service-img {
+  width: 100%; height: 118px; object-fit: cover; background: var(--bg-input);
+  display: flex; align-items: center; justify-content: center; font-size: 36px;
+}
+.service-img img { width: 100%; height: 100%; object-fit: cover; }
+.service-body { padding: 10px; }
+
+.diagram-flow {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;
+  margin-bottom: 14px;
+}
+.diagram-step {
+  background: var(--bg-elev); border: 1px dashed var(--border-strong);
+  border-radius: 14px; padding: 12px; position: relative;
+}
+.diagram-num {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--primary-text);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; margin-bottom: 6px;
+}
+
+.trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.trust-card {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
+  padding: 12px; text-align: center;
+}
+.trust-avatar {
+  width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 8px;
+  border: 2px solid var(--primary); overflow: hidden; background: var(--bg-input);
+  display: flex; align-items: center; justify-content: center; font-size: 28px;
+}
+.trust-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.switch-row:last-child { border-bottom: none; }
+.switch {
+  position: relative; width: 44px; height: 24px; flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; inset: 0; background: #475569; border-radius: 24px; cursor: pointer; transition: .2s;
+}
+.slider:before {
+  content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
+  background: #fff; border-radius: 50%; transition: .2s;
+}
+.switch input:checked + .slider { background: var(--primary); }
+.switch input:checked + .slider:before { transform: translateX(20px); }
+
+.img-preview {
+  max-width: 100%; max-height: 170px; border-radius: 12px; border: 1px solid var(--border);
+  margin-top: 8px; display: block; object-fit: contain; background: var(--bg-input);
+}
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  background: var(--bg-card); border: 1px solid var(--border-strong);
+  border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
+}
+.toast {
+  position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+  background: var(--primary); color: var(--primary-text); padding: 10px 18px;
+  border-radius: 999px; font-weight: 800; font-size: 13px; z-index: 120;
+  box-shadow: var(--shadow); display: none;
+}
+.hidden { display: none !important; }
+.muted { color: var(--text-muted); font-size: 12px; }
+.radar-bar {
+  background: linear-gradient(135deg, rgba(245,158,11,.18), rgba(239,68,68,.15));
+  border: 1px solid rgba(245,158,11,.45); border-radius: 14px; padding: 12px; margin-bottom: 14px;
+}
+.footer-titan {
+  margin-top: 24px; padding: 14px; border-radius: 16px;
+  background: var(--bg-elev); border: 1px solid var(--border); text-align: center;
+  font-size: 12px; color: var(--text-muted);
+}
+.tab-section { display: none; }
+.tab-section.active { display: block; }
+
+.hero-box {
+  background: linear-gradient(145deg, var(--bg-card), var(--bg-elev));
+  border: 1px solid var(--border-strong); border-radius: 22px; padding: 20px 16px;
+  text-align: center; margin-bottom: 14px; box-shadow: var(--glow);
+}
+.hero-title { font-size: 21px; font-weight: 900; margin: 0 0 6px; color: var(--primary-bright); }
+[data-theme="calm"] .hero-title { color: var(--primary); }
+.qr-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+@media(max-width:520px){ .qr-grid{ grid-template-columns:1fr; } }
+.qr-card { background:var(--bg-elev); border:1px solid var(--border); border-radius:14px; padding:12px; text-align:center; }
+.qr-card img { max-width:170px; border-radius:10px; border:1px solid var(--border); margin:6px auto; display:block; cursor:pointer; }
+.track-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:14px; }
+.t-step {
+  background:var(--bg-input); border:1px solid var(--border); border-radius:12px;
+  padding:10px 6px; text-align:center; font-size:11px; color:var(--text-muted);
+}
+.t-step.done { border-color:var(--primary); background:rgba(212,175,55,.16); color:var(--text); font-weight:800; }
+[data-theme="calm"] .t-step.done { background:rgba(15,118,110,.12); color:var(--primary); }
+.review-card { background:var(--bg-elev); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:8px; }
+.titan-promo-banner {
+  margin-top: 20px; padding: 16px; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(212,175,55,.15), rgba(59,130,246,.08));
+  border: 1px solid var(--border-strong); text-align: center;
+}
+.utc-badge { display:inline-block; font-size:11px; color:var(--primary-bright); background:var(--bg-elev); border:1px solid var(--border); padding:3px 9px; border-radius:999px; }
+  </style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-box">
+      <div class="brand-logo" id="topLogo">ST</div>
+      <div style="min-width:0;">
+        <div class="brand-title" id="topBrandName">سكاي تايتن للسفر والشحن</div>
+        <div class="brand-sub">حجز فوري مباشر وتتبع لحظي</div>
+      </div>
+    </div>
+    <div class="theme-pills" id="themeSwitcher">
+      <button class="theme-dot t-gold active" data-theme-btn="gold" onclick="setTheme('gold')" title="الثيم الذهبي (الأقوى)">★</button>
+      <button class="theme-dot t-power" data-theme-btn="power" onclick="setTheme('power')" title="ثيم القوة">⚡</button>
+      <button class="theme-dot t-calm" data-theme-btn="calm" onclick="setTheme('calm')" title="ثيم الهدوء">🌿</button>
+    </div>
+  </div>
+</header>
+
+<main id="closedNotice" class="container hidden" style="max-width:480px;padding-top:40px;">
+  <div class="card" style="text-align:center;padding:28px;">
+    <div style="font-size:44px;margin-bottom:8px;">⏸️</div>
+    <h3>البوابة في وضع الصيانة المؤقتة</h3>
+    <p class="muted">نعتذر، استقبال الحجوزات متوقف مؤقتاً. تواصل معنا مباشرة عبر واتساب.</p>
+  </div>
+</main>
+
+<main id="appMain" class="container">
+  <!-- TAB 1: HOME & SERVICES -->
+  <section id="tab-home" class="tab-section active">
+    <div class="hero-box">
+      <h1 class="hero-title" id="heroTitle">احجز رحلتك أو شحنتك بثقة وسرعة</h1>
+      <p class="muted" style="font-size:13px;line-height:1.7;margin:0 0 14px;">
+        تذاكر طيران، نقل بري، تأشيرات سياحية، وشحن بضائع — بخطوات بسيطة وتأكيد رسمي وكود تتبع مباشر لطلبك.
+      </p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="switchTab('book')">✨ احجز الآن في دقيقة</button>
+        <button class="btn btn-outline" onclick="switchTab('track')">🔍 تتبّع طلبك</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🧳 خدماتنا المتوفرة</span>
+        <div class="view-toggle">
+          <button id="cViewGrid" class="active" onclick="setView('grid')">🗂️ شبكة</button>
+          <button id="cViewDiagram" onclick="setView('diagram')">🧭 شرح بالخطوات</button>
+        </div>
+      </div>
+
+      <div id="cDiagramBox" class="diagram-flow hidden">
+        <div class="diagram-step"><div class="diagram-num">1</div><div style="font-weight:800;font-size:13px;">اختر الخدمة</div><div class="muted">اضغط على خدمة السفر أو الشحن المناسبة لك</div></div>
+        <div class="diagram-step"><div class="diagram-num">2</div><div style="font-weight:800;font-size:13px;">حدد التاريخ</div><div class="muted">اختر موعدك من التقويم بضغطة واحدة</div></div>
+        <div class="diagram-step"><div class="diagram-num">3</div><div style="font-weight:800;font-size:13px;">ارفع الإيصال (اختياري)</div><div class="muted">عبر Whish Money أو Sham Cash أو الدفع لاحقاً</div></div>
+        <div class="diagram-step"><div class="diagram-num">4</div><div style="font-weight:800;font-size:13px;">استلم كود التتبع</div><div class="muted">تابع حجزك لحظة بلحظة حتى استلام البطاقة</div></div>
+      </div>
+
+      <div id="custServicesGrid" class="service-grid"></div>
+    </div>
+
+    <!-- Trust Section: Skndar & Hussein -->
+    <div class="card">
+      <div class="card-title">🛡️ تعامل مباشر وموثوق مع الإدارة</div>
+      <div class="trust-grid" id="trustGrid"></div>
+    </div>
+
+    <!-- Customer Reviews -->
+    <div class="card" id="reviewsCard">
+      <div class="card-title">⭐ آراء مسافرينا وعملائنا</div>
+      <div id="reviewsList"></div>
+    </div>
+
+    <!-- Titan System Commercial Showcase Footer -->
+    <div class="titan-promo-banner">
+      <div style="font-weight:900;font-size:14px;color:var(--primary-bright);margin-bottom:4px;">⚡ مدعوم بواسطة نظام تايتن — Titan System v5</div>
+      <div class="muted" style="line-height:1.7;margin-bottom:10px;">
+        هل تملك شركة سفر أو مكتب شحن أو نشاطاً تجارياً وتريد نظاماً احترافياً مماثلاً بشعارك الخاص وإدارة شركائك وموظفيك؟
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openTitanModal()">💼 اطلب نسختك من نظام تايتن</button>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:11px;">
+        <a href="./partner.html" style="color:var(--text-muted);text-decoration:none;">🤝 دخول الشركاء والمكاتب</a>
+        <span style="color:var(--text-muted);">•</span>
+        <span style="color:var(--text-muted);">© 2026 Titan System — جميع الحقوق محفوظة</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SIMPLE DIRECT BOOKING FORM -->
+  <section id="tab-book" class="tab-section">
+    <div class="card">
+      <div class="card-title">
+        <span>📝 نموذج الحجز / الشحن السريع</span>
+        <span class="utc-badge" id="utcClockBadge">🌐 التوقيت العالمي</span>
+      </div>
+
+      <label>ماذا تريد أن تطلب؟</label>
+      <div class="pill-group">
+        <button type="button" class="pill-opt selected" id="cTypeTravel" onclick="setOrderType('travel')">✈️ حجز سفر / تذكرة / نقل</button>
+        <button type="button" class="pill-opt" id="cTypeCargo" onclick="setOrderType('cargo')">📦 إرسال شحنة / طرد</button>
+      </div>
+
+      <label>اختر الخدمة *</label>
+      <select id="cService"></select>
+
+      <div class="grid-2">
+        <div><label>الاسم الكامل *</label><input id="cName" placeholder="اكتب اسمك الكامل"></div>
+        <div><label>رقم الواتساب للتواصل *</label><input id="cPhone" placeholder="مثال: 9639xxxxxxxx أو 961..."></div>
+      </div>
+
+      <div class="grid-2">
+        <div><label>الجنسية</label><input id="cNat" placeholder="سوري / لبناني ..."></div>
+        <div><label>الوجهة (من أين إلى أين) *</label><input id="cDest" placeholder="مثال: دمشق ← مطار بيروت"></div>
+      </div>
+
+      <label>تاريخ الرحلة أو الشحن (مضبوط على تاريخ اليوم عالمياً) *</label>
+      <input type="date" id="cDate">
+
+      <div id="cCargoFields" class="hidden" style="background:var(--bg-elev);padding:12px;border-radius:14px;margin-top:10px;">
+        <div class="grid-2">
+          <div><label style="margin-top:0;">الوزن التقريبي (كغ)</label><input id="cWeight" placeholder="مثال: 10 كغ"></div>
+          <div><label style="margin-top:0;">محتوى الشحنة</label><input id="cCargoDesc" placeholder="ملابس / أوراق / بضائع"></div>
+        </div>
+      </div>
+
+      <label>حالة الدفع المناسبة لك *</label>
+      <div class="pill-group">
+        <button type="button" class="pill-opt selected" data-pay="ready_now" onclick="setPayReady('ready_now')">💵 جاهز للدفع الآن</button>
+        <button type="button" class="pill-opt" data-pay="deposit" onclick="setPayReady('deposit')">💳 سأدفع عربون</button>
+        <button type="button" class="pill-opt" data-pay="later" onclick="setPayReady('later')">⏳ بعد التأكيد</button>
+      </div>
+
+      <!-- Payment QRs -->
+      <div id="qrSection" class="card" style="background:var(--bg-elev);margin-top:12px;">
+        <div style="font-weight:800;font-size:13px;margin-bottom:8px;">💳 طرق الدفع المعتمدة (Whish Money & Sham Cash)</div>
+        <div class="qr-grid" id="qrBox"></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <div id="cReceiptBox">
+          <label>🧾 رفع صورة إيصال الدفع / كود التحويل (اختياري)</label>
+          <input type="file" accept="image/*" onchange="handleFile(event, 'receipt')">
+          <img id="prevCReceipt" class="img-preview hidden">
+        </div>
+        <div id="cPassportBox">
+          <label>🛂 رفع صورة الجواز لتفادي أخطاء الاسم (سري للإدارة فقط)</label>
+          <input type="file" accept="image/*" onchange="handleFile(event, 'passport')">
+          <img id="prevCPassport" class="img-preview hidden">
+        </div>
+      </div>
+
+      <label>ملاحظات إضافية (اختياري)</label>
+      <textarea id="cNotes" placeholder="عدد المسافرين، وقت مفضل، أو أي استفسار..."></textarea>
+
+      <button class="btn btn-primary btn-block" style="margin-top:14px;" id="btnSendBooking" onclick="submitCustomerOrder()">🚀 تأكيد وإرسال الطلب الآن</button>
+    </div>
+
+    <!-- Success Receipt Box -->
+    <div id="bookingSuccessCard" class="card hidden" style="text-align:center;border-color:var(--accent);">
+      <div style="font-size:44px;">✅</div>
+      <h3 style="margin:6px 0;color:var(--accent);">تم استلام طلبك بنجاح!</h3>
+      <p class="muted">احتفظ بكود التتبع التالي لمتابعة حالة حجزك لحظة بلحظة:</p>
+      <div id="generatedCodeDisplay" style="font-size:26px;font-weight:900;letter-spacing:2px;color:var(--primary-bright);background:var(--bg-input);padding:10px;border-radius:12px;border:1px dashed var(--primary);margin:10px 0;"></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="copyCodeAndTrack()">📋 نسخ الكود وتتبّع الطلب</button>
+        <button class="btn btn-success btn-sm" onclick="confirmOnWhatsApp()">💬 إرسال تأكيد واتساب للإدارة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ORDER TRACKING -->
+  <section id="tab-track" class="tab-section">
+    <div class="card">
+      <div class="card-title">🔍 تتبّع حالة طلبك أو شحنتك فوراً</div>
+      <p class="muted" style="margin-top:0;">أدخل كود التتبع الذي حصلت عليه عند الحجز (مثال: <code>ST-A4821</code>).</p>
+      <div style="display:flex;gap:8px;">
+        <input id="trackCodeInput" placeholder="أدخل كود التتبع ST-..." style="flex:1;text-transform:uppercase;direction:ltr;text-align:center;font-weight:800;">
+        <button class="btn btn-primary" onclick="lookupOrder()">بحث</button>
+      </div>
+      <div id="trackResult" style="margin-top:14px;"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon">🏠</span>الرئيسية</button>
+  <button class="nav-item" data-tab="book" onclick="switchTab('book')"><span class="nav-icon">✨</span>احجز الآن</button>
+  <button class="nav-item" data-tab="track" onclick="switchTab('track')"><span class="nav-icon">🔍</span>تتبّع طلبي</button>
+</nav>
+
+<!-- MODAL: TITAN SYSTEM COMMERCIAL SHOWCASE -->
+<div id="titanModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="card-title">
+      <span>⚡ نظام تايتن — Titan System v5</span>
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('titanModal').classList.remove('open')">✕</button>
+    </div>
+    <p style="font-size:13px;line-height:1.8;margin-top:0;">
+      نظام سحابي متكامل مصمم خصيصاً لوكالات السفر والسياحة وشركات الشحن — يعمل من الهاتف والكمبيوتر بسرعة فائقة:
+    </p>
+    <ul style="font-size:13px;line-height:1.9;padding-right:18px;margin:0 0 14px;">
+      <li>بوابة حجز فورية للزبائن + تتبع مباشر بالكود + إصدار بطاقات حجز رسمية.</li>
+      <li>بوابة مستقلة للمسوقين والمكاتب مع حساب تلقائي للعمولات وروابط الإحالة.</li>
+      <li>لوحة قيادة للمالك مع دعم تعدد المدراء (1-4) ونظام موظفين وأقسام وصلاحيات دقيقة.</li>
+      <li>حماية سحابية كاملة + 3 ثيمات فخمة + شعارك وأكواد الدفع الخاصة بشركتك.</li>
+    </ul>
+    <button class="btn btn-primary btn-block" onclick="inquireTitanSystem()">💬 تواصل معنا لطلب نسختك الخاصة</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, doc, getDoc, setDoc, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyABmLgHucFPjyjVZ0JPK0Zw4duYfvo3kyE",
+  authDomain: "skytitan-system.firebaseapp.com",
+  projectId: "skytitan-system",
+  storageBucket: "skytitan-system.firebasestorage.app",
+  messagingSenderId: "149973635247",
+  appId: "1:149973635247:web:30ccf8b26ef3d738cb445a"
+};
+const SUPER_ADMIN_EMAIL = "skndartshello3@gmail.com";
+const TITAN_VERSION = "5.0 Enterprise";
+const ALLOWED_HOSTS = [
+  "skytitan-travel.github.io",
+  "skytitan-system.web.app",
+  "skytitan-system.firebaseapp.com",
+  "localhost",
+  "127.0.0.1",
+  "" // للسماح بالمعاينة المحلية المباشرة من الهاتف قبل الرفع (احذف هذا السطر عند البيع التجاري)
+];
+// عند الربط مع Netlify أضف رابطك هنا مثل: "skytitan-travel.netlify.app"
+
+
+function enforceTitanLicense() {
+  const host = (window.location.hostname || "").toLowerCase();
+  const isNetlifyAllowed = host.endsWith(".netlify.app") && host.includes("skytitan");
+  const isAllowed = ALLOWED_HOSTS.includes(host) || isNetlifyAllowed;
+  if (!isAllowed) {
+    document.body.innerHTML = `
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#090b10;color:#f5f0e6;font-family:Cairo,sans-serif;padding:24px;text-align:center;direction:rtl;">
+        <div style="max-width:460px;background:#141824;border:1px solid #d4af37;border-radius:20px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+          <div style="font-size:48px;margin-bottom:12px;">🛡️</div>
+          <h2 style="color:#f3d27a;margin:0 0 12px;">نطاق غير مرخّص — Titan System</h2>
+          <p style="color:#cbd5e1;line-height:1.8;font-size:14px;">
+            هذا النظام محمي بحقوق الملكية الفكرية لصالح <strong>Titan System — Sky Titan Travel</strong>.
+            تم إيقاف التشغيل تلقائياً لعدم وجود ترخيص للنطاق: <code style="color:#f87171;">${host}</code>
+          </p>
+          <p style="font-size:12px;color:#94a3b8;margin-top:16px;">© 2026 Titan System. All Rights Reserved.</p>
+        </div>
+      </div>`;
+    throw new Error("Titan System License Violation: Unauthorized Host " + host);
+  }
+}
+
+
+const DEPARTMENTS = {
+  management: "الإدارة العليا والشركاء",
+  flights: "قسم الطيران والتذاكر",
+  visas: "قسم التأشيرات والسياحة",
+  transport: "قسم النقل البري (سوريا - لبنان)",
+  cargo: "قسم الشحن والبضائع",
+  finance: "قسم المحاسبة والمالية",
+  sales: "قسم المبيعات وخدمة العملاء"
+};
+
+const STATUS_MAP = {
+  new: { label: "طلب جديد", cls: "b-new", step: 1 },
+  review: { label: "مراجعة الدفع", cls: "b-review", step: 2 },
+  confirmed: { label: "مؤكد / قيد التنفيذ", cls: "b-confirmed", step: 3 },
+  completed: { label: "تم الإصدار / التسليم", cls: "b-completed", step: 4 },
+  cancelled: { label: "ملغى", cls: "b-cancelled", step: 0 }
+};
+
+const PAY_READY_MAP = {
+  ready_now: "💵 جاهز للدفع فوراً",
+  deposit: "💳 دفع عربون",
+  later: "⏳ سيدفع لاحقاً"
+};
+
+const DEFAULT_BRANDING = {
+  brandName: "سكاي تايتن للسفر والشحن",
+  brandSub: "Sky Titan Travel & Cargo — Titan System",
+  logoBase64: "",
+  ownerName: "اسكندر (الإدارة العامة)",
+  ownerTitle: "المؤسس والمدير العام",
+  ownerPhoto: "",
+  partnerName: "حسين (الشريك الإعلاني والتسويق)",
+  partnerTitle: "شريك التسويق والعلاقات العامة",
+  partnerPhoto: "",
+  whatsappAdmin: "96100000000",
+  whishNumber: "",
+  whishQr: "",
+  shamCashNumber: "",
+  shamCashQr: "",
+  defaultTheme: "gold",
+  allowThemeSwitch: true,
+  customerPortalEnabled: true,
+  allowImageUploads: true,
+  showPaymentQRs: true,
+  allowPassportUpload: true,
+  titanSalesWhatsApp: "96100000000",
+  reviews: [
+    { name: "أبو محمد - دمشق", text: "سرعة عالية ومصداقية بالتعامل، استلمت الحجز بنفس اليوم.", stars: 5 },
+    { name: "سارة - بيروت", text: "أفضل خدمة نقل وحجز طيران، متابعة خطوة بخطوة حتى الوصول.", stars: 5 }
+  ],
+  services: [
+    { id: "srv_flight", name: "حجوزات تذاكر طيران", category: "travel", dept: "flights", price: "حسب الوجهة", desc: "حجوزات طيران لجميع الوجهات بأفضل الأسعار.", img: "" },
+    { id: "srv_transport", name: "نقل بري (سوريا - لبنان)", category: "travel", dept: "transport", price: "تواصل للتسعير", desc: "نقل مريح وآمن بسيارات حديثة بين دمشق وبيروت والمطار.", img: "" },
+    { id: "srv_visa", name: "تأشيرات وسياحة وفنادق", category: "travel", dept: "visas", price: "حسب الدولة", desc: "إصدار تأشيرات سياحية وحجوزات فندقية مؤكدة.", img: "" },
+    { id: "srv_cargo", name: "شحن بضائع وطرود دولي وبري", category: "cargo", dept: "cargo", price: "حسب الوزن", desc: "شحن سريع ومؤمّن للطرود والبضائع التجارية والشخصية.", img: "" }
+  ]
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 3000);
+}
+
+function getTodayUTC() {
+  const now = new Date();
+  const y = now.getUTCFullYear();
+  const m = String(now.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(now.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+async function syncUTCDateInput(inputEl, clockBadgeEl) {
+  let utcDateStr = getTodayUTC();
+  let sourceLabel = "UTC";
+  try {
+    const res = await fetch("https://worldtimeapi.org/api/timezone/Etc/UTC", { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.utc_datetime) {
+        utcDateStr = data.utc_datetime.slice(0, 10);
+        sourceLabel = "التوقيت العالمي الموثق (UTC)";
+      }
+    }
+  } catch (e) {
+    sourceLabel = "التوقيت العالمي (UTC)";
+  }
+  if (inputEl) {
+    inputEl.min = utcDateStr;
+    if (!inputEl.value || inputEl.value < utcDateStr) inputEl.value = utcDateStr;
+  }
+  if (clockBadgeEl) clockBadgeEl.textContent = `🌐 ${utcDateStr} — ${sourceLabel}`;
+  return utcDateStr;
+}
+
+function compressImageFile(file, maxW = 680, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve("");
+    const reader = new FileReader();
+    reader.onerror = () => reject("فشل قراءة الصورة");
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onerror = () => reject("ملف صورة غير صالح");
+      img.onload = () => {
+        const ratio = Math.min(1, maxW / img.width);
+        const w = Math.round(img.width * ratio);
+        const h = Math.round(img.height * ratio);
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        let dataUrl = canvas.toDataURL("image/jpeg", quality);
+        if (dataUrl.length > 260000) dataUrl = canvas.toDataURL("image/jpeg", 0.5);
+        resolve(dataUrl);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function generateTrackingCode() {
+  const num = Math.floor(1000 + Math.random() * 9000);
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const c = chars[Math.floor(Math.random() * chars.length)];
+  return `ST-${c}${num}`;
+}
+
+function applyTheme(theme, save = true) {
+  const valid = ["gold", "power", "calm"].includes(theme) ? theme : "gold";
+  document.documentElement.setAttribute("data-theme", valid);
+  if (save) localStorage.setItem("titan_theme", valid);
+  document.querySelectorAll(".theme-dot").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.themeBtn === valid);
+  });
+}
+
+function playNotificationBeep() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+}
+
+
+enforceTitanLicense();
+applyTheme(localStorage.getItem("titan_theme") || "gold", false);
+
+const app = initializeApp(FIREBASE_CONFIG);
+const db = getFirestore(app);
+
+// Capture ?ref=... silently for automatic partner/ad attribution
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("ref")) sessionStorage.setItem("titan_ref", urlParams.get("ref").trim());
+const activeRef = sessionStorage.getItem("titan_ref") || "";
+
+let brandSettings = structuredClone(DEFAULT_BRANDING);
+let selectedOrderType = "travel";
+let selectedPayReady = "ready_now";
+let receiptB64 = "";
+let passportB64 = "";
+let lastBookingInfo = null;
+
+window.setTheme = (t) => {
+  if (brandSettings.allowThemeSwitch === false) return showToast("⚠️ الثيم محدد من الإدارة");
+  applyTheme(t, true);
+};
+window.switchTab = (tab) => {
+  document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+  document.getElementById("tab-" + tab)?.classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+window.setView = (mode) => {
+  document.getElementById("cViewGrid").classList.toggle("active", mode === "grid");
+  document.getElementById("cViewDiagram").classList.toggle("active", mode === "diagram");
+  document.getElementById("cDiagramBox").classList.toggle("hidden", mode !== "diagram");
+};
+window.setOrderType = (t) => {
+  selectedOrderType = t;
+  document.getElementById("cTypeTravel").classList.toggle("selected", t === "travel");
+  document.getElementById("cTypeCargo").classList.toggle("selected", t === "cargo");
+  document.getElementById("cCargoFields").classList.toggle("hidden", t !== "cargo");
+};
+window.setPayReady = (p) => {
+  selectedPayReady = p;
+  document.querySelectorAll("[data-pay]").forEach(el => el.classList.toggle("selected", el.dataset.pay === p));
+};
+window.handleFile = async (ev, kind) => {
+  const f = ev.target.files?.[0];
+  if (!f) return;
+  showToast("⏳ جاري تجهيز الصورة...");
+  const b64 = await compressImageFile(f, 620, 0.72);
+  if (kind === "receipt") { receiptB64 = b64; const p = document.getElementById("prevCReceipt"); p.src = b64; p.classList.remove("hidden"); }
+  else { passportB64 = b64; const p = document.getElementById("prevCPassport"); p.src = b64; p.classList.remove("hidden"); }
+  showToast("✅ تم إرفاق الصورة");
+};
+window.openTitanModal = () => document.getElementById("titanModal").classList.add("open");
+window.inquireTitanSystem = () => {
+  const wa = (brandSettings.titanSalesWhatsApp || brandSettings.whatsappAdmin || "").replace(/[^0-9]/g, "");
+  const msg = "مرحباً، أعجبني نظام تايتن (Titan System) وأرغب بالاستفسار عن بناء نسخة مخصصة لشركتي.";
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+syncUTCDateInput(document.getElementById("cDate"), document.getElementById("utcClockBadge"));
+
+onSnapshot(doc(db, "settings", "global"), (snap) => {
+  if (snap.exists()) brandSettings = { ...structuredClone(DEFAULT_BRANDING), ...snap.data() };
+  hydrateCustomerUI();
+});
+
+function hydrateCustomerUI() {
+  const enabled = brandSettings.customerPortalEnabled !== false;
+  document.getElementById("closedNotice").classList.toggle("hidden", enabled);
+  document.getElementById("appMain").classList.toggle("hidden", !enabled);
+
+  document.getElementById("topBrandName").textContent = brandSettings.brandName || "سكاي تايتن للسفر والشحن";
+  if (brandSettings.logoBase64) document.getElementById("topLogo").innerHTML = `<img src="${brandSettings.logoBase64}">`;
+  if (brandSettings.allowThemeSwitch === false) {
+    applyTheme(brandSettings.defaultTheme || "gold", false);
+    document.getElementById("themeSwitcher").classList.add("hidden");
+  } else {
+    document.getElementById("themeSwitcher").classList.remove("hidden");
+  }
+  document.getElementById("cReceiptBox").classList.toggle("hidden", brandSettings.allowImageUploads === false);
+  document.getElementById("cPassportBox").classList.toggle("hidden", brandSettings.allowPassportUpload === false);
+
+  const list = brandSettings.services || [];
+  document.getElementById("custServicesGrid").innerHTML = list.map(s => `
+    <div class="service-card" onclick="pickService('${escapeHtml(s.name)}','${s.category}')">
+      <div class="service-img">${s.img ? `<img src="${s.img}">` : (s.category === "cargo" ? "📦" : "✈️")}</div>
+      <div class="service-body">
+        <div style="font-weight:800;font-size:13px;">${escapeHtml(s.name)}</div>
+        <div style="color:var(--primary-bright);font-size:12px;font-weight:700;">${escapeHtml(s.price || "")}</div>
+        <div class="muted" style="margin-top:2px;">${escapeHtml(s.desc || "")}</div>
+      </div>
+    </div>
+  `).join("");
+  document.getElementById("cService").innerHTML = list.map(s => `<option value="${escapeHtml(s.name)}" data-dept="${s.dept || 'flights'}">${escapeHtml(s.name)}</option>`).join("") + `<option value="طلب خاص آخر" data-dept="sales">طلب خاص آخر</option>`;
+
+  document.getElementById("trustGrid").innerHTML = `
+    <div class="trust-card">
+      <div class="trust-avatar">${brandSettings.ownerPhoto ? `<img src="${brandSettings.ownerPhoto}">` : "👤"}</div>
+      <div style="font-weight:800;font-size:13px;">${escapeHtml(brandSettings.ownerName || "اسكندر")}</div>
+      <div class="muted">${escapeHtml(brandSettings.ownerTitle || "المؤسس والمدير العام")}</div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-avatar">${brandSettings.partnerPhoto ? `<img src="${brandSettings.partnerPhoto}">` : "🤝"}</div>
+      <div style="font-weight:800;font-size:13px;">${escapeHtml(brandSettings.partnerName || "حسين")}</div>
+      <div class="muted">${escapeHtml(brandSettings.partnerTitle || "شريك التسويق")}</div>
+    </div>
+  `;
+
+  const revs = brandSettings.reviews || [];
+  document.getElementById("reviewsCard").classList.toggle("hidden", !revs.length);
+  document.getElementById("reviewsList").innerHTML = revs.map(r => `
+    <div class="review-card">
+      <div style="font-weight:800;font-size:13px;">⭐⭐⭐⭐⭐ ${escapeHtml(r.name)}</div>
+      <div class="muted" style="margin-top:4px;font-size:13px;color:var(--text);">${escapeHtml(r.text)}</div>
+    </div>
+  `).join("");
+
+  const showQR = brandSettings.showPaymentQRs !== false && (brandSettings.whishNumber || brandSettings.whishQr || brandSettings.shamCashNumber || brandSettings.shamCashQr);
+  document.getElementById("qrSection").classList.toggle("hidden", !showQR);
+  if (showQR) {
+    document.getElementById("qrBox").innerHTML = `
+      <div class="qr-card">
+        <div style="font-weight:800;color:var(--primary-bright);">Whish Money</div>
+        ${brandSettings.whishQr ? `<img src="${brandSettings.whishQr}" onclick="window.open(this.src)">` : ""}
+        <div class="muted" style="font-weight:800;">${escapeHtml(brandSettings.whishNumber || "تواصل للتفاصيل")}</div>
+      </div>
+      <div class="qr-card">
+        <div style="font-weight:800;color:var(--primary-bright);">Sham Cash</div>
+        ${brandSettings.shamCashQr ? `<img src="${brandSettings.shamCashQr}" onclick="window.open(this.src)">` : ""}
+        <div class="muted" style="font-weight:800;">${escapeHtml(brandSettings.shamCashNumber || "تواصل للتفاصيل")}</div>
+      </div>
+    `;
+  }
+}
+
+window.pickService = (name, cat) => {
+  setOrderType(cat === "cargo" ? "cargo" : "travel");
+  document.getElementById("cService").value = name;
+  switchTab("book");
+};
+
+window.submitCustomerOrder = async () => {
+  const name = document.getElementById("cName").value.trim();
+  const phone = document.getElementById("cPhone").value.trim();
+  const dest = document.getElementById("cDest").value.trim();
+  if (!name || !phone || !dest) return showToast("⚠️ يرجى تعبئة الاسم ورقم الواتساب والوجهة");
+  const btn = document.getElementById("btnSendBooking");
+  btn.disabled = true; btn.textContent = "⏳ جاري الإرسال...";
+  try {
+    const sel = document.getElementById("cService");
+    const opt = sel.options[sel.selectedIndex];
+    const trackingCode = generateTrackingCode();
+    const isHusseinRef = activeRef.toLowerCase().includes("hussein");
+    const order = {
+      trackingCode,
+      orderType: selectedOrderType,
+      dept: selectedOrderType === "cargo" ? "cargo" : (opt?.dataset?.dept || "flights"),
+      serviceName: sel.value,
+      customerName: name,
+      customerPhone: phone,
+      nationality: document.getElementById("cNat").value.trim(),
+      destination: dest,
+      travelDate: document.getElementById("cDate").value || getTodayUTC(),
+      cargoWeight: document.getElementById("cWeight").value.trim(),
+      cargoDesc: document.getElementById("cCargoDesc").value.trim(),
+      payReady: selectedPayReady,
+      sellingPrice: 0,
+      paidAmount: 0,
+      receiptImage: receiptB64,
+      passportImage: passportB64,
+      notes: document.getElementById("cNotes").value.trim(),
+      source: "direct",
+      refCode: activeRef,
+      commissionRate: isHusseinRef ? 50 : (activeRef ? 20 : 0),
+      status: "new",
+      createdAt: serverTimestamp()
+    };
+    await addDoc(collection(db, "orders"), order);
+    await setDoc(doc(db, "public_tracking", trackingCode), {
+      trackingCode, status: "new", serviceName: order.serviceName, travelDate: order.travelDate, updatedAt: serverTimestamp()
+    });
+    lastBookingInfo = order;
+    document.getElementById("generatedCodeDisplay").textContent = trackingCode;
+    document.getElementById("bookingSuccessCard").classList.remove("hidden");
+    document.getElementById("bookingSuccessCard").scrollIntoView({ behavior: "smooth" });
+    showToast("✅ تم استلام طلبك بنجاح!");
+  } catch (e) {
+    showToast("⚠️ حدث خطأ أثناء الإرسال، تأكد من اتصال الإنترنت");
+  } finally {
+    btn.disabled = false; btn.textContent = "🚀 تأكيد وإرسال الطلب الآن";
+  }
+};
+
+window.copyCodeAndTrack = () => {
+  if (!lastBookingInfo) return;
+  navigator.clipboard?.writeText(lastBookingInfo.trackingCode);
+  document.getElementById("trackCodeInput").value = lastBookingInfo.trackingCode;
+  switchTab("track");
+  lookupOrder();
+};
+
+window.confirmOnWhatsApp = () => {
+  if (!lastBookingInfo) return;
+  const wa = (brandSettings.whatsappAdmin || "").replace(/[^0-9]/g, "");
+  const msg = `مرحباً ${brandSettings.brandName} 🌟\nأرسلت طلباً عبر البوابة:\n• كود التتبع: ${lastBookingInfo.trackingCode}\n• الاسم: ${lastBookingInfo.customerName}\n• الخدمة: ${lastBookingInfo.serviceName}\n• التاريخ: ${lastBookingInfo.travelDate}`;
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+window.lookupOrder = async () => {
+  const code = document.getElementById("trackCodeInput").value.trim().toUpperCase();
+  const out = document.getElementById("trackResult");
+  if (!code) return showToast("⚠️ أدخل كود التتبع");
+  out.innerHTML = `<div class="muted" style="text-align:center;">⏳ جاري البحث...</div>`;
+  try {
+    const snap = await getDoc(doc(db, "public_tracking", code));
+    if (!snap.exists()) {
+      out.innerHTML = `<div class="card" style="text-align:center;color:var(--danger);">لم يتم العثور على طلب بهذا الكود (${escapeHtml(code)}).</div>`;
+      return;
+    }
+    const d = snap.data();
+    const st = STATUS_MAP[d.status] || STATUS_MAP.new;
+    const step = st.step;
+    out.innerHTML = `
+      <div class="card" style="background:var(--bg-elev);margin:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>كود: ${escapeHtml(d.trackingCode)}</strong>
+          <span class="badge ${st.cls}">${st.label}</span>
+        </div>
+        <div class="muted" style="margin-top:6px;">الخدمة: <strong>${escapeHtml(d.serviceName)}</strong> | التاريخ: <strong>${escapeHtml(d.travelDate || "-")}</strong></div>
+        ${d.cargoAwb ? `<div class="muted" style="margin-top:4px;">رقم البوليصة / المرجع: <strong>${escapeHtml(d.cargoAwb)}</strong></div>` : ""}
+        <div class="track-steps">
+          <div class="t-step ${step >= 1 ? "done" : ""}">1<br>تم الاستلام</div>
+          <div class="t-step ${step >= 2 ? "done" : ""}">2<br>مراجعة الدفع</div>
+          <div class="t-step ${step >= 3 ? "done" : ""}">3<br>قيد التنفيذ</div>
+          <div class="t-step ${step >= 4 ? "done" : ""}">4<br>تم الإصدار</div>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    out.innerHTML = `<div class="muted" style="color:var(--danger);">تعذر جلب الحالة حالياً.</div>`;
+  }
+};
+</script>
+</body>
+</html>

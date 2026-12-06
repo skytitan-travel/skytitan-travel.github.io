@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  TITAN SYSTEM v5.0 ENTERPRISE — MASTER ADMIN, CO-ADMINS & STAFF ERP
+  Copyright (c) 2026 Titan System — Owned by Skndar (Sky Titan Travel).
+  All Rights Reserved. Unauthorized copying, redistribution, or resale
+  of this software is strictly prohibited.
+  =====================================================================
+-->
+<html lang="ar" dir="rtl" data-theme="gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0c12" />
+  <meta name="author" content="Titan System — Skndar" />
+  <meta name="copyright" content="© 2026 Titan System. All Rights Reserved." />
+  <link rel="manifest" href="./manifest.json" />
+  <title>لوحة القيادة العليا والموظفين | Titan System v5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+
+:root, [data-theme="gold"] {
+  --bg: #0a0c12;
+  --bg-elev: #121621;
+  --bg-card: #171c2a;
+  --bg-input: #0e121b;
+  --border: rgba(212, 175, 55, 0.22);
+  --border-strong: rgba(212, 175, 55, 0.5);
+  --text: #f6f3eb;
+  --text-muted: #a6adbe;
+  --primary: #d4af37;
+  --primary-bright: #f5d77f;
+  --primary-text: #101218;
+  --accent: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #38bdf8;
+  --shadow: 0 12px 32px rgba(0,0,0,0.45);
+  --glow: 0 0 24px rgba(212, 175, 55, 0.18);
+  --nav-bg: rgba(12, 15, 24, 0.94);
+}
+[data-theme="power"] {
+  --bg: #0c1220;
+  --bg-elev: #131d31;
+  --bg-card: #19253d;
+  --bg-input: #0f172a;
+  --border: rgba(96, 165, 250, 0.24);
+  --border-strong: rgba(96, 165, 250, 0.55);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-bright: #60a5fa;
+  --primary-text: #ffffff;
+  --accent: #10b981;
+  --danger: #e11d48;
+  --warning: #f59e0b;
+  --info: #38bdf8;
+  --shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+  --glow: 0 0 24px rgba(59, 130, 246, 0.22);
+  --nav-bg: rgba(12, 18, 32, 0.95);
+}
+[data-theme="calm"] {
+  --bg: #f5f3ee;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f8f7f4;
+  --border: rgba(15, 118, 110, 0.18);
+  --border-strong: rgba(15, 118, 110, 0.45);
+  --text: #1c242b;
+  --text-muted: #5b6772;
+  --primary: #0f766e;
+  --primary-bright: #14b8a6;
+  --primary-text: #ffffff;
+  --accent: #059669;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --info: #0284c7;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --glow: 0 0 18px rgba(15, 118, 110, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  min-height: 100vh;
+  transition: background .25s ease, color .25s ease;
+}
+.container { max-width: 980px; margin: 0 auto; padding: 14px 14px 92px; }
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+}
+.topbar-inner {
+  max-width: 980px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand-box { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-logo {
+  width: 42px; height: 42px; border-radius: 12px;
+  object-fit: cover; border: 1.5px solid var(--primary);
+  background: var(--bg-card); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; color: var(--primary); flex-shrink: 0; overflow: hidden;
+}
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+.brand-title { font-weight: 800; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11px; color: var(--text-muted); }
+.theme-pills { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.theme-dot {
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px;
+  transition: transform .15s, border-color .15s;
+}
+.theme-dot.active { border-color: var(--text); transform: scale(1.1); }
+.t-gold { background: linear-gradient(135deg, #1b1710, #d4af37); color: #fff; }
+.t-power { background: linear-gradient(135deg, #0f172a, #3b82f6); color: #fff; }
+.t-calm { background: linear-gradient(135deg, #e7e5df, #0f766e); color: #fff; }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 16px; font-weight: 800; margin: 0 0 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 16px; border-radius: 12px; border: 1px solid transparent;
+  font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+  transition: opacity .15s, transform .12s; text-decoration: none;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+  color: var(--primary-text); box-shadow: var(--glow);
+}
+.btn-outline {
+  background: transparent; color: var(--text); border-color: var(--border-strong);
+}
+.btn-danger { background: rgba(239,68,68,.15); color: var(--danger); border-color: rgba(239,68,68,.35); }
+.btn-success { background: rgba(34,197,94,.16); color: var(--accent); border-color: rgba(34,197,94,.38); }
+.btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+.btn-block { width: 100%; }
+
+label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 5px; color: var(--text); }
+input, select, textarea {
+  width: 100%; padding: 11px 13px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--bg-input);
+  color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+  transition: border-color .15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+textarea { min-height: 78px; resize: vertical; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 600px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .grid-2-keep { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+@media (min-width: 601px) {
+  .grid-2-keep { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+
+.stat-card {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px; text-align: center;
+}
+.stat-val { font-size: 20px; font-weight: 900; color: var(--primary-bright); }
+.stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill-opt {
+  flex: 1; min-width: 95px; padding: 10px 8px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg-input);
+  color: var(--text); text-align: center; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .15s;
+}
+.pill-opt.selected {
+  border-color: var(--primary); background: rgba(212,175,55,.14); color: var(--primary-bright);
+  box-shadow: var(--glow);
+}
+[data-theme="calm"] .pill-opt.selected { background: rgba(15,118,110,.12); color: var(--primary); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+}
+.b-new { background: rgba(56,189,248,.16); color: var(--info); }
+.b-review { background: rgba(245,158,11,.16); color: var(--warning); }
+.b-confirmed, .b-progress { background: rgba(212,175,55,.18); color: var(--primary-bright); }
+.b-completed { background: rgba(34,197,94,.16); color: var(--accent); }
+.b-cancelled { background: rgba(239,68,68,.16); color: var(--danger); }
+
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
+  background: var(--nav-bg); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around; padding: 6px 4px 10px;
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: none; color: var(--text-muted); font-family: inherit;
+  font-size: 11px; font-weight: 700; cursor: pointer; padding: 5px 2px; border-radius: 10px;
+}
+.nav-item.active { color: var(--primary-bright); background: rgba(212,175,55,.1); }
+[data-theme="calm"] .nav-item.active { color: var(--primary); background: rgba(15,118,110,.1); }
+.nav-icon { font-size: 18px; }
+
+.view-toggle { display: inline-flex; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+.view-toggle button {
+  border: none; background: transparent; color: var(--text-muted); font-family: inherit;
+  font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+}
+.view-toggle button.active { background: var(--primary); color: var(--primary-text); }
+
+.service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.service-card {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s;
+}
+.service-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.service-img {
+  width: 100%; height: 118px; object-fit: cover; background: var(--bg-input);
+  display: flex; align-items: center; justify-content: center; font-size: 36px;
+}
+.service-img img { width: 100%; height: 100%; object-fit: cover; }
+.service-body { padding: 10px; }
+
+.diagram-flow {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;
+  margin-bottom: 14px;
+}
+.diagram-step {
+  background: var(--bg-elev); border: 1px dashed var(--border-strong);
+  border-radius: 14px; padding: 12px; position: relative;
+}
+.diagram-num {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--primary-text);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; margin-bottom: 6px;
+}
+
+.trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.trust-card {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px;
+  padding: 12px; text-align: center;
+}
+.trust-avatar {
+  width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 8px;
+  border: 2px solid var(--primary); overflow: hidden; background: var(--bg-input);
+  display: flex; align-items: center; justify-content: center; font-size: 28px;
+}
+.trust-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.switch-row:last-child { border-bottom: none; }
+.switch {
+  position: relative; width: 44px; height: 24px; flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; inset: 0; background: #475569; border-radius: 24px; cursor: pointer; transition: .2s;
+}
+.slider:before {
+  content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px;
+  background: #fff; border-radius: 50%; transition: .2s;
+}
+.switch input:checked + .slider { background: var(--primary); }
+.switch input:checked + .slider:before { transform: translateX(20px); }
+
+.img-preview {
+  max-width: 100%; max-height: 170px; border-radius: 12px; border: 1px solid var(--border);
+  margin-top: 8px; display: block; object-fit: contain; background: var(--bg-input);
+}
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  background: var(--bg-card); border: 1px solid var(--border-strong);
+  border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
+}
+.toast {
+  position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+  background: var(--primary); color: var(--primary-text); padding: 10px 18px;
+  border-radius: 999px; font-weight: 800; font-size: 13px; z-index: 120;
+  box-shadow: var(--shadow); display: none;
+}
+.hidden { display: none !important; }
+.muted { color: var(--text-muted); font-size: 12px; }
+.radar-bar {
+  background: linear-gradient(135deg, rgba(245,158,11,.18), rgba(239,68,68,.15));
+  border: 1px solid rgba(245,158,11,.45); border-radius: 14px; padding: 12px; margin-bottom: 14px;
+}
+.footer-titan {
+  margin-top: 24px; padding: 14px; border-radius: 16px;
+  background: var(--bg-elev); border: 1px solid var(--border); text-align: center;
+  font-size: 12px; color: var(--text-muted);
+}
+.tab-section { display: none; }
+.tab-section.active { display: block; }
+
+.role-chip {
+  display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px;
+  font-size:11px; font-weight:800; background:rgba(212,175,55,.18); color:var(--primary-bright);
+  border:1px solid var(--border-strong);
+}
+.order-card {
+  background: var(--bg-elev); border:1px solid var(--border); border-radius:16px;
+  padding:14px; margin-bottom:12px;
+}
+.perm-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap:8px; margin-top:8px; }
+.perm-check {
+  display:flex; align-items:center; gap:8px; background:var(--bg-input);
+  border:1px solid var(--border); padding:8px 10px; border-radius:10px; font-size:12px; cursor:pointer;
+}
+.perm-check input { width:auto; margin:0; accent-color:var(--primary); }
+.debt-red { color: var(--danger); font-weight: 800; }
+.profit-green { color: var(--accent); font-weight: 800; }
+.chart-bars { display:flex; align-items:flex-end; gap:10px; height:120px; padding:12px 8px 4px; background:var(--bg-input); border-radius:14px; border:1px solid var(--border); }
+.chart-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end; }
+.chart-fill { width:100%; max-width:44px; border-radius:8px 8px 3px 3px; background:linear-gradient(180deg,var(--primary-bright),var(--primary)); min-height:6px; transition:height .3s; }
+.chart-lbl { font-size:10px; color:var(--text-muted); text-align:center; }
+  </style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-box">
+      <div class="brand-logo" id="topLogo">ST</div>
+      <div style="min-width:0;">
+        <div class="brand-title" id="topBrandName">سكاي تايتن — القيادة العليا</div>
+        <div class="brand-sub" id="topRoleLine">Titan System v5 Enterprise</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="theme-pills" title="تبديل الثيم">
+        <button class="theme-dot t-gold active" data-theme-btn="gold" onclick="setTheme('gold')" title="الثيم الذهبي">★</button>
+        <button class="theme-dot t-power" data-theme-btn="power" onclick="setTheme('power')" title="ثيم القوة">⚡</button>
+        <button class="theme-dot t-calm" data-theme-btn="calm" onclick="setTheme('calm')" title="ثيم الهدوء">🌿</button>
+      </div>
+      <button id="btnLogout" class="btn btn-outline btn-sm hidden" onclick="handleLogout()">خروج</button>
+    </div>
+  </div>
+</header>
+
+<main id="loginGate" class="container" style="max-width:480px;padding-top:34px;">
+  <div class="card" style="text-align:center;padding:28px 20px;">
+    <div id="loginLogo" style="width:76px;height:76px;border-radius:20px;margin:0 auto 14px;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:var(--primary);overflow:hidden;background:var(--bg-elev);">ST</div>
+    <h2 style="margin:0 0 6px;">بوابة الإدارة والمدراء والموظفين</h2>
+    <p class="muted" style="line-height:1.8;margin-bottom:18px;">
+      دخول آمن محمي عبر Google لـ <strong>المدير الأول (المالك)</strong>، <strong>المدراء الشركاء (2-4)</strong>، و<strong>موظفي الأقسام</strong> وفق صلاحياتهم المعتمدة.
+    </p>
+    <button class="btn btn-primary btn-block" onclick="handleGoogleLogin()">🔐 تسجيل الدخول بحساب Google</button>
+    <div id="loginErr" class="muted" style="color:var(--danger);margin-top:12px;font-weight:700;"></div>
+    <div style="margin-top:20px;font-size:11px;color:var(--text-muted);">© 2026 Titan System — جميع الحقوق محفوظة</div>
+  </div>
+</main>
+
+<main id="appMain" class="container hidden">
+  <div id="radarBar" class="radar-bar hidden">
+    <div style="font-weight:800;font-size:14px;margin-bottom:6px;">📡 رادار رحلات وشحنات الـ 48 ساعة القادمة</div>
+    <div id="radarList" style="font-size:12px;line-height:1.7;"></div>
+  </div>
+
+  <!-- TAB 1: ORDERS -->
+  <section id="tab-orders" class="tab-section active">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <span class="role-chip" id="myRoleBadge">👑 جاري التحميل...</span>
+      <div class="view-toggle">
+        <button id="btnViewGrid" class="active" onclick="setOrderView('grid')">🗂️ بطاقات</button>
+        <button id="btnViewDiagram" onclick="setOrderView('diagram')">📊 مخطط توضيحي</button>
+      </div>
+    </div>
+
+    <div class="grid-2-keep" style="margin-bottom:12px;">
+      <div class="stat-card"><div class="stat-val" id="stTotalOrders">0</div><div class="stat-lbl">إجمالي الطلبات</div></div>
+      <div class="stat-card"><div class="stat-val" id="stNewOrders" style="color:var(--info);">0</div><div class="stat-lbl">طلبات جديدة</div></div>
+      <div class="stat-card perm-finance"><div class="stat-val" id="stNetProfit" style="color:var(--accent);">$0</div><div class="stat-lbl">صافي الربح للوكالة</div></div>
+      <div class="stat-card perm-finance"><div class="stat-val" id="stCustomerDebt" style="color:var(--danger);">$0</div><div class="stat-lbl">متبقي عند العملاء</div></div>
+    </div>
+
+    <div id="diagramPanel" class="card hidden">
+      <div class="card-title">📊 المخطط التوضيحي لحالة الطلبات ومسار التشغيل</div>
+      <div class="chart-bars" id="statusChartBars"></div>
+      <div class="diagram-flow" style="margin-top:12px;">
+        <div class="diagram-step"><div class="diagram-num">1</div><div style="font-weight:800;font-size:13px;">استلام الطلب</div><div class="muted">مباشر أو مسوق أو شريك إعلاني + كود تتبع فوري</div></div>
+        <div class="diagram-step"><div class="diagram-num">2</div><div style="font-weight:800;font-size:13px;">مراجعة الدفع</div><div class="muted">تأكيد إيصال Whish Money أو Sham Cash والعربون</div></div>
+        <div class="diagram-step"><div class="diagram-num">3</div><div style="font-weight:800;font-size:13px;">التحويل للمورد / الشحن</div><div class="muted">إرسال تفاصيل العمل بضغطة واتساب دون كشف السعر</div></div>
+        <div class="diagram-step"><div class="diagram-num">4</div><div style="font-weight:800;font-size:13px;">الإصدار والبطاقة</div><div class="muted">بطاقة حجز رسمية + توزيع 20% أو 50% تلقائياً</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <input id="filterSearch" placeholder="🔍 بحث بالاسم، الهاتف، كود ST-، أو رقم البوليصة..." oninput="renderOrders()" style="flex:2;min-width:190px;">
+        <select id="filterStatus" onchange="renderOrders()" style="flex:1;min-width:120px;">
+          <option value="all">كل الحالات</option>
+          <option value="new">طلب جديد</option>
+          <option value="review">مراجعة الدفع</option>
+          <option value="confirmed">مؤكد / قيد التنفيذ</option>
+          <option value="completed">تم الإصدار / التسليم</option>
+          <option value="cancelled">ملغى</option>
+        </select>
+        <select id="filterDept" onchange="renderOrders()" style="flex:1;min-width:130px;">
+          <option value="all">كل الأقسام</option>
+          <option value="flights">الطيران</option>
+          <option value="transport">النقل البري</option>
+          <option value="visas">التأشيرات</option>
+          <option value="cargo">الشحن والبضائع</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="openNewOrderModal()">➕ إضافة طلب سفر/شحن</button>
+        <button class="btn btn-outline btn-sm perm-export" onclick="exportOrdersCSV()">📥 تصدير Excel/CSV</button>
+        <button class="btn btn-outline btn-sm super-only" onclick="exportFullBackupJSON()">💾 نسخة احتياطية كاملة (فلاشة)</button>
+      </div>
+    </div>
+
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- TAB 2: SUPPLIERS & SHIPPING COMPANIES -->
+  <section id="tab-suppliers" class="tab-section">
+    <div class="card">
+      <div class="card-title">
+        <span>🚚 الموردون وشركات الشحن (سري للإدارة)</span>
+        <button class="btn btn-primary btn-sm" onclick="openSupplierModal()">➕ إضافة مورد / شركة شحن</button>
+      </div>
+      <div class="pill-group" style="margin-bottom:12px;">
+        <button class="pill-opt selected" id="supFilterAll" onclick="setSupFilter('all')">الكل</button>
+        <button class="pill-opt" id="supFilterTravel" onclick="setSupFilter('travel')">✈️ موردو سفر ونقل</button>
+        <button class="pill-opt" id="supFilterCargo" onclick="setSupFilter('cargo')">📦 شركات شحن وبضائع</button>
+      </div>
+      <div id="suppliersList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MULTI-ADMIN (2-4), EMPLOYEES, DEPARTMENTS & MARKETERS -->
+  <section id="tab-team" class="tab-section">
+    <div class="card super-only">
+      <div class="card-title">
+        <span>👑 المدراء الشركاء (2-4) والموظفون والأقسام</span>
+        <button class="btn btn-primary btn-sm" onclick="openStaffModal()">➕ إضافة مدير / موظف</button>
+      </div>
+      <p class="muted" style="margin-top:0;">أنت وحدك (<code>skndartshello3@gmail.com</code>) تتحكم بإضافة المدير الثاني والثالث والرابع والموظفين وتوزيعهم على الأقسام وتحديد صلاحيات كل شخص بدقة.</p>
+      <div id="staffList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📣 المسوقون والشركاء الإعلانيون (20% / 50%)</span></div>
+      <div class="card" style="background:var(--bg-elev);padding:12px;margin-bottom:12px;">
+        <div style="font-weight:800;font-size:13px;margin-bottom:6px;">🔗 مولّد روابط الإحالة الذكية للزبائن</div>
+        <div class="grid-2">
+          <input id="refCodeInput" placeholder="اكتب المعرّف مثل: hussein_ads">
+          <button class="btn btn-primary btn-sm" onclick="copyCustomRefLink()">📋 نسخ رابط الحجز بالإحالة</button>
+        </div>
+        <div class="muted" style="margin-top:6px;">أي زبون يحجز عبر هذا الرابط يُنسب تلقائياً لصاحبه (50% صافي ربح لإعلانات حسين أو 20% للمسوق).</div>
+      </div>
+      <div id="marketersList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SERVICES -->
+  <section id="tab-services" class="tab-section">
+    <div class="card">
+      <div class="card-title">
+        <span>🧳 إدارة الخدمات وصورها (سفر + شحن)</span>
+        <button class="btn btn-primary btn-sm" onclick="openServiceModal()">➕ إضافة خدمة جديدة</button>
+      </div>
+      <div id="adminServicesGrid" class="service-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SETTINGS & BRANDING -->
+  <section id="tab-settings" class="tab-section">
+    <div class="card">
+      <div class="card-title">🎨 الهوية البصرية، اللوغو، وصورتك وصورة أخيك</div>
+      <div class="grid-2">
+        <div><label>اسم الشركة / العلامة</label><input id="setBrandName"></div>
+        <div><label>واتساب الإدارة الرئيسي (دولي بدون +)</label><input id="setWhatsappAdmin" placeholder="96170000000"></div>
+      </div>
+      <label>واتساب مبيعات «نظام تايتن» (لطلب نسخ للشركات)</label>
+      <input id="setTitanSalesWa" placeholder="96170000000">
+
+      <div class="grid-3" style="margin-top:12px;">
+        <div class="card" style="margin:0;background:var(--bg-elev);">
+          <label style="margin-top:0;">🏷️ اللوغو الرسمي</label>
+          <input type="file" accept="image/*" onchange="handleBrandingImg(event, 'logoBase64', 'prevLogo')">
+          <img id="prevLogo" class="img-preview hidden">
+        </div>
+        <div class="card" style="margin:0;background:var(--bg-elev);">
+          <label style="margin-top:0;">👤 صورتك الشخصية (اسكندر)</label>
+          <input id="setOwnerName" placeholder="الاسم الظاهر" style="margin-bottom:6px;">
+          <input id="setOwnerTitle" placeholder="الصفة" style="margin-bottom:6px;">
+          <input type="file" accept="image/*" onchange="handleBrandingImg(event, 'ownerPhoto', 'prevOwner')">
+          <img id="prevOwner" class="img-preview hidden">
+        </div>
+        <div class="card" style="margin:0;background:var(--bg-elev);">
+          <label style="margin-top:0;">🤝 صورة أخيك (حسين)</label>
+          <input id="setPartnerName" placeholder="الاسم الظاهر" style="margin-bottom:6px;">
+          <input id="setPartnerTitle" placeholder="الصفة" style="margin-bottom:6px;">
+          <input type="file" accept="image/*" onchange="handleBrandingImg(event, 'partnerPhoto', 'prevPartner')">
+          <img id="prevPartner" class="img-preview hidden">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💳 أكواد الدفع (Whish Money و Sham Cash)</div>
+      <div class="grid-2">
+        <div class="card" style="margin:0;background:var(--bg-elev);">
+          <label style="margin-top:0;">Whish Money — رقم الحساب</label>
+          <input id="setWhishNum" placeholder="مثال: 70 123 456">
+          <label>صورة كود QR لـ Whish Money</label>
+          <input type="file" accept="image/*" onchange="handleBrandingImg(event, 'whishQr', 'prevWhish')">
+          <img id="prevWhish" class="img-preview hidden">
+        </div>
+        <div class="card" style="margin:0;background:var(--bg-elev);">
+          <label style="margin-top:0;">Sham Cash — رقم الحساب / المعرّف</label>
+          <input id="setShamNum" placeholder="رقم حساب شام كاش">
+          <label>صورة كود QR لـ Sham Cash</label>
+          <input type="file" accept="image/*" onchange="handleBrandingImg(event, 'shamCashQr', 'prevSham')">
+          <img id="prevSham" class="img-preview hidden">
+        </div>
+      </div>
+    </div>
+
+    <div class="card super-only">
+      <div class="card-title">🛡️ مصفوفة صلاحيات النظام العامة (تحكم المدير الأول)</div>
+      <div class="switch-row">
+        <div><strong>فتح بوابة الزبون المباشر (book.html)</strong><div class="muted">إيقافها يغلق استقبال حجوزات الزبائن مؤقتاً</div></div>
+        <label class="switch"><input type="checkbox" id="swCustomerPortal"><span class="slider"></span></label>
+      </div>
+      <div class="switch-row">
+        <div><strong>السماح برفع الصور (إيصالات الدفع / الخدمات)</strong><div class="muted">يسمح برفع صور إيصالات Whish و Sham Cash</div></div>
+        <label class="switch"><input type="checkbox" id="swAllowImages"><span class="slider"></span></label>
+      </div>
+      <div class="switch-row">
+        <div><strong>إظهار أكواد الدفع (Whish Money & Sham Cash)</strong><div class="muted">عرض صور QR وأرقام الدفع في البوابات</div></div>
+        <label class="switch"><input type="checkbox" id="swShowQRs"><span class="slider"></span></label>
+      </div>
+      <div class="switch-row">
+        <div><strong>السماح برفع صورة جواز السفر / الهوية</strong><div class="muted">تصل سرياً للإدارة فقط مع زر حذف بعد الإصدار</div></div>
+        <label class="switch"><input type="checkbox" id="swAllowPassport"><span class="slider"></span></label>
+      </div>
+      <div class="switch-row">
+        <div><strong>السماح للمستخدمين بتبديل الثيم</strong><div class="muted">عند الإيقاف يُفرض الثيم الافتراضي المختار أدناه</div></div>
+        <label class="switch"><input type="checkbox" id="swAllowTheme"><span class="slider"></span></label>
+      </div>
+      <label>الثيم الافتراضي للنظام بالكامل</label>
+      <select id="setDefaultTheme">
+        <option value="gold">★ الثيم الذهبي (الأقوى لجذب الزبائن)</option>
+        <option value="power">⚡ ثيم القوة (التركيز والإدارة)</option>
+        <option value="calm">🌿 ثيم الهدوء (مريح للعين نهاراً)</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⭐ آراء المسافرين في بوابة الزبون</div>
+      <div id="reviewsAdminList"></div>
+      <div class="grid-2" style="margin-top:8px;">
+        <input id="newRevName" placeholder="اسم العميل والمدينة">
+        <input id="newRevText" placeholder="نص الرأي">
+      </div>
+      <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="addReview()">➕ إضافة رأي</button>
+    </div>
+
+    <button class="btn btn-primary btn-block" onclick="saveSettingsToCloud()">💾 حفظ وتعميم الإعدادات على النظام بالكامل</button>
+
+    <div class="footer-titan">
+      <strong>© 2026 Titan System v5 Enterprise</strong> — جميع الحقوق محفوظة لـ سكاي تايتن للسفر (اسكندر).<br>
+      النظام محمي بقفل النطاق + قواعد أمان Firebase المرتبطة بالمدير الأول حصراً.
+    </div>
+  </section>
+</main>
+
+<nav id="bottomNav" class="bottom-nav hidden">
+  <button class="nav-item active" data-tab="orders" onclick="switchTab('orders')"><span class="nav-icon">📋</span>الطلبات</button>
+  <button class="nav-item" id="navSuppliers" data-tab="suppliers" onclick="switchTab('suppliers')"><span class="nav-icon">🚚</span>الموردون</button>
+  <button class="nav-item" id="navTeam" data-tab="team" onclick="switchTab('team')"><span class="nav-icon">👥</span>الفريق</button>
+  <button class="nav-item" id="navServices" data-tab="services" onclick="switchTab('services')"><span class="nav-icon">🧳</span>الخدمات</button>
+  <button class="nav-item" id="navSettings" data-tab="settings" onclick="switchTab('settings')"><span class="nav-icon">⚙️</span>التحكم</button>
+</nav>
+
+<div id="orderModal" class="modal-backdrop"><div class="modal-box"><div class="card-title"><span id="omTitle">تفاصيل الطلب</span><button class="btn btn-outline btn-sm" onclick="closeModal('orderModal')">✕</button></div><div id="omBody"></div></div></div>
+
+<div id="newOrderModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="card-title"><span>➕ إضافة طلب سفر أو شحن</span><button class="btn btn-outline btn-sm" onclick="closeModal('newOrderModal')">✕</button></div>
+    <label>نوع الطلب</label>
+    <select id="noType" onchange="toggleAdminCargoFields()"><option value="travel">✈️ سفر / طيران / نقل / تأشيرة</option><option value="cargo">📦 شحن بضائع / طرود</option></select>
+    <div class="grid-2">
+      <div><label>اسم العميل *</label><input id="noName"></div>
+      <div><label>هاتف / واتساب العميل *</label><input id="noPhone" placeholder="963 / 961..."></div>
+    </div>
+    <div class="grid-2">
+      <div><label>القسم</label><select id="noDept"><option value="flights">الطيران</option><option value="transport">النقل البري</option><option value="visas">التأشيرات</option><option value="cargo">الشحن والبضائع</option></select></div>
+      <div><label>الخدمة</label><input id="noService" placeholder="تذكرة / شحنة / نقل"></div>
+    </div>
+    <div class="grid-2">
+      <div><label>التاريخ (UTC)</label><input type="date" id="noDate"></div>
+      <div><label>الوجهة / المسار</label><input id="noDest" placeholder="دمشق ← بيروت"></div>
+    </div>
+    <div id="noCargoBox" class="hidden" style="background:var(--bg-elev);padding:10px;border-radius:12px;margin-top:8px;">
+      <div class="grid-2">
+        <div><label style="margin-top:0;">الوزن (كغ)</label><input id="noWeight" placeholder="25 كغ"></div>
+        <div><label style="margin-top:0;">رقم البوليصة (AWB)</label><input id="noAwb"></div>
+      </div>
+      <label>نوع البضاعة</label><input id="noCargoDesc" placeholder="بضائع تجارية / طرد شخصي">
+    </div>
+    <div class="grid-3">
+      <div><label>السعر ($)</label><input type="number" id="noPrice" value="0"></div>
+      <div><label>التكلفة ($)</label><input type="number" id="noCost" value="0"></div>
+      <div><label>العربون ($)</label><input type="number" id="noPaid" value="0"></div>
+    </div>
+    <div class="grid-2">
+      <div><label>المصدر / الشراكة</label><select id="noSource"><option value="direct">طلب مباشر (100%)</option><option value="hussein_ads">إعلانات حسين (50%)</option><option value="marketer">مسوق (20%)</option></select></div>
+      <div><label>جاهزية الدفع</label><select id="noPayReady"><option value="ready_now">جاهز للدفع فوراً</option><option value="deposit">دفع عربون</option><option value="later">سيدفع لاحقاً</option></select></div>
+    </div>
+    <label>ملاحظات</label><textarea id="noNotes"></textarea>
+    <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="createAdminOrder()">💾 حفظ الطلب</button>
+  </div>
+</div>
+
+<div id="staffModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="card-title"><span>👑 إضافة / تعديل مدير شريك أو موظف</span><button class="btn btn-outline btn-sm" onclick="closeModal('staffModal')">✕</button></div>
+    <label>البريد الإلكتروني (Gmail) *</label><input id="stfEmail" type="email" placeholder="partner@gmail.com">
+    <div class="grid-2">
+      <div><label>الاسم الكامل *</label><input id="stfName"></div>
+      <div><label>الرتبة الإدارية</label>
+        <select id="stfRole" onchange="applyRolePreset()">
+          <option value="admin2">مدير ثاني (شريك أساسي)</option>
+          <option value="admin3">مدير ثالث (شريك عمليات)</option>
+          <option value="admin4">مدير رابع (شريك فرع / شحن)</option>
+          <option value="employee">موظف قسم</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div><label>القسم</label>
+        <select id="stfDept">
+          <option value="management">الإدارة العليا والشركاء</option>
+          <option value="flights">قسم الطيران والتذاكر</option>
+          <option value="visas">قسم التأشيرات والسياحة</option>
+          <option value="transport">قسم النقل البري</option>
+          <option value="cargo">قسم الشحن والبضائع</option>
+          <option value="finance">قسم المحاسبة والمالية</option>
+          <option value="sales">قسم المبيعات وخدمة العملاء</option>
+        </select>
+      </div>
+      <div><label>حالة الحساب</label><select id="stfActive"><option value="true">✅ نشط</option><option value="false">⛔ موقوف</option></select></div>
+    </div>
+    <label>صلاحيات الوصول الدقيقة:</label>
+    <div class="perm-grid">
+      <label class="perm-check"><input type="checkbox" id="p_viewAllOrders"> رؤية كل الأقسام</label>
+      <label class="perm-check"><input type="checkbox" id="p_viewCostsAndProfits"> رؤية التكلفة والأرباح</label>
+      <label class="perm-check"><input type="checkbox" id="p_editOrderStatus"> تعديل وتأكيد الطلبات</label>
+      <label class="perm-check"><input type="checkbox" id="p_manageSuppliers"> الموردون وشركات الشحن</label>
+      <label class="perm-check"><input type="checkbox" id="p_viewPassports"> رؤية صور الجوازات</label>
+      <label class="perm-check"><input type="checkbox" id="p_manageServices"> إدارة الخدمات والصور</label>
+      <label class="perm-check"><input type="checkbox" id="p_managePayments"> أكواد وإيصالات الدفع</label>
+      <label class="perm-check"><input type="checkbox" id="p_manageTeam"> إدارة المسوقين</label>
+      <label class="perm-check"><input type="checkbox" id="p_manageBranding"> اللوغو والهوية</label>
+      <label class="perm-check"><input type="checkbox" id="p_exportData"> تصدير Excel</label>
+    </div>
+    <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="saveStaffMember()">💾 حفظ الصلاحيات</button>
+  </div>
+</div>
+
+<div id="supplierModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="card-title"><span>🚚 مورد أو شركة شحن</span><button class="btn btn-outline btn-sm" onclick="closeModal('supplierModal')">✕</button></div>
+    <input type="hidden" id="supId">
+    <label>الاسم *</label><input id="supName">
+    <div class="grid-2">
+      <div><label>النوع</label><select id="supType"><option value="travel">✈️ مورد سفر / طيران / نقل</option><option value="cargo">📦 شركة شحن وبضائع</option></select></div>
+      <div><label>رقم الواتساب (بدون +) *</label><input id="supWa"></div>
+    </div>
+    <label>التخصص / الخطوط</label><input id="supSpec">
+    <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveSupplier()">💾 حفظ</button>
+  </div>
+</div>
+
+<div id="serviceModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="card-title"><span>🧳 خدمة جديدة / تعديل</span><button class="btn btn-outline btn-sm" onclick="closeModal('serviceModal')">✕</button></div>
+    <input type="hidden" id="srvEditIdx" value="-1">
+    <label>اسم الخدمة *</label><input id="srvName">
+    <div class="grid-2">
+      <div><label>الفئة</label><select id="srvCat"><option value="travel">سفر وسياحة</option><option value="cargo">شحن وبضائع</option></select></div>
+      <div><label>القسم</label><select id="srvDept"><option value="flights">الطيران</option><option value="transport">النقل البري</option><option value="visas">التأشيرات</option><option value="cargo">الشحن</option></select></div>
+    </div>
+    <label>السعر الاسترشادي</label><input id="srvPrice">
+    <label>وصف مختصر</label><textarea id="srvDesc"></textarea>
+    <label>صورة الخدمة</label><input type="file" accept="image/*" onchange="handleServiceImg(event)">
+    <img id="srvImgPrev" class="img-preview hidden">
+    <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveServiceItem()">💾 حفظ الخدمة</button>
+  </div>
+</div>
+
+<div id="voucherModal" class="modal-backdrop">
+  <div class="modal-box" style="text-align:center;">
+    <div class="card-title"><span>🎫 بطاقة الحجز الرسمية</span><button class="btn btn-outline btn-sm" onclick="closeModal('voucherModal')">✕</button></div>
+    <canvas id="voucherCanvas" style="width:100%;border-radius:14px;border:1px solid var(--border);"></canvas>
+    <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="downloadVoucherPNG()">📥 حفظ الصورة لإرسالها واتساب</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyABmLgHucFPjyjVZ0JPK0Zw4duYfvo3kyE",
+  authDomain: "skytitan-system.firebaseapp.com",
+  projectId: "skytitan-system",
+  storageBucket: "skytitan-system.firebasestorage.app",
+  messagingSenderId: "149973635247",
+  appId: "1:149973635247:web:30ccf8b26ef3d738cb445a"
+};
+const SUPER_ADMIN_EMAIL = "skndartshello3@gmail.com";
+const TITAN_VERSION = "5.0 Enterprise";
+const ALLOWED_HOSTS = [
+  "skytitan-travel.github.io",
+  "skytitan-system.web.app",
+  "skytitan-system.firebaseapp.com",
+  "localhost",
+  "127.0.0.1",
+  "" // للسماح بالمعاينة المحلية المباشرة من الهاتف قبل الرفع (احذف هذا السطر عند البيع التجاري)
+];
+// عند الربط مع Netlify أضف رابطك هنا مثل: "skytitan-travel.netlify.app"
+
+
+function enforceTitanLicense() {
+  const host = (window.location.hostname || "").toLowerCase();
+  const isNetlifyAllowed = host.endsWith(".netlify.app") && host.includes("skytitan");
+  const isAllowed = ALLOWED_HOSTS.includes(host) || isNetlifyAllowed;
+  if (!isAllowed) {
+    document.body.innerHTML = `
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#090b10;color:#f5f0e6;font-family:Cairo,sans-serif;padding:24px;text-align:center;direction:rtl;">
+        <div style="max-width:460px;background:#141824;border:1px solid #d4af37;border-radius:20px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+          <div style="font-size:48px;margin-bottom:12px;">🛡️</div>
+          <h2 style="color:#f3d27a;margin:0 0 12px;">نطاق غير مرخّص — Titan System</h2>
+          <p style="color:#cbd5e1;line-height:1.8;font-size:14px;">
+            هذا النظام محمي بحقوق الملكية الفكرية لصالح <strong>Titan System — Sky Titan Travel</strong>.
+            تم إيقاف التشغيل تلقائياً لعدم وجود ترخيص للنطاق: <code style="color:#f87171;">${host}</code>
+          </p>
+          <p style="font-size:12px;color:#94a3b8;margin-top:16px;">© 2026 Titan System. All Rights Reserved.</p>
+        </div>
+      </div>`;
+    throw new Error("Titan System License Violation: Unauthorized Host " + host);
+  }
+}
+
+
+const DEPARTMENTS = {
+  management: "الإدارة العليا والشركاء",
+  flights: "قسم الطيران والتذاكر",
+  visas: "قسم التأشيرات والسياحة",
+  transport: "قسم النقل البري (سوريا - لبنان)",
+  cargo: "قسم الشحن والبضائع",
+  finance: "قسم المحاسبة والمالية",
+  sales: "قسم المبيعات وخدمة العملاء"
+};
+
+const STATUS_MAP = {
+  new: { label: "طلب جديد", cls: "b-new", step: 1 },
+  review: { label: "مراجعة الدفع", cls: "b-review", step: 2 },
+  confirmed: { label: "مؤكد / قيد التنفيذ", cls: "b-confirmed", step: 3 },
+  completed: { label: "تم الإصدار / التسليم", cls: "b-completed", step: 4 },
+  cancelled: { label: "ملغى", cls: "b-cancelled", step: 0 }
+};
+
+const PAY_READY_MAP = {
+  ready_now: "💵 جاهز للدفع فوراً",
+  deposit: "💳 دفع عربون",
+  later: "⏳ سيدفع لاحقاً"
+};
+
+const DEFAULT_BRANDING = {
+  brandName: "سكاي تايتن للسفر والشحن",
+  brandSub: "Sky Titan Travel & Cargo — Titan System",
+  logoBase64: "",
+  ownerName: "اسكندر (الإدارة العامة)",
+  ownerTitle: "المؤسس والمدير العام",
+  ownerPhoto: "",
+  partnerName: "حسين (الشريك الإعلاني والتسويق)",
+  partnerTitle: "شريك التسويق والعلاقات العامة",
+  partnerPhoto: "",
+  whatsappAdmin: "96100000000",
+  whishNumber: "",
+  whishQr: "",
+  shamCashNumber: "",
+  shamCashQr: "",
+  defaultTheme: "gold",
+  allowThemeSwitch: true,
+  customerPortalEnabled: true,
+  allowImageUploads: true,
+  showPaymentQRs: true,
+  allowPassportUpload: true,
+  titanSalesWhatsApp: "96100000000",
+  reviews: [
+    { name: "أبو محمد - دمشق", text: "سرعة عالية ومصداقية بالتعامل، استلمت الحجز بنفس اليوم.", stars: 5 },
+    { name: "سارة - بيروت", text: "أفضل خدمة نقل وحجز طيران، متابعة خطوة بخطوة حتى الوصول.", stars: 5 }
+  ],
+  services: [
+    { id: "srv_flight", name: "حجوزات تذاكر طيران", category: "travel", dept: "flights", price: "حسب الوجهة", desc: "حجوزات طيران لجميع الوجهات بأفضل الأسعار.", img: "" },
+    { id: "srv_transport", name: "نقل بري (سوريا - لبنان)", category: "travel", dept: "transport", price: "تواصل للتسعير", desc: "نقل مريح وآمن بسيارات حديثة بين دمشق وبيروت والمطار.", img: "" },
+    { id: "srv_visa", name: "تأشيرات وسياحة وفنادق", category: "travel", dept: "visas", price: "حسب الدولة", desc: "إصدار تأشيرات سياحية وحجوزات فندقية مؤكدة.", img: "" },
+    { id: "srv_cargo", name: "شحن بضائع وطرود دولي وبري", category: "cargo", dept: "cargo", price: "حسب الوزن", desc: "شحن سريع ومؤمّن للطرود والبضائع التجارية والشخصية.", img: "" }
+  ]
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 3000);
+}
+
+function getTodayUTC() {
+  const now = new Date();
+  const y = now.getUTCFullYear();
+  const m = String(now.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(now.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+async function syncUTCDateInput(inputEl, clockBadgeEl) {
+  let utcDateStr = getTodayUTC();
+  let sourceLabel = "UTC";
+  try {
+    const res = await fetch("https://worldtimeapi.org/api/timezone/Etc/UTC", { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.utc_datetime) {
+        utcDateStr = data.utc_datetime.slice(0, 10);
+        sourceLabel = "التوقيت العالمي الموثق (UTC)";
+      }
+    }
+  } catch (e) {
+    sourceLabel = "التوقيت العالمي (UTC)";
+  }
+  if (inputEl) {
+    inputEl.min = utcDateStr;
+    if (!inputEl.value || inputEl.value < utcDateStr) inputEl.value = utcDateStr;
+  }
+  if (clockBadgeEl) clockBadgeEl.textContent = `🌐 ${utcDateStr} — ${sourceLabel}`;
+  return utcDateStr;
+}
+
+function compressImageFile(file, maxW = 680, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve("");
+    const reader = new FileReader();
+    reader.onerror = () => reject("فشل قراءة الصورة");
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onerror = () => reject("ملف صورة غير صالح");
+      img.onload = () => {
+        const ratio = Math.min(1, maxW / img.width);
+        const w = Math.round(img.width * ratio);
+        const h = Math.round(img.height * ratio);
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        let dataUrl = canvas.toDataURL("image/jpeg", quality);
+        if (dataUrl.length > 260000) dataUrl = canvas.toDataURL("image/jpeg", 0.5);
+        resolve(dataUrl);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function generateTrackingCode() {
+  const num = Math.floor(1000 + Math.random() * 9000);
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const c = chars[Math.floor(Math.random() * chars.length)];
+  return `ST-${c}${num}`;
+}
+
+function applyTheme(theme, save = true) {
+  const valid = ["gold", "power", "calm"].includes(theme) ? theme : "gold";
+  document.documentElement.setAttribute("data-theme", valid);
+  if (save) localStorage.setItem("titan_theme", valid);
+  document.querySelectorAll(".theme-dot").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.themeBtn === valid);
+  });
+}
+
+function playNotificationBeep() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+}
+
+
+enforceTitanLicense();
+applyTheme(localStorage.getItem("titan_theme") || "gold", false);
+
+const app = initializeApp(FIREBASE_CONFIG);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+let currentUser = null;
+let myProfile = null;
+let brandSettings = structuredClone(DEFAULT_BRANDING);
+let allOrders = [];
+let allSuppliers = [];
+let allStaff = [];
+let allMarketers = [];
+let supFilter = "all";
+let tempServiceImg = "";
+let firstOrdersSnapshot = true;
+
+window.setTheme = (t) => applyTheme(t, true);
+window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+window.switchTab = (tab) => {
+  document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+  document.getElementById("tab-" + tab)?.classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+};
+window.setOrderView = (mode) => {
+  document.getElementById("btnViewGrid").classList.toggle("active", mode === "grid");
+  document.getElementById("btnViewDiagram").classList.toggle("active", mode === "diagram");
+  document.getElementById("diagramPanel").classList.toggle("hidden", mode !== "diagram");
+};
+window.handleGoogleLogin = async () => {
+  document.getElementById("loginErr").textContent = "";
+  try { await signInWithPopup(auth, provider); }
+  catch (e) { document.getElementById("loginErr").textContent = "تعذر تسجيل الدخول: " + (e.message || e.code); }
+};
+window.handleLogout = async () => { await signOut(auth); location.reload(); };
+
+function hasP(key) { return myProfile?.isSuper || !!myProfile?.permissions?.[key]; }
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    document.getElementById("loginGate").classList.remove("hidden");
+    document.getElementById("appMain").classList.add("hidden");
+    document.getElementById("bottomNav").classList.add("hidden");
+    document.getElementById("btnLogout").classList.add("hidden");
+    return;
+  }
+  const email = (user.email || "").toLowerCase();
+  if (email === SUPER_ADMIN_EMAIL.toLowerCase()) {
+    myProfile = {
+      isSuper: true,
+      name: user.displayName || "اسكندر (المدير الأول)",
+      role: "super_admin",
+      roleLabel: "👑 المدير الأول (المالك — صلاحيات مطلقة)",
+      dept: "management",
+      permissions: {
+        viewAllOrders: true, viewCostsAndProfits: true, editOrderStatus: true,
+        manageSuppliers: true, viewPassports: true, manageServices: true,
+        managePayments: true, manageTeam: true, manageBranding: true, exportData: true
+      }
+    };
+  } else {
+    try {
+      const sDoc = await getDoc(doc(db, "staff", email));
+      if (!sDoc.exists() || sDoc.data().active !== true) {
+        document.getElementById("loginErr").textContent = `⛔ الحساب (${email}) غير مصرح له بدخول لوحة الإدارة أو تم إيقافه من قِبل المدير الأول.`;
+        await signOut(auth);
+        return;
+      }
+      const d = sDoc.data();
+      const roleLabels = {
+        admin2: "⭐ مدير ثاني (شريك)",
+        admin3: "⭐ مدير ثالث (شريك)",
+        admin4: "⭐ مدير رابع (شريك)",
+        employee: "👤 موظف — " + (DEPARTMENTS[d.dept] || d.dept)
+      };
+      myProfile = {
+        isSuper: false,
+        name: d.name || user.displayName,
+        role: d.role,
+        roleLabel: roleLabels[d.role] || "موظف",
+        dept: d.dept || "sales",
+        permissions: d.permissions || {}
+      };
+    } catch (err) {
+      document.getElementById("loginErr").textContent = "خطأ في التحقق من الصلاحيات. تأكد من نشر قواعد الحماية (firestore.rules) في Firebase.";
+      await signOut(auth);
+      return;
+    }
+  }
+  currentUser = user;
+  initDashboard();
+});
+
+function applyRoleVisibility() {
+  document.getElementById("myRoleBadge").textContent = myProfile.roleLabel;
+  document.getElementById("topRoleLine").textContent = `${myProfile.name} — ${DEPARTMENTS[myProfile.dept] || ""}`;
+  document.querySelectorAll(".super-only").forEach(el => el.classList.toggle("hidden", !myProfile.isSuper));
+  document.querySelectorAll(".perm-finance").forEach(el => el.classList.toggle("hidden", !hasP("viewCostsAndProfits")));
+  document.querySelectorAll(".perm-export").forEach(el => el.classList.toggle("hidden", !hasP("exportData")));
+  document.getElementById("navSuppliers").classList.toggle("hidden", !hasP("manageSuppliers"));
+  document.getElementById("navTeam").classList.toggle("hidden", !(myProfile.isSuper || hasP("manageTeam")));
+  document.getElementById("navServices").classList.toggle("hidden", !hasP("manageServices"));
+  document.getElementById("navSettings").classList.toggle("hidden", !(myProfile.isSuper || hasP("manageBranding") || hasP("managePayments")));
+}
+
+function initDashboard() {
+  document.getElementById("loginGate").classList.add("hidden");
+  document.getElementById("appMain").classList.remove("hidden");
+  document.getElementById("bottomNav").classList.remove("hidden");
+  document.getElementById("btnLogout").classList.remove("hidden");
+  applyRoleVisibility();
+  syncUTCDateInput(document.getElementById("noDate"), null);
+
+  onSnapshot(doc(db, "settings", "global"), (snap) => {
+    if (snap.exists()) brandSettings = { ...structuredClone(DEFAULT_BRANDING), ...snap.data() };
+    hydrateSettingsUI();
+    renderServicesAdmin();
+  });
+
+  onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+    const prevCount = allOrders.length;
+    allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!firstOrdersSnapshot && allOrders.length > prevCount) {
+      playNotificationBeep();
+      showToast("🔔 وصل طلب جديد الآن!");
+    }
+    firstOrdersSnapshot = false;
+    renderOrders();
+    renderRadar();
+  });
+
+  if (hasP("manageSuppliers")) {
+    onSnapshot(collection(db, "suppliers"), (snap) => {
+      allSuppliers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderSuppliers();
+    });
+  }
+  if (myProfile.isSuper) {
+    onSnapshot(collection(db, "staff"), (snap) => {
+      allStaff = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderStaff();
+    });
+  }
+  if (myProfile.isSuper || hasP("manageTeam")) {
+    onSnapshot(collection(db, "marketers"), (snap) => {
+      allMarketers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderMarketers();
+    });
+  }
+}
+
+function hydrateSettingsUI() {
+  document.getElementById("topBrandName").textContent = brandSettings.brandName || "سكاي تايتن";
+  if (brandSettings.logoBase64) {
+    document.getElementById("topLogo").innerHTML = `<img src="${brandSettings.logoBase64}">`;
+    document.getElementById("loginLogo").innerHTML = `<img src="${brandSettings.logoBase64}" style="width:100%;height:100%;object-fit:cover;">`;
+    const p = document.getElementById("prevLogo"); p.src = brandSettings.logoBase64; p.classList.remove("hidden");
+  }
+  document.getElementById("setBrandName").value = brandSettings.brandName || "";
+  document.getElementById("setWhatsappAdmin").value = brandSettings.whatsappAdmin || "";
+  document.getElementById("setTitanSalesWa").value = brandSettings.titanSalesWhatsApp || "";
+  document.getElementById("setOwnerName").value = brandSettings.ownerName || "";
+  document.getElementById("setOwnerTitle").value = brandSettings.ownerTitle || "";
+  document.getElementById("setPartnerName").value = brandSettings.partnerName || "";
+  document.getElementById("setPartnerTitle").value = brandSettings.partnerTitle || "";
+  document.getElementById("setWhishNum").value = brandSettings.whishNumber || "";
+  document.getElementById("setShamNum").value = brandSettings.shamCashNumber || "";
+  document.getElementById("setDefaultTheme").value = brandSettings.defaultTheme || "gold";
+  document.getElementById("swCustomerPortal").checked = brandSettings.customerPortalEnabled !== false;
+  document.getElementById("swAllowImages").checked = brandSettings.allowImageUploads !== false;
+  document.getElementById("swShowQRs").checked = brandSettings.showPaymentQRs !== false;
+  document.getElementById("swAllowPassport").checked = brandSettings.allowPassportUpload !== false;
+  document.getElementById("swAllowTheme").checked = brandSettings.allowThemeSwitch !== false;
+  [["ownerPhoto","prevOwner"],["partnerPhoto","prevPartner"],["whishQr","prevWhish"],["shamCashQr","prevSham"]].forEach(([k,id]) => {
+    if (brandSettings[k]) { const el = document.getElementById(id); el.src = brandSettings[k]; el.classList.remove("hidden"); }
+  });
+  renderReviewsAdmin();
+}
+
+window.handleBrandingImg = async (ev, key, prevId) => {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  showToast("⏳ جاري ضغط الصورة تلقائياً...");
+  const b64 = await compressImageFile(file, 520, 0.72);
+  brandSettings[key] = b64;
+  const el = document.getElementById(prevId);
+  el.src = b64; el.classList.remove("hidden");
+  showToast("✅ تم تجهيز الصورة — اضغط حفظ الإعدادات");
+};
+
+window.saveSettingsToCloud = async () => {
+  brandSettings.brandName = document.getElementById("setBrandName").value.trim() || "سكاي تايتن للسفر والشحن";
+  brandSettings.whatsappAdmin = document.getElementById("setWhatsappAdmin").value.trim();
+  brandSettings.titanSalesWhatsApp = document.getElementById("setTitanSalesWa").value.trim();
+  brandSettings.ownerName = document.getElementById("setOwnerName").value.trim();
+  brandSettings.ownerTitle = document.getElementById("setOwnerTitle").value.trim();
+  brandSettings.partnerName = document.getElementById("setPartnerName").value.trim();
+  brandSettings.partnerTitle = document.getElementById("setPartnerTitle").value.trim();
+  brandSettings.whishNumber = document.getElementById("setWhishNum").value.trim();
+  brandSettings.shamCashNumber = document.getElementById("setShamNum").value.trim();
+  if (myProfile.isSuper) {
+    brandSettings.defaultTheme = document.getElementById("setDefaultTheme").value;
+    brandSettings.customerPortalEnabled = document.getElementById("swCustomerPortal").checked;
+    brandSettings.allowImageUploads = document.getElementById("swAllowImages").checked;
+    brandSettings.showPaymentQRs = document.getElementById("swShowQRs").checked;
+    brandSettings.allowPassportUpload = document.getElementById("swAllowPassport").checked;
+    brandSettings.allowThemeSwitch = document.getElementById("swAllowTheme").checked;
+  }
+  await setDoc(doc(db, "settings", "global"), brandSettings, { merge: true });
+  showToast("✅ تم حفظ وتعميم الإعدادات على كل البوابات!");
+};
+
+function calcFinancials(o) {
+  const selling = Number(o.sellingPrice || 0);
+  const cost = Number(o.supplierCost || 0);
+  const paid = Number(o.paidAmount || 0);
+  const net = selling - cost;
+  const remaining = Math.max(0, selling - paid);
+  let rate = 0;
+  if (o.commissionRate !== undefined && o.commissionRate !== null && o.commissionRate !== "") {
+    rate = Number(o.commissionRate);
+  } else if (o.source === "hussein_ads" || (o.refCode && o.refCode.toLowerCase().includes("hussein"))) {
+    rate = 50;
+  } else if (o.source === "marketer" || o.marketerUid || o.refCode) {
+    rate = 20;
+  }
+  const partnerShare = net > 0 ? +(net * (rate / 100)).toFixed(2) : 0;
+  const agencyNet = +(net - partnerShare).toFixed(2);
+  return { selling, cost, paid, net, remaining, rate, partnerShare, agencyNet };
+}
+
+function getVisibleOrders() {
+  let list = allOrders;
+  if (!hasP("viewAllOrders")) {
+    list = list.filter(o => (o.dept || "flights") === myProfile.dept);
+  }
+  const q = (document.getElementById("filterSearch")?.value || "").trim().toLowerCase();
+  const st = document.getElementById("filterStatus")?.value || "all";
+  const dp = document.getElementById("filterDept")?.value || "all";
+  return list.filter(o => {
+    if (st !== "all" && o.status !== st) return false;
+    if (dp !== "all" && (o.dept || "flights") !== dp) return false;
+    if (q) {
+      const hay = `${o.customerName} ${o.customerPhone} ${o.trackingCode} ${o.serviceName} ${o.destination} ${o.cargoAwb} ${o.marketerName}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderRadar() {
+  const today = new Date(getTodayUTC() + "T00:00:00Z");
+  const limit = new Date(today.getTime() + 2 * 86400000);
+  const upcoming = allOrders.filter(o => {
+    if (!o.travelDate || o.status === "cancelled" || o.status === "completed") return false;
+    const d = new Date(o.travelDate + "T00:00:00Z");
+    return d >= today && d <= limit;
+  });
+  const bar = document.getElementById("radarBar");
+  if (!upcoming.length) { bar.classList.add("hidden"); return; }
+  bar.classList.remove("hidden");
+  document.getElementById("radarList").innerHTML = upcoming.map(o =>
+    `• <strong>${escapeHtml(o.travelDate)}</strong> — ${escapeHtml(o.customerName)} (${escapeHtml(o.serviceName)}) [${escapeHtml(o.trackingCode)}]`
+  ).join("<br>");
+}
+
+window.renderOrders = () => {
+  const list = getVisibleOrders();
+  let totalNet = 0, totalDebt = 0, newCount = 0;
+  const counts = { new:0, review:0, confirmed:0, completed:0 };
+  list.forEach(o => {
+    const f = calcFinancials(o);
+    if (o.status !== "cancelled") { totalNet += f.agencyNet; totalDebt += f.remaining; }
+    if (o.status === "new") newCount++;
+    if (counts[o.status] !== undefined) counts[o.status]++;
+  });
+  document.getElementById("stTotalOrders").textContent = list.length;
+  document.getElementById("stNewOrders").textContent = newCount;
+  document.getElementById("stNetProfit").textContent = "$" + totalNet.toFixed(0);
+  document.getElementById("stCustomerDebt").textContent = "$" + totalDebt.toFixed(0);
+
+  const maxC = Math.max(1, counts.new, counts.review, counts.confirmed, counts.completed);
+  document.getElementById("statusChartBars").innerHTML = [
+    ["جديد", counts.new], ["مراجعة دفع", counts.review], ["قيد التنفيذ", counts.confirmed], ["مكتمل", counts.completed]
+  ].map(([lbl, val]) => `
+    <div class="chart-col">
+      <div style="font-size:11px;font-weight:800;">${val}</div>
+      <div class="chart-fill" style="height:${Math.max(10, (val/maxC)*80)}px;"></div>
+      <div class="chart-lbl">${lbl}</div>
+    </div>
+  `).join("");
+
+  const el = document.getElementById("ordersList");
+  if (!list.length) {
+    el.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">لا توجد طلبات مطابقة حالياً.</div>`;
+    return;
+  }
+  el.innerHTML = list.map(o => {
+    const st = STATUS_MAP[o.status] || STATUS_MAP.new;
+    const f = calcFinancials(o);
+    const isCargo = o.orderType === "cargo" || o.dept === "cargo";
+    const srcBadge = o.source === "direct" ? (o.refCode ? `🔗 إحالة: ${escapeHtml(o.refCode)}` : "🌐 زبون مباشر")
+      : o.source === "hussein_ads" ? "📣 إعلانات حسين (50%)"
+      : `🤝 مسوق: ${escapeHtml(o.marketerName || "شريك")}`;
+    return `
+      <div class="order-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <span class="badge ${st.cls}">${st.label}</span>
+            <span class="badge" style="background:var(--bg-input);color:var(--text-muted);">${isCargo ? "📦 شحن" : "✈️ سفر"}</span>
+            <span class="badge" style="background:var(--bg-input);color:var(--primary-bright);">${escapeHtml(o.trackingCode || "")}</span>
+          </div>
+          <span class="muted">${escapeHtml(o.travelDate || "")}</span>
+        </div>
+        <div style="margin-top:8px;font-weight:800;font-size:15px;">${escapeHtml(o.customerName)} — <span style="color:var(--primary-bright);">${escapeHtml(o.serviceName)}</span></div>
+        <div class="muted" style="margin-top:3px;">📞 ${escapeHtml(o.customerPhone)} | 📍 ${escapeHtml(o.destination || "-")} | ${srcBadge}</div>
+        <div class="muted" style="margin-top:3px;">${PAY_READY_MAP[o.payReady] || ""} ${o.receiptImage ? "• 🧾 إيصال مرفق" : ""} ${o.passportImage ? "• 🛂 جواز مرفق" : ""} ${o.cargoWeight ? "• ⚖️ " + escapeHtml(o.cargoWeight) : ""}</div>
+        ${hasP("viewCostsAndProfits") ? `
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;">
+            <span>البيع: <strong>$${f.selling}</strong></span>
+            <span>التكلفة: <strong>$${f.cost}</strong></span>
+            <span>المدفوع: <strong>$${f.paid}</strong></span>
+            <span class="${f.remaining > 0 ? 'debt-red' : ''}">المتبقي: $${f.remaining}</span>
+            <span class="profit-green">صافي الوكالة: $${f.agencyNet} ${f.rate ? `(حصة ${f.rate}%: $${f.partnerShare})` : ""}</span>
+          </div>
+        ` : ""}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+          <button class="btn btn-primary btn-sm" onclick="openOrderDetail('${o.id}')">✏️ إدارة الطلب</button>
+          <button class="btn btn-success btn-sm" onclick="generateVoucher('${o.id}')">🎫 بطاقة حجز</button>
+          <button class="btn btn-outline btn-sm" onclick="whatsappCustomer('${o.id}')">💬 واتساب العميل</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+};
+
+window.openOrderDetail = (id) => {
+  const o = allOrders.find(x => x.id === id);
+  if (!o) return;
+  const f = calcFinancials(o);
+  const canFin = hasP("viewCostsAndProfits");
+  const canEdit = hasP("editOrderStatus");
+  const canSup = hasP("manageSuppliers");
+  const canPass = hasP("viewPassports");
+  const supOpts = allSuppliers.map(s => `<option value="${s.id}" ${o.supplierId === s.id ? "selected" : ""}>${s.type === "cargo" ? "📦" : "✈️"} ${escapeHtml(s.name)}</option>`).join("");
+
+  document.getElementById("omTitle").textContent = `إدارة الطلب — ${o.trackingCode || id.slice(0,6)}`;
+  document.getElementById("omBody").innerHTML = `
+    <div style="background:var(--bg-elev);padding:12px;border-radius:12px;margin-bottom:10px;font-size:13px;line-height:1.8;">
+      <strong>العميل:</strong> ${escapeHtml(o.customerName)} (${escapeHtml(o.customerPhone)})<br>
+      <strong>الخدمة:</strong> ${escapeHtml(o.serviceName)} | <strong>التاريخ (UTC):</strong> ${escapeHtml(o.travelDate || "-")}<br>
+      <strong>الوجهة:</strong> ${escapeHtml(o.destination || "-")} | <strong>الجنسية:</strong> ${escapeHtml(o.nationality || "-")}<br>
+      <strong>جاهزية الدفع:</strong> ${PAY_READY_MAP[o.payReady] || "-"}<br>
+      ${o.orderType === "cargo" ? `<strong>بيانات الشحنة:</strong> الوزن ${escapeHtml(o.cargoWeight||"-")} | البضاعة: ${escapeHtml(o.cargoDesc||"-")} | البوليصة: ${escapeHtml(o.cargoAwb||"-")}<br>` : ""}
+      <strong>الملاحظات:</strong> ${escapeHtml(o.notes || "لا يوجد")}
+    </div>
+
+    ${o.receiptImage ? `<div style="margin-bottom:10px;"><label>🧾 إيصال الدفع المرفق:</label><img src="${o.receiptImage}" class="img-preview"></div>` : ""}
+    ${o.passportImage && canPass ? `
+      <div style="margin-bottom:10px;padding:10px;border:1px solid var(--border);border-radius:12px;">
+        <label style="margin-top:0;">🛂 صورة الجواز / الهوية (سري للإدارة فقط):</label>
+        <img src="${o.passportImage}" class="img-preview">
+        <button class="btn btn-danger btn-sm" style="margin-top:8px;" onclick="wipePassport('${o.id}')">🗑️ حذف صورة الجواز بعد الإصدار</button>
+      </div>` : ""}
+
+    <div class="grid-2">
+      <div>
+        <label>حالة الطلب (تُحدّث تتبّع الزبون فوراً)</label>
+        <select id="edStatus" ${canEdit ? "" : "disabled"}>
+          <option value="new" ${o.status==="new"?"selected":""}>طلب جديد</option>
+          <option value="review" ${o.status==="review"?"selected":""}>مراجعة الدفع</option>
+          <option value="confirmed" ${o.status==="confirmed"?"selected":""}>مؤكد / قيد التنفيذ (قفل التعديل)</option>
+          <option value="completed" ${o.status==="completed"?"selected":""}>تم الإصدار / التسليم</option>
+          <option value="cancelled" ${o.status==="cancelled"?"selected":""}>ملغى</option>
+        </select>
+      </div>
+      <div>
+        <label>رقم بوليصة الشحن / التذكرة</label>
+        <input id="edAwb" value="${escapeHtml(o.cargoAwb || "")}" placeholder="PNR أو AWB">
+      </div>
+    </div>
+
+    ${canFin ? `
+      <div class="grid-2">
+        <div><label>سعر البيع ($)</label><input type="number" id="edPrice" value="${f.selling}"></div>
+        <div><label>تكلفة المورد / الشحن ($)</label><input type="number" id="edCost" value="${f.cost}"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>العربون / المدفوع ($)</label><input type="number" id="edPaid" value="${f.paid}"></div>
+        <div><label>نسبة الشريك / المسوق (%)</label><input type="number" id="edRate" value="${f.rate}"></div>
+      </div>
+    ` : ""}
+
+    ${canSup ? `
+      <label>تعيين مورد أو شركة شحن وإرسال واتساب (بدون كشف السعر)</label>
+      <div style="display:flex;gap:8px;">
+        <select id="edSupplier" style="flex:1;"><option value="">-- اختر مورد / شركة شحن --</option>${supOpts}</select>
+        <button class="btn btn-success btn-sm" onclick="sendToSupplierWA('${o.id}')">📤 واتساب</button>
+      </div>
+    ` : ""}
+
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      ${canEdit || canFin ? `<button class="btn btn-primary" style="flex:1;" onclick="saveOrderEdits('${o.id}')">💾 حفظ التعديلات</button>` : ""}
+      ${myProfile.isSuper ? `<button class="btn btn-danger btn-sm" onclick="deleteOrder('${o.id}')">🗑️ حذف</button>` : ""}
+    </div>
+  `;
+  document.getElementById("orderModal").classList.add("open");
+};
+
+window.saveOrderEdits = async (id) => {
+  const o = allOrders.find(x => x.id === id);
+  const updates = { updatedAt: serverTimestamp(), updatedBy: currentUser.email };
+  const stEl = document.getElementById("edStatus");
+  if (stEl) updates.status = stEl.value;
+  const awbEl = document.getElementById("edAwb");
+  if (awbEl) updates.cargoAwb = awbEl.value.trim();
+  if (hasP("viewCostsAndProfits")) {
+    updates.sellingPrice = Number(document.getElementById("edPrice").value || 0);
+    updates.supplierCost = Number(document.getElementById("edCost").value || 0);
+    updates.paidAmount = Number(document.getElementById("edPaid").value || 0);
+    updates.commissionRate = Number(document.getElementById("edRate").value || 0);
+  }
+  const supEl = document.getElementById("edSupplier");
+  if (supEl) updates.supplierId = supEl.value;
+  await updateDoc(doc(db, "orders", id), updates);
+  if (o?.trackingCode && updates.status) {
+    await setDoc(doc(db, "public_tracking", o.trackingCode), {
+      trackingCode: o.trackingCode,
+      status: updates.status,
+      serviceName: o.serviceName || "",
+      travelDate: o.travelDate || "",
+      cargoAwb: updates.cargoAwb || o.cargoAwb || "",
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+  }
+  closeModal("orderModal");
+  showToast("✅ تم تحديث الطلب وتحديث التتبع الفوري للزبون!");
+};
+
+window.wipePassport = async (id) => {
+  if (!confirm("حذف صورة الجواز نهائياً؟")) return;
+  await updateDoc(doc(db, "orders", id), { passportImage: "" });
+  closeModal("orderModal");
+  showToast("🗑️ تم مسح صورة الجواز بأمان.");
+};
+
+window.deleteOrder = async (id) => {
+  if (!confirm("حذف الطلب نهائياً؟")) return;
+  await deleteDoc(doc(db, "orders", id));
+  closeModal("orderModal");
+  showToast("🗑️ تم حذف الطلب.");
+};
+
+window.sendToSupplierWA = (id) => {
+  const o = allOrders.find(x => x.id === id);
+  const supId = document.getElementById("edSupplier")?.value || o?.supplierId;
+  const sup = allSuppliers.find(s => s.id === supId);
+  if (!sup) return showToast("⚠️ اختر المورد أو شركة الشحن أولاً");
+  const lines = [
+    `*طلب تشغيل جديد — ${brandSettings.brandName}*`,
+    `رقم المرجع: ${o.trackingCode || "-"}`,
+    `الخدمة: ${o.serviceName}`,
+    `الاسم: ${o.customerName}`,
+    `التاريخ: ${o.travelDate || "-"}`,
+    `الوجهة/المسار: ${o.destination || "-"}`,
+    o.nationality ? `الجنسية: ${o.nationality}` : "",
+    o.orderType === "cargo" ? `الوزن: ${o.cargoWeight||"-"} | البضاعة: ${o.cargoDesc||"-"}` : "",
+    o.notes ? `ملاحظات: ${o.notes}` : ""
+  ].filter(Boolean).join("\n");
+  window.open(`https://wa.me/${sup.whatsapp.replace(/[^0-9]/g,"")}?text=${encodeURIComponent(lines)}`, "_blank");
+};
+
+window.whatsappCustomer = (id) => {
+  const o = allOrders.find(x => x.id === id);
+  if (!o) return;
+  const st = STATUS_MAP[o.status] || STATUS_MAP.new;
+  const f = calcFinancials(o);
+  const msg = `مرحباً ${o.customerName} 🌟\nتحديث طلبك لدى *${brandSettings.brandName}*:\n• كود التتبع: ${o.trackingCode}\n• الخدمة: ${o.serviceName}\n• التاريخ: ${o.travelDate || "-"}\n• الحالة: *${st.label}*\n${f.remaining > 0 ? `• المتبقي للدفع: $${f.remaining}` : "✅ الدفعة مكتملة"}`;
+  window.open(`https://wa.me/${String(o.customerPhone||"").replace(/[^0-9]/g,"")}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+window.generateVoucher = (id) => {
+  const o = allOrders.find(x => x.id === id);
+  if (!o) return;
+  const f = calcFinancials(o);
+  const st = STATUS_MAP[o.status] || STATUS_MAP.new;
+  const canvas = document.getElementById("voucherCanvas");
+  canvas.width = 900; canvas.height = 560;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 900, 560);
+  grad.addColorStop(0, "#0b0e16"); grad.addColorStop(1, "#191e2e");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 900, 560);
+  ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 6; ctx.strokeRect(18, 18, 864, 524);
+  ctx.fillStyle = "#f5d77f"; ctx.font = "bold 32px Cairo, sans-serif"; ctx.textAlign = "right";
+  ctx.fillText(brandSettings.brandName || "سكاي تايتن للسفر والشحن", 845, 78);
+  ctx.fillStyle = "#a6adbe"; ctx.font = "20px Cairo, sans-serif";
+  ctx.fillText("بطاقة حجز / شحن رسمية — TITAN SYSTEM", 845, 112);
+  ctx.fillStyle = "#d4af37"; ctx.fillRect(45, 132, 810, 2);
+
+  const rows = [
+    ["كود التتبع:", o.trackingCode || "-"],
+    ["اسم المسافر / العميل:", o.customerName || "-"],
+    ["الخدمة:", o.serviceName || "-"],
+    ["التاريخ (UTC):", o.travelDate || "-"],
+    ["الوجهة / المسار:", o.destination || "-"],
+    ["الحالة:", st.label],
+    ["المالي:", `$${f.selling}  |  مدفوع: $${f.paid}  |  متبقي: $${f.remaining}`]
+  ];
+  let y = 185;
+  rows.forEach(([k, v]) => {
+    ctx.fillStyle = "#94a3b8"; ctx.font = "bold 20px Cairo, sans-serif"; ctx.fillText(k, 845, y);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 22px Cairo, sans-serif"; ctx.fillText(v, 540, y);
+    y += 46;
+  });
+  ctx.fillStyle = "#d4af37"; ctx.font = "16px Cairo, sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("© 2026 Titan System — شكراً لاختياركم " + (brandSettings.brandName || "سكاي تايتن"), 450, 520);
+  window.__lastVoucherCode = o.trackingCode || "voucher";
+  document.getElementById("voucherModal").classList.add("open");
+};
+
+window.downloadVoucherPNG = () => {
+  const link = document.createElement("a");
+  link.download = `SkyTitan_${window.__lastVoucherCode || "Card"}.png`;
+  link.href = document.getElementById("voucherCanvas").toDataURL("image/png");
+  link.click();
+};
+
+window.openNewOrderModal = () => {
+  syncUTCDateInput(document.getElementById("noDate"), null);
+  document.getElementById("newOrderModal").classList.add("open");
+};
+window.toggleAdminCargoFields = () => {
+  const isC = document.getElementById("noType").value === "cargo";
+  document.getElementById("noCargoBox").classList.toggle("hidden", !isC);
+  if (isC) document.getElementById("noDept").value = "cargo";
+};
+window.createAdminOrder = async () => {
+  const name = document.getElementById("noName").value.trim();
+  const phone = document.getElementById("noPhone").value.trim();
+  if (!name || !phone) return showToast("⚠️ أدخل اسم وهاتف العميل");
+  const trackingCode = generateTrackingCode();
+  const src = document.getElementById("noSource").value;
+  const order = {
+    trackingCode,
+    orderType: document.getElementById("noType").value,
+    dept: document.getElementById("noDept").value,
+    customerName: name,
+    customerPhone: phone,
+    serviceName: document.getElementById("noService").value.trim() || "خدمة سفر",
+    travelDate: document.getElementById("noDate").value || getTodayUTC(),
+    destination: document.getElementById("noDest").value.trim(),
+    cargoWeight: document.getElementById("noWeight").value.trim(),
+    cargoAwb: document.getElementById("noAwb").value.trim(),
+    cargoDesc: document.getElementById("noCargoDesc").value.trim(),
+    sellingPrice: Number(document.getElementById("noPrice").value || 0),
+    supplierCost: Number(document.getElementById("noCost").value || 0),
+    paidAmount: Number(document.getElementById("noPaid").value || 0),
+    source: src,
+    commissionRate: src === "hussein_ads" ? 50 : src === "marketer" ? 20 : 0,
+    payReady: document.getElementById("noPayReady").value,
+    notes: document.getElementById("noNotes").value.trim(),
+    status: "new",
+    createdBy: currentUser.email,
+    createdAt: serverTimestamp()
+  };
+  await addDoc(collection(db, "orders"), order);
+  await setDoc(doc(db, "public_tracking", trackingCode), {
+    trackingCode, status: "new", serviceName: order.serviceName, travelDate: order.travelDate, updatedAt: serverTimestamp()
+  });
+  closeModal("newOrderModal");
+  showToast("✅ تم تسجيل الطلب بكود: " + trackingCode);
+};
+
+window.setSupFilter = (f) => {
+  supFilter = f;
+  ["All","Travel","Cargo"].forEach(k => document.getElementById("supFilter"+k).classList.toggle("selected", f === k.toLowerCase()));
+  renderSuppliers();
+};
+window.openSupplierModal = (id = "") => {
+  const s = allSuppliers.find(x => x.id === id);
+  document.getElementById("supId").value = s ? s.id : "";
+  document.getElementById("supName").value = s ? s.name : "";
+  document.getElementById("supType").value = s ? s.type : "travel";
+  document.getElementById("supWa").value = s ? s.whatsapp : "";
+  document.getElementById("supSpec").value = s ? s.specialty : "";
+  document.getElementById("supplierModal").classList.add("open");
+};
+window.saveSupplier = async () => {
+  const name = document.getElementById("supName").value.trim();
+  const wa = document.getElementById("supWa").value.trim();
+  if (!name || !wa) return showToast("⚠️ أدخل الاسم ورقم الواتساب");
+  const data = { name, type: document.getElementById("supType").value, whatsapp: wa, specialty: document.getElementById("supSpec").value.trim() };
+  const id = document.getElementById("supId").value;
+  if (id) await updateDoc(doc(db, "suppliers", id), data);
+  else await addDoc(collection(db, "suppliers"), data);
+  closeModal("supplierModal");
+  showToast("✅ تم حفظ المورد / شركة الشحن");
+};
+function renderSuppliers() {
+  const list = allSuppliers.filter(s => supFilter === "all" || s.type === supFilter);
+  const el = document.getElementById("suppliersList");
+  if (!list.length) { el.innerHTML = `<div class="muted" style="text-align:center;">لم تضف موردين أو شركات شحن بعد.</div>`; return; }
+  el.innerHTML = list.map(s => `
+    <div class="order-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <div style="font-weight:800;">${s.type === "cargo" ? "📦" : "✈️"} ${escapeHtml(s.name)}</div>
+        <div class="muted">📞 ${escapeHtml(s.whatsapp)} — ${escapeHtml(s.specialty || "")}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="openSupplierModal('${s.id}')">تعديل</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteSupplier('${s.id}')">حذف</button>
+      </div>
+    </div>
+  `).join("");
+}
+window.deleteSupplier = async (id) => { if (confirm("حذف المورد؟")) await deleteDoc(doc(db, "suppliers", id)); };
+
+const PERM_KEYS = ["viewAllOrders","viewCostsAndProfits","editOrderStatus","manageSuppliers","viewPassports","manageServices","managePayments","manageTeam","manageBranding","exportData"];
+window.applyRolePreset = () => {
+  const role = document.getElementById("stfRole").value;
+  const presets = {
+    admin2: { viewAllOrders:true, viewCostsAndProfits:true, editOrderStatus:true, manageSuppliers:true, viewPassports:true, manageServices:true, managePayments:true, manageTeam:true, manageBranding:false, exportData:true },
+    admin3: { viewAllOrders:true, viewCostsAndProfits:false, editOrderStatus:true, manageSuppliers:true, viewPassports:true, manageServices:true, managePayments:false, manageTeam:true, manageBranding:false, exportData:false },
+    admin4: { viewAllOrders:false, viewCostsAndProfits:false, editOrderStatus:true, manageSuppliers:true, viewPassports:false, manageServices:false, managePayments:false, manageTeam:false, manageBranding:false, exportData:false },
+    employee: { viewAllOrders:false, viewCostsAndProfits:false, editOrderStatus:true, manageSuppliers:false, viewPassports:false, manageServices:false, managePayments:false, manageTeam:false, manageBranding:false, exportData:false }
+  };
+  const p = presets[role] || presets.employee;
+  PERM_KEYS.forEach(k => { document.getElementById("p_" + k).checked = !!p[k]; });
+};
+window.openStaffModal = (emailId = "") => {
+  const s = allStaff.find(x => x.id === emailId);
+  document.getElementById("stfEmail").value = s ? s.id : "";
+  document.getElementById("stfEmail").disabled = !!s;
+  document.getElementById("stfName").value = s ? s.name : "";
+  document.getElementById("stfRole").value = s ? s.role : "admin2";
+  document.getElementById("stfDept").value = s ? s.dept : "management";
+  document.getElementById("stfActive").value = s ? String(s.active !== false) : "true";
+  if (s) PERM_KEYS.forEach(k => { document.getElementById("p_" + k).checked = !!s.permissions?.[k]; });
+  else applyRolePreset();
+  document.getElementById("staffModal").classList.add("open");
+};
+window.saveStaffMember = async () => {
+  const email = document.getElementById("stfEmail").value.trim().toLowerCase();
+  const name = document.getElementById("stfName").value.trim();
+  if (!email || !name) return showToast("⚠️ أدخل الجيميل والاسم");
+  if (email === SUPER_ADMIN_EMAIL.toLowerCase()) return showToast("⚠️ هذا بريد المدير الأول الثابت");
+  const permissions = {};
+  PERM_KEYS.forEach(k => { permissions[k] = document.getElementById("p_" + k).checked; });
+  await setDoc(doc(db, "staff", email), {
+    name, email,
+    role: document.getElementById("stfRole").value,
+    dept: document.getElementById("stfDept").value,
+    active: document.getElementById("stfActive").value === "true",
+    permissions,
+    updatedAt: serverTimestamp()
+  });
+  closeModal("staffModal");
+  showToast("✅ تم حفظ صلاحيات المدير/الموظف بنجاح!");
+};
+function renderStaff() {
+  const el = document.getElementById("staffList");
+  if (!allStaff.length) { el.innerHTML = `<div class="muted" style="text-align:center;">لا يوجد مدراء إضافيون أو موظفون بعد.</div>`; return; }
+  const rMap = { admin2:"⭐ مدير ثاني", admin3:"⭐ مدير ثالث", admin4:"⭐ مدير رابع", employee:"👤 موظف" };
+  el.innerHTML = allStaff.map(s => `
+    <div class="order-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div>
+        <div style="font-weight:800;">${rMap[s.role] || s.role} — ${escapeHtml(s.name)} ${s.active ? "" : "<span style='color:var(--danger);'>(موقوف)</span>"}</div>
+        <div class="muted">${escapeHtml(s.id)} | ${DEPARTMENTS[s.dept] || s.dept}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="openStaffModal('${s.id}')">⚙️ الصلاحيات</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteStaff('${s.id}')">حذف</button>
+      </div>
+    </div>
+  `).join("");
+}
+window.deleteStaff = async (emailId) => { if (confirm("إزالة الحساب؟")) await deleteDoc(doc(db, "staff", emailId)); };
+
+function renderMarketers() {
+  const el = document.getElementById("marketersList");
+  if (!allMarketers.length) { el.innerHTML = `<div class="muted" style="text-align:center;">لم يسجل مسوقون بعد في بوابة الشركاء.</div>`; return; }
+  el.innerHTML = allMarketers.map(m => {
+    const p = m.permissions || { canSubmit:true, canSeePrices:true, canSeeProfit:true, canUpload:true };
+    return `
+      <div class="order-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <div style="font-weight:800;">${escapeHtml(m.name || "مسوق")} ${m.suspended ? "<span style='color:var(--danger);'>(مجمّد)</span>" : ""}</div>
+            <div class="muted">${escapeHtml(m.email || "")} | نسبة صافي الربح: <strong>${m.commissionRate ?? 20}%</strong></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="setMarketerRate('${m.id}', ${m.commissionRate ?? 20})">% النسبة</button>
+            <button class="btn ${m.suspended ? 'btn-success' : 'btn-danger'} btn-sm" onclick="toggleMarketerSuspend('${m.id}', ${!m.suspended})">${m.suspended ? "تفعيل" : "تجميد"}</button>
+          </div>
+        </div>
+        <div class="perm-grid" style="margin-top:8px;">
+          <label class="perm-check"><input type="checkbox" ${p.canSubmit!==false?"checked":""} onchange="updateMarketerPerm('${m.id}','canSubmit',this.checked)"> إرسال طلبات</label>
+          <label class="perm-check"><input type="checkbox" ${p.canSeePrices!==false?"checked":""} onchange="updateMarketerPerm('${m.id}','canSeePrices',this.checked)"> رؤية الأسعار</label>
+          <label class="perm-check"><input type="checkbox" ${p.canSeeProfit!==false?"checked":""} onchange="updateMarketerPerm('${m.id}','canSeeProfit',this.checked)"> رؤية عمولته</label>
+          <label class="perm-check"><input type="checkbox" ${p.canUpload!==false?"checked":""} onchange="updateMarketerPerm('${m.id}','canUpload',this.checked)"> رفع الإيصالات</label>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+window.updateMarketerPerm = async (uid, key, val) => { await updateDoc(doc(db, "marketers", uid), { [`permissions.${key}`]: val }); showToast("✅ تم التحديث"); };
+window.toggleMarketerSuspend = async (uid, val) => { await updateDoc(doc(db, "marketers", uid), { suspended: val }); showToast(val ? "⛔ تم التجميد" : "✅ تم التفعيل"); };
+window.setMarketerRate = async (uid, cur) => {
+  const r = prompt("نسبة الشريك/المسوق من صافي الربح (20% أو 50%):", cur);
+  if (r === null || isNaN(Number(r))) return;
+  await updateDoc(doc(db, "marketers", uid), { commissionRate: Number(r) });
+  showToast("✅ تم تحديث النسبة");
+};
+window.copyCustomRefLink = () => {
+  const code = document.getElementById("refCodeInput").value.trim() || "hussein_ads";
+  const base = location.href.replace(/[^/]*$/, "book.html");
+  navigator.clipboard?.writeText(`${base}?ref=${encodeURIComponent(code)}`);
+  showToast("📋 تم نسخ رابط الإحالة: " + code);
+};
+
+function renderServicesAdmin() {
+  const grid = document.getElementById("adminServicesGrid");
+  const list = brandSettings.services || [];
+  grid.innerHTML = list.map((s, idx) => `
+    <div class="service-card">
+      <div class="service-img">${s.img ? `<img src="${s.img}">` : (s.category === "cargo" ? "📦" : "✈️")}</div>
+      <div class="service-body">
+        <div style="font-weight:800;font-size:13px;">${escapeHtml(s.name)}</div>
+        <div class="muted">${escapeHtml(s.price || "")}</div>
+        <div style="display:flex;gap:5px;margin-top:8px;">
+          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openServiceModal(${idx})">تعديل</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteService(${idx})">✕</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+window.openServiceModal = (idx = -1) => {
+  document.getElementById("srvEditIdx").value = idx;
+  const s = idx >= 0 ? brandSettings.services[idx] : null;
+  document.getElementById("srvName").value = s ? s.name : "";
+  document.getElementById("srvCat").value = s ? s.category : "travel";
+  document.getElementById("srvDept").value = s ? s.dept : "flights";
+  document.getElementById("srvPrice").value = s ? s.price : "";
+  document.getElementById("srvDesc").value = s ? s.desc : "";
+  tempServiceImg = s ? (s.img || "") : "";
+  const prev = document.getElementById("srvImgPrev");
+  if (tempServiceImg) { prev.src = tempServiceImg; prev.classList.remove("hidden"); } else prev.classList.add("hidden");
+  document.getElementById("serviceModal").classList.add("open");
+};
+window.handleServiceImg = async (ev) => {
+  const f = ev.target.files?.[0];
+  if (!f) return;
+  tempServiceImg = await compressImageFile(f, 520, 0.72);
+  const prev = document.getElementById("srvImgPrev"); prev.src = tempServiceImg; prev.classList.remove("hidden");
+};
+window.saveServiceItem = async () => {
+  const name = document.getElementById("srvName").value.trim();
+  if (!name) return showToast("⚠️ أدخل اسم الخدمة");
+  const item = { id:"srv_"+Date.now(), name, category:document.getElementById("srvCat").value, dept:document.getElementById("srvDept").value, price:document.getElementById("srvPrice").value.trim(), desc:document.getElementById("srvDesc").value.trim(), img:tempServiceImg };
+  const idx = Number(document.getElementById("srvEditIdx").value);
+  if (!brandSettings.services) brandSettings.services = [];
+  if (idx >= 0) brandSettings.services[idx] = item; else brandSettings.services.push(item);
+  await setDoc(doc(db, "settings", "global"), { services: brandSettings.services }, { merge: true });
+  closeModal("serviceModal");
+  showToast("✅ تم حفظ الخدمة!");
+};
+window.deleteService = async (idx) => {
+  if (!confirm("حذف الخدمة؟")) return;
+  brandSettings.services.splice(idx, 1);
+  await setDoc(doc(db, "settings", "global"), { services: brandSettings.services }, { merge: true });
+};
+
+function renderReviewsAdmin() {
+  const el = document.getElementById("reviewsAdminList");
+  el.innerHTML = (brandSettings.reviews || []).map((r, i) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--border);font-size:12px;">
+      <div><strong>${escapeHtml(r.name)}:</strong> ${escapeHtml(r.text)}</div>
+      <button class="btn btn-danger btn-sm" onclick="removeReview(${i})">✕</button>
+    </div>
+  `).join("");
+}
+window.addReview = () => {
+  const n = document.getElementById("newRevName").value.trim(), t = document.getElementById("newRevText").value.trim();
+  if (!n || !t) return;
+  if (!brandSettings.reviews) brandSettings.reviews = [];
+  brandSettings.reviews.push({ name:n, text:t, stars:5 });
+  document.getElementById("newRevName").value = ""; document.getElementById("newRevText").value = "";
+  renderReviewsAdmin();
+  showToast("تمت الإضافة — اضغط حفظ الإعدادات");
+};
+window.removeReview = (i) => { brandSettings.reviews.splice(i, 1); renderReviewsAdmin(); };
+
+window.exportOrdersCSV = () => {
+  const headers = ["كود التتبع","النوع","القسم","العميل","الهاتف","الخدمة","التاريخ","الوجهة","الحالة","السعر","التكلفة","المدفوع","المتبقي","صافي الوكالة","المصدر"];
+  const rows = getVisibleOrders().map(o => {
+    const f = calcFinancials(o);
+    return [o.trackingCode, o.orderType, o.dept, o.customerName, o.customerPhone, o.serviceName, o.travelDate, o.destination, STATUS_MAP[o.status]?.label||o.status, f.selling, f.cost, f.paid, f.remaining, f.agencyNet, o.source]
+      .map(v => `"${String(v??"").replace(/"/g,'""')}"`).join(",");
+  });
+  const csv = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  a.download = `SkyTitan_Orders_${getTodayUTC()}.csv`;
+  a.click();
+};
+
+window.exportFullBackupJSON = () => {
+  const payload = { exportedAtUTC: new Date().toISOString(), system: "Titan System v5 Enterprise", owner: SUPER_ADMIN_EMAIL, settings: brandSettings, orders: allOrders, suppliers: allSuppliers, staff: allStaff, marketers: allMarketers };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+  a.download = `TitanSystem_FullBackup_${getTodayUTC()}.json`;
+  a.click();
+  showToast("💾 تم تحميل النسخة الاحتياطية الكاملة للفلاشة!");
+};
+</script>
+</body>
+</html>
