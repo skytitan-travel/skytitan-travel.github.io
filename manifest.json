@@ -1,18 +1,11 @@
 {
-  "name": "سكاي تايتن للسفر | Titan V6 Ultimate",
-  "short_name": "Sky Titan V6",
-  "description": "نظام سكاي تايتن وسكاي تورز المتكامل للحجز الفوري والتتبع وبوابة الشركاء والمحاسبة",
+  "name": "سكاي تايتن للسفر والشحن | سكاي تورز",
+  "short_name": "Sky Titan V7",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#07090f",
-  "theme_color": "#d4af37",
+  "background_color": "#0b1120",
+  "theme_color": "#1d4ed8",
   "dir": "rtl",
   "lang": "ar",
-  "icons": [
-    {
-      "src": "https://cdn-icons-png.flaticon.com/512/201/201623.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+  "description": "منظومة سكاي تايتن للسفر والشحن وسكاي تورز — Titan V7.0"
 }
