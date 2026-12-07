@@ -1667,7 +1667,7 @@ function renderDashboard() {
   // Smart Alerts
   let alertsHtml = '';
   if (newLeadsCnt > 0) alertsHtml += '<div class="notice-box" style="cursor:pointer;" onclick="openBellAlert()">🔔 لديك <strong>' + newLeadsCnt + '</strong> طلبات/إحالات جديدة واردة من بوابة الزبائن أو المسوقين — اضغط للعرض والتحويل الفوري!</div>';
-  if (pendingPayouts > 0) alertsHtml += '<div class="preview-box" style="cursor:pointer;" onclick="switchTab('finance');switchFinSub('payouts')">💸 لديك <strong>' + pendingPayouts + '</strong> طلبات صرف مستحقات من المسوقين بانتظار موافقتك لتوجيهها للصندوق.</div>';
+  if (pendingPayouts > 0) alertsHtml += '<div class="preview-box" style="cursor:pointer;" onclick="switchTab(\'finance\');switchFinSub(\'payouts\')">💸 لديك <strong>' + pendingPayouts + '</strong> طلبات صرف مستحقات من المسوقين بانتظار موافقتك لتوجيهها للصندوق.</div>';
   document.getElementById('smartAlertsBox').innerHTML = alertsHtml;
 
   // Profit Waterfall
@@ -1779,11 +1779,11 @@ function renderBookings() {
       (b.route ? '<div class="item-sub" style="margin-top:5px;">🚗 ' + esc(b.route) + '</div>' : '') +
       (b.attachImg ? '<img src="' + b.attachImg + '" class="img-preview">' : '') +
       '<div class="item-actions">' +
-        (b.status !== 'completed' ? '<button class="btn btn-green btn-sm" onclick="quickUpdateStatus('' + esc(b.id) + '','completed')">✅ تم الإنجاز وإشعار الزبون</button>' : '') +
-        (b.status === 'active' ? '<button class="btn btn-blue btn-sm" onclick="quickUpdateStatus('' + esc(b.id) + '','visa_ready')">🎉 جاهز / صدرت الفيزا</button>' : '') +
-        '<button class="btn btn-glass btn-sm" onclick="sendClientUpdateWA('' + esc(b.id) + '')">📲 رسالة واتساب للزبون</button>' +
-        '<button class="btn btn-glass btn-sm" onclick="openBookingModal('' + esc(b.id) + '')">تعديل</button>' +
-        '<button class="btn btn-red btn-sm" onclick="softDeleteBooking('' + esc(b.id) + '')">حذف للسلة</button>' +
+        (b.status !== 'completed' ? '<button class="btn btn-green btn-sm" onclick="quickUpdateStatus(\'' + esc(b.id) + '\',\'completed\')">✅ تم الإنجاز وإشعار الزبون</button>' : '') +
+        (b.status === 'active' ? '<button class="btn btn-blue btn-sm" onclick="quickUpdateStatus(\'' + esc(b.id) + '\',\'visa_ready\')">🎉 جاهز / صدرت الفيزا</button>' : '') +
+        '<button class="btn btn-glass btn-sm" onclick="sendClientUpdateWA(\'' + esc(b.id) + '\')">📲 رسالة واتساب للزبون</button>' +
+        '<button class="btn btn-glass btn-sm" onclick="openBookingModal(\'' + esc(b.id) + '\')">تعديل</button>' +
+        '<button class="btn btn-red btn-sm" onclick="softDeleteBooking(\'' + esc(b.id) + '\')">حذف للسلة</button>' +
       '</div></div>';
   }).join('');
 }
@@ -1850,7 +1850,7 @@ function renderTrash() {
   if (!db.trash.length) { el.innerHTML = '<div class="item-sub" style="text-align:center;">سلة المهملات فارغة.</div>'; return; }
   el.innerHTML = db.trash.slice().reverse().map(function(b) {
     return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + esc(b.clientName) + ' (' + esc(b.id) + ')</div><div class="item-sub">' + esc(b.service) + ' • حُذف: ' + esc((b.deletedAt || '').slice(0,10)) + '</div></div>' +
-      '<button class="btn btn-green btn-sm" onclick="restoreFromTrash('' + esc(b.id) + '')">استرجاع</button></div></div>';
+      '<button class="btn btn-green btn-sm" onclick="restoreFromTrash(\'' + esc(b.id) + '\')">استرجاع</button></div></div>';
   }).join('');
 }
 function restoreFromTrash(id) {
@@ -1880,8 +1880,8 @@ function renderIncomingLeads() {
       '<span class="badge ' + (isNew ? 'b-red' : 'b-green') + '">' + (isNew ? 'جديد 🔔' : 'تم الاعتماد') + '</span></div>' +
       (l.notes ? '<div class="item-sub">📝 ' + esc(l.notes) + '</div>' : '') +
       '<div class="item-actions">' +
-        (isNew ? '<button class="btn btn-gold btn-sm" onclick="convertLeadToBooking('' + esc(l.id) + '')">✅ تحويل لطلب فعلي</button>' : '') +
-        '<button class="btn btn-red btn-sm" onclick="dismissLead('' + esc(l.id) + '')">أرشفة</button>' +
+        (isNew ? '<button class="btn btn-gold btn-sm" onclick="convertLeadToBooking(\'' + esc(l.id) + '\')">✅ تحويل لطلب فعلي</button>' : '') +
+        '<button class="btn btn-red btn-sm" onclick="dismissLead(\'' + esc(l.id) + '\')">أرشفة</button>' +
       '</div></div>';
   }).join('');
 }
@@ -1921,7 +1921,7 @@ function renderDispatchBoard() {
     return '<div class="item-card"><div class="item-top"><div><div class="item-title">🚗 ' + esc(b.clientName) + ' — ' + esc(b.route || b.service) + '</div>' +
       '<div class="item-sub">السائق: ' + esc(sup ? sup.name : 'غير محدد') + ' • هاتف المسافر: ' + esc(b.clientPhone) + ' • التحصيل: ' + esc(collect) + '</div></div>' +
       '<span class="badge b-blue">' + esc(statusArabic(b.status)) + '</span></div>' +
-      '<div class="item-actions"><button class="btn btn-green btn-sm" onclick="sendTripToDriverWA('' + esc(b.id) + '')">📲 إرسال بطاقة الرحلة للسائق</button></div></div>';
+      '<div class="item-actions"><button class="btn btn-green btn-sm" onclick="sendTripToDriverWA(\'' + esc(b.id) + '\')">📲 إرسال بطاقة الرحلة للسائق</button></div></div>';
   }).join('');
 }
 
@@ -2281,7 +2281,7 @@ function renderNetwork() {
     let html = '<div class="item-card"><div class="item-title" style="margin-bottom:6px;">🚫 قائمة الحظر الحالية (' + (db.blockedClients || []).length + ')</div>' +
       ((db.blockedClients || []).length
         ? (db.blockedClients || []).map(function(b) {
-            return '<div class="wf-row"><span><strong>' + esc(b.name) + '</strong> (' + esc(b.phone) + ') — ' + esc(b.reason) + '</span><button class="btn btn-glass btn-sm" onclick="toggleBlockClient('' + esc(b.phone) + '','' + esc(b.name) + '')">رفع الحظر</button></div>';
+            return '<div class="wf-row"><span><strong>' + esc(b.name) + '</strong> (' + esc(b.phone) + ') — ' + esc(b.reason) + '</span><button class="btn btn-glass btn-sm" onclick="toggleBlockClient(\'' + esc(b.phone) + '\',\'' + esc(b.name) + '\')">رفع الحظر</button></div>';
           }).join('')
         : '<div class="item-sub">لا يوجد عملاء محظورون حالياً.</div>') + '</div>';
     if (!clients.length) { html += '<div class="item-sub" style="text-align:center;">سيظهر هنا سجل كل زبون فور تسجيل الطلبات.</div>'; }
@@ -2291,7 +2291,7 @@ function renderNetwork() {
         return '<div class="item-card">' +
           '<div class="item-top"><div><div class="item-title">' + esc(c.name) + ' <span class="badge b-blue">' + esc(c.gender) + '</span> ' + (isBlk ? '<span class="badge b-red">محظور 🚫</span>' : '') + '</div>' +
           '<div class="item-sub">📞 ' + esc(c.phone || '—') + '</div></div>' +
-          '<button class="btn ' + (isBlk ? 'btn-glass' : 'btn-red') + ' btn-sm" onclick="toggleBlockClient('' + esc(c.phone) + '','' + esc(c.name) + '')">' + (isBlk ? 'رفع الحظر' : '🚫 حظر العميل') + '</button></div>' +
+          '<button class="btn ' + (isBlk ? 'btn-glass' : 'btn-red') + ' btn-sm" onclick="toggleBlockClient(\'' + esc(c.phone) + '\',\'' + esc(c.name) + '\')">' + (isBlk ? 'رفع الحظر' : '🚫 حظر العميل') + '</button></div>' +
           '<div class="chips-row">' +
             '<span class="badge b-purple">المعاملات: ' + c.totalDeals + ' (مكتمل: ' + c.completedDeals + ')</span>' +
             '<span class="badge b-blue money-val">إجمالي الفواتير: ' + fmt(c.totalBilled) + '</span>' +
@@ -2316,12 +2316,12 @@ function renderNetwork() {
     el.innerHTML =
       '<div class="pills-bar">' +
         ['all', 'زبائن', 'مسوقون', 'شركاء وموردون'].map(function(c) {
-          return '<button class="pill ' + (dirCatFilter === c ? 'active' : '') + '" onclick="setDirFilter('' + c + '', null)">' + (c === 'all' ? 'الكل' : c) + '</button>';
+          return '<button class="pill ' + (dirCatFilter === c ? 'active' : '') + '" onclick="setDirFilter(\'' + c + '\', null)">' + (c === 'all' ? 'الكل' : c) + '</button>';
         }).join('') +
       '</div>' +
       '<div class="pills-bar">' +
         ['all', 'ذكر', 'أنثى'].map(function(g) {
-          return '<button class="pill ' + (dirGenderFilter === g ? 'active' : '') + '" onclick="setDirFilter(null, '' + g + '')">' + (g === 'all' ? 'الجنس: الكل' : g) + '</button>';
+          return '<button class="pill ' + (dirGenderFilter === g ? 'active' : '') + '" onclick="setDirFilter(null, \'' + g + '\')">' + (g === 'all' ? 'الجنس: الكل' : g) + '</button>';
         }).join('') +
         '<button class="btn btn-green btn-sm" onclick="exportContactsCSV()">تصدير CSV (' + all.length + ')</button>' +
       '</div>' +
@@ -2344,9 +2344,9 @@ function renderNetwork() {
       '<div class="item-sub">' + esc(sub) + (item.phone ? ' • ' + esc(item.phone) : '') + '</div></div><span class="badge b-green">نشط</span></div>' +
       '<div class="chips-row"><span class="badge b-blue">المعاملات: ' + st.deals + '</span><span class="badge b-gold money-val">الرصيد: ' + fmt(st.balance) + '</span></div>' +
       '<div class="item-actions">' +
-        '<button class="btn btn-blue btn-sm" onclick="openSettleFor('' + setMap[curNetTab] + '','' + esc(item.id) + '')">تسجيل دفعة</button>' +
-        '<button class="btn btn-gold btn-sm" onclick="jumpStatement('' + stmtMap[curNetTab] + '','' + esc(item.id) + '')">كشف وتسكير</button>' +
-        '<button class="btn btn-glass btn-sm" onclick="openNetModal('' + esc(item.id) + '')">تعديل</button>' +
+        '<button class="btn btn-blue btn-sm" onclick="openSettleFor(\'' + setMap[curNetTab] + '\',\'' + esc(item.id) + '\')">تسجيل دفعة</button>' +
+        '<button class="btn btn-gold btn-sm" onclick="jumpStatement(\'' + stmtMap[curNetTab] + '\',\'' + esc(item.id) + '\')">كشف وتسكير</button>' +
+        '<button class="btn btn-glass btn-sm" onclick="openNetModal(\'' + esc(item.id) + '\')">تعديل</button>' +
       '</div></div>';
   }).join('');
 }
@@ -2463,7 +2463,7 @@ function renderSettlements() {
   const el = document.getElementById('settlementsList');
   if (!db.settlements.length) { el.innerHTML = '<div class="item-sub" style="text-align:center;">لا توجد تسويات مسجلة بعد.</div>'; return; }
   el.innerHTML = db.settlements.slice().reverse().map(function(s) {
-    return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + esc(lbl[s.type] || s.type) + ' • ' + fmt(s.amount) + '</div><div class="item-sub">' + esc(s.date) + ' • ' + esc(s.wallet) + (s.note ? ' • ' + esc(s.note) : '') + '</div></div><button class="btn btn-red btn-sm" onclick="deleteSettlement('' + esc(s.id) + '')">حذف</button></div></div>';
+    return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + esc(lbl[s.type] || s.type) + ' • ' + fmt(s.amount) + '</div><div class="item-sub">' + esc(s.date) + ' • ' + esc(s.wallet) + (s.note ? ' • ' + esc(s.note) : '') + '</div></div><button class="btn btn-red btn-sm" onclick="deleteSettlement(\'' + esc(s.id) + '\')">حذف</button></div></div>';
   }).join('');
 }
 
@@ -2580,8 +2580,8 @@ function renderCashierDesks() {
       '<div class="item-sub">الدولة: ' + esc(c.country) + ' • المحفظة: ' + esc(c.wallet) + ' • العملة: ' + esc(c.currency) + ' • PIN: <strong>' + esc(c.pin) + '</strong></div></div>' +
       '<span class="badge ' + (c.active !== false ? 'b-green' : 'b-red') + '">' + (c.active !== false ? 'مفعّل' : 'موقوف') + '</span></div>' +
       '<div class="item-actions">' +
-        '<button class="btn btn-glass btn-sm" onclick="openCashierModal('' + esc(c.id) + '')">تعديل الصلاحيات والـ PIN</button>' +
-        '<button class="btn btn-red btn-sm" onclick="deleteCashierDesk('' + esc(c.id) + '')">حذف</button>' +
+        '<button class="btn btn-glass btn-sm" onclick="openCashierModal(\'' + esc(c.id) + '\')">تعديل الصلاحيات والـ PIN</button>' +
+        '<button class="btn btn-red btn-sm" onclick="deleteCashierDesk(\'' + esc(c.id) + '\')">حذف</button>' +
       '</div></div>';
   }).join('');
 }
@@ -2689,7 +2689,7 @@ function renderPayoutRequests() {
     return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + esc(o.beneficiaryName) + ' • ' + fmt(o.amount) + '</div>' +
       '<div class="item-sub">الصندوق: ' + esc(o.wallet) + ' • الحساب: ' + esc(o.accountInfo || '—') + '</div></div>' + stBadge + '</div>' +
       (o.receiptImg ? '<img src="' + o.receiptImg + '" class="img-preview">' : '') +
-      (o.status === 'pending_approval' ? '<div class="item-actions"><button class="btn btn-green btn-sm" onclick="approvePayoutReq('' + esc(o.id) + '')">✅ اعتماد وتوجيه للصندوق</button><button class="btn btn-red btn-sm" onclick="rejectPayoutReq('' + esc(o.id) + '')">رفض</button></div>' : '') +
+      (o.status === 'pending_approval' ? '<div class="item-actions"><button class="btn btn-green btn-sm" onclick="approvePayoutReq(\'' + esc(o.id) + '\')">✅ اعتماد وتوجيه للصندوق</button><button class="btn btn-red btn-sm" onclick="rejectPayoutReq(\'' + esc(o.id) + '\')">رفض</button></div>' : '') +
     '</div>';
   }).join('');
 }
@@ -2934,7 +2934,7 @@ function renderReplies() {
   document.getElementById('repliesList').innerHTML = (db.replies || []).map(function(r) {
     return '<div class="item-card"><div class="item-top"><div class="item-title">' + esc(r.title) + '</div><span class="badge b-gold">' + esc(r.brand) + '</span></div>' +
       '<div class="item-sub" style="white-space:pre-line;">' + esc(r.body) + '</div>' +
-      '<div class="item-actions"><button class="btn btn-blue btn-sm" onclick="copyReply('' + esc(r.id) + '')">نسخ</button><button class="btn btn-green btn-sm" onclick="waReply('' + esc(r.id) + '')">واتساب</button><button class="btn btn-red btn-sm" onclick="deleteReply('' + esc(r.id) + '')">حذف</button></div></div>';
+      '<div class="item-actions"><button class="btn btn-blue btn-sm" onclick="copyReply(\'' + esc(r.id) + '\')">نسخ</button><button class="btn btn-green btn-sm" onclick="waReply(\'' + esc(r.id) + '\')">واتساب</button><button class="btn btn-red btn-sm" onclick="deleteReply(\'' + esc(r.id) + '\')">حذف</button></div></div>';
   }).join('');
 }
 function copyReply(id) { const r = db.replies.find(function(x){return x.id===id;}); if(r) copyText(r.body, 'تم النسخ'); }
@@ -2952,7 +2952,7 @@ function renderIdeas() {
   const stLbl = { new: 'جديدة', progress: 'قيد التنفيذ', implemented: 'تم التطبيق' };
   document.getElementById('ideasList').innerHTML = (db.ideas || []).slice().reverse().map(function(i) {
     return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + esc(i.title) + '</div><div class="item-sub">' + esc(i.author) + ' • ' + esc(i.date) + '</div></div><span class="badge b-blue">' + esc(stLbl[i.status] || i.status) + '</span></div>' +
-      '<div class="item-sub">' + esc(i.details) + '</div><div class="item-actions"><button class="btn btn-glass btn-sm" onclick="cycleIdea('' + esc(i.id) + '')">تغيير الحالة</button></div></div>';
+      '<div class="item-sub">' + esc(i.details) + '</div><div class="item-actions"><button class="btn btn-glass btn-sm" onclick="cycleIdea(\'' + esc(i.id) + '\')">تغيير الحالة</button></div></div>';
   }).join('');
 }
 function openIdeaModal() { document.getElementById('idTitle').value=''; document.getElementById('idDetails').value=''; document.getElementById('ideaModal').classList.add('open'); }

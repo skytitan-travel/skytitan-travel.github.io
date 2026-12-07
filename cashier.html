@@ -1015,7 +1015,7 @@ function renderDeskData() {
         '<div class="item-sub">الحساب/المحفظة: ' + esc(t.accountInfo || '—') + ' • ' + esc(t.date || '') + '</div></div>' +
         '<span class="badge b-gold">معتمد للدفع</span></div>' +
         (t.note ? '<div class="item-sub" style="margin-bottom:6px;">📝 ' + esc(t.note) + '</div>' : '') +
-        '<div class="item-actions"><button class="btn btn-green btn-sm" onclick="openExecTask('' + esc(t.id) + '')">تنفيذ الدفع وإرفاق الإشعار</button></div>' +
+        '<div class="item-actions"><button class="btn btn-green btn-sm" onclick="openExecTask(\'' + esc(t.id) + '\')">تنفيذ الدفع وإرفاق الإشعار</button></div>' +
       '</div>';
     }).join('');
   }
@@ -1037,7 +1037,7 @@ function renderDeskData() {
         (o.refCode ? '<div class="item-sub">مرجع الحوالة: ' + esc(o.refCode) + '</div>' : '') +
         (o.note ? '<div class="item-sub">ملاحظة: ' + esc(o.note) + '</div>' : '') +
         (o.receiptImg ? '<img src="' + o.receiptImg + '" class="img-preview">' : '') +
-        '<div class="item-actions no-print"><button class="btn btn-green btn-sm" onclick="shareOpReceiptWA('' + esc(o.id) + '')">إرسال إيصال واتساب</button></div>' +
+        '<div class="item-actions no-print"><button class="btn btn-green btn-sm" onclick="shareOpReceiptWA(\'' + esc(o.id) + '\')">إرسال إيصال واتساب</button></div>' +
       '</div>';
     }).join('');
   }

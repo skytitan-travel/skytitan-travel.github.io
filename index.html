@@ -1140,7 +1140,7 @@ function renderRecentCodes() {
   el.innerHTML = arr.map(function(x) {
     return '<div class="item-card" style="padding:10px 12px;"><div class="item-top" style="margin-bottom:0;align-items:center;">' +
       '<div><div class="item-title">' + esc(x.code) + '</div><div class="item-sub">' + esc(x.service) + ' • ' + esc(x.date) + '</div></div>' +
-      '<button class="btn btn-blue btn-sm" onclick="quickTrackCode('' + esc(x.code) + '')">تتبع</button>' +
+      '<button class="btn btn-blue btn-sm" onclick="quickTrackCode(\'' + esc(x.code) + '\')">تتبع</button>' +
     '</div></div>';
   }).join('');
 }
