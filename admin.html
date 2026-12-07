@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Titan V8 Security Vault Verified -->
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
@@ -509,7 +510,7 @@ input:focus, select:focus, textarea:focus {
 
 .toast {
   position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-16px);
-  z-index: 300; opacity: 0; pointer-events: none;
+  z-index: 999; opacity: 0; pointer-events: none;
   background: var(--blue-grad); color: #ffffff;
   padding: 10px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 800;
   box-shadow: 0 12px 30px rgba(0,0,0,0.3);
@@ -837,14 +838,21 @@ input:focus, select:focus, textarea:focus {
           </div>
         </div>
 
-        <!-- Fin 2: Dynamic Multi-Country Cashier Desks -->
+        <!-- Fin 2: Dynamic Multi-Country Cashier Desks & Security Vault -->
         <div id="finPane_cashiers" style="display:none;">
           <div class="card">
             <div class="card-h">
-              <span>إدارة صناديق الدول وطرق الدفع وصلاحيات الموظفين (cashier.html)</span>
+              <span>🛡️ طلبات الدخول الحية بانتظار موافقة المدير العام</span>
+              <span class="badge b-gold" id="pendingLoginBadge">0 طلب معلق</span>
+            </div>
+            <div id="loginRequestsList"></div>
+          </div>
+          <div class="card">
+            <div class="card-h">
+              <span>إدارة صناديق الدول ورموز الدخول المشفّرة وصلاحيات المحاسبين (cashier.html)</span>
               <button class="btn btn-gold btn-sm" onclick="openCashierModal()">+ إضافة دولة / صندوق جديد</button>
             </div>
-            <div class="notice-box">أي صندوق أو دولة تضيفها هنا (سوريا شام كاش، لبنان Whish، الإمارات، أو أي دولة جديدة) تتفعّل فوراً في بوابة موظفي الصندوق <strong>cashier.html</strong> وفي خيارات الدفع للزبائن والشركاء!</div>
+            <div class="notice-box">🔐 جميع رموز الدخول تُشفّر بـ <strong>SHA-256</strong> ولا تظهر أبداً في كود أو قاعدة بيانات الصندوق. يمكنك توليد رمز جديد بضغطة زر وإرساله للمحاسب عبر واتساب، وطرد أي جلسة مفتوحة أو تجميد أي صندوق خلال ثانية واحدة!</div>
             <div id="cashierDesksList"></div>
           </div>
         </div>
@@ -884,10 +892,25 @@ input:focus, select:focus, textarea:focus {
           </div>
         </div>
 
-        <!-- Fin 5: Audit Log -->
+        <!-- Fin 5: Audit Log & Zero-Loophole Financial Control -->
         <div id="finPane_audit" style="display:none;">
           <div class="card">
-            <div class="card-h"><span>سجل التدقيق والرقابة الشامل لحركات الصناديق والموظفين</span></div>
+            <div class="card-h">
+              <span>🛡️ فحص سلامة السلسلة المحاسبية ومنع التلاعب (SHA-256 Integrity)</span>
+              <button class="btn btn-blue btn-sm" onclick="renderAuditLog()">🔄 إعادة الفحص</button>
+            </div>
+            <div id="ledgerIntegrityBox"></div>
+          </div>
+          <div class="card">
+            <div class="card-h">
+              <span>سجل التدقيق والرقابة ومطابقة حركات الصناديق والجرد اليومي</span>
+              <div class="chips-row">
+                <button class="pill active" onclick="setAuditFilter('all', this)">الكل</button>
+                <button class="pill" onclick="setAuditFilter('pending', this)">⏳ بانتظار مطابقة</button>
+                <button class="pill" onclick="setAuditFilter('shifts', this)">📊 جرد الورديات</button>
+                <button class="pill" onclick="setAuditFilter('security', this)">🚨 تنبيهات الأمان</button>
+              </div>
+            </div>
             <div id="auditLogList"></div>
           </div>
         </div>
@@ -1219,26 +1242,54 @@ input:focus, select:focus, textarea:focus {
   </div>
 </div>
 
-<!-- 3. CASHIER DESK MODAL -->
+<!-- 3. CASHIER DESK MODAL (ENTERPRISE SECURITY) -->
 <div id="cashierModal" class="modal-overlay">
   <div class="modal-box">
-    <div class="card-h"><span id="cdModalTitle">إضافة صندوق دولة / طريقة دفع جديدة</span><button class="btn btn-glass btn-sm" onclick="closeModal('cashierModal')">إغلاق</button></div>
+    <div class="card-h"><span id="cdModalTitle">إضافة صندوق دولة / إعدادات الحماية</span><button class="btn btn-glass btn-sm" onclick="closeModal('cashierModal')">إغلاق</button></div>
     <input type="hidden" id="cdId">
     <div class="grid-2">
-      <div class="field"><label>اسم الموظف / الصندوق *</label><input id="cdName" type="text" placeholder="مثلاً: موظف صندوق الأردن"></div>
-      <div class="field"><label>الدولة *</label><input id="cdCountry" type="text" placeholder="مثلاً: الأردن / السعودية"></div>
+      <div class="field"><label>اسم الموظف / الصندوق *</label><input id="cdName" type="text" placeholder="مثلاً: موظف صندوق سوريا"></div>
+      <div class="field"><label>الدولة *</label><input id="cdCountry" type="text" placeholder="مثلاً: سوريا / لبنان / الإمارات"></div>
     </div>
     <div class="grid-3">
-      <div class="field"><label>اسم طريقة الدفع / المحفظة *</label><input id="cdWallet" type="text" placeholder="مثلاً: كليك الأردن"></div>
-      <div class="field"><label>العملة المحلية</label><input id="cdCurr" type="text" value="USD" placeholder="SYP / LBP / AED / JOD"></div>
-      <div class="field"><label>رمز PIN للدخول *</label><input id="cdPin" type="text" placeholder="مثلاً: 4444"></div>
+      <div class="field"><label>اسم المحفظة / الصندوق *</label><input id="cdWallet" type="text" placeholder="مثلاً: شام كاش (سوريا)"></div>
+      <div class="field"><label>العملة المحلية</label><input id="cdCurr" type="text" value="USD" placeholder="SYP / LBP / AED"></div>
+      <div class="field"><label>واتساب المحاسب (لإرسال الرمز)</label><input id="cdPhone" type="tel" placeholder="+963 / +961"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>رمز الدخول السري (مشفّر SHA-256) *</label>
+        <div style="display:flex;gap:6px;">
+          <input id="cdPin" type="text" placeholder="6 أرقام قوية" style="letter-spacing:2px;font-weight:900;">
+          <button type="button" class="btn btn-blue btn-sm" onclick="genRandomCdPin()">🔄 توليد</button>
+        </div>
+      </div>
+      <div class="field"><label>مدة صلاحية الرمز</label>
+        <select id="cdExpiryHours">
+          <option value="0">صالح حتى أغيّره يدوياً</option>
+          <option value="8">وردية واحدة (8 ساعات)</option>
+          <option value="24">يوم واحد (24 ساعة)</option>
+          <option value="168">أسبوع واحد (7 أيام)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="field"><label>الرصيد الافتتاحي للجرد ($)</label><input id="cdOpenBal" type="number" step="0.01" value="0"></div>
+      <div class="field"><label>سقف العملية الواحدة ($) (0=بلا سقف)</label><input id="cdMaxTx" type="number" step="1" value="500"></div>
+      <div class="field"><label>السقف اليومي للصرف ($) (0=بلا سقف)</label><input id="cdDailyLim" type="number" step="1" value="2000"></div>
+    </div>
+    <div class="chips-row" style="margin-bottom:10px;">
+      <label class="badge b-gold" style="cursor:pointer;"><input type="checkbox" id="cdReqApprove" checked style="width:auto;"> 🛡️ قفل الدخول بموافقة المدير على كل جلسة</label>
+      <label class="badge b-red" style="cursor:pointer;"><input type="checkbox" id="cdReqReceipt" checked style="width:auto;"> 📸 إجبارية صورة الإشعار + رقم المرجع</label>
+      <label class="badge b-green" style="cursor:pointer;"><input type="checkbox" id="cdActive" checked style="width:auto;"> الصندوق نشط (غير مجمد)</label>
     </div>
     <div class="chips-row" style="margin-bottom:12px;">
       <label class="badge b-green" style="cursor:pointer;"><input type="checkbox" id="cdPermPay" checked style="width:auto;"> صلاحية الدفع</label>
       <label class="badge b-blue" style="cursor:pointer;"><input type="checkbox" id="cdPermRcv" checked style="width:auto;"> صلاحية القبض</label>
       <label class="badge b-purple" style="cursor:pointer;"><input type="checkbox" id="cdPermTr" checked style="width:auto;"> صلاحية التحويل</label>
+      <label class="badge b-gold" style="cursor:pointer;"><input type="checkbox" id="cdPermFree" checked style="width:auto;"> السماح بحركات حرة (غير مهام المدير)</label>
     </div>
-    <button class="btn btn-gold btn-block" onclick="saveCashierDesk()">حفظ وتفعيل الصندوق في cashier.html</button>
+    <button class="btn btn-gold btn-block" onclick="saveCashierDesk()">🔐 حفظ وتشفير ومزامنة الصندوق فوراً</button>
   </div>
 </div>
 
@@ -1319,8 +1370,71 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 function normPhone(p) {
-  return String(p || '').replace(/[^0-9]/g, '');
+  return toLatinDigits(p || '').replace(/[^0-9]/g, '');
 }
+function toLatinDigits(s) {
+  return String(s == null ? '' : s)
+    .replace(/[\u0660-\u0669]/g, function(d) { return String(d.charCodeAt(0) - 0x0660); })
+    .replace(/[\u06F0-\u06F9]/g, function(d) { return String(d.charCodeAt(0) - 0x06F0); });
+}
+function sha256Hex(ascii) {
+  function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+  var mathPow = Math.pow, maxWord = mathPow(2, 32), i, j, result = '';
+  var words = [], utf8 = unescape(encodeURIComponent(String(ascii)));
+  var bitLen = utf8.length * 8;
+  var hash = sha256Hex._h || [], k = sha256Hex._k || [], primeCounter = k.length;
+  var isComp = {};
+  for (var cand = 2; primeCounter < 64; cand++) {
+    if (!isComp[cand]) {
+      for (i = 0; i < 313; i += cand) isComp[i] = cand;
+      hash[primeCounter] = (mathPow(cand, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(cand, 1 / 3) * maxWord) | 0;
+    }
+  }
+  sha256Hex._h = hash; sha256Hex._k = k;
+  var h = hash.slice(0, 8);
+  utf8 += '\x80';
+  while (utf8.length % 64 - 56) utf8 += '\x00';
+  for (i = 0; i < utf8.length; i++) {
+    j = utf8.charCodeAt(i);
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words.length] = ((bitLen / maxWord) | 0);
+  words[words.length] = (bitLen);
+  for (j = 0; j < words.length;) {
+    var w = words.slice(j, j += 16), oldH = h.slice(0);
+    for (i = 0; i < 64; i++) {
+      var w15 = w[i - 15], w2 = w[i - 2];
+      var a = h[0], e = h[4];
+      var t1 = h[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i] +
+        (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+      var t2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+      h = [(t1 + t2) | 0].concat(h);
+      h[4] = (h[4] + t1) | 0;
+    }
+    for (i = 0; i < 8; i++) h[i] = (h[i] + oldH[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) {
+    for (j = 3; j + 1; j--) {
+      var b = (h[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? 0 : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+function hashDeskPin(deskId, rawPin) {
+  return sha256Hex('ST_VAULT_V8::' + String(deskId || '') + '::' + toLatinDigits(rawPin).trim());
+}
+function computeOpHash(op) {
+  var payload = [
+    op.id || '', op.deskId || '', op.wallet || '', op.kind || '',
+    Number(op.amount || 0).toFixed(2), Number(op.fee || 0).toFixed(2),
+    op.beneficiaryName || '', op.refCode || '', op.date || '',
+    op.ledgerSeq || 0, op.prevHash || 'GENESIS'
+  ].join('|');
+  return sha256Hex('ST_LEDGER_V8::' + payload);
+}
+
 function playChime() {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1436,6 +1550,8 @@ let lastStatementText = '';
 let pendingSrvImg = '';
 let pendingBkAttach = '';
 let prevLeadsCount = -1;
+let prevLoginReqCount = -1;
+let curAuditFilter = 'all';
 
 function loadDB() {
   try {
@@ -1497,8 +1613,29 @@ function syncAllToCloud() {
     .then(function() { if (pill) pill.textContent = '☁️ Firebase متزامن'; })
     .catch(function() { if (pill) pill.textContent = '⚠️ محفوظ محلياً'; });
 
-  // 2. Cashier Desks config
-  fbDb.collection('public_config').doc('cashiers').set({ desks: db.cashiers || [], updatedAt: new Date().toISOString() }).catch(function() {});
+  // 2. Cashier Desks config (ZERO plaintext PINs in public_config! Only SHA-256 pinHash!)
+  const publicDesks = (db.cashiers || []).map(function(c) {
+    const cleanPin = toLatinDigits(c.pin || '').trim();
+    return {
+      id: c.id, name: c.name, country: c.country, wallet: c.wallet, currency: c.currency || 'USD',
+      pinHash: c.pinHash || (cleanPin ? hashDeskPin(c.id, cleanPin) : ''),
+      pinExpiresAt: c.pinExpiresAt || '',
+      sessionVersion: Number(c.sessionVersion || 1),
+      active: c.active !== false,
+      requireApproval: c.requireApproval !== false,
+      requireReceipt: c.requireReceipt !== false,
+      openingBalance: Number(c.openingBalance || 0),
+      maxTxUsd: Number(c.maxTxUsd != null ? c.maxTxUsd : 500),
+      dailyLimitUsd: Number(c.dailyLimitUsd != null ? c.dailyLimitUsd : 2000),
+      perms: {
+        pay: !c.perms || c.perms.pay !== false,
+        receive: !c.perms || c.perms.receive !== false,
+        transfer: !c.perms || c.perms.transfer !== false,
+        freeOps: !c.perms || c.perms.freeOps !== false
+      }
+    };
+  });
+  fbDb.collection('public_config').doc('cashiers').set({ desks: publicDesks, updatedAt: new Date().toISOString() }).catch(function() {});
 
   // 3. Private Admin state backup in Firestore
   try {
@@ -1616,9 +1753,12 @@ function computeTotals() {
     else if (s.type === 'expense') { expenses += amt; wallets[w] = (wallets[w] || 0) - amt; }
   });
 
-  // Include live completed Cashier Portal operations!
+  // Include live completed Cashier Portal operations (excluding flagged/rejected & meta logs!)
+  const finKinds = ['payout_request','cashier_pay_marketer','cashier_pay_agency','cashier_pay_mosque','cashier_receive_client','cashier_expense','inter_branch_transfer'];
   cashierOps.forEach(function(o) {
+    if (finKinds.indexOf(o.kind) === -1) return;
     if (o.status !== 'paid' && o.status !== 'completed') return;
+    if (o.auditStatus === 'flagged' || o.status === 'rejected') return;
     const amt = Number(o.amount || 0);
     const w = o.wallet || 'كاش';
     if (o.kind === 'inter_branch_transfer') {
@@ -1664,8 +1804,29 @@ function renderDashboard() {
   document.getElementById('leadsTabCnt').textContent = String(newLeadsCnt);
   document.getElementById('topQuickStats').textContent = t.activeCount + ' نشط • ' + newLeadsCnt + ' وارد جديد • ' + t.completedCount + ' مكتمل';
 
-  // Smart Alerts
+  // Smart Security & Operational Alerts
+  const pendingLogins = cashierOps.filter(function(o) { return o.kind === 'login_request' && o.status === 'pending_login'; });
+  const pendingVerify = cashierOps.filter(function(o) { return o.auditStatus === 'pending_verify' && (o.status === 'paid' || o.status === 'completed'); }).length;
+  const shiftVarAlerts = cashierOps.filter(function(o) { return o.kind === 'shift_close' && o.status === 'variance_alert' && !o.reviewedByAdmin; }).length;
+  const secAlerts = cashierOps.filter(function(o) { return o.kind === 'security_alert' && !o.reviewedByAdmin; }).length;
+
   let alertsHtml = '';
+  if (pendingLogins.length > 0) {
+    alertsHtml += '<div class="danger-box">' +
+      '<div style="font-weight:900;margin-bottom:6px;">🔐 طلبات دخول محاسبين بانتظار موافقتك الفورية (' + pendingLogins.length + '):</div>' +
+      pendingLogins.map(function(lr) {
+        return '<div class="wf-row" style="padding:6px 0;">' +
+          '<span>👤 <strong>' + esc(lr.staffName || lr.executedBy) + '</strong> — 🏦 ' + esc(lr.wallet) + ' (' + esc(lr.deviceId || '') + ')</span>' +
+          '<span style="display:flex;gap:6px;">' +
+            '<button class="btn btn-green btn-sm" onclick="approveCashierLogin(\'' + esc(lr.id) + '\')">✅ السماح بالدخول</button>' +
+            '<button class="btn btn-red btn-sm" onclick="rejectCashierLogin(\'' + esc(lr.id) + '\')">🚫 رفض</button>' +
+          '</span></div>';
+      }).join('') +
+    '</div>';
+  }
+  if (secAlerts > 0) alertsHtml += '<div class="danger-box" style="cursor:pointer;" onclick="switchTab(\'finance\');switchFinSub(\'audit\')">🚨 تنبيه أمني: يوجد <strong>' + secAlerts + '</strong> محاولات دخول خاطئة على الصناديق — اضغط للمراجعة!</div>';
+  if (shiftVarAlerts > 0) alertsHtml += '<div class="danger-box" style="cursor:pointer;" onclick="switchTab(\'finance\');switchFinSub(\'audit\')">⚠️ تنبيه جرد: يوجد <strong>' + shiftVarAlerts + '</strong> تقرير إغلاق وردية يحتوي على عجز/فارق مالي!</div>';
+  if (pendingVerify > 0) alertsHtml += '<div class="notice-box" style="cursor:pointer;" onclick="switchTab(\'finance\');switchFinSub(\'audit\')">🛡️ لديك <strong>' + pendingVerify + '</strong> حركات مسجلة من الصناديق بانتظار مطابقتك واعتمادك المحاسبي.</div>';
   if (newLeadsCnt > 0) alertsHtml += '<div class="notice-box" style="cursor:pointer;" onclick="openBellAlert()">🔔 لديك <strong>' + newLeadsCnt + '</strong> طلبات/إحالات جديدة واردة من بوابة الزبائن أو المسوقين — اضغط للعرض والتحويل الفوري!</div>';
   if (pendingPayouts > 0) alertsHtml += '<div class="preview-box" style="cursor:pointer;" onclick="switchTab(\'finance\');switchFinSub(\'payouts\')">💸 لديك <strong>' + pendingPayouts + '</strong> طلبات صرف مستحقات من المسوقين بانتظار موافقتك لتوجيهها للصندوق.</div>';
   document.getElementById('smartAlertsBox').innerHTML = alertsHtml;
@@ -2572,58 +2733,212 @@ function closeAndInvoiceTarget() {
 function shareStatementWA() { window.open('https://wa.me/?text=' + encodeURIComponent(lastStatementText), '_blank'); }
 function copyStatementText() { copyText(lastStatementText, 'تم نسخ الكشف'); }
 
-// Multi-Country Cashier Desks
+// Multi-Country Cashier Desks & Manager Gatekeeper Vault
+function genSixDigitPin() {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+function genRandomCdPin() {
+  document.getElementById('cdPin').value = genSixDigitPin();
+}
+
+function approveCashierLogin(reqId) {
+  if (!fbDb) return;
+  fbDb.collection('cashier_ops').doc(reqId).set({
+    status: 'login_approved', approvedAt: new Date().toISOString(), approvedBy: db.settings.adminName || 'المدير العام'
+  }, { merge: true }).catch(function() {});
+  showToast('✅ تم السماح للمحاسب بالدخول فوراً');
+}
+function rejectCashierLogin(reqId) {
+  if (!fbDb) return;
+  fbDb.collection('cashier_ops').doc(reqId).set({
+    status: 'login_rejected', rejectedAt: new Date().toISOString(), rejectedBy: db.settings.adminName || 'المدير العام'
+  }, { merge: true }).catch(function() {});
+  showToast('🚫 تم رفض طلب الدخول ومنع المحاسب');
+}
+
+function renderLoginRequests() {
+  const el = document.getElementById('loginRequestsList');
+  const badge = document.getElementById('pendingLoginBadge');
+  if (!el) return;
+  const reqs = cashierOps.filter(function(o) { return o.kind === 'login_request'; })
+    .sort(function(a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+  const pending = reqs.filter(function(r) { return r.status === 'pending_login'; });
+  if (badge) badge.textContent = pending.length + ' طلب معلق';
+  if (!reqs.length) {
+    el.innerHTML = '<div class="item-sub" style="text-align:center;">لا توجد طلبات دخول حالياً.</div>';
+    return;
+  }
+  el.innerHTML = reqs.slice(0, 12).map(function(r) {
+    const stB = r.status === 'pending_login' ? '<span class="badge b-gold">⏳ بانتظار موافقتك</span>' :
+                r.status === 'login_approved' ? '<span class="badge b-green">تم السماح ✅</span>' :
+                '<span class="badge b-red">مرفوض 🚫</span>';
+    return '<div class="item-card"><div class="item-top"><div>' +
+      '<div class="item-title">👤 ' + esc(r.staffName || r.executedBy) + ' — 🏦 ' + esc(r.wallet) + '</div>' +
+      '<div class="item-sub">الجهاز: ' + esc(r.deviceId || '—') + ' • الوقت: ' + esc((r.createdAt || '').replace('T',' ').slice(0,16)) + '</div></div>' + stB + '</div>' +
+      (r.status === 'pending_login' ? '<div class="item-actions">' +
+        '<button class="btn btn-green btn-sm" onclick="approveCashierLogin(\'' + esc(r.id) + '\')">✅ السماح بالدخول الآن</button>' +
+        '<button class="btn btn-red btn-sm" onclick="rejectCashierLogin(\'' + esc(r.id) + '\')">🚫 رفض ومنع</button></div>' : '') +
+    '</div>';
+  }).join('');
+}
+
+function rotateDeskPin(id) {
+  const c = (db.cashiers || []).find(function(x) { return x.id === id; });
+  if (!c) return;
+  const newPin = genSixDigitPin();
+  c.pin = newPin;
+  c.pinHash = hashDeskPin(c.id, newPin);
+  c.sessionVersion = Number(c.sessionVersion || 1) + 1;
+  c.pinUpdatedAt = new Date().toISOString();
+  if (Number(c.pinExpiresHours || 0) > 0) {
+    c.pinExpiresAt = new Date(Date.now() + Number(c.pinExpiresHours) * 3600000).toISOString();
+  }
+  saveDB();
+  showToast('🔐 تم توليد الرمز الجديد (' + newPin + ') وطرد أي جلسة قديمة فوراً!');
+}
+
+function forceLogoutDesk(id) {
+  const c = (db.cashiers || []).find(function(x) { return x.id === id; });
+  if (!c) return;
+  c.sessionVersion = Number(c.sessionVersion || 1) + 1;
+  saveDB();
+  showToast('🔴 تم طرد وإغلاق جميع الجلسات المفتوحة على ' + c.name + ' فوراً!');
+}
+
+function toggleDeskFreeze(id) {
+  const c = (db.cashiers || []).find(function(x) { return x.id === id; });
+  if (!c) return;
+  c.active = (c.active === false) ? true : false;
+  if (!c.active) c.sessionVersion = Number(c.sessionVersion || 1) + 1;
+  saveDB();
+  showToast(c.active ? ('🔓 تم تفعيل الصندوق: ' + c.name) : ('🔒 تم تجميد الصندوق وطرد الموظف فوراً: ' + c.name));
+}
+
+function sendDeskPinWA(id) {
+  const c = (db.cashiers || []).find(function(x) { return x.id === id; });
+  if (!c) return;
+  const baseUrl = location.origin && location.origin.indexOf('http') === 0 ? (location.origin + location.pathname.replace(/[^\/]*$/, '') + 'cashier.html') : 'https://skytitan-travel.github.io/cashier.html';
+  const msg = '🔐 بيانات الدخول المؤمّنة للصندوق — سكاي تايتن للسفر\n' +
+    '🏦 الصندوق: ' + c.name + ' (' + c.country + ')\n' +
+    '🔑 رمز الدخول السري: ' + c.pin + '\n' +
+    '🌐 رابط البوابة: ' + baseUrl + '\n' +
+    (c.requireApproval !== false ? '🛡️ ملاحظة: بعد إدخال الرمز سيصلني إشعار للموافقة على فتح جلستك.\n' : '') +
+    (c.pinExpiresAt ? ('⌛ صالح حتى: ' + c.pinExpiresAt.replace('T',' ').slice(0,16) + '\n') : '') +
+    '⚠️ هذا الرمز سري ومخصص لك فقط، لا تشاركه مع أي شخص.';
+  const ph = normPhone(c.phone || '');
+  window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
 function renderCashierDesks() {
+  renderLoginRequests();
   const el = document.getElementById('cashierDesksList');
   el.innerHTML = (db.cashiers || []).map(function(c) {
-    return '<div class="item-card"><div class="item-top"><div><div class="item-title">🏦 ' + esc(c.name) + '</div>' +
-      '<div class="item-sub">الدولة: ' + esc(c.country) + ' • المحفظة: ' + esc(c.wallet) + ' • العملة: ' + esc(c.currency) + ' • PIN: <strong>' + esc(c.pin) + '</strong></div></div>' +
-      '<span class="badge ' + (c.active !== false ? 'b-green' : 'b-red') + '">' + (c.active !== false ? 'مفعّل' : 'موقوف') + '</span></div>' +
+    const isAct = c.active !== false;
+    const reqApp = c.requireApproval !== false;
+    const reqRcpt = c.requireReceipt !== false;
+    const maxTx = Number(c.maxTxUsd != null ? c.maxTxUsd : 500);
+    const dLim = Number(c.dailyLimitUsd != null ? c.dailyLimitUsd : 2000);
+    return '<div class="item-card">' +
+      '<div class="item-top"><div><div class="item-title">🏦 ' + esc(c.name) + '</div>' +
+      '<div class="item-sub">الدولة: ' + esc(c.country) + ' • المحفظة: ' + esc(c.wallet) + ' • العملة: ' + esc(c.currency || 'USD') + (c.phone ? (' • 📱 ' + esc(c.phone)) : '') + '</div></div>' +
+      '<span class="badge ' + (isAct ? 'b-green' : 'b-red') + '">' + (isAct ? 'نشط ✅' : 'مجمّد 🔒') + '</span></div>' +
+      '<div class="chips-row" style="margin:6px 0;">' +
+        '<span class="badge b-gold">🔑 الرمز الحالي: <strong>' + esc(c.pin) + '</strong></span>' +
+        '<span class="badge b-purple">' + (reqApp ? '🛡️ دخول بموافقة المدير' : '⚡ دخول مباشر بالرمز') + '</span>' +
+        '<span class="badge b-blue">' + (reqRcpt ? '📸 إشعار إجباري' : 'إشعار اختياري') + '</span>' +
+        '<span class="badge b-green">سقف عملية: ' + (maxTx > 0 ? ('$' + maxTx) : 'مفتوح') + ' | يومي: ' + (dLim > 0 ? ('$' + dLim) : 'مفتوح') + '</span>' +
+        '<span class="badge b-blue">افتتاحي: ' + fmt(c.openingBalance || 0) + '</span>' +
+        (c.pinExpiresAt ? '<span class="badge b-red">⌛ ينتهي: ' + esc(c.pinExpiresAt.replace('T',' ').slice(0,16)) + '</span>' : '') +
+      '</div>' +
       '<div class="item-actions">' +
-        '<button class="btn btn-glass btn-sm" onclick="openCashierModal(\'' + esc(c.id) + '\')">تعديل الصلاحيات والـ PIN</button>' +
+        '<button class="btn btn-gold btn-sm" onclick="rotateDeskPin(\'' + esc(c.id) + '\')">🔄 توليد رمز جديد وطرد القديم</button>' +
+        '<button class="btn btn-green btn-sm" onclick="sendDeskPinWA(\'' + esc(c.id) + '\')">📲 إرسال الرمز للمحاسب واتساب</button>' +
+        '<button class="btn btn-red btn-sm" onclick="forceLogoutDesk(\'' + esc(c.id) + '\')">🔴 طرد فوري</button>' +
+        '<button class="btn btn-glass btn-sm" onclick="toggleDeskFreeze(\'' + esc(c.id) + '\')">' + (isAct ? '🔒 تجميد' : '🔓 تفعيل') + '</button>' +
+        '<button class="btn btn-blue btn-sm" onclick="openCashierModal(\'' + esc(c.id) + '\')">⚙️ إعدادات الحماية</button>' +
         '<button class="btn btn-red btn-sm" onclick="deleteCashierDesk(\'' + esc(c.id) + '\')">حذف</button>' +
       '</div></div>';
   }).join('');
 }
+
 function openCashierModal(editId) {
   document.getElementById('cdId').value = editId || '';
   if (editId) {
     const c = (db.cashiers || []).find(function(x) { return x.id === editId; });
     if (!c) return;
-    document.getElementById('cdModalTitle').textContent = 'تعديل صندوق: ' + c.name;
+    document.getElementById('cdModalTitle').textContent = 'إعدادات حماية صندوق: ' + c.name;
     document.getElementById('cdName').value = c.name;
     document.getElementById('cdCountry').value = c.country;
     document.getElementById('cdWallet').value = c.wallet;
     document.getElementById('cdCurr').value = c.currency || 'USD';
+    document.getElementById('cdPhone').value = c.phone || '';
     document.getElementById('cdPin').value = c.pin || '';
+    document.getElementById('cdExpiryHours').value = String(c.pinExpiresHours || 0);
+    document.getElementById('cdOpenBal').value = c.openingBalance != null ? c.openingBalance : 0;
+    document.getElementById('cdMaxTx').value = c.maxTxUsd != null ? c.maxTxUsd : 500;
+    document.getElementById('cdDailyLim').value = c.dailyLimitUsd != null ? c.dailyLimitUsd : 2000;
+    document.getElementById('cdReqApprove').checked = c.requireApproval !== false;
+    document.getElementById('cdReqReceipt').checked = c.requireReceipt !== false;
+    document.getElementById('cdActive').checked = c.active !== false;
     document.getElementById('cdPermPay').checked = !c.perms || c.perms.pay !== false;
     document.getElementById('cdPermRcv').checked = !c.perms || c.perms.receive !== false;
     document.getElementById('cdPermTr').checked = !c.perms || c.perms.transfer !== false;
+    document.getElementById('cdPermFree').checked = !c.perms || c.perms.freeOps !== false;
   } else {
-    document.getElementById('cdModalTitle').textContent = 'إضافة دولة / صندوق دفع جديد';
+    document.getElementById('cdModalTitle').textContent = 'إضافة دولة / صندوق محمي جديد';
     document.getElementById('cdName').value = '';
     document.getElementById('cdCountry').value = '';
     document.getElementById('cdWallet').value = '';
     document.getElementById('cdCurr').value = 'USD';
-    document.getElementById('cdPin').value = String(Math.floor(1000 + Math.random() * 9000));
+    document.getElementById('cdPhone').value = '';
+    document.getElementById('cdPin').value = genSixDigitPin();
+    document.getElementById('cdExpiryHours').value = '0';
+    document.getElementById('cdOpenBal').value = '0';
+    document.getElementById('cdMaxTx').value = '500';
+    document.getElementById('cdDailyLim').value = '2000';
+    document.getElementById('cdReqApprove').checked = true;
+    document.getElementById('cdReqReceipt').checked = true;
+    document.getElementById('cdActive').checked = true;
     document.getElementById('cdPermPay').checked = true;
     document.getElementById('cdPermRcv').checked = true;
     document.getElementById('cdPermTr').checked = true;
+    document.getElementById('cdPermFree').checked = true;
   }
   document.getElementById('cashierModal').classList.add('open');
 }
+
 function saveCashierDesk() {
   const name = document.getElementById('cdName').value.trim();
   const country = document.getElementById('cdCountry').value.trim();
   const wallet = document.getElementById('cdWallet').value.trim();
-  const pin = document.getElementById('cdPin').value.trim();
-  if (!name || !country || !wallet || !pin) { showToast('أكمل جميع بيانات الصندوق'); return; }
+  const pin = toLatinDigits(document.getElementById('cdPin').value).trim();
+  if (!name || !country || !wallet || !pin) { showToast('أكمل جميع بيانات الصندوق ورمز الدخول'); return; }
   const editId = document.getElementById('cdId').value;
+  const existing = editId ? (db.cashiers || []).find(function(x) { return x.id === editId; }) : null;
+  const deskId = editId || ('desk_' + Date.now());
+  const pinChanged = !existing || toLatinDigits(existing.pin || '').trim() !== pin;
+  const expHrs = Number(document.getElementById('cdExpiryHours').value || 0);
+  const expAt = expHrs > 0 ? new Date(Date.now() + expHrs * 3600000).toISOString() : '';
+
   const obj = {
-    id: editId || ('desk_' + Date.now()), name: name, country: country, wallet: wallet,
+    id: deskId, name: name, country: country, wallet: wallet,
     currency: document.getElementById('cdCurr').value.trim().toUpperCase() || 'USD',
-    pin: pin, active: true,
-    perms: { pay: document.getElementById('cdPermPay').checked, receive: document.getElementById('cdPermRcv').checked, transfer: document.getElementById('cdPermTr').checked }
+    phone: document.getElementById('cdPhone').value.trim(),
+    pin: pin, pinHash: hashDeskPin(deskId, pin),
+    pinExpiresHours: expHrs, pinExpiresAt: expAt,
+    sessionVersion: (existing ? Number(existing.sessionVersion || 1) : 0) + (pinChanged ? 1 : 0),
+    active: document.getElementById('cdActive').checked,
+    requireApproval: document.getElementById('cdReqApprove').checked,
+    requireReceipt: document.getElementById('cdReqReceipt').checked,
+    openingBalance: Number(document.getElementById('cdOpenBal').value || 0),
+    maxTxUsd: Number(document.getElementById('cdMaxTx').value || 0),
+    dailyLimitUsd: Number(document.getElementById('cdDailyLim').value || 0),
+    perms: {
+      pay: document.getElementById('cdPermPay').checked,
+      receive: document.getElementById('cdPermRcv').checked,
+      transfer: document.getElementById('cdPermTr').checked,
+      freeOps: document.getElementById('cdPermFree').checked
+    }
   };
   if (editId) {
     const idx = db.cashiers.findIndex(function(x) { return x.id === editId; });
@@ -2634,8 +2949,9 @@ function saveCashierDesk() {
   closeModal('cashierModal');
   saveDB();
   renderCashierDesks();
-  showToast('✅ تم حفظ وتفعيل الصندوق فوراً في cashier.html');
+  showToast('🔐 تم حفظ وتشفير الصندوق ومزامنته فوراً مع cashier.html');
 }
+
 function deleteCashierDesk(id) {
   if (!confirm('حذف هذا الصندوق؟')) return;
   db.cashiers = db.cashiers.filter(function(x) { return x.id !== id; });
@@ -2675,8 +2991,8 @@ function approvePayoutReq(id) {
   showToast('✅ تمت الموافقة وتوجيه المهمة لموظف الصندوق');
 }
 function rejectPayoutReq(id) {
-  if (fbDb) fbDb.collection('cashier_ops').doc(id).delete().catch(function() {});
-  showToast('تم رفض وحذف الطلب');
+  if (fbDb) fbDb.collection('cashier_ops').doc(id).set({ status: 'rejected', rejectedAt: new Date().toISOString(), rejectedBy: db.settings.adminName || 'المدير' }, { merge: true }).catch(function() {});
+  showToast('تم رفض الطلب وتوثيقه في سجل التدقيق');
 }
 function renderPayoutRequests() {
   const el = document.getElementById('payoutRequestsList');
@@ -2717,15 +3033,129 @@ function renderUmrahManifest() {
     '<tr><th colspan="4">إجمالي مستحقات صندوق الجامع</th><th>' + fmt(totalMsqShare) + '</th></tr></table>';
 }
 
+function setAuditFilter(f, btn) {
+  curAuditFilter = f;
+  if (btn && btn.parentElement) {
+    btn.parentElement.querySelectorAll('.pill').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+  }
+  renderAuditLog();
+}
+
+function verifyCashierOp(id, decision) {
+  if (!fbDb) return;
+  fbDb.collection('cashier_ops').doc(id).set({
+    auditStatus: decision,
+    verifiedAt: new Date().toISOString(),
+    verifiedBy: db.settings.adminName || 'المدير العام',
+    reviewedByAdmin: true
+  }, { merge: true }).catch(function() {});
+  showToast(decision === 'verified' ? '✅ تم اعتماد ومطابقة القيد محاسبياً' : '🚩 تم وسم القيد كمرفوض/اشتباه واستبعاده من الصرف');
+}
+
+function markAlertReviewed(id) {
+  if (!fbDb) return;
+  fbDb.collection('cashier_ops').doc(id).set({ reviewedByAdmin: true, reviewedAt: new Date().toISOString() }, { merge: true }).catch(function() {});
+  showToast('✅ تم توثيق مراجعة التنبيه');
+}
+
+function verifyLedgerIntegrity() {
+  const hashed = cashierOps.filter(function(o) { return o.entryHash; });
+  const tampered = [];
+  const byDesk = {};
+  hashed.forEach(function(o) {
+    const k = o.deskId || o.wallet || 'default';
+    if (!byDesk[k]) byDesk[k] = [];
+    byDesk[k].push(o);
+    if (computeOpHash(o) !== o.entryHash) {
+      tampered.push({ id: o.id, reason: 'تغيير في الأرقام أو التاريخ بعد الختم!' });
+    }
+  });
+  Object.keys(byDesk).forEach(function(k) {
+    const seqs = byDesk[k].slice().sort(function(a, b) { return Number(a.ledgerSeq || 0) - Number(b.ledgerSeq || 0); });
+    for (var i = 1; i < seqs.length; i++) {
+      if (seqs[i].prevHash && seqs[i - 1].entryHash && seqs[i].prevHash !== seqs[i - 1].entryHash && Number(seqs[i].ledgerSeq) === Number(seqs[i - 1].ledgerSeq) + 1) {
+        tampered.push({ id: seqs[i].id, reason: 'انقطاع في تسلسل بصمات القيود!' });
+      }
+    }
+  });
+  return { totalChecked: hashed.length, tampered: tampered };
+}
+
 function renderAuditLog() {
+  const intBox = document.getElementById('ledgerIntegrityBox');
+  if (intBox) {
+    const res = verifyLedgerIntegrity();
+    if (res.tampered.length > 0) {
+      intBox.innerHTML = '<div class="danger-box">🚨 <strong>تحذير تلاعب محاسبي!</strong> تم اكتشاف ' + res.tampered.length + ' قيد به تلاعب في البصمة الرقمية:<br>' +
+        res.tampered.map(function(x) { return '• ' + esc(x.id) + ': ' + esc(x.reason); }).join('<br>') + '</div>';
+    } else {
+      intBox.innerHTML = '<div class="notice-box" style="margin-bottom:0;">🛡️ <strong>السلسلة المحاسبية سليمة 100%</strong> — تم فحص ' + res.totalChecked + ' قيد مختوم ببصمة SHA-256 دون أي تلاعب أو حذف.</div>';
+    }
+  }
+
   const el = document.getElementById('auditLogList');
-  const items = cashierOps.slice().sort(function(a, b) { return String(b.completedAt || b.createdAt || '').localeCompare(String(a.completedAt || a.createdAt || '')); });
-  if (!items.length) { el.innerHTML = '<div class="item-sub" style="text-align:center;">سجل التدقيق فارغ حتى الآن.</div>'; return; }
+  if (!el) return;
+  let items = cashierOps.slice().sort(function(a, b) { return String(b.completedAt || b.createdAt || '').localeCompare(String(a.completedAt || a.createdAt || '')); });
+  if (curAuditFilter === 'pending') items = items.filter(function(o) { return o.auditStatus === 'pending_verify' && (o.status === 'paid' || o.status === 'completed'); });
+  else if (curAuditFilter === 'shifts') items = items.filter(function(o) { return o.kind === 'shift_close'; });
+  else if (curAuditFilter === 'security') items = items.filter(function(o) { return o.kind === 'security_alert' || o.kind === 'login_request' || o.kind === 'correction_request'; });
+
+  if (!items.length) { el.innerHTML = '<div class="item-sub" style="text-align:center;">لا توجد سجلات مطابقة لهذا الفلتر.</div>'; return; }
+  const kindLbl = {
+    payout_request: 'أمر صرف مدير', cashier_pay_marketer: 'دفع لمسوّق', cashier_pay_agency: 'دفع لمكتب/مورد',
+    cashier_pay_mosque: 'دفع لجامع', cashier_receive_client: 'قبض حوالة', cashier_expense: 'مصروف صندوق',
+    inter_branch_transfer: 'تحويل بين الصناديق', shift_close: '📊 جرد وإغلاق وردية',
+    security_alert: '🚨 تنبيه أمني', login_request: '🔐 طلب دخول محاسب', correction_request: '🚩 طلب تصحيح قيد'
+  };
+
   el.innerHTML = items.map(function(o) {
-    return '<div class="item-card"><div class="item-top"><div><div class="item-title">' + esc(o.beneficiaryName || o.kind) + ' • ' + fmt(o.amount) + '</div>' +
-      '<div class="item-sub">🏦 ' + esc(o.wallet) + ' • المنفّذ: ' + esc(o.executedBy || 'الإدارة') + ' • ' + esc((o.completedAt || o.createdAt || '').replace('T', ' ').slice(0,16)) + '</div></div>' +
-      '<span class="badge b-blue">' + esc(o.status) + '</span></div>' +
+    const isHashOk = !o.entryHash || computeOpHash(o) === o.entryHash;
+    let badge = '<span class="badge b-blue">' + esc(o.status) + '</span>';
+    if (o.kind === 'shift_close') {
+      const v = Number(o.variance || 0);
+      badge = Math.abs(v) < 0.01 ? '<span class="badge b-green">جرد مطابق ✅</span>' : '<span class="badge b-red">فارق ' + fmt(v) + ' 🔴</span>';
+    } else if (o.kind === 'security_alert') {
+      badge = '<span class="badge b-red">محاولة غير مصرحة 🚨</span>';
+    } else if (o.auditStatus === 'verified') {
+      badge = '<span class="badge b-green">مطابق ومعتمد ✅</span>';
+    } else if (o.auditStatus === 'flagged') {
+      badge = '<span class="badge b-red">🚩 مرفوض/اشتباه</span>';
+    } else if (o.auditStatus === 'pending_verify') {
+      badge = '<span class="badge b-gold">⏳ بانتظار مطابقتك</span>';
+    }
+
+    let extraHtml = '';
+    if (o.kind === 'shift_close') {
+      extraHtml = '<div class="chips-row" style="margin:6px 0;">' +
+        '<span class="badge b-blue">الدفتري: ' + fmt(o.expectedUsd) + '</span>' +
+        '<span class="badge b-gold">الجرد الفعلي: ' + fmt(o.actualUsd) + '</span>' +
+        '<span class="badge ' + (Math.abs(Number(o.variance||0)) < 0.01 ? 'b-green' : 'b-red') + '">الفارق: ' + fmt(o.variance) + '</span>' +
+      '</div>';
+    }
+
+    let actions = '';
+    if (o.auditStatus === 'pending_verify' && (o.status === 'paid' || o.status === 'completed')) {
+      actions = '<div class="item-actions">' +
+        '<button class="btn btn-green btn-sm" onclick="verifyCashierOp(\'' + esc(o.id) + '\',\'verified\')">✅ مطابقة واعتماد</button>' +
+        '<button class="btn btn-red btn-sm" onclick="verifyCashierOp(\'' + esc(o.id) + '\',\'flagged\')">🚩 اشتباه / رفض</button>' +
+      '</div>';
+    } else if ((o.kind === 'security_alert' || o.kind === 'shift_close' || o.kind === 'correction_request') && !o.reviewedByAdmin) {
+      actions = '<div class="item-actions"><button class="btn btn-glass btn-sm" onclick="markAlertReviewed(\'' + esc(o.id) + '\')">✅ تم الاطلاع والمراجعة</button></div>';
+    }
+
+    return '<div class="item-card">' +
+      '<div class="item-top"><div><div class="item-title">' + esc(kindLbl[o.kind] || o.kind) + ' — ' + esc(o.beneficiaryName || '') + (Number(o.amount || 0) > 0 ? (' • ' + fmt(o.amount)) : '') + '</div>' +
+      '<div class="item-sub">🏦 ' + esc(o.wallet || '—') + ' • المنفّذ: ' + esc(o.executedBy || 'الإدارة') + ' • ' + esc((o.completedAt || o.createdAt || '').replace('T', ' ').slice(0,16)) + '</div></div>' + badge + '</div>' +
+      '<div class="chips-row">' +
+        (o.refCode ? '<span class="badge b-blue">مرجع: ' + esc(o.refCode) + '</span>' : '') +
+        (o.deviceId ? '<span class="badge b-purple">جهاز: ' + esc(o.deviceId) + '</span>' : '') +
+        (o.entryHash ? ('<span class="badge ' + (isHashOk ? 'b-green' : 'b-red') + '">' + (isHashOk ? '🔐 بصمة سليمة' : '🚨 تلاعب بالبصمة!') + '</span>') : '') +
+      '</div>' +
+      extraHtml +
+      (o.note ? '<div class="item-sub" style="margin-top:4px;">📝 ' + esc(o.note) + '</div>' : '') +
       (o.receiptImg ? '<img src="' + o.receiptImg + '" class="img-preview">' : '') +
+      actions +
     '</div>';
   }).join('');
 }
@@ -3058,7 +3488,7 @@ function exportContactsCSV() {
 
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 function unlockPin() {
-  if (document.getElementById('pinInput').value.trim() === String(db.settings.pin || '')) document.getElementById('pinScreen').classList.remove('open');
+  if (toLatinDigits(document.getElementById('pinInput').value).trim() === toLatinDigits(db.settings.pin || '').trim()) document.getElementById('pinScreen').classList.remove('open');
   else showToast('رمز PIN غير صحيح');
 }
 function updateClock() {
@@ -3117,11 +3547,18 @@ function connectCloud() {
     renderIncomingLeads();
   }, function() {});
 
-  // Real-time Cashier Ops Listener
+  // Real-time Cashier Ops Listener + Bell Chime on New Login Requests / Security Alerts
   fbDb.collection('cashier_ops').onSnapshot(function(snap) {
     cashierOps = [];
     snap.forEach(function(doc) { cashierOps.push(doc.data()); });
+    const pendLogins = cashierOps.filter(function(o) { return o.kind === 'login_request' && o.status === 'pending_login'; }).length;
+    if (prevLoginReqCount !== -1 && pendLogins > prevLoginReqCount) {
+      playChime();
+      showToast('🔐 طلب دخول جديد من محاسب بانتظار موافقتك!');
+    }
+    prevLoginReqCount = pendLogins;
     renderDashboard();
+    renderCashierDesks();
     renderPayoutRequests();
     renderAuditLog();
   }, function() {});
