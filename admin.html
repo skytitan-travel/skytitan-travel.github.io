@@ -948,9 +948,12 @@ input:focus, select:focus, textarea:focus {
             <div class="field"><label>إرشادات الأوراق (تضاف تلقائياً لدليل المسافر)</label><input id="srvGuideNote" type="text" placeholder="مثلاً: جواز سفر صالح 6 أشهر + صورة شخصية"></div>
           </div>
           <div class="field">
-            <label>صورة الخدمة (تُضغط وتُنشر سحابياً لكل الهواتف)</label>
-            <input type="file" accept="image/*" onchange="onSrvImgFile(event)">
-            <img id="srvImgPrev" class="img-preview" style="display:none;">
+            <label>صورة الخدمة / العرض (تظهر كمربع مكسور الزوايا في دليل المسافر وتفتح كاملة عند الضغط)</label>
+            <input id="srvImgFileIn" type="file" accept="image/*" onchange="onSrvImgFile(event)">
+            <div id="srvImgPrevWrap" style="display:none;align-items:center;gap:10px;margin-top:8px;">
+              <img id="srvImgPrev" style="width:78px;height:78px;border-radius:18px;object-fit:cover;border:1.5px solid var(--gold-accent);">
+              <button type="button" class="btn btn-red btn-sm" onclick="clearSrvImg()">إزالة الصورة</button>
+            </div>
           </div>
           <div class="item-actions">
             <button class="btn btn-blue" onclick="saveServiceItem()">+ حفظ ونشر الخدمة سحابياً</button>
@@ -971,14 +974,27 @@ input:focus, select:focus, textarea:focus {
           <div id="promosManageList" style="margin-top:12px;"></div>
         </div>
 
-        <!-- Traveler Guide Editor -->
+        <!-- Traveler Guide Editor (With Rounded-Square Offer Images) -->
         <div class="card">
-          <div class="card-h"><span>إدارة دليل المسافر (التحديث التلقائي مفعّل)</span></div>
+          <div class="card-h"><span>إدارة دليل المسافر وصور العروض (تُعرض كمربع مكسور الزوايا وتفتح كاملة للزبون)</span></div>
+          <div class="notice-box" style="font-size:0.78rem;">🖼️ صور الخدمات المرفوعة أعلاه تظهر تلقائياً في دليل المسافر. كما يمكنك هنا إضافة أو تعديل فقرات الدليل وإرفاق/تغيير صورة عرض لكل فقرة لتفتح كاملة عند ضغط الزبون عليها.</div>
+          <input type="hidden" id="gdEditIdx">
           <div class="grid-2 stack-xs">
-            <div class="field"><label>عنوان فقرة إضافية بالدليل</label><input id="gdTitle" type="text" placeholder="مثلاً: سياسة الإلغاء والتعديل"></div>
-            <div class="field"><label>التفاصيل</label><input id="gdBody" type="text" placeholder="اكتب تفاصيل الإرشاد..."></div>
+            <div class="field"><label>عنوان فقرة الدليل / العرض *</label><input id="gdTitle" type="text" placeholder="مثلاً: عرض العمرة المميز / سياسة الحجز"></div>
+            <div class="field"><label>التفاصيل</label><input id="gdBody" type="text" placeholder="اكتب تفاصيل العرض أو الإرشاد..."></div>
           </div>
-          <button class="btn btn-blue btn-sm" onclick="addGuideItem()">+ إضافة فقرة للدليل</button>
+          <div class="field">
+            <label>صورة العرض / الدليل (مربع مكسور الزوايا يفتح بالحجم الكامل للزبون)</label>
+            <input id="gdImgFileIn" type="file" accept="image/*" onchange="onGdImgFile(event)">
+            <div id="gdImgPrevWrap" style="display:none;align-items:center;gap:10px;margin-top:8px;">
+              <img id="gdImgPrev" style="width:78px;height:78px;border-radius:18px;object-fit:cover;border:1.5px solid var(--gold-accent);">
+              <button type="button" class="btn btn-red btn-sm" onclick="clearGdImg()">إزالة الصورة</button>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-blue btn-sm" onclick="addGuideItem()">+ حفظ ونشر الفقرة والصورة في الدليل</button>
+            <button class="btn btn-glass btn-sm" onclick="resetGuideForm()">إلغاء التعديل</button>
+          </div>
           <div id="guideManageList" style="margin-top:12px;"></div>
         </div>
       </section>
@@ -1548,6 +1564,7 @@ let dirCatFilter = 'all';
 let dirGenderFilter = 'all';
 let lastStatementText = '';
 let pendingSrvImg = '';
+let pendingGdImg = '';
 let pendingBkAttach = '';
 let prevLeadsCount = -1;
 let prevLoginReqCount = -1;
@@ -3198,11 +3215,16 @@ function saveCustomFx() {
 function onSrvImgFile(ev) {
   const f = ev.target.files && ev.target.files[0];
   if (!f) return;
-  compressImageFile(f, 520, 0.72, function(url) {
+  compressImageFile(f, 580, 0.72, function(url) {
     pendingSrvImg = url;
     document.getElementById('srvImgPrev').src = url;
-    document.getElementById('srvImgPrev').style.display = 'block';
+    document.getElementById('srvImgPrevWrap').style.display = 'flex';
   });
+}
+function clearSrvImg() {
+  pendingSrvImg = '';
+  document.getElementById('srvImgFileIn').value = '';
+  document.getElementById('srvImgPrevWrap').style.display = 'none';
 }
 function resetServiceForm() {
   document.getElementById('srvEditIdx').value = '';
@@ -3211,8 +3233,7 @@ function resetServiceForm() {
   document.getElementById('srvSell').value = '0';
   document.getElementById('srvDesc').value = '';
   document.getElementById('srvGuideNote').value = '';
-  pendingSrvImg = '';
-  document.getElementById('srvImgPrev').style.display = 'none';
+  clearSrvImg();
 }
 function editServiceItem(idx) {
   const s = db.services[idx];
@@ -3226,7 +3247,13 @@ function editServiceItem(idx) {
   document.getElementById('srvDesc').value = s.desc || '';
   document.getElementById('srvGuideNote').value = s.guideNote || '';
   pendingSrvImg = s.img || '';
-  if (pendingSrvImg) { document.getElementById('srvImgPrev').src = pendingSrvImg; document.getElementById('srvImgPrev').style.display = 'block'; }
+  document.getElementById('srvImgFileIn').value = '';
+  if (pendingSrvImg) {
+    document.getElementById('srvImgPrev').src = pendingSrvImg;
+    document.getElementById('srvImgPrevWrap').style.display = 'flex';
+  } else {
+    document.getElementById('srvImgPrevWrap').style.display = 'none';
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function saveServiceItem() {
@@ -3254,14 +3281,50 @@ function deleteServiceItem(idx) {
   db.services.splice(idx, 1);
   saveDB();
 }
+function onGdImgFile(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  compressImageFile(f, 580, 0.72, function(url) {
+    pendingGdImg = url;
+    document.getElementById('gdImgPrev').src = url;
+    document.getElementById('gdImgPrevWrap').style.display = 'flex';
+  });
+}
+function clearGdImg() {
+  pendingGdImg = '';
+  document.getElementById('gdImgFileIn').value = '';
+  document.getElementById('gdImgPrevWrap').style.display = 'none';
+}
+function resetGuideForm() {
+  document.getElementById('gdEditIdx').value = '';
+  document.getElementById('gdTitle').value = '';
+  document.getElementById('gdBody').value = '';
+  clearGdImg();
+}
+function editGuideItem(idx) {
+  const g = (db.guide || [])[idx];
+  if (!g) return;
+  document.getElementById('gdEditIdx').value = String(idx);
+  document.getElementById('gdTitle').value = g.title || '';
+  document.getElementById('gdBody').value = g.body || '';
+  pendingGdImg = g.img || '';
+  document.getElementById('gdImgFileIn').value = '';
+  if (pendingGdImg) {
+    document.getElementById('gdImgPrev').src = pendingGdImg;
+    document.getElementById('gdImgPrevWrap').style.display = 'flex';
+  } else {
+    document.getElementById('gdImgPrevWrap').style.display = 'none';
+  }
+  document.getElementById('gdTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 function renderServicesManage() {
   document.getElementById('servicesManageList').innerHTML = (db.services || []).map(function(s, idx) {
     return '<div class="item-card"><div class="item-top" style="align-items:center;">' +
       '<div style="display:flex;gap:10px;align-items:center;">' +
-        (s.img ? '<img src="' + s.img + '" style="width:54px;height:54px;border-radius:12px;object-fit:cover;">' : '<div style="width:54px;height:54px;border-radius:12px;background:var(--tile-2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">' + (String(s.brand||'').indexOf('تورز')!==-1?'🕋':'✈️') + '</div>') +
+        (s.img ? '<img src="' + s.img + '" style="width:58px;height:58px;border-radius:15px;object-fit:cover;border:1.5px solid var(--gold-accent);">' : '<div style="width:58px;height:58px;border-radius:15px;background:var(--tile-2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">' + (String(s.brand||'').indexOf('تورز')!==-1?'🕋':'✈️') + '</div>') +
         '<div><div class="item-title">' + esc(s.name) + '</div><div class="item-sub">' + esc(s.brand) + ' • ' + esc(s.payRule) + ' • بيع ' + fmt(s.sell) + '</div></div>' +
       '</div>' +
-      '<div style="display:flex;gap:6px;"><button class="btn btn-glass btn-sm" onclick="editServiceItem(' + idx + ')">تعديل</button><button class="btn btn-red btn-sm" onclick="deleteServiceItem(' + idx + ')">حذف</button></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-glass btn-sm" onclick="editServiceItem(' + idx + ')">تعديل / صورة</button><button class="btn btn-red btn-sm" onclick="deleteServiceItem(' + idx + ')">حذف</button></div>' +
     '</div></div>';
   }).join('');
 
@@ -3270,7 +3333,13 @@ function renderServicesManage() {
   }).join('');
 
   document.getElementById('guideManageList').innerHTML = (db.guide || []).map(function(g, idx) {
-    return '<div class="item-card"><div class="item-top"><div><div class="item-title">📌 ' + esc(g.title) + '</div><div class="item-sub">' + esc(g.body) + '</div></div><button class="btn btn-red btn-sm" onclick="deleteGuide(' + idx + ')">حذف</button></div></div>';
+    return '<div class="item-card"><div class="item-top" style="align-items:center;">' +
+      '<div style="display:flex;gap:10px;align-items:center;">' +
+        (g.img ? '<img src="' + g.img + '" style="width:58px;height:58px;border-radius:15px;object-fit:cover;border:1.5px solid var(--gold-accent);">' : '<div style="width:58px;height:58px;border-radius:15px;background:var(--tile-1);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">📌</div>') +
+        '<div><div class="item-title">📌 ' + esc(g.title) + '</div><div class="item-sub">' + esc(g.body) + '</div></div>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-glass btn-sm" onclick="editGuideItem(' + idx + ')">تعديل / صورة</button><button class="btn btn-red btn-sm" onclick="deleteGuide(' + idx + ')">حذف</button></div>' +
+    '</div></div>';
   }).join('');
 }
 function addPromoItem() {
@@ -3283,10 +3352,14 @@ function addPromoItem() {
 function deletePromo(idx) { db.promos.splice(idx, 1); saveDB(); }
 function addGuideItem() {
   const t = document.getElementById('gdTitle').value.trim();
-  if (!t) return;
-  db.guide.push({ title: t, body: document.getElementById('gdBody').value.trim() });
-  document.getElementById('gdTitle').value = ''; document.getElementById('gdBody').value = '';
-  saveDB(); showToast('✅ تم تحديث دليل المسافر');
+  if (!t) { showToast('أدخل عنوان الفقرة أو العرض'); return; }
+  const obj = { title: t, body: document.getElementById('gdBody').value.trim(), img: pendingGdImg || '' };
+  const idx = document.getElementById('gdEditIdx').value;
+  if (idx !== '') db.guide[Number(idx)] = obj;
+  else db.guide.push(obj);
+  resetGuideForm();
+  saveDB();
+  showToast('✅ تم تحديث دليل المسافر وصورة العرض فوراً!');
 }
 function deleteGuide(idx) { db.guide.splice(idx, 1); saveDB(); }
 

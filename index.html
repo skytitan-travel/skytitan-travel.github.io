@@ -559,6 +559,60 @@ input:focus, select:focus, textarea:focus {
   display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none;
 }
 .fx-strip::-webkit-scrollbar { display: none; }
+.guide-card-row {
+  display: flex; align-items: flex-start; gap: 13px;
+}
+.guide-thumb-btn {
+  width: 78px; height: 78px; border-radius: 18px; flex-shrink: 0;
+  overflow: hidden; position: relative; padding: 0;
+  border: 1.5px solid var(--gold-accent);
+  background: var(--glass-soft);
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255,255,255,0.65);
+  cursor: pointer; display: block;
+}
+.guide-thumb-btn img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.28s var(--ease);
+}
+.guide-thumb-btn:hover img { transform: scale(1.07); }
+.guide-thumb-zoom {
+  position: absolute; bottom: 5px; left: 5px;
+  width: 24px; height: 24px; border-radius: 8px;
+  background: rgba(15, 23, 42, 0.76); color: #ffffff;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; border: 1px solid rgba(255,255,255,0.30);
+}
+.guide-content-col { flex: 1; min-width: 0; }
+.srv-thumb.clickable { cursor: pointer; position: relative; }
+.srv-thumb.clickable::after {
+  content: "🔍 عرض الصورة";
+  position: absolute; bottom: 8px; left: 8px;
+  padding: 4px 9px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.74); color: #ffffff;
+  font-size: 0.70rem; font-weight: 800;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.img-lightbox {
+  position: fixed; inset: 0; z-index: 600;
+  background: rgba(2, 6, 23, 0.88);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.img-lightbox.open { display: flex; animation: fadeUp 0.22s var(--ease); }
+.img-lightbox-card {
+  width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+  background: var(--glass-strong); color: var(--txt);
+  border: 1px solid var(--glass-border); border-radius: 24px;
+  padding: 14px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+.img-lightbox-pic {
+  width: 100%; max-height: 66vh; object-fit: contain;
+  border-radius: 18px; display: block; margin: 0 auto 12px;
+  background: #0b1120; border: 1px solid var(--border);
+}
 </style>
 </head>
 <body>
@@ -759,6 +813,19 @@ input:focus, select:focus, textarea:focus {
         </div>
       </section>
     </main>
+  </div>
+</div>
+
+<!-- OFFER / GUIDE FULL IMAGE LIGHTBOX -->
+<div id="imgLightboxModal" class="img-lightbox" onclick="if(event.target===this)closeImgLightbox()">
+  <div class="img-lightbox-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <div id="lbTitle" style="font-weight:900;font-size:0.98rem;text-align:start;">صورة العرض</div>
+      <button class="btn btn-red btn-sm" onclick="closeImgLightbox()">✕ إغلاق</button>
+    </div>
+    <img id="lbImage" class="img-lightbox-pic" src="" alt="صورة العرض">
+    <div id="lbDesc" class="item-sub" style="margin-bottom:12px;text-align:start;white-space:pre-line;"></div>
+    <div id="lbActions" style="display:flex;gap:8px;justify-content:center;"></div>
   </div>
 </div>
 
@@ -1013,14 +1080,20 @@ function renderServicesUI() {
     return true;
   });
 
+  window._lightboxItems = [];
   document.getElementById('servicesCardsGrid').innerHTML = filtered.map(function(s, idx) {
     const isTours = String(s.brand || '').indexOf('تورز') !== -1;
+    let lbIdx = -1;
+    if (s.img) {
+      lbIdx = window._lightboxItems.length;
+      window._lightboxItems.push({ img: s.img, title: s.name || '', desc: s.desc || s.guideNote || '', serviceName: s.name || '' });
+    }
     const thumb = s.img
       ? '<img src="' + s.img + '" alt="' + esc(s.name) + '">'
       : '<div style="padding:18px;text-align:center;"><div style="font-size:2rem;margin-bottom:4px;">' + (isTours ? '🕋' : '✈️') + '</div><div style="font-size:0.84rem;font-weight:800;">' + esc(s.brand || 'سكاي تايتن للسفر') + '</div></div>';
     const priceTag = (s.showPrice && Number(s.publicPrice || 0) > 0) ? '<span class="badge b-purple">$' + Number(s.publicPrice).toFixed(0) + '</span>' : '';
     return '<div class="srv-card">' +
-      '<div class="srv-thumb">' + thumb + '</div>' +
+      '<div class="srv-thumb' + (lbIdx !== -1 ? ' clickable' : '') + '"' + (lbIdx !== -1 ? (' onclick="openImgLightbox(' + lbIdx + ')"') : '') + '>' + thumb + '</div>' +
       '<div class="srv-body">' +
         '<div>' +
           '<div class="item-title" style="margin-bottom:5px;">' + esc(s.name) + '</div>' +
@@ -1088,22 +1161,78 @@ function updateBookMeta() {
   '</div>';
 }
 
+function openImgLightbox(idx) {
+  const item = (window._lightboxItems || [])[idx];
+  if (!item || !item.img) return;
+  document.getElementById('lbTitle').textContent = item.title || 'صورة العرض';
+  document.getElementById('lbImage').src = item.img;
+  document.getElementById('lbDesc').textContent = item.desc || '';
+  const act = document.getElementById('lbActions');
+  if (item.serviceName) {
+    act.innerHTML = '<button class="btn btn-gold btn-sm" onclick="closeImgLightbox();pickServiceForBooking(\'' + esc(item.serviceName) + '\')">✈️ احجز هذه الخدمة الآن</button>' +
+      '<button class="btn btn-glass btn-sm" onclick="closeImgLightbox()">إغلاق</button>';
+  } else {
+    act.innerHTML = '<button class="btn btn-glass btn-sm" onclick="closeImgLightbox()">إغلاق</button>';
+  }
+  document.getElementById('imgLightboxModal').classList.add('open');
+}
+function closeImgLightbox() {
+  document.getElementById('imgLightboxModal').classList.remove('open');
+}
+
 function renderTravelerGuide() {
   const manual = pubConfig.guide || DEFAULT_GUIDE;
   const services = (pubConfig.services && pubConfig.services.length) ? pubConfig.services : DEFAULT_SERVICES;
+  window._lightboxItems = window._lightboxItems || [];
   let html = '';
   if (pubConfig.autoGuide !== false) {
     html += services.map(function(s, i) {
       const isTours = String(s.brand || '').indexOf('تورز') !== -1;
+      let thumbHtml = '';
+      if (s.img) {
+        const lbIdx = window._lightboxItems.length;
+        window._lightboxItems.push({ img: s.img, title: s.name || '', desc: s.guideNote || s.desc || '', serviceName: s.name || '' });
+        thumbHtml = '<button type="button" class="guide-thumb-btn" onclick="openImgLightbox(' + lbIdx + ')" title="اضغط لعرض الصورة كاملة">' +
+          '<img src="' + s.img + '" alt="' + esc(s.name) + '">' +
+          '<span class="guide-thumb-zoom">🔍</span>' +
+        '</button>';
+      }
       return '<div class="item-card">' +
-        '<div class="item-top"><div class="item-title">' + (i + 1) + '. ' + esc(s.name) + '</div><span class="badge ' + (isTours ? 'b-gold' : 'b-blue') + '">' + esc(s.brand) + '</span></div>' +
-        '<div class="item-sub">' + esc(s.guideNote || s.desc || 'تواصل معنا لتفاصيل الأوراق والمواعيد.') + '</div>' +
-        '<div style="margin-top:6px;"><span class="badge b-green">قاعدة الدفع: ' + esc(s.payRule || 'حسب الاتفاق') + '</span></div>' +
+        '<div class="guide-card-row">' +
+          thumbHtml +
+          '<div class="guide-content-col">' +
+            '<div class="item-top"><div class="item-title">' + (i + 1) + '. ' + esc(s.name) + '</div><span class="badge ' + (isTours ? 'b-gold' : 'b-blue') + '">' + esc(s.brand) + '</span></div>' +
+            '<div class="item-sub">' + esc(s.guideNote || s.desc || 'تواصل معنا لتفاصيل الأوراق والمواعيد.') + '</div>' +
+            '<div style="margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+              '<span class="badge b-green">قاعدة الدفع: ' + esc(s.payRule || 'حسب الاتفاق') + '</span>' +
+              (s.img ? '<span class="badge b-purple" style="cursor:pointer;" onclick="openImgLightbox(' + (window._lightboxItems.length - 1) + ')">🖼️ اضغط على الصورة للعرض</span>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
       '</div>';
     }).join('');
   }
   html += manual.map(function(g) {
-    return '<div class="item-card"><div class="item-title" style="margin-bottom:4px;">📌 ' + esc(g.title) + '</div><div class="item-sub">' + esc(g.body) + '</div></div>';
+    let thumbHtml = '';
+    let lbIdx = -1;
+    if (g.img) {
+      lbIdx = window._lightboxItems.length;
+      window._lightboxItems.push({ img: g.img, title: g.title || 'صورة العرض', desc: g.body || '', serviceName: '' });
+      thumbHtml = '<button type="button" class="guide-thumb-btn" onclick="openImgLightbox(' + lbIdx + ')" title="اضغط لعرض الصورة كاملة">' +
+        '<img src="' + g.img + '" alt="' + esc(g.title) + '">' +
+        '<span class="guide-thumb-zoom">🔍</span>' +
+      '</button>';
+    }
+    return '<div class="item-card">' +
+      '<div class="guide-card-row">' +
+        thumbHtml +
+        '<div class="guide-content-col">' +
+          '<div class="item-title" style="margin-bottom:4px;">📌 ' + esc(g.title) + '</div>' +
+          '<div class="item-sub">' + esc(g.body) + '</div>' +
+          (lbIdx !== -1 ? '<div style="margin-top:6px;"><span class="badge b-gold" style="cursor:pointer;" onclick="openImgLightbox(' + lbIdx + ')">🖼️ اضغط لعرض صورة العرض كاملة</span></div>' : '') +
+        '</div>' +
+      '</div>' +
+    '</div>';
   }).join('');
   document.getElementById('travelerGuideList').innerHTML = html;
 }
