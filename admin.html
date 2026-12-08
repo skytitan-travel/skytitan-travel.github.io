@@ -7,7 +7,17 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="إدارة سكاي تايتن 👑">
-<title>لوحة الإدارة الشاملة — سكاي تايتن | سكاي تورز ERP V9.2</title>
+<title>لوحة الإدارة الشاملة — سكاي تايتن | سكاي تورز ERP V9.3</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skytitan-travel.github.io/admin.html">
+<meta property="og:title" content="لوحة الإدارة الشاملة — سكاي تايتن | سكاي تورز">
+<meta property="og:description" content="النظام المحاسبي السحابي الشامل لإدارة سكاي تايتن وسكاي تورز">
+<meta property="og:image" content="https://skytitan-travel.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://skytitan-travel.github.io/preview.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -200,6 +210,111 @@ textarea { min-height: 68px; resize: vertical; }
   .card { box-shadow: none; border: none; padding: 0; }
   .statement-box { border: 1px solid #333; }
 }
+
+/* === ZERO-OVERLAP RESPONSIVE TOPBAR === */
+.topbar { flex-wrap: wrap !important; }
+.brand-box { flex: 1 1 200px; min-width: 0; }
+.brand-box > div { min-width: 0; flex: 1; }
+.brand-title, .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-actions { flex-shrink: 0; margin-right: auto; }
+@media (max-width: 480px) {
+  .brand-box { flex: 1 1 100%; }
+  .top-actions { width: 100%; justify-content: flex-end; padding-top: 3px; border-top: 1px dashed var(--border); }
+}
+.phone-row { display: grid; grid-template-columns: 146px 1fr; gap: 7px; direction: rtl; }
+.phone-row select { font-size: 12.5px; padding: 10px 6px; font-weight: 800; }
+.phone-row input { direction: ltr; text-align: left; }
+@media (max-width: 480px) { .phone-row { grid-template-columns: 138px 1fr; } }
+/* === BRIEFCASE COMBINATION DIAL TRIGGER === */
+.dial-trigger {
+  width: 100%; border: 1.5px solid var(--border); border-radius: 13px;
+  background: linear-gradient(180deg, #22262e 0%, #14171d 100%);
+  color: #f8e5b8; padding: 7px 10px; cursor: pointer; display: flex;
+  align-items: center; justify-content: space-between; gap: 8px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 12px rgba(0,0,0,0.12);
+  transition: transform .12s, border-color .2s; font-family: inherit;
+}
+.dial-trigger:active { transform: scale(0.985); }
+.dial-digits {
+  display: flex; align-items: center; gap: 5px; direction: ltr;
+}
+.dial-slot {
+  background: linear-gradient(180deg, #0b0d11 0%, #2a2f3a 48%, #0b0d11 100%);
+  border: 1px solid rgba(212,175,90,0.55); border-radius: 7px;
+  padding: 4px 8px; min-width: 34px; text-align: center;
+  font-size: 13.5px; font-weight: 900; color: #fff6d9; letter-spacing: 0.5px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.7);
+}
+.dial-sep { color: var(--gold); font-weight: 900; font-size: 13px; }
+.dial-hint { font-size: 11px; font-weight: 800; color: #e2c278; white-space: nowrap; }
+
+/* === BRIEFCASE COMBINATION LOCK WHEEL MODAL === */
+.wheel-modal-bg {
+  position: fixed; inset: 0; background: rgba(8,10,14,0.76); backdrop-filter: blur(8px);
+  display: none; align-items: flex-end; justify-content: center; z-index: 320; padding: 10px;
+}
+.wheel-modal-bg.open { display: flex; }
+@media (min-width: 560px) { .wheel-modal-bg { align-items: center; } }
+.wheel-sheet {
+  width: 100%; max-width: 440px; border-radius: 24px;
+  background: linear-gradient(165deg, #1b1f27 0%, #101318 100%);
+  border: 2px solid rgba(212,175,90,0.55); color: #fff;
+  padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+}
+.wheel-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+}
+.wheel-title { font-size: 15px; font-weight: 900; color: #f6d98e; display: flex; align-items: center; gap: 6px; }
+.wheel-preview-bar {
+  text-align: center; background: rgba(212,175,90,0.12); border: 1px solid rgba(212,175,90,0.35);
+  border-radius: 12px; padding: 7px; margin-bottom: 12px; font-size: 14px; font-weight: 900; color: #fff6db;
+}
+.briefcase-frame {
+  position: relative; background: linear-gradient(180deg, #090b0f 0%, #1e232c 50%, #090b0f 100%);
+  border: 2px solid #b88b32; border-radius: 16px; padding: 8px 6px;
+  box-shadow: inset 0 12px 24px rgba(0,0,0,0.85), inset 0 -12px 24px rgba(0,0,0,0.85);
+}
+.briefcase-center-bar {
+  position: absolute; left: 8px; right: 8px; top: 50%; transform: translateY(-50%);
+  height: 44px; border-top: 2px solid #e3b857; border-bottom: 2px solid #e3b857;
+  background: rgba(227,184,87,0.12); border-radius: 8px; pointer-events: none; z-index: 4;
+}
+.wheel-cols {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; direction: ltr; position: relative; z-index: 2;
+}
+.wheel-col-wrap { display: flex; flex-direction: column; align-items: center; }
+.wheel-col-lbl { font-size: 11px; font-weight: 800; color: #d5b268; margin-bottom: 4px; }
+.wheel-arrow {
+  width: 100%; border: none; background: rgba(255,255,255,0.06); color: #e3b857;
+  font-size: 11px; padding: 3px 0; border-radius: 7px; cursor: pointer; font-weight: 900;
+}
+.wheel-arrow:active { background: rgba(227,184,87,0.28); }
+.wheel-drum {
+  width: 100%; height: 132px; overflow-y: scroll; scroll-snap-type: y mandatory;
+  scrollbar-width: none; -ms-overflow-style: none; position: relative;
+  border-left: 1px solid rgba(255,255,255,0.08); border-right: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(180deg, rgba(0,0,0,0.68) 0%, rgba(40,46,58,0.35) 36%, rgba(56,64,80,0.45) 50%, rgba(40,46,58,0.35) 64%, rgba(0,0,0,0.68) 100%);
+  border-radius: 10px; margin: 4px 0;
+}
+.wheel-drum::-webkit-scrollbar { display: none; }
+.wheel-pad { height: 44px; }
+.wheel-item {
+  height: 44px; display: flex; align-items: center; justify-content: center;
+  scroll-snap-align: center; font-size: 16px; font-weight: 900; color: rgba(255,255,255,0.42);
+  cursor: pointer; transition: color .15s, transform .15s; user-select: none;
+  border-bottom: 1px dashed rgba(255,255,255,0.06);
+}
+.wheel-item.active { color: #fff8e1; transform: scale(1.1); text-shadow: 0 0 10px rgba(227,184,87,0.6); }
+.wheel-actions {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;
+}
+.phone-preview-chip {
+  display: none; align-items: center; gap: 4px; margin-top: 4px; direction: ltr;
+  font-size: 11px; font-weight: 800; color: #15803d; background: rgba(21,128,61,0.1);
+  padding: 2px 9px; border-radius: 999px;
+}
+
+
 </style>
 </head>
 <body>
@@ -219,7 +334,7 @@ textarea { min-height: 68px; resize: vertical; }
     <img id="brandLogoImg" class="brand-logo" alt="ST">
     <div>
       <div class="brand-title">إدارة سكاي تايتن • سكاي تورز 👑</div>
-      <div class="brand-sub">ERP V9.2 • تعبئة تلقائية + ربط حي مع الصناديق</div>
+      <div class="brand-sub">ERP V9.3 • تعبئة تلقائية + ربط حي مع الصناديق</div>
     </div>
   </div>
   <div class="top-actions">
@@ -474,7 +589,10 @@ textarea { min-height: 68px; resize: vertical; }
       <div class="sec-title"><span>🎨 هوية الشعار والأصول البصرية (تتعمم حياً على جميع البوابات)</span></div>
       <label>رفع شعار جديد (ST Logo)</label>
       <input type="file" accept="image/*" onchange="uploadBrandAsset(this, 'logo')">
-      <label>رفع صورة الغلاف (صورة الأخوة / الهيرو)</label>
+      <label>رفع الصورة الترحيبية للأخوة (تظهر في أعلى بوابتي الجوامع للرجال والنساء 🕌🌸)</label>
+      <input type="file" accept="image/*" onchange="uploadBrandAsset(this, 'welcomeHero')">
+      <img id="studioWelcomePreview" style="width:100%; max-height:150px; object-fit:cover; object-position:left center; border-radius:12px; margin-top:8px; border:1.5px solid var(--gold); display:none;" alt="معاينة الصورة الترحيبية">
+      <label>رفع صورة الغلاف الرئيسية (بوابة الزبائن index.html)</label>
       <input type="file" accept="image/*" onchange="uploadBrandAsset(this, 'hero')">
       <div style="margin-top:10px; font-size:12px; color:var(--muted);">يتم ضغط الصورة تلقائياً ومزامنتها عبر <code>public_config/brand_assets</code> لتظهر فوراً في جميع البوابات.</div>
     </div>
@@ -522,8 +640,12 @@ textarea { min-height: 68px; resize: vertical; }
 
     <div class="grid-2">
       <div>
-        <label>رقم واتساب الزبون (يملأ البيانات ويكتشف دفعات الصندوق تلقائياً)</label>
-        <input type="tel" id="bk_clientPhone" dir="ltr" placeholder="+9639XXXXXXXX" oninput="onClientPhoneAutoLookup()">
+        <label>رقم واتساب الزبون (استحضار وكشف دفعات الصندوق تلقائياً)</label>
+        <div class="phone-row">
+          <select id="bk_clientCode" onchange="onClientPhoneAutoLookup()"></select>
+          <input type="tel" id="bk_clientPhone" placeholder="9XXXXXXXX" oninput="onClientPhoneAutoLookup()">
+        </div>
+        <span id="bk_clientPhonePrev" class="phone-preview-chip"></span>
       </div>
       <div>
         <label>اسم المسافر / الزبون *</label>
@@ -568,11 +690,12 @@ textarea { min-height: 68px; resize: vertical; }
         <div><label>اسم الجامع *</label><input type="text" id="bk_mosqueName" placeholder="اسم الجامع"></div>
         <div><label>اسم الشيخ *</label><input type="text" id="bk_sheikhName" placeholder="اسم الشيخ"></div>
       </div>
-      <label>رقم هاتف الشيخ مع رمز الدولة *</label>
+      <label>رقم هاتف الشيخ / المشرفة *</label>
       <div class="phone-row">
         <select id="bk_sheikhCode"></select>
-        <input type="tel" id="bk_sheikhPhone" placeholder="رقم الشيخ">
+        <input type="tel" id="bk_sheikhPhone" placeholder="9XXXXXXXX">
       </div>
+      <span id="bk_sheikhPhonePrev" class="phone-preview-chip"></span>
       <div class="grid-2">
         <div><label>نسبة صندوق الجامع (%)</label><input type="number" id="bk_msqPct" oninput="updateBookingPreview()"></div>
         <div><label>نسبة المسوّق (%)</label><input type="number" id="bk_mktPct_m" oninput="updateBookingPreview()"></div>
@@ -653,8 +776,9 @@ textarea { min-height: 68px; resize: vertical; }
         </select>
       </div>
       <div>
-        <label>تاريخ انتهاء الجواز (تنبيه أقل من 6 أشهر)</label>
-        <input type="date" id="bk_passExpiry" onchange="checkPassportExpiry()">
+        <label>تاريخ انتهاء الجواز (عجلة الأرقام — تنبيه أقل من 6 أشهر)</label>
+        <input type="hidden" id="bk_passExpiry" onchange="checkPassportExpiry()">
+        <button type="button" class="dial-trigger" id="bk_passExpiryTrig" onclick="openAdminDateWheel('bk_passExpiry','bk_passExpiryTrig','🔐 تاريخ انتهاء الجواز', true)"></button>
       </div>
     </div>
     <div id="bk_passWarn" class="warn-notice">⚠️ تنبيه: صلاحية الجواز أقل من 6 أشهر! راجع شروط العمرة/السفر قبل التثبيت.</div>
@@ -663,7 +787,11 @@ textarea { min-height: 68px; resize: vertical; }
     <div class="grid-2">
       <div>
         <label>وقت الرحلة / نقطة الانطلاق (للنقل VIP)</label>
-        <input type="text" id="bk_tripTime" placeholder="مثلاً: 8:00 ص — دمشق ← بيروت">
+        <div style="display:grid; grid-template-columns:142px 1fr; gap:6px; align-items:center;">
+          <input type="hidden" id="bk_tripClock">
+          <button type="button" class="dial-trigger" id="bk_tripClockTrig" style="padding:5px 7px;" onclick="openAdminTripTimeWheel()"></button>
+          <input type="text" id="bk_tripTime" placeholder="دمشق ← بيروت">
+        </div>
       </div>
       <div>
         <label>صورة إثبات / جواز / إشعار (اختياري)</label>
@@ -673,7 +801,7 @@ textarea { min-height: 68px; resize: vertical; }
     <img id="bk_proofPreview" class="receipt-thumb" style="display:none;" alt="معاينة الإثبات">
 
     <div class="grid-2">
-      <div><label>التاريخ</label><input type="date" id="bk_date"></div>
+      <div><label>تاريخ الحجز (عجلة الأرقام)</label><input type="hidden" id="bk_date"><button type="button" class="dial-trigger" id="bk_dateTrig" onclick="openAdminDateWheel('bk_date','bk_dateTrig','🔐 تاريخ الحجز', false)"></button></div>
       <div><label>حالة الطلب</label>
         <select id="bk_status" onchange="updateBookingPreview()">
           <option value="active">⏳ قيد الإنجاز</option>
@@ -740,8 +868,12 @@ textarea { min-height: 68px; resize: vertical; }
         <div><label>اسم الجامع *</label><input type="text" id="dp_mosqueName"></div>
         <div><label>اسم الشيخ المستلم *</label><input type="text" id="dp_sheikhName"></div>
       </div>
-      <label>رقم هاتف الشيخ مع رمز الدولة *</label>
-      <input type="tel" id="dp_sheikhPhone" dir="ltr" placeholder="+9639XXXXXXXX">
+      <label>رقم هاتف الشيخ / المشرفة *</label>
+      <div class="phone-row">
+        <select id="dp_sheikhCode"></select>
+        <input type="tel" id="dp_sheikhPhone" placeholder="9XXXXXXXX">
+      </div>
+      <span id="dp_sheikhPhonePrev" class="phone-preview-chip"></span>
     </div>
 
     <div id="dp_benefWrap" style="display:none;">
@@ -774,11 +906,12 @@ textarea { min-height: 68px; resize: vertical; }
       <label>اسم الشيخ المسؤول *</label>
       <input type="text" id="ent_sheikh">
     </div>
-    <label>رقم الهاتف مع رمز الدولة</label>
+    <label>رقم الهاتف</label>
     <div class="phone-row">
       <select id="ent_code"></select>
-      <input type="tel" id="ent_phone" placeholder="رقم الهاتف">
+      <input type="tel" id="ent_phone" placeholder="9XXXXXXXX">
     </div>
+    <span id="ent_phonePrev" class="phone-preview-chip"></span>
     <div id="ent_pctWrap">
       <label>النسبة الافتراضية (%)</label>
       <input type="number" id="ent_pct" value="10">
@@ -932,6 +1065,48 @@ textarea { min-height: 68px; resize: vertical; }
   </div>
 </div>
 
+<!-- BRIEFCASE COMBINATION WHEEL PICKER MODAL -->
+<div class="wheel-modal-bg" id="skyWheelModal" onclick="SkyWheel.close()">
+  <div class="wheel-sheet" onclick="event.stopPropagation()">
+    <div class="wheel-header">
+      <div class="wheel-title" id="sw_title">🔐 اضبط التاريخ — عجلة الأرقام</div>
+      <button type="button" class="pill-btn" style="background:#262b35; color:#f6d98e; border-color:rgba(212,175,90,0.4);" id="sw_todayBtn" onclick="SkyWheel.setToday()">اليوم</button>
+    </div>
+    <div class="wheel-preview-bar" id="sw_preview">—</div>
+    <div class="briefcase-frame">
+      <div class="briefcase-center-bar"></div>
+      <div class="wheel-cols">
+        <div class="wheel-col-wrap">
+          <div class="wheel-col-lbl" id="sw_lbl0">اليوم</div>
+          <button type="button" class="wheel-arrow" onclick="SkyWheel.step(0, -1)">▲</button>
+          <div class="wheel-drum" id="sw_drum0"></div>
+          <button type="button" class="wheel-arrow" onclick="SkyWheel.step(0, 1)">▼</button>
+        </div>
+        <div class="wheel-col-wrap">
+          <div class="wheel-col-lbl" id="sw_lbl1">الشهر</div>
+          <button type="button" class="wheel-arrow" onclick="SkyWheel.step(1, -1)">▲</button>
+          <div class="wheel-drum" id="sw_drum1"></div>
+          <button type="button" class="wheel-arrow" onclick="SkyWheel.step(1, 1)">▼</button>
+        </div>
+        <div class="wheel-col-wrap">
+          <div class="wheel-col-lbl" id="sw_lbl2">السنة</div>
+          <button type="button" class="wheel-arrow" onclick="SkyWheel.step(2, -1)">▲</button>
+          <div class="wheel-drum" id="sw_drum2"></div>
+          <button type="button" class="wheel-arrow" onclick="SkyWheel.step(2, 1)">▼</button>
+        </div>
+      </div>
+    </div>
+    <div class="wheel-actions">
+      <button type="button" class="btn btn-gold" onclick="SkyWheel.confirm()">✅ اعتماد</button>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-outline" id="sw_clearBtn" style="display:none; background:#232833; color:#f87171; border-color:rgba(248,113,113,0.4);" onclick="SkyWheel.clearVal()">مسح</button>
+        <button type="button" class="btn btn-outline" style="background:#232833; color:#e2e8f0; border-color:rgba(255,255,255,0.18);" onclick="SkyWheel.close()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 <div id="toast" class="toast"></div>
 
 <script>
@@ -945,7 +1120,393 @@ const FIREBASE_CONFIG = {
 };
 
 const DEFAULT_LOGO = "data:image/jpeg;base64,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";
-const COUNTRY_CODES = [{"code": "+963", "label": "🇸🇾 سوريا (+963)"}, {"code": "+961", "label": "🇱🇧 لبنان (+961)"}, {"code": "+962", "label": "🇯🇴 الأردن (+962)"}, {"code": "+966", "label": "🇸🇦 السعودية (+966)"}, {"code": "+971", "label": "🇦🇪 الإمارات (+971)"}, {"code": "+964", "label": "🇮🇶 العراق (+964)"}, {"code": "+20", "label": "🇪🇬 مصر (+20)"}, {"code": "+90", "label": "🇹🇷 تركيا (+90)"}, {"code": "+965", "label": "🇰🇼 الكويت (+965)"}, {"code": "+974", "label": "🇶🇦 قطر (+974)"}, {"code": "+49", "label": "🇩🇪 ألمانيا (+49)"}, {"code": "+1", "label": "🇺🇸 أمريكا (+1)"}];
+const COUNTRY_CODES = [{"code": "+963", "label": "🇸🇾 +963 سوريا"}, {"code": "+961", "label": "🇱🇧 +961 لبنان"}, {"code": "+962", "label": "🇯🇴 +962 الأردن"}, {"code": "+966", "label": "🇸🇦 +966 السعودية"}, {"code": "+971", "label": "🇦🇪 +971 الإمارات"}, {"code": "+964", "label": "🇮🇶 +964 العراق"}, {"code": "+20", "label": "🇪🇬 +20 مصر"}, {"code": "+90", "label": "🇹🇷 +90 تركيا"}, {"code": "+965", "label": "🇰🇼 +965 الكويت"}, {"code": "+974", "label": "🇶🇦 +974 قطر"}, {"code": "+973", "label": "🇧🇭 +973 البحرين"}, {"code": "+968", "label": "🇴🇲 +968 عُمان"}, {"code": "+49", "label": "🇩🇪 +49 ألمانيا"}, {"code": "+46", "label": "🇸🇪 +46 السويد"}, {"code": "+31", "label": "🇳🇱 +31 هولندا"}, {"code": "+1", "label": "🇺🇸 +1 أمريكا"}];
+const SkyPhone = (function() {
+  const knownCodes = COUNTRY_CODES.map(c => c.code.replace('+', '')).sort((a, b) => b.length - a.length);
+  function toLatinDigits(str) {
+    return String(str || '')
+      .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+  }
+  function parse(selectedCode, rawInput) {
+    let code = String(selectedCode || '+963').trim();
+    if (!code.startsWith('+')) code = '+' + code.replace(/[^0-9]/g, '');
+    let raw = toLatinDigits(rawInput).replace(/[\s\-().\u200E\u200F\u202A-\u202E]/g, '');
+    let detectedCode = code;
+
+    if (raw.startsWith('+')) {
+      const digits = raw.slice(1).replace(/[^0-9]/g, '');
+      const matched = knownCodes.find(k => digits.startsWith(k) && digits.length > k.length + 5);
+      if (matched) {
+        detectedCode = '+' + matched;
+        raw = digits.slice(matched.length);
+      } else {
+        raw = digits;
+      }
+    } else if (raw.startsWith('00')) {
+      const digits = raw.slice(2).replace(/[^0-9]/g, '');
+      const matched = knownCodes.find(k => digits.startsWith(k) && digits.length > k.length + 5);
+      if (matched) {
+        detectedCode = '+' + matched;
+        raw = digits.slice(matched.length);
+      } else {
+        raw = digits;
+      }
+    } else {
+      const digits = raw.replace(/[^0-9]/g, '');
+      const curDigits = code.replace('+', '');
+      if (digits.startsWith(curDigits) && digits.length >= curDigits.length + 8) {
+        raw = digits.slice(curDigits.length);
+      } else {
+        const matched = knownCodes.find(k => digits.startsWith(k) && digits.length >= k.length + 8);
+        if (matched && digits.length >= 11) {
+          detectedCode = '+' + matched;
+          raw = digits.slice(matched.length);
+        } else {
+          raw = digits;
+        }
+      }
+    }
+    raw = raw.replace(/^0+/, '');
+    return {
+      code: detectedCode,
+      local: raw,
+      full: raw ? (detectedCode + raw) : ''
+    };
+  }
+  function bind(selectId, inputId, previewId) {
+    const sel = document.getElementById(selectId);
+    const inp = document.getElementById(inputId);
+    const prev = previewId ? document.getElementById(previewId) : null;
+    if (!sel || !inp) return;
+    function sync(mutateInput) {
+      const res = parse(sel.value, inp.value);
+      if (res.code !== sel.value && Array.from(sel.options).some(o => o.value === res.code)) {
+        sel.value = res.code;
+      }
+      if (mutateInput && inp.value !== res.local) {
+        inp.value = res.local;
+      }
+      if (prev) {
+        if (res.full) {
+          prev.style.display = 'inline-flex';
+          prev.textContent = '✅ ' + res.full;
+        } else {
+          prev.style.display = 'none';
+          prev.textContent = '';
+        }
+      }
+      return res;
+    }
+    inp.addEventListener('input', () => {
+      const val = toLatinDigits(inp.value);
+      // Immediately strip leading 0 or pasted +code/00code cleanly
+      if (/^(0|\+|00)/.test(val.trim()) || /[\u0660-\u0669\u06F0-\u06F9\s\-]/.test(inp.value)) {
+        sync(true);
+      } else {
+        sync(false);
+      }
+    });
+    inp.addEventListener('blur', () => sync(true));
+    sel.addEventListener('change', () => sync(true));
+    sync(false);
+  }
+  function getFull(selectId, inputId) {
+    const sel = document.getElementById(selectId);
+    const inp = document.getElementById(inputId);
+    if (!sel || !inp) return { code: '+963', local: '', full: '' };
+    const res = parse(sel.value, inp.value);
+    if (res.code !== sel.value && Array.from(sel.options).some(o => o.value === res.code)) {
+      sel.value = res.code;
+    }
+    inp.value = res.local;
+    return res;
+  }
+  function setPhone(selectId, inputId, fullOrLocal, fallbackCode) {
+    const sel = document.getElementById(selectId);
+    const inp = document.getElementById(inputId);
+    if (!sel || !inp) return;
+    const res = parse(fallbackCode || sel.value || '+963', fullOrLocal || '');
+    if (Array.from(sel.options).some(o => o.value === res.code)) sel.value = res.code;
+    inp.value = res.local;
+    inp.dispatchEvent(new Event('blur'));
+  }
+  function cleanSingle(rawInput, defaultCode) {
+    const res = parse(defaultCode || '+963', rawInput || '');
+    return res.full;
+  }
+  return { parse, bind, getFull, setPhone, cleanSingle };
+})();
+
+
+const SkyWheel = (function() {
+  const ITEM_H = 44;
+  const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  let mode = 'date';
+  let targetInputId = null;
+  let triggerId = null;
+  let allowClear = false;
+  let onConfirmCb = null;
+  let colsData = [[], [], []];
+  let selIdx = [0, 0, 0];
+  let audioCtx = null;
+
+  function tickSound() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.025);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.025);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.03);
+    } catch(e) {}
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function todayISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+  }
+  function nowTime12() {
+    const d = new Date();
+    let h = d.getHours();
+    const ampm = h >= 12 ? 'م' : 'ص';
+    h = h % 12; if (h === 0) h = 12;
+    const m = Math.floor(d.getMinutes() / 5) * 5;
+    return `${pad2(h)}:${pad2(m)} ${ampm}`;
+  }
+
+  function renderTrigger(inpId, trigId, m) {
+    const inp = document.getElementById(inpId);
+    const trig = document.getElementById(trigId);
+    if (!inp || !trig) return;
+    const val = (inp.value || '').trim();
+    if (m === 'date') {
+      if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        trig.innerHTML = `<div class="dial-digits"><span class="dial-slot">--</span><span class="dial-sep">/</span><span class="dial-slot">--</span><span class="dial-sep">/</span><span class="dial-slot">----</span></div><span class="dial-hint">🔐 لف العجلة</span>`;
+      } else {
+        const [y, mo, d] = val.split('-');
+        trig.innerHTML = `<div class="dial-digits"><span class="dial-slot">${d}</span><span class="dial-sep">/</span><span class="dial-slot">${mo}</span><span class="dial-sep">/</span><span class="dial-slot">${y}</span></div><span class="dial-hint">🔐 ${MONTHS_AR[parseInt(mo,10)-1] || ''}</span>`;
+      }
+    } else {
+      if (!val) {
+        trig.innerHTML = `<div class="dial-digits"><span class="dial-slot">08</span><span class="dial-sep">:</span><span class="dial-slot">00</span><span class="dial-slot">ص</span></div><span class="dial-hint">🔐 لف الساعة</span>`;
+      } else {
+        const mt = val.match(/(\d{1,2}):(\d{2})\s*(ص|م|AM|PM)?/i);
+        if (mt) {
+          const ap = mt[3] ? (mt[3].toUpperCase()==='PM'?'م':(mt[3].toUpperCase()==='AM'?'ص':mt[3])) : 'ص';
+          trig.innerHTML = `<div class="dial-digits"><span class="dial-slot">${pad2(mt[1])}</span><span class="dial-sep">:</span><span class="dial-slot">${pad2(mt[2])}</span><span class="dial-slot">${ap}</span></div><span class="dial-hint">🔐 تعديل الوقت</span>`;
+        } else {
+          trig.innerHTML = `<div class="dial-digits"><span class="dial-slot">${val}</span></div><span class="dial-hint">🔐 تعديل</span>`;
+        }
+      }
+    }
+  }
+
+  function buildDrum(colIdx) {
+    const drum = document.getElementById('sw_drum' + colIdx);
+    const arr = colsData[colIdx];
+    let html = '<div class="wheel-pad"></div>';
+    arr.forEach((item, i) => {
+      html += `<div class="wheel-item ${i===selIdx[colIdx]?'active':''}" onclick="SkyWheel.select(${colIdx}, ${i})">${item.label}</div>`;
+    });
+    html += '<div class="wheel-pad"></div>';
+    drum.innerHTML = html;
+    drum.scrollTop = selIdx[colIdx] * ITEM_H;
+
+    if (!drum._bound) {
+      drum._bound = true;
+      let tmr = null;
+      drum.addEventListener('scroll', () => {
+        const idx = Math.max(0, Math.min(colsData[colIdx].length - 1, Math.round(drum.scrollTop / ITEM_H)));
+        if (idx !== selIdx[colIdx]) {
+          selIdx[colIdx] = idx;
+          highlightDrum(colIdx);
+          tickSound();
+          if (mode === 'date' && (colIdx === 1 || colIdx === 2)) syncDaysInMonth();
+          updatePreview();
+        }
+        clearTimeout(tmr);
+        tmr = setTimeout(() => {
+          drum.scrollTo({ top: selIdx[colIdx] * ITEM_H, behavior: 'smooth' });
+        }, 90);
+      }, { passive: true });
+    }
+  }
+
+  function highlightDrum(colIdx) {
+    const drum = document.getElementById('sw_drum' + colIdx);
+    const items = drum.querySelectorAll('.wheel-item');
+    items.forEach((el, i) => el.classList.toggle('active', i === selIdx[colIdx]));
+  }
+
+  function syncDaysInMonth() {
+    const y = Number(colsData[2][selIdx[2]].val);
+    const m = Number(colsData[1][selIdx[1]].val);
+    const maxD = new Date(y, m, 0).getDate();
+    if (colsData[0].length !== maxD) {
+      const curD = Math.min(selIdx[0], maxD - 1);
+      colsData[0] = Array.from({length: maxD}, (_, i) => ({ val: pad2(i+1), label: pad2(i+1) }));
+      selIdx[0] = curD;
+      buildDrum(0);
+    }
+  }
+
+  function updatePreview() {
+    const p = document.getElementById('sw_preview');
+    if (mode === 'date') {
+      const d = colsData[0][selIdx[0]].val;
+      const m = colsData[1][selIdx[1]].val;
+      const y = colsData[2][selIdx[2]].val;
+      p.textContent = `📅 ${d} ${MONTHS_AR[Number(m)-1]} ${y}  (${y}-${m}-${d})`;
+    } else {
+      const h = colsData[0][selIdx[0]].val;
+      const mn = colsData[1][selIdx[1]].val;
+      const ap = colsData[2][selIdx[2]].val;
+      p.textContent = `⏰ الساعة ${h}:${mn} ${ap === 'ص' ? 'صباحاً' : 'مساءً'}`;
+    }
+  }
+
+  function open(opts) {
+    mode = opts.mode || 'date';
+    targetInputId = opts.inputId;
+    triggerId = opts.triggerId;
+    allowClear = Boolean(opts.allowClear);
+    onConfirmCb = opts.onConfirm || null;
+    document.getElementById('sw_title').textContent = opts.title || (mode === 'date' ? '🔐 لفّ العجلات لاختيار التاريخ' : '🔐 لفّ العجلات لاختيار الوقت');
+    document.getElementById('sw_clearBtn').style.display = allowClear ? 'inline-flex' : 'none';
+    document.getElementById('sw_todayBtn').textContent = mode === 'date' ? '📅 اليوم' : '⏰ الآن';
+
+    const curVal = (document.getElementById(targetInputId)?.value || '').trim();
+    if (mode === 'date') {
+      document.getElementById('sw_lbl0').textContent = 'اليوم';
+      document.getElementById('sw_lbl1').textContent = 'الشهر';
+      document.getElementById('sw_lbl2').textContent = 'السنة';
+      const now = new Date();
+      const baseY = now.getFullYear();
+      const years = [];
+      for (let y = baseY - 2; y <= baseY + 12; y++) years.push({ val: String(y), label: String(y) });
+      const months = MONTHS_AR.map((nm, i) => ({ val: pad2(i+1), label: pad2(i+1) }));
+      let yv = baseY, mv = now.getMonth() + 1, dv = now.getDate();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(curVal)) {
+        const pts = curVal.split('-').map(Number);
+        yv = pts[0]; mv = pts[1]; dv = pts[2];
+        if (!years.some(x => Number(x.val) === yv)) years.push({ val: String(yv), label: String(yv) });
+        years.sort((a,b) => Number(a.val) - Number(b.val));
+      }
+      const maxD = new Date(yv, mv, 0).getDate();
+      colsData[0] = Array.from({length: maxD}, (_, i) => ({ val: pad2(i+1), label: pad2(i+1) }));
+      colsData[1] = months;
+      colsData[2] = years;
+      selIdx[0] = Math.max(0, Math.min(maxD - 1, dv - 1));
+      selIdx[1] = Math.max(0, Math.min(11, mv - 1));
+      selIdx[2] = Math.max(0, years.findIndex(x => Number(x.val) === yv));
+    } else {
+      document.getElementById('sw_lbl0').textContent = 'الساعة';
+      document.getElementById('sw_lbl1').textContent = 'الدقيقة';
+      document.getElementById('sw_lbl2').textContent = 'ص / م';
+      colsData[0] = Array.from({length: 12}, (_, i) => ({ val: pad2(i+1), label: pad2(i+1) }));
+      colsData[1] = Array.from({length: 12}, (_, i) => ({ val: pad2(i*5), label: pad2(i*5) }));
+      colsData[2] = [{ val: 'ص', label: 'ص' }, { val: 'م', label: 'م' }];
+      let hv = 8, mnv = 0, apv = 'ص';
+      const mt = curVal.match(/(\d{1,2}):(\d{2})\s*(ص|م|AM|PM)?/i);
+      if (mt) {
+        hv = Math.max(1, Math.min(12, parseInt(mt[1], 10)));
+        mnv = Math.round(parseInt(mt[2], 10) / 5) * 5 % 60;
+        apv = (mt[3] && (mt[3] === 'م' || mt[3].toUpperCase() === 'PM')) ? 'م' : 'ص';
+      }
+      selIdx[0] = hv - 1;
+      selIdx[1] = Math.floor(mnv / 5);
+      selIdx[2] = apv === 'م' ? 1 : 0;
+    }
+
+    document.getElementById('skyWheelModal').classList.add('open');
+    [0, 1, 2].forEach(c => buildDrum(c));
+    updatePreview();
+  }
+
+  function select(colIdx, idx) {
+    selIdx[colIdx] = idx;
+    const drum = document.getElementById('sw_drum' + colIdx);
+    drum.scrollTo({ top: idx * ITEM_H, behavior: 'smooth' });
+    highlightDrum(colIdx);
+    tickSound();
+    if (mode === 'date' && (colIdx === 1 || colIdx === 2)) syncDaysInMonth();
+    updatePreview();
+  }
+
+  function step(colIdx, delta) {
+    const next = Math.max(0, Math.min(colsData[colIdx].length - 1, selIdx[colIdx] + delta));
+    select(colIdx, next);
+  }
+
+  function setToday() {
+    if (mode === 'date') {
+      const now = new Date();
+      const yIdx = colsData[2].findIndex(x => Number(x.val) === now.getFullYear());
+      if (yIdx >= 0) select(2, yIdx);
+      select(1, now.getMonth());
+      setTimeout(() => select(0, now.getDate() - 1), 30);
+    } else {
+      const now = new Date();
+      let h = now.getHours();
+      const apIdx = h >= 12 ? 1 : 0;
+      h = h % 12; if (h === 0) h = 12;
+      select(0, h - 1);
+      select(1, Math.floor(now.getMinutes() / 5));
+      select(2, apIdx);
+    }
+  }
+
+  function confirm() {
+    const inp = document.getElementById(targetInputId);
+    if (!inp) { close(); return; }
+    let out = '';
+    if (mode === 'date') {
+      out = `${colsData[2][selIdx[2]].val}-${colsData[1][selIdx[1]].val}-${colsData[0][selIdx[0]].val}`;
+    } else {
+      out = `${colsData[0][selIdx[0]].val}:${colsData[1][selIdx[1]].val} ${colsData[2][selIdx[2]].val}`;
+    }
+    inp.value = out;
+    if (triggerId) renderTrigger(targetInputId, triggerId, mode);
+    if (typeof onConfirmCb === 'function') onConfirmCb(out);
+    inp.dispatchEvent(new Event('change'));
+    close();
+  }
+
+  function clearVal() {
+    const inp = document.getElementById(targetInputId);
+    if (inp) {
+      inp.value = '';
+      if (triggerId) renderTrigger(targetInputId, triggerId, mode);
+      if (typeof onConfirmCb === 'function') onConfirmCb('');
+      inp.dispatchEvent(new Event('change'));
+    }
+    close();
+  }
+
+  function close() {
+    document.getElementById('skyWheelModal').classList.remove('open');
+  }
+
+  function setValue(inpId, trigId, val, m) {
+    const inp = document.getElementById(inpId);
+    if (inp) inp.value = val || '';
+    renderTrigger(inpId, trigId, m || 'date');
+  }
+
+  return { open, select, step, setToday, confirm, clearVal, close, renderTrigger, setValue, todayISO, nowTime12 };
+})();
+
+
+
 const INIT_STATE = {"commissions": {"mktPct": 20, "msqPct": 10, "brkPct": 10, "advPct": 50}, "rates": {"syp": 155, "lbp": 89500, "aed": 3.67}, "announcement": "🕋 عروض الموسم الجديد — مبادرة الجوامع للعمرة الكاملة وفيز السعودية عبر سكاي تورز، وخدمات النقل VIP والتأشيرات عبر سكاي تايتن.", "links": {"primaryPhone": "+96176684703", "waChannel": "", "waMarketersGroup": "", "instagram": "https://instagram.com/skytitan.travel"}, "settings": {"pin": "", "adminName": "سكندر تشيللو", "adminEmail": "skndartshello3@gmail.com", "currency": "USD", "defaultPayFlow": "prepaid_company"}, "mosques": [], "marketers": [], "advertisers": [{"id": "adv_hussein", "name": "حسين (المسيو جاني) — الإعلانات الممولة", "dedicatedPhone": "", "contactPhone": "", "defaultPct": 50, "notes": "شريك الإعلانات الممولة 50%"}], "suppliers": [], "b2bBuyers": [], "services": [{"id": "svc_umrah_full", "name": "باقة العمرة الكاملة الشاملة — سكاي تورز 🕋", "brand": "سكاي تورز", "category": "umrah_saudi", "cost": 500, "sell": 600, "extraFee": 0, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق كامل عبر شام كاش مع وصل رسمي", "desc": "ألف مبروك نية العمرة وطريق الطمأنينة نحو مكة المكرمة 🕋✨ رحلة متكاملة (فيزا + نقل + فنادق + دليل) مع سكاي تورز، والدفع عبر شام كاش مع استلام وصل رسمي.", "docs": "• هنيئاً لك هذه الخطوة المباركة؛ فالذهاب إلى بيت الله ليس مجرد سفر، بل سكينة تُرمّم القلب.\n• الأوراق: صورة واضحة لجواز سفر صالح 6 أشهر + صورة شخصية بخلفية بيضاء.\n• تثبيت الحجز عبر شام كاش مع استلام وصل رسمي معتمد فوراً.", "img": ""}, {"id": "svc_umrah_visa", "name": "فيزا عمرة إلكترونية فقط — سكاي تورز 🕋", "brand": "سكاي تورز", "category": "umrah_saudi", "cost": 160, "sell": 220, "extraFee": 0, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق مع وصل رسمي", "desc": "استخراج تأشيرة عمرة إلكترونية سريعة ومضمونة بإشراف سكاي تورز.", "docs": "• صورة جواز سفر صالح 6 أشهر + صورة شخصية بخلفية بيضاء.", "img": ""}, {"id": "svc_saudi_visit", "name": "فيزا زيارة شخصية / عائلية للسعودية 🇸🇦", "brand": "سكاي تورز", "category": "umrah_saudi", "cost": 210, "sell": 280, "extraFee": 0, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق مع وصل رسمي", "desc": "إنجاز تأشيرات الزيارة الشخصية والعائلية للسعودية بمتابعة كاملة.", "docs": "• صورة جواز سفر صالح 6 أشهر + صورة شخصية بخلفية بيضاء.", "img": ""}, {"id": "svc_egypt_security", "name": "موافقات أمنية لدخول مصر — سكاي تايتن", "brand": "سكاي تايتن للسفر", "category": "other", "cost": 180, "sell": 250, "extraFee": 10, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق كامل لشركتنا", "desc": "استخراج موافقات أمنية لدخول الأراضي المصرية بسرعة ومتابعة لحظية.", "docs": "• صورة واضحة لجواز السفر صالح 6 أشهر + صورة شخصية بخلفية بيضاء.", "img": ""}, {"id": "svc_vip_transport", "name": "نقل بري VIP (سوريا ↔ لبنان ↔ الأردن) — سكاي تايتن", "brand": "سكاي تايتن للسفر", "category": "other", "cost": 35, "sell": 50, "extraFee": 0, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق لشركتنا (أو عند الوصول حسب الاتفاق)", "desc": "رحلات نقل بري VIP مريحة وآمنة على خطوط سوريا — لبنان — الأردن.", "docs": "• صورة الهوية أو جواز السفر وموعد الرحلة المطلوب.", "img": ""}, {"id": "svc_libya_visa", "name": "فيزا ليبيا — سكاي تايتن", "brand": "سكاي تايتن للسفر", "category": "other", "cost": 250, "sell": 330, "extraFee": 10, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق كامل لشركتنا", "desc": "تأشيرات ليبيا بمتابعة مباشرة.", "docs": "• صورة جواز سفر واضح + صورة شخصية.", "img": ""}, {"id": "svc_iraq_visa", "name": "فيزا العراق — سكاي تايتن", "brand": "سكاي تايتن للسفر", "category": "other", "cost": 120, "sell": 170, "extraFee": 5, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق كامل لشركتنا", "desc": "تأشيرات دخول إلى العراق.", "docs": "• صورة جواز سفر صالح 6 أشهر.", "img": ""}, {"id": "svc_lebanon_approval", "name": "موافقات دخول إلى لبنان — سكاي تايتن", "brand": "سكاي تايتن للسفر", "category": "other", "cost": 140, "sell": 200, "extraFee": 10, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق كامل لشركتنا", "desc": "إنجاز موافقات الدخول إلى الأراضي اللبنانية.", "docs": "• صورة جواز السفر / الهوية وسبب الزيارة.", "img": ""}], "bookings": [], "settlements": [], "replies": [{"id": "rep_msq_1", "cat": "mosque", "badge": "مبادرة الجوامع 🕌", "title": "تهنئة العمرة + الدفع عبر شام كاش مع وصل", "body": "ألف مبروك نية العمرة وطريق الطمأنينة نحو مكة المكرمة 🕋✨ رحلة متكاملة (فيزا + نقل + فنادق + دليل) مع سكاي تورز، والدفع الآمن عبر شام كاش مع تسليمك وصلاً رسمياً معتمداً بالمبلغ فوراً."}, {"id": "rep_sheikh_1", "cat": "mosque", "badge": "إقناع الشيخ 🕌", "title": "الاتفاق الرسمي مع شيخ الجامع (10% لصندوق الجامع)", "body": "السلام عليكم فضيلة الشيخ، نحن سكاي تورز لرحلات العمرة الكاملة وفيز السعودية 🕋 نطلق حملة عمرة باسم الجامع ونخصّص 10% من صافي الأرباح كدعم مباشر لصندوق الجامع عن كل معتمر، وتُحوّل مستحقاتكم عبر شام كاش أو ويسترن يونيون أو تحويل عالمي مع كشف حساب شفاف."}], "ideas": []};
 const DEFAULT_CASHIERS = {"syria": {"id": "syria", "title": "🇸🇾 صندوق سوريا (شام كاش)", "wallet": "شام كاش (سوريا)", "currency": "SYP", "currencyName": "ليرة سورية", "rateKey": "syp", "cashierName": "محاسب سوريا", "phone": "", "code": "SY-2026", "txLimit": 1500, "dailyLimit": 5000, "requireApproval": false, "requireReceipt": true}, "lebanon": {"id": "lebanon", "title": "🇱🇧 صندوق لبنان (Whish Money)", "wallet": "Whish Money (لبنان)", "currency": "LBP", "currencyName": "ليرة لبنانية", "rateKey": "lbp", "cashierName": "حسين — لبنان", "phone": "", "code": "LB-2026", "txLimit": 2000, "dailyLimit": 7000, "requireApproval": false, "requireReceipt": true}, "dubai": {"id": "dubai", "title": "🇦🇪 صندوق دبي (الدفع الخارجي)", "wallet": "صندوق دبي (خارجي)", "currency": "AED", "currencyName": "درهم إماراتي", "rateKey": "aed", "cashierName": "محاسب دبي", "phone": "", "code": "AE-2026", "txLimit": 3000, "dailyLimit": 10000, "requireApproval": false, "requireReceipt": true}};
 const LS_ERP = 'skytitan_erp_v9_state';
@@ -1317,18 +1878,20 @@ function renderIncomingLeads() {
     return;
   }
   wrap.innerHTML = activeLeads.map(l => {
-    const isMsq = l.sourcePortal === 'mosques' || l.dealType === 'mosque_umrah' || l.mosqueName;
+    const isWomen = l.sourcePortal === 'umrah_women' || l.portalGender === 'women';
+    const isMsq = isWomen || l.sourcePortal === 'mosques' || l.dealType === 'mosque_umrah' || l.mosqueName;
     return `
-      <div class="item-card ${isMsq ? 'mosque-card' : ''}">
+      <div class="item-card ${isMsq ? 'mosque-card' : ''}" ${isWomen ? 'style="border-color:#d13f7d; background:linear-gradient(135deg,var(--card-solid),rgba(209,63,125,0.07));"' : ''}>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
           <div>
-            ${isMsq ? '<span class="badge green">🕌 مبادرة الجوامع للعمرة</span>' : '<span class="badge blue">بوابة المسوّقين/الزبائن</span>'}
+            ${isWomen ? '<span class="badge" style="background:rgba(209,63,125,0.16); color:#a8245c;">🌸 مبادرة الجوامع — نساء</span>' : (isMsq ? '<span class="badge green">🕌 مبادرة الجوامع للعمرة</span>' : '<span class="badge blue">بوابة المسوّقين/الزبائن</span>')}
             <strong style="margin-right:6px;">${esc(l.clientName)}</strong>
             ${l.pilgrimsCount > 1 ? `<span class="badge gold">${l.pilgrimsCount} أشخاص</span>` : ''}
           </div>
           <span class="badge">${l.readiness === 'ready' ? '✅ جاهز للدفع' : '💬 يحتاج شرح'}</span>
         </div>
-        <div style="font-size:12.5px; margin-top:6px;">🎯 <strong>${esc(l.service)}</strong> &nbsp;|&nbsp; 📱 <span dir="ltr">${esc(l.clientPhone || '')}</span></div>
+        <div style="font-size:12.5px; margin-top:6px;">🎯 <strong>${esc(l.service)}</strong> &nbsp;|&nbsp; 📱 <span dir="ltr">${esc(l.clientPhone || '')}</span> ${l.travelDate ? `&nbsp;|&nbsp; 📅 <strong>${esc(l.travelDate)}</strong>` : ''}</div>
+        ${l.mahramName ? `<div style="font-size:12px; color:#a8245c; font-weight:800; margin-top:3px;">🛡️ المَحرم: ${esc(l.mahramName)}</div>` : ''}
         ${isMsq ? `
           <div style="background:rgba(13,110,82,0.08); border-radius:10px; padding:7px 9px; margin-top:6px; font-size:12px; line-height:1.6;">
             🕌 <strong>الجامع:</strong> ${esc(l.mosqueName || '—')} &nbsp;|&nbsp; 👳 <strong>الشيخ:</strong> ${esc(l.sheikhName || '—')}<br>
@@ -1489,13 +2052,13 @@ function populateBookingDropdowns() {
 }
 
 function onClientPhoneAutoLookup() {
-  const tail = normPhoneTail(document.getElementById('bk_clientPhone').value);
+  const tail = normPhoneTail(SkyPhone.getFull('bk_clientCode', 'bk_clientPhone').full);
   if (tail.length >= 8) {
     const prevBk = (state.bookings || []).find(b => normPhoneTail(b.clientPhone) === tail);
     if (prevBk && !document.getElementById('bk_clientName').value.trim()) {
       document.getElementById('bk_clientName').value = prevBk.clientName || '';
       if (prevBk.passExpiry) {
-        document.getElementById('bk_passExpiry').value = prevBk.passExpiry;
+        SkyWheel.setValue('bk_passExpiry', 'bk_passExpiryTrig', prevBk.passExpiry, 'date');
         checkPassportExpiry();
       }
       toast('تم استحضار بيانات الزبون السابقة تلقائياً ✅');
@@ -1507,7 +2070,7 @@ function onClientPhoneAutoLookup() {
 function checkCashierPrepaymentMatch() {
   const banner = document.getElementById('bk_cashierAutoBanner');
   if (document.getElementById('bk_id').value) { banner.style.display = 'none'; return; }
-  const tail = normPhoneTail(document.getElementById('bk_clientPhone').value);
+  const tail = normPhoneTail(SkyPhone.getFull('bk_clientCode', 'bk_clientPhone').full);
   const nameLow = (document.getElementById('bk_clientName').value || '').trim().toLowerCase();
   if (!tail && nameLow.length < 3) { banner.style.display = 'none'; return; }
 
@@ -1649,16 +2212,15 @@ function openBookingModal(editId, prefillLead) {
   document.getElementById('bk_passWarn').style.display = 'none';
   document.getElementById('bk_proofFile').value = '';
   document.getElementById('bk_proofPreview').style.display = 'none';
-  document.getElementById('bk_date').value = new Date().toISOString().slice(0, 10);
+  SkyWheel.setValue('bk_date', 'bk_dateTrig', SkyWheel.todayISO(), 'date');
   document.getElementById('bk_status').value = 'active';
   document.getElementById('bk_clientName').value = '';
-  document.getElementById('bk_clientPhone').value = '';
+  SkyPhone.setPhone('bk_clientCode', 'bk_clientPhone', '', '+963');
   document.getElementById('bk_source').value = 'direct';
   document.getElementById('bk_mosqueSelect').value = '';
   document.getElementById('bk_mosqueName').value = '';
   document.getElementById('bk_sheikhName').value = '';
-  document.getElementById('bk_sheikhCode').value = '+963';
-  document.getElementById('bk_sheikhPhone').value = '';
+  SkyPhone.setPhone('bk_sheikhCode', 'bk_sheikhPhone', '', '+963');
   document.getElementById('bk_marketerName').value = '';
   document.getElementById('bk_brokerName').value = '';
   document.getElementById('bk_msqPct').value = c.msqPct;
@@ -1669,8 +2231,9 @@ function openBookingModal(editId, prefillLead) {
   document.getElementById('bk_payFlow').value = 'prepaid_company';
   document.getElementById('bk_wallet').value = 'شام كاش (سوريا)';
   document.getElementById('bk_custody').value = 'not_needed';
-  document.getElementById('bk_passExpiry').value = '';
+  SkyWheel.setValue('bk_passExpiry', 'bk_passExpiryTrig', '', 'date');
   document.getElementById('bk_tripTime').value = '';
+  SkyWheel.setValue('bk_tripClock', 'bk_tripClockTrig', '', 'time');
   document.getElementById('bk_notes').value = '';
 
   if (editId) {
@@ -1678,18 +2241,17 @@ function openBookingModal(editId, prefillLead) {
     if (b) {
       document.getElementById('bkModalTitle').textContent = '✏️ تعديل الحجز (' + (b.code||'') + ')';
       document.getElementById('bk_id').value = b.id;
-      document.getElementById('bk_date').value = b.date || new Date().toISOString().slice(0, 10);
+      SkyWheel.setValue('bk_date', 'bk_dateTrig', b.date || SkyWheel.todayISO(), 'date');
       document.getElementById('bk_status').value = b.status || 'active';
       document.getElementById('bk_clientName').value = b.clientName || '';
-      document.getElementById('bk_clientPhone').value = b.clientPhone || '';
+      SkyPhone.setPhone('bk_clientCode', 'bk_clientPhone', b.clientPhone || '', '+963');
       document.getElementById('bk_service').value = b.service || '';
       document.getElementById('bk_brand').value = b.brand || 'سكاي تورز';
       document.getElementById('bk_source').value = b.source || 'direct';
       document.getElementById('bk_mosqueSelect').value = b.mosqueId || '';
       document.getElementById('bk_mosqueName').value = b.mosqueName || '';
       document.getElementById('bk_sheikhName').value = b.sheikhName || '';
-      document.getElementById('bk_sheikhCode').value = b.sheikhCountryCode || '+963';
-      document.getElementById('bk_sheikhPhone').value = b.sheikhPhoneRaw || (b.sheikhPhone || '').replace(/^\+\d{1,3}/, '');
+      SkyPhone.setPhone('bk_sheikhCode', 'bk_sheikhPhone', b.sheikhPhone || b.sheikhPhoneRaw || '', b.sheikhCountryCode || '+963');
       document.getElementById('bk_marketerName').value = b.marketerName || '';
       document.getElementById('bk_brokerName').value = b.brokerName || '';
       document.getElementById('bk_msqPct').value = b.msqPct != null ? b.msqPct : c.msqPct;
@@ -1708,7 +2270,7 @@ function openBookingModal(editId, prefillLead) {
       document.getElementById('bk_payFlow').value = b.payFlow === 'to_me' ? 'prepaid_company' : (b.payFlow || 'prepaid_company');
       document.getElementById('bk_wallet').value = b.wallet || 'شام كاش (سوريا)';
       document.getElementById('bk_custody').value = b.custody || 'not_needed';
-      document.getElementById('bk_passExpiry').value = b.passExpiry || '';
+      SkyWheel.setValue('bk_passExpiry', 'bk_passExpiryTrig', b.passExpiry || '', 'date');
       document.getElementById('bk_tripTime').value = b.tripTime || '';
       document.getElementById('bk_notes').value = b.notes || '';
       if (b.proofImage) {
@@ -1723,7 +2285,7 @@ function openBookingModal(editId, prefillLead) {
     document.getElementById('bkModalTitle').textContent = '🕌 تحويل طلب وارد إلى حجز رسمي';
     document.getElementById('bk_leadId').value = prefillLead.id || '';
     document.getElementById('bk_clientName').value = prefillLead.clientName || '';
-    document.getElementById('bk_clientPhone').value = prefillLead.clientPhone || '';
+    SkyPhone.setPhone('bk_clientCode', 'bk_clientPhone', prefillLead.clientPhone || '', '+963');
     const svcMatch = (state.services || []).find(s => s.name === prefillLead.service);
     if (svcMatch) document.getElementById('bk_service').value = svcMatch.name;
     onBookingServiceChange(true);
@@ -1734,14 +2296,13 @@ function openBookingModal(editId, prefillLead) {
       document.getElementById('bk_extra').value = Number(svcMatch.extraFee || 0) * cnt;
       onSellPriceChanged();
     }
-    const isMsq = prefillLead.sourcePortal === 'mosques' || prefillLead.dealType === 'mosque_umrah' || prefillLead.mosqueName;
+    const isMsq = prefillLead.sourcePortal === 'mosques' || prefillLead.sourcePortal === 'umrah_women' || prefillLead.dealType === 'mosque_umrah' || prefillLead.mosqueName;
     document.getElementById('bk_source').value = isMsq ? 'mosque_umrah' : 'marketer';
     document.getElementById('bk_mosqueName').value = prefillLead.mosqueName || '';
     document.getElementById('bk_sheikhName').value = prefillLead.sheikhName || '';
-    document.getElementById('bk_sheikhCode').value = prefillLead.sheikhCountryCode || '+963';
-    document.getElementById('bk_sheikhPhone').value = prefillLead.sheikhPhoneRaw || (prefillLead.sheikhPhone || '').replace(/^\+\d{1,3}/, '');
+    SkyPhone.setPhone('bk_sheikhCode', 'bk_sheikhPhone', prefillLead.sheikhPhone || prefillLead.sheikhPhoneRaw || '', prefillLead.sheikhCountryCode || '+963');
     document.getElementById('bk_marketerName').value = prefillLead.partnerName || '';
-    document.getElementById('bk_notes').value = (prefillLead.notes || '') + (cnt > 1 ? ` (عدد الأشخاص: ${cnt})` : '');
+    document.getElementById('bk_notes').value = (prefillLead.mahramName ? `المَحرم: ${prefillLead.mahramName} | ` : '') + (prefillLead.travelDate ? `السفر المقترح: ${prefillLead.travelDate} | ` : '') + (prefillLead.notes || '') + (cnt > 1 ? ` (عدد الأشخاص: ${cnt})` : '');
     checkCashierPrepaymentMatch();
   } else {
     document.getElementById('bkModalTitle').textContent = '✈️ تسجيل حجز / معتمر جديد';
@@ -1776,8 +2337,7 @@ function fillSheikhFromMosqueSelect() {
   if (!m) return;
   document.getElementById('bk_mosqueName').value = m.name || '';
   document.getElementById('bk_sheikhName').value = m.sheikh || '';
-  document.getElementById('bk_sheikhCode').value = m.code || '+963';
-  document.getElementById('bk_sheikhPhone').value = m.phoneRaw || (m.phone || '').replace(/^\+\d{1,3}/, '');
+  SkyPhone.setPhone('bk_sheikhCode', 'bk_sheikhPhone', m.phone || m.phoneRaw || '', m.code || '+963');
   if (m.defaultPct != null) document.getElementById('bk_msqPct').value = m.defaultPct;
   updateBookingPreview();
 }
@@ -1849,10 +2409,9 @@ async function saveBooking() {
   if (src === 'mosque_umrah') {
     mosqueName = document.getElementById('bk_mosqueName').value.trim();
     sheikhName = document.getElementById('bk_sheikhName').value.trim();
-    sheikhCode = document.getElementById('bk_sheikhCode').value;
-    sheikhPhoneRaw = document.getElementById('bk_sheikhPhone').value.trim().replace(/^0+/, '');
+    const shP = SkyPhone.getFull('bk_sheikhCode', 'bk_sheikhPhone');
+    sheikhCode = shP.code; sheikhPhoneRaw = shP.local; sheikhPhone = shP.full;
     if (!mosqueName) { toast('أدخل اسم الجامع لمبادرة الجوامع'); return; }
-    sheikhPhone = sheikhPhoneRaw ? (sheikhCode + sheikhPhoneRaw) : '';
     mosqueId = ensureMosqueInNetwork(mosqueName, sheikhName, sheikhCode, sheikhPhoneRaw, document.getElementById('bk_msqPct').value);
   }
 
@@ -1871,7 +2430,7 @@ async function saveBooking() {
     date: document.getElementById('bk_date').value || new Date().toISOString().slice(0, 10),
     status: document.getElementById('bk_status').value,
     clientName,
-    clientPhone: document.getElementById('bk_clientPhone').value.trim(),
+    clientPhone: SkyPhone.getFull('bk_clientCode', 'bk_clientPhone').full,
     service: document.getElementById('bk_service').value,
     brand: document.getElementById('bk_brand').value,
     source: src,
@@ -2083,8 +2642,7 @@ function openEntityModal(editId) {
   document.getElementById('ent_nameLbl').textContent = activeNetTab === 'mosques' ? 'اسم الجامع *' : 'الاسم *';
   document.getElementById('ent_name').value = item ? item.name : '';
   document.getElementById('ent_sheikh').value = item ? (item.sheikh || '') : '';
-  document.getElementById('ent_code').value = item ? (item.code || '+963') : '+963';
-  document.getElementById('ent_phone').value = item ? (item.phoneRaw || (item.phone||'').replace(/^\+\d{1,3}/, '')) : '';
+  SkyPhone.setPhone('ent_code', 'ent_phone', item ? (item.phone || item.phoneRaw || '') : '', item ? (item.code || '+963') : '+963');
   document.getElementById('ent_pct').value = item && item.defaultPct != null ? item.defaultPct : (activeNetTab === 'mosques' ? state.commissions.msqPct : (activeNetTab === 'advertisers' ? state.commissions.advPct : state.commissions.mktPct));
   document.getElementById('ent_notes').value = item ? (item.notes || '') : '';
   document.getElementById('entityModal').classList.add('open');
@@ -2095,9 +2653,8 @@ async function saveEntity() {
   const editId = document.getElementById('ent_id').value;
   const name = document.getElementById('ent_name').value.trim();
   if (!name) { toast('أدخل الاسم'); return; }
-  const code = document.getElementById('ent_code').value;
-  const phoneRaw = document.getElementById('ent_phone').value.trim().replace(/^0+/, '');
-  const fullPhone = phoneRaw ? (code + phoneRaw) : '';
+  const ep = SkyPhone.getFull('ent_code', 'ent_phone');
+  const code = ep.code, phoneRaw = ep.local, fullPhone = ep.full;
   const obj = {
     id: editId || (t + '_' + Date.now()),
     name,
@@ -2136,7 +2693,7 @@ function openDispatchModal() {
     (state.mosques || []).map(m => `<option value="${esc(m.id)}">🕌 ${esc(m.name)} — الشيخ ${esc(m.sheikh||'')}</option>`).join('');
   document.getElementById('dp_mosqueName').value = '';
   document.getElementById('dp_sheikhName').value = '';
-  document.getElementById('dp_sheikhPhone').value = '';
+  SkyPhone.setPhone('dp_sheikhCode', 'dp_sheikhPhone', '', '+963');
   document.getElementById('dp_benefName').value = '';
   document.getElementById('dp_amount').value = '';
   document.getElementById('dp_note').value = '';
@@ -2165,7 +2722,7 @@ function onDispatchMosquePick() {
   const rem = Math.max(0, st.earned - st.paid);
   document.getElementById('dp_mosqueName').value = m.name || '';
   document.getElementById('dp_sheikhName').value = m.sheikh || '';
-  document.getElementById('dp_sheikhPhone').value = m.phone || '';
+  SkyPhone.setPhone('dp_sheikhCode', 'dp_sheikhPhone', m.phone || '', m.code || '+963');
   if (rem > 0) document.getElementById('dp_amount').value = rem;
   document.getElementById('dp_note').value = `صرف مستحقات صندوق ${m.name} (حصة 10%) للشيخ ${m.sheikh || ''}`;
 }
@@ -2186,7 +2743,7 @@ async function sendDispatchToCashier() {
     mosqueId = document.getElementById('dp_mosqueSelect').value;
     mosqueName = document.getElementById('dp_mosqueName').value.trim();
     sheikhName = document.getElementById('dp_sheikhName').value.trim();
-    sheikhPhone = document.getElementById('dp_sheikhPhone').value.trim();
+    sheikhPhone = SkyPhone.getFull('dp_sheikhCode', 'dp_sheikhPhone').full;
     if (!mosqueName || !sheikhName) { toast('أدخل اسم الجامع واسم الشيخ'); return; }
     benefName = mosqueName + ' — الشيخ ' + sheikhName;
   } else if (!benefName) {
@@ -2791,15 +3348,16 @@ function uploadBrandAsset(input, kind) {
     const img = new Image();
     img.onload = async () => {
       const c = document.createElement('canvas');
-      const maxW = kind === 'logo' ? 220 : 680;
+      const maxW = kind === 'logo' ? 220 : 840;
       const sc = Math.min(1, maxW / img.width);
       c.width = Math.round(img.width * sc);
       c.height = Math.round(img.height * sc);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       const dataUrl = c.toDataURL('image/jpeg', 0.78);
-      const field = kind === 'logo' ? 'logoDataUrl' : 'heroDataUrl';
+      const field = kind === 'logo' ? 'logoDataUrl' : (kind === 'welcomeHero' ? 'welcomeHeroDataUrl' : 'heroDataUrl');
       await db.collection('public_config').doc('brand_assets').set({ [field]: dataUrl, updatedAt: Date.now() }, { merge: true });
       if (kind === 'logo') document.getElementById('brandLogoImg').src = dataUrl;
+      if (kind === 'welcomeHero') { const p = document.getElementById('studioWelcomePreview'); if(p){ p.src = dataUrl; p.style.display = 'block'; } }
       toast('تم تعميم الصورة على جميع البوابات ☁️✅');
     };
     img.src = ev.target.result;
@@ -2944,9 +3502,15 @@ function initCloud() {
     }, () => {});
 
     db.collection('public_config').doc('brand_assets').onSnapshot(doc => {
-      if (doc.exists && doc.data().logoDataUrl) {
-        document.getElementById('brandLogoImg').src = doc.data().logoDataUrl;
-        document.getElementById('pinLogoImg').src = doc.data().logoDataUrl;
+      if (!doc.exists) return;
+      const bd = doc.data() || {};
+      if (bd.logoDataUrl) {
+        document.getElementById('brandLogoImg').src = bd.logoDataUrl;
+        document.getElementById('pinLogoImg').src = bd.logoDataUrl;
+      }
+      if (bd.welcomeHeroDataUrl) {
+        const p = document.getElementById('studioWelcomePreview');
+        if (p) { p.src = bd.welcomeHeroDataUrl; p.style.display = 'block'; }
       }
     }, () => {});
   } catch(e) {
@@ -2962,8 +3526,42 @@ if (localStorage.getItem('st_admin_theme') === 'dark') {
   document.body.classList.add('dark');
   document.getElementById('themeBtn').textContent = '☀️';
 }
-fillCountrySelect('bk_sheikhCode', '+963');
-fillCountrySelect('ent_code', '+963');
+
+function openAdminDateWheel(inpId, trigId, title, allowClear) {
+  SkyWheel.open({
+    mode: 'date',
+    inputId: inpId,
+    triggerId: trigId,
+    title: title,
+    allowClear: allowClear,
+    onConfirm: function() {
+      if (inpId === 'bk_passExpiry') checkPassportExpiry();
+    }
+  });
+}
+function openAdminTripTimeWheel() {
+  SkyWheel.open({
+    mode: 'time',
+    inputId: 'bk_tripClock',
+    triggerId: 'bk_tripClockTrig',
+    title: '🔐 لفّ العجلات لوقت انطلاق الرحلة',
+    allowClear: true,
+    onConfirm: function(tm) {
+      const inp = document.getElementById('bk_tripTime');
+      const cur = (inp.value || '').replace(/^\d{1,2}:\d{2}\s*(?:ص|م)\s*(?:—|-)?\s*/u, '').trim();
+      inp.value = tm ? (cur ? `${tm} — ${cur}` : tm) : cur;
+    }
+  });
+}
+
+['bk_clientCode', 'bk_sheikhCode', 'dp_sheikhCode', 'ent_code'].forEach(id => fillCountrySelect(id, '+963'));
+SkyPhone.bind('bk_clientCode', 'bk_clientPhone', 'bk_clientPhonePrev');
+SkyPhone.bind('bk_sheikhCode', 'bk_sheikhPhone', 'bk_sheikhPhonePrev');
+SkyPhone.bind('dp_sheikhCode', 'dp_sheikhPhone', 'dp_sheikhPhonePrev');
+SkyPhone.bind('ent_code', 'ent_phone', 'ent_phonePrev');
+SkyWheel.setValue('bk_date', 'bk_dateTrig', SkyWheel.todayISO(), 'date');
+SkyWheel.setValue('bk_passExpiry', 'bk_passExpiryTrig', '', 'date');
+SkyWheel.setValue('bk_tripClock', 'bk_tripClockTrig', '', 'time');
 if (state.settings && state.settings.pin) {
   document.getElementById('pinOverlay').classList.add('open');
 }
