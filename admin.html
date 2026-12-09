@@ -543,8 +543,12 @@ img:not(.no-lightbox) { cursor: zoom-in; }
   <div style="background:#2a0e19; border:1px solid #c6932f; border-radius:20px; padding:22px; max-width:360px; width:100%; text-align:center;">
     <img id="pinLogoImg" style="width:68px; height:68px; border-radius:16px; border:2px solid #c6932f; margin-bottom:10px;" alt="ST">
     <h3 style="margin:0 0 8px;">🔒 لوحة الإدارة محمية برمز PIN</h3>
-    <input type="password" id="pinInput" placeholder="أدخل الرمز السري" dir="ltr" style="text-align:center; letter-spacing:4px; background:#fff; color:#000;">
-    <button class="btn btn-gold" style="margin-top:12px;" onclick="unlockPin()">فتح اللوحة 🔓</button>
+    <input type="password" id="pinInput" placeholder="أدخل الرمز السري" dir="ltr" style="text-align:center; letter-spacing:4px; background:#fff; color:#000;" onkeydown="if(event.key==='Enter') unlockPin()">
+    <label style="display:flex; align-items:center; justify-content:center; gap:7px; margin-top:10px; font-size:12px; color:#f6d98e; cursor:pointer;">
+      <input type="checkbox" id="pinRememberChk" checked style="width:auto; accent-color:#c6932f;">
+      تذكّر هذا الجهاز (عدم طلب الرمز عند التحديث)
+    </label>
+    <button class="btn btn-gold" style="margin-top:10px;" onclick="unlockPin()">فتح اللوحة 🔓</button>
   </div>
 </div>
 
@@ -922,11 +926,15 @@ img:not(.no-lightbox) { cursor: zoom-in; }
     </div>
 
     <div class="card">
-      <div class="sec-title"><span>🔐 أمان لوحة الإدارة (قفل PIN)</span></div>
+      <div class="sec-title"><span>🔐 أمان لوحة الإدارة (قفل PIN — تذكّر الجهاز تلقائياً)</span></div>
       <div class="grid-2">
         <input type="password" id="studio_pin" placeholder="اتركه فارغاً لإلغاء القفل" dir="ltr">
         <button class="btn btn-maroon" onclick="savePinSetting()">حفظ رمز PIN</button>
       </div>
+      <div class="row-actions" style="margin-top:8px;">
+        <button class="btn btn-outline btn-sm" onclick="lockAdminNow()">🔒 قفل اللوحة الآن يدوياً</button>
+      </div>
+      <div style="margin-top:6px; font-size:11.5px; color:var(--muted);">يتم تذكّر جهازك بعد أول فتح ولن يُطلب الرمز مجدداً بعد التحديث إلا إذا قفلت اللوحة يدوياً أو غيّرت الرمز.</div>
     </div>
 
     <div class="card">
@@ -4243,19 +4251,76 @@ function uploadBrandAsset(input, kind) {
   r.readAsDataURL(file);
 }
 
+const LS_ADMIN_TRUSTED_PIN = 'st_admin_trusted_pin';
+
+function hashAccessCode(code) {
+  const s = String(code || '').trim();
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'st_' + (h >>> 0).toString(36) + '_' + s.length;
+}
+
+function syncAdminPinOverlay() {
+  const pin = String((state.settings && state.settings.pin) || '').trim();
+  const overlay = document.getElementById('pinOverlay');
+  if (!overlay) return;
+  if (!pin) {
+    overlay.classList.remove('open');
+    return;
+  }
+  const trusted = localStorage.getItem(LS_ADMIN_TRUSTED_PIN);
+  if (trusted && trusted === hashAccessCode(pin)) {
+    overlay.classList.remove('open');
+  } else {
+    overlay.classList.add('open');
+  }
+}
+
 async function savePinSetting() {
-  state.settings.pin = document.getElementById('studio_pin').value.trim();
+  const newPin = document.getElementById('studio_pin').value.trim();
+  state.settings.pin = newPin;
+  if (newPin) {
+    localStorage.setItem(LS_ADMIN_TRUSTED_PIN, hashAccessCode(newPin));
+  } else {
+    localStorage.removeItem(LS_ADMIN_TRUSTED_PIN);
+  }
   await pushAllToCloud(false);
-  toast(state.settings.pin ? 'تم تفعيل قفل PIN 🔒' : 'تم إلغاء قفل PIN');
+  syncAdminPinOverlay();
+  toast(newPin ? 'تم حفظ رمز PIN وتثبيت جهازك كجهاز موثوق 🔒✅' : 'تم إلغاء قفل PIN 🔓');
 }
 
 function unlockPin() {
+  const pin = String((state.settings && state.settings.pin) || '').trim();
   const entered = document.getElementById('pinInput').value.trim();
-  if (entered === String(state.settings.pin || '')) {
-    document.getElementById('pinOverlay').classList.remove('open'); SkyTour.maybeAutoStart(500);
+  if (entered === pin) {
+    const remEl = document.getElementById('pinRememberChk');
+    if (!remEl || remEl.checked) {
+      localStorage.setItem(LS_ADMIN_TRUSTED_PIN, hashAccessCode(pin));
+    } else {
+      localStorage.removeItem(LS_ADMIN_TRUSTED_PIN);
+    }
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinOverlay').classList.remove('open');
+    SkyTour.maybeAutoStart(500);
+    if (!remEl || remEl.checked) toast('تم فتح اللوحة وحفظ هذا الجهاز ✅');
   } else {
     toast('❌ رمز PIN غير صحيح');
   }
+}
+
+function lockAdminNow() {
+  const pin = String((state.settings && state.settings.pin) || '').trim();
+  if (!pin) {
+    toast('أدخل رمز PIN واحفظه أولاً لتتمكن من القفل');
+    return;
+  }
+  localStorage.removeItem(LS_ADMIN_TRUSTED_PIN);
+  document.getElementById('pinInput').value = '';
+  document.getElementById('pinOverlay').classList.add('open');
+  toast('تم قفل لوحة الإدارة 🔒');
 }
 
 function exportJsonBackup() {
@@ -4345,6 +4410,7 @@ function initCloud() {
           const remote = JSON.parse(doc.data().payload);
           state = normalizeState(remote);
           persistLocal();
+          syncAdminPinOverlay();
           renderAll();
           autoReconcileCashierPayments();
         } catch(e) {}
@@ -5648,9 +5714,7 @@ SkyPhone.bind('ent_code', 'ent_phone', 'ent_phonePrev');
 SkyWheel.setValue('bk_date', 'bk_dateTrig', SkyWheel.todayISO(), 'date');
 SkyWheel.setValue('bk_passExpiry', 'bk_passExpiryTrig', '', 'date');
 SkyWheel.setValue('bk_tripClock', 'bk_tripClockTrig', '', 'time');
-if (state.settings && state.settings.pin) {
-  document.getElementById('pinOverlay').classList.add('open');
-}
+syncAdminPinOverlay();
 renderAll();
 refreshAdminNotifications();
 initCloud();

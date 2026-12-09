@@ -473,8 +473,12 @@ img:not(.no-lightbox) { cursor: zoom-in; }
       <option value="dubai">🇦🇪 صندوق دبي (الدفع الخارجي)</option>
     </select>
     <label style="color:#f6d98e;">رمز الدخول السري *</label>
-    <input type="password" id="lg_code" placeholder="مثال: SY-2026" dir="ltr" style="text-align:center; letter-spacing:2px; background:#fff; color:#111;">
-    <button class="btn btn-gold" style="margin-top:14px;" onclick="attemptBranchLogin()">🔓 دخول إلى الصندوق</button>
+    <input type="password" id="lg_code" placeholder="مثال: SY-2026" dir="ltr" style="text-align:center; letter-spacing:2px; background:#fff; color:#111;" onkeydown="if(event.key==='Enter') attemptBranchLogin()">
+    <label style="display:flex; align-items:center; justify-content:center; gap:7px; margin-top:10px; font-size:12px; color:#f6d98e; cursor:pointer;">
+      <input type="checkbox" id="lg_remember" checked style="width:auto; accent-color:#c6932f;">
+      تذكّر هذا الجهاز (عدم طلب الرمز عند التحديث)
+    </label>
+    <button class="btn btn-gold" style="margin-top:10px;" onclick="attemptBranchLogin()">🔓 دخول إلى الصندوق</button>
     <div id="lg_statusMsg" style="margin-top:10px; font-size:12px; text-align:center; color:#fde68a; font-weight:800;"></div>
   </div>
 </div>
@@ -752,6 +756,7 @@ const DEFAULT_LOGO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAY
 const COUNTRY_CODES = [{"code": "+963", "label": "🟢★ +963 سوريا"}, {"code": "+961", "label": "🇱🇧 +961 لبنان"}, {"code": "+962", "label": "🇯🇴 +962 الأردن"}, {"code": "+966", "label": "🇸🇦 +966 السعودية"}, {"code": "+971", "label": "🇦🇪 +971 الإمارات"}, {"code": "+964", "label": "🇮🇶 +964 العراق"}, {"code": "+20", "label": "🇪🇬 +20 مصر"}, {"code": "+90", "label": "🇹🇷 +90 تركيا"}, {"code": "+965", "label": "🇰🇼 +965 الكويت"}, {"code": "+974", "label": "🇶🇦 +974 قطر"}, {"code": "+973", "label": "🇧🇭 +973 البحرين"}, {"code": "+968", "label": "🇴🇲 +968 عُمان"}, {"code": "+49", "label": "🇩🇪 +49 ألمانيا"}, {"code": "+46", "label": "🇸🇪 +46 السويد"}, {"code": "+31", "label": "🇳🇱 +31 هولندا"}, {"code": "+1", "label": "🇺🇸 +1 أمريكا"}];
 const DEFAULT_CASHIERS = {"syria": {"id": "syria", "title": "🟢★ صندوق الشام — سوريا (شام كاش)", "wallet": "شام كاش (سوريا)", "currency": "SYP", "currencyName": "ليرة سورية", "rateKey": "syp", "cashierName": "محاسب سوريا", "phone": "", "code": "SY-2026", "txLimit": 1500, "dailyLimit": 5000, "requireApproval": false, "requireReceipt": true}, "lebanon": {"id": "lebanon", "title": "🇱🇧 صندوق لبنان (Whish Money)", "wallet": "Whish Money (لبنان)", "currency": "LBP", "currencyName": "ليرة لبنانية", "rateKey": "lbp", "cashierName": "حسين — لبنان", "phone": "", "code": "LB-2026", "txLimit": 2000, "dailyLimit": 7000, "requireApproval": false, "requireReceipt": true}, "dubai": {"id": "dubai", "title": "🇦🇪 صندوق دبي (الدفع الخارجي)", "wallet": "صندوق دبي (خارجي)", "currency": "AED", "currencyName": "درهم إماراتي", "rateKey": "aed", "cashierName": "محاسب دبي", "phone": "", "code": "AE-2026", "txLimit": 3000, "dailyLimit": 10000, "requireApproval": false, "requireReceipt": true}};
 const LS_BRANCH_SESSION = 'st_cashier_session_v94';
+const LS_BRANCH_TRUSTED = 'st_cashier_trusted_session';
 const SYRIA_FLAG_SVG = "<svg class=\"sy-flag\" viewBox=\"0 0 36 24\" width=\"18\" height=\"12\" aria-label=\"علم سوريا الأخضر\" style=\"display:inline-block;vertical-align:middle;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,0.22);margin-left:4px;flex-shrink:0;\"><rect width=\"36\" height=\"8\" y=\"0\" fill=\"#007A3D\"/><rect width=\"36\" height=\"8\" y=\"8\" fill=\"#FFFFFF\"/><rect width=\"36\" height=\"8\" y=\"16\" fill=\"#000000\"/><polygon points=\"9,9.2 9.7,11.3 11.9,11.3 10.1,12.6 10.8,14.7 9,13.4 7.2,14.7 7.9,12.6 6.1,11.3 8.3,11.3\" fill=\"#CE1126\"/><polygon points=\"18,9.2 18.7,11.3 20.9,11.3 19.1,12.6 19.8,14.7 18,13.4 16.2,14.7 16.9,12.6 15.1,11.3 17.3,11.3\" fill=\"#CE1126\"/><polygon points=\"27,9.2 27.7,11.3 29.9,11.3 28.1,12.6 28.8,14.7 27,13.4 25.2,14.7 25.9,12.6 24.1,11.3 26.3,11.3\" fill=\"#CE1126\"/></svg>";
 let livePaymentMethods = {};
 let livePaymentQr = { shamcashQr: '', whishQr: '', dubaiQr: '' };
@@ -1682,6 +1687,40 @@ function getBranchCfg() {
   return (activeBranchId && cashiersCfg[activeBranchId]) ? cashiersCfg[activeBranchId] : DEFAULT_CASHIERS.syria;
 }
 
+function hashBranchCode(code) {
+  const s = String(code || '').trim().toLowerCase();
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'cb_' + (h >>> 0).toString(36) + '_' + s.length;
+}
+
+function getSavedBranchSession() {
+  try {
+    const raw = localStorage.getItem(LS_BRANCH_TRUSTED);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.branchId && DEFAULT_CASHIERS[parsed.branchId]) return parsed;
+    }
+  } catch(e) {}
+  const legacyBr = localStorage.getItem(LS_BRANCH_SESSION);
+  if (legacyBr && DEFAULT_CASHIERS[legacyBr]) return { branchId: legacyBr, codeHash: '' };
+  return null;
+}
+
+function saveBranchTrustedSession(br, codeStr) {
+  localStorage.setItem(LS_BRANCH_SESSION, br);
+  localStorage.setItem(LS_BRANCH_TRUSTED, JSON.stringify({
+    branchId: br,
+    codeHash: codeStr ? hashBranchCode(codeStr) : '',
+    savedAt: Date.now()
+  }));
+}
+
+let pendingVerifiedCode = '';
+
 async function attemptBranchLogin() {
   const br = document.getElementById('lg_branch').value;
   const entered = document.getElementById('lg_code').value.trim();
@@ -1691,6 +1730,7 @@ async function attemptBranchLogin() {
     msgEl.textContent = '❌ رمز الدخول غير صحيح لهذا الصندوق';
     return;
   }
+  pendingVerifiedCode = entered;
   if (cfg.requireApproval && db) {
     const reqId = 'REQ_' + br + '_' + Date.now();
     pendingApprovalReqId = reqId;
@@ -1704,13 +1744,26 @@ async function attemptBranchLogin() {
     } catch(e) {}
     return;
   }
-  enterBranch(br);
+  const remEl = document.getElementById('lg_remember');
+  enterBranch(br, !remEl || remEl.checked, entered);
 }
 
-function enterBranch(br) {
+function enterBranch(br, persistDevice, verifiedCode) {
   activeBranchId = br;
   pendingApprovalReqId = null;
-  localStorage.setItem(LS_BRANCH_SESSION, br);
+  if (persistDevice !== false) {
+    const existing = getSavedBranchSession();
+    const codeToStore = verifiedCode || pendingVerifiedCode || '';
+    if (codeToStore) {
+      saveBranchTrustedSession(br, codeToStore);
+    } else if (!existing || existing.branchId !== br) {
+      localStorage.setItem(LS_BRANCH_SESSION, br);
+    }
+  } else {
+    localStorage.removeItem(LS_BRANCH_SESSION);
+    localStorage.removeItem(LS_BRANCH_TRUSTED);
+  }
+  pendingVerifiedCode = '';
   document.getElementById('loginGate').classList.add('hidden');
   const cfg = getBranchCfg();
   document.getElementById('branchHeaderTitle').innerHTML = activeBranchId === 'syria' ? (SYRIA_FLAG_SVG + ' صندوق الشام — سوريا (شام كاش)') : esc(cfg.title || 'صندوق الدولة');
@@ -1724,11 +1777,13 @@ function enterBranch(br) {
   SkyTour.maybeAutoStart(650);
 }
 
-function logoutBranch() {
+function logoutBranch(reasonMsg) {
   activeBranchId = null;
+  pendingVerifiedCode = '';
   localStorage.removeItem(LS_BRANCH_SESSION);
+  localStorage.removeItem(LS_BRANCH_TRUSTED);
   document.getElementById('lg_code').value = '';
-  document.getElementById('lg_statusMsg').textContent = '';
+  document.getElementById('lg_statusMsg').textContent = reasonMsg || '';
   document.getElementById('loginGate').classList.remove('hidden');
 }
 
@@ -2036,14 +2091,21 @@ function initCloud() {
       });
       if (pendingApprovalReqId && d.loginRequests && d.loginRequests[pendingApprovalReqId]) {
         const st = d.loginRequests[pendingApprovalReqId].status;
-        if (st === 'approved') enterBranch(d.loginRequests[pendingApprovalReqId].branchId);
-        else if (st === 'rejected') {
+        if (st === 'approved') {
+          const remEl = document.getElementById('lg_remember');
+          enterBranch(d.loginRequests[pendingApprovalReqId].branchId, !remEl || remEl.checked, pendingVerifiedCode);
+        } else if (st === 'rejected') {
           document.getElementById('lg_statusMsg').textContent = '❌ تم رفض طلب الدخول من الإدارة';
           pendingApprovalReqId = null;
         }
       }
       if (activeBranchId) {
         const cfg = getBranchCfg();
+        const saved = getSavedBranchSession();
+        if (saved && saved.branchId === activeBranchId && saved.codeHash && cfg.code && saved.codeHash !== hashBranchCode(cfg.code)) {
+          logoutBranch('🔒 تم تغيير رمز دخول الصندوق من الإدارة — أدخل الرمز الجديد');
+          return;
+        }
         document.getElementById('branchHeaderTitle').innerHTML = activeBranchId === 'syria' ? (SYRIA_FLAG_SVG + ' صندوق الشام — سوريا (شام كاش)') : esc(cfg.title || 'صندوق الدولة');
         document.getElementById('branchHeaderSub').textContent = `${cfg.cashierName || 'المحاسب'} • السقف: ${fmtMoney(cfg.txLimit || 1500)}`;
       }
@@ -2172,9 +2234,9 @@ fillCountrySelect('col_phoneCode', '+963');
 SkyPhone.bind('col_phoneCode', 'col_phone', 'col_phonePrev');
 SkyWheel.setValue('col_date', 'col_dateTrig', SkyWheel.todayISO(), 'date');
 
-const savedBr = localStorage.getItem(LS_BRANCH_SESSION);
-if (savedBr && DEFAULT_CASHIERS[savedBr]) {
-  enterBranch(savedBr);
+const savedSess = getSavedBranchSession();
+if (savedSess && DEFAULT_CASHIERS[savedSess.branchId]) {
+  enterBranch(savedSess.branchId, true);
 }
 initCloud();
 </script>
