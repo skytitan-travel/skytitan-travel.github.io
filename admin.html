@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="إدارة سكاي تايتن 👑">
-<title>لوحة الإدارة الشاملة — سكاي تايتن | سكاي تورز ERP V9.4</title>
+<title>لوحة الإدارة الشاملة — سكاي تايتن | سكاي تورز ERP V9.5</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skytitan-travel.github.io/admin.html">
 <meta property="og:title" content="لوحة الإدارة الشاملة — سكاي تايتن | سكاي تورز">
@@ -476,6 +476,64 @@ img:not(.no-lightbox) { cursor: zoom-in; }
 .flash-highlight { animation: flashGold 1.4s ease; }
 @keyframes flashGold { 0%, 100% { box-shadow: none; } 30%, 70% { box-shadow: 0 0 0 3px #e5b84f; } }
 
+
+/* === V9.5 NEW SYRIAN GREEN FLAG, SYSTEM MODE BANNER, PAYMENT QR HUB, TRASH & CANCELLED BADGES === */
+.sy-flag { display:inline-block; vertical-align:middle; border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,0.22); margin-left:4px; flex-shrink:0; }
+.sys-mode-banner {
+  border-radius: 15px; padding: 11px 13px; margin-bottom: 12px; font-size: 12.5px;
+  font-weight: 800; line-height: 1.65; display: none; box-shadow: var(--shadow);
+}
+.sys-mode-banner.holiday {
+  background: linear-gradient(135deg, rgba(198,40,40,0.12), rgba(198,147,47,0.14));
+  border: 1.5px solid #c62828; color: var(--text);
+}
+.sys-mode-banner.autopilot {
+  background: linear-gradient(135deg, rgba(13,110,82,0.12), rgba(198,147,47,0.12));
+  border: 1.5px solid #0d6e52; color: var(--text);
+}
+.mode-pill-manual { border-color: #16a34a !important; }
+.mode-pill-autopilot { background: linear-gradient(135deg, #0d6e52, #158063) !important; color: #fff !important; border-color: #0d6e52 !important; }
+.mode-pill-holiday { background: linear-gradient(135deg, #b91c1c, #dc2626) !important; color: #fff !important; border-color: #b91c1c !important; }
+.pay-method-pills { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 10px; }
+.pay-m-pill {
+  flex:1 1 110px; border:1.5px solid var(--border); background:var(--card-solid); color:var(--text);
+  border-radius:12px; padding:8px 10px; font-family:inherit; font-size:12px; font-weight:800;
+  cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:4px;
+}
+.pay-m-pill.active { background:var(--maroon, var(--primary, #5a0f24)); color:#fff; border-color:transparent; }
+.pay-qr-panel {
+  border:1.5px solid var(--gold); border-radius:15px; padding:12px; margin-top:8px;
+  background:linear-gradient(135deg, var(--card-solid), rgba(198,147,47,0.09));
+}
+.pay-qr-img {
+  width:190px; max-width:100%; height:190px; object-fit:contain; border-radius:12px;
+  border:2px solid var(--gold); background:#fff; padding:4px; display:block; margin:8px auto;
+}
+.pay-wallet-box {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  background:var(--card-solid); border:1px dashed var(--gold); border-radius:11px;
+  padding:8px 11px; margin:8px 0; font-size:13px; font-weight:900;
+}
+.cancelled-lead {
+  border-color: #c62828 !important;
+  background: linear-gradient(135deg, var(--card-solid), rgba(198,40,40,0.09)) !important;
+}
+.cancelled-banner {
+  margin-top:6px; padding:6px 9px; border-radius:9px; background:rgba(198,40,40,0.12);
+  color:#c62828; font-size:11.5px; font-weight:900;
+}
+.trash-item {
+  border:1.5px dashed rgba(198,40,40,0.35); border-radius:14px; padding:11px; margin-bottom:9px;
+  background:var(--card-solid);
+}
+.mode-opt-card {
+  border:2px solid var(--border); border-radius:14px; padding:11px; margin-bottom:8px;
+  cursor:pointer; background:var(--card-solid); transition:all .18s;
+}
+.mode-opt-card.active {
+  border-color:var(--gold); background:var(--gold-soft);
+}
+
 </style>
 </head>
 <body>
@@ -495,10 +553,12 @@ img:not(.no-lightbox) { cursor: zoom-in; }
     <img id="brandLogoImg" class="brand-logo" alt="ST">
     <div>
       <div class="brand-title">إدارة سكاي تايتن • سكاي تورز 👑</div>
-      <div class="brand-sub">ERP V9.4 • تعبئة تلقائية + ربط حي مع الصناديق</div>
+      <div class="brand-sub">ERP V9.5 • تعبئة تلقائية + ربط حي مع الصناديق</div>
     </div>
   </div>
   <div class="top-actions">
+    <button class="pill-btn mode-pill-manual" id="sysModeBtn" onclick="openSystemModeModal()" title="وضع التشغيل: يدوي / طيار آلي / عطلة">🟢 عمل عادي</button>
+    <button class="pill-btn" id="trashTopBtn" onclick="openTrashModal()" title="سلة المحذوفات الشاملة">🗑️<span class="bell-cnt zero" id="trashCount">0</span></button>
     <button class="pill-btn" id="notifBellBtn" onclick="SkyNotif.open()" title="مركز الإشعارات والمهام">🔔<span class="bell-cnt zero" id="bellCount">0</span></button>
     <button class="pill-btn" id="tourHelpBtn" onclick="SkyTour.start(true)" title="دليل الاستعمال السريع">❓</button>
     <span class="pill-btn"><span class="sync-dot" id="syncDot"></span><span id="syncText">متصل</span></span>
@@ -507,6 +567,7 @@ img:not(.no-lightbox) { cursor: zoom-in; }
 </div>
 
 <div class="container">
+  <div id="sysModeBanner" class="sys-mode-banner"></div>
 
   <!-- TAB 1: DASHBOARD -->
   <div id="tab_dash" class="section active">
@@ -601,6 +662,7 @@ img:not(.no-lightbox) { cursor: zoom-in; }
   <div id="tab_acc" class="section">
     <div class="subtab-bar no-print" id="accSubBar">
       <button class="s-pill active" onclick="switchAccTab('ops', this)">💸 مهام الصناديق وصرف الشيوخ</button>
+      <button class="s-pill" onclick="switchAccTab('payments', this)">💳 شام كاش &amp; Whish (QR)</button>
       <button class="s-pill" onclick="switchAccTab('branches', this)">🏦 صناديق الدول</button>
       <button class="s-pill" onclick="switchAccTab('rates', this)">💱 الصرف والعمولات الحية</button>
       <button class="s-pill" onclick="switchAccTab('statements', this)">📄 الكشوفات والخزينة</button>
@@ -614,6 +676,64 @@ img:not(.no-lightbox) { cursor: zoom-in; }
           <button class="btn btn-green btn-sm" onclick="openDispatchModal()">+ مهمة لصندوق</button>
         </div>
         <div id="adminOpsList"></div>
+      </div>
+    </div>
+
+    <!-- ACC SUB 1B: PAYMENT WALLETS & QR (ADMIN ONLY) -->
+    <div id="acc_payments" class="subsec">
+      <div class="card">
+        <div class="sec-title"><span>💳 إدارة حسابات الدفع وباركود QR (تُعدّل من الإدارة فقط وتتبدل تلقائياً في كل البوابات)</span></div>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">ضع أرقام المحافظ وصور باركود الـ QR هنا متى أردت؛ ستصل فوراً لكل المسوّقين ولرابط تتبّع الزبون ولإيصالات الواتساب، ولن يتمكن أي مسوّق من تعديلها.</p>
+
+        <div class="item-card mosque-card">
+          <div style="font-weight:900; font-size:14.5px; margin-bottom:6px;"><svg class="sy-flag" viewBox="0 0 36 24" width="18" height="12" aria-label="علم سوريا الأخضر" style="display:inline-block;vertical-align:middle;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,0.22);margin-left:4px;flex-shrink:0;"><rect width="36" height="8" y="0" fill="#007A3D"/><rect width="36" height="8" y="8" fill="#FFFFFF"/><rect width="36" height="8" y="16" fill="#000000"/><polygon points="9,9.2 9.7,11.3 11.9,11.3 10.1,12.6 10.8,14.7 9,13.4 7.2,14.7 7.9,12.6 6.1,11.3 8.3,11.3" fill="#CE1126"/><polygon points="18,9.2 18.7,11.3 20.9,11.3 19.1,12.6 19.8,14.7 18,13.4 16.2,14.7 16.9,12.6 15.1,11.3 17.3,11.3" fill="#CE1126"/><polygon points="27,9.2 27.7,11.3 29.9,11.3 28.1,12.6 28.8,14.7 27,13.4 25.2,14.7 25.9,12.6 24.1,11.3 26.3,11.3" fill="#CE1126"/></svg> شام كاش — صندوق الشام (سوريا)</div>
+          <div class="grid-2">
+            <div><label>رقم محفظة / حساب شام كاش للتحويل</label><input type="text" id="pm_shamcash_num" dir="ltr" placeholder="أدخل رقم/عنوان محفظة شام كاش"></div>
+            <div><label>اسم صاحب الحساب (يظهر للزبون)</label><input type="text" id="pm_shamcash_name" placeholder="سكاي تايتن | سكاي تورز"></div>
+          </div>
+          <label>صورة باركود QR للدفع المباشر (شام كاش)</label>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="file" id="pm_shamcash_file" accept="image/*" style="flex:1; min-width:190px;" onchange="compressPayQr(this, 'shamcash')">
+            <button type="button" class="btn btn-outline btn-sm" id="pm_shamcash_clr" style="display:none; color:var(--danger);" onclick="clearPayQr('shamcash')">🗑️ حذف QR</button>
+          </div>
+          <img id="pm_shamcash_prev" class="pay-qr-img" style="display:none;" alt="باركود شام كاش">
+          <label>الرسالة اللبقة المرفقة للزبون عند إرسال باركود شام كاش</label>
+          <textarea id="pm_shamcash_msg"></textarea>
+        </div>
+
+        <div class="item-card" style="border-color:var(--blue);">
+          <div style="font-weight:900; font-size:14.5px; margin-bottom:6px;">🇱🇧 Whish Money — صندوق لبنان</div>
+          <div class="grid-2">
+            <div><label>رقم محفظة / هاتف Whish Money</label><input type="text" id="pm_whish_num" dir="ltr" placeholder="مثال: +96176684703"></div>
+            <div><label>اسم صاحب الحساب (يظهر للزبون)</label><input type="text" id="pm_whish_name" placeholder="سكاي تايتن | سكاي تورز"></div>
+          </div>
+          <label>صورة باركود QR للدفع المباشر (Whish Money)</label>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="file" id="pm_whish_file" accept="image/*" style="flex:1; min-width:190px;" onchange="compressPayQr(this, 'whish')">
+            <button type="button" class="btn btn-outline btn-sm" id="pm_whish_clr" style="display:none; color:var(--danger);" onclick="clearPayQr('whish')">🗑️ حذف QR</button>
+          </div>
+          <img id="pm_whish_prev" class="pay-qr-img" style="display:none;" alt="باركود Whish Money">
+          <label>الرسالة اللبقة المرفقة للزبون عند إرسال باركود Whish Money</label>
+          <textarea id="pm_whish_msg"></textarea>
+        </div>
+
+        <div class="item-card">
+          <div style="font-weight:900; font-size:14.5px; margin-bottom:6px;">🇦🇪 صندوق دبي / تحويل عالمي (اختياري)</div>
+          <div class="grid-2">
+            <div><label>رقم الحساب / التحويل</label><input type="text" id="pm_dubai_num" dir="ltr" placeholder="رقم الحساب أو IBAN"></div>
+            <div><label>اسم المستلم / الحساب</label><input type="text" id="pm_dubai_name" placeholder="سكاي تايتن | سكاي تورز"></div>
+          </div>
+          <label>صورة باركود QR (اختياري)</label>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="file" id="pm_dubai_file" accept="image/*" style="flex:1; min-width:190px;" onchange="compressPayQr(this, 'dubai')">
+            <button type="button" class="btn btn-outline btn-sm" id="pm_dubai_clr" style="display:none; color:var(--danger);" onclick="clearPayQr('dubai')">🗑️ حذف QR</button>
+          </div>
+          <img id="pm_dubai_prev" class="pay-qr-img" style="display:none;" alt="باركود صندوق دبي">
+          <label>الرسالة اللبقة المرفقة للزبون</label>
+          <textarea id="pm_dubai_msg"></textarea>
+        </div>
+
+        <button class="btn btn-green" style="margin-top:8px;" onclick="savePaymentMethodsConfig()">💾 حفظ حسابات الدفع والـ QR وتعميمها على كل البوابات ☁️</button>
       </div>
     </div>
 
@@ -664,12 +784,12 @@ img:not(.no-lightbox) { cursor: zoom-in; }
           <span>🧾 تسجيل دفعة / تسوية / مصروف يدوي</span>
           <button class="btn btn-maroon btn-sm" onclick="openSettlementModal()">+ حركة مالية</button>
         </div>
-        <div class="grid-2">
+        <div class="grid-3">
           <div>
             <label>نوع الكشف الرسمي</label>
             <select id="st_type" onchange="populateStatementTargets()">
               <option value="treasury">كشف الخزينة العام الشامل</option>
-              <option value="mosque">🕌 كشف حساب جامع / شيخ (10%)</option>
+              <option value="mosque">🕌 كشف حساب جامع / شيخ(ة) ومعتمرين</option>
               <option value="marketer">🤝 كشف حساب مسوّق</option>
               <option value="advertiser">📢 كشف حساب معلن</option>
               <option value="supplier">🏢 كشف حساب مورّد</option>
@@ -678,7 +798,19 @@ img:not(.no-lightbox) { cursor: zoom-in; }
           </div>
           <div>
             <label>اختر الطرف</label>
-            <select id="st_target" onchange="renderStatement()"></select>
+            <select id="st_target" onchange="onStatementTargetChange()"></select>
+          </div>
+          <div>
+            <label>دورة / فترة التسديد</label>
+            <select id="st_period" onchange="renderStatement()">
+              <option value="all">📅 الكل (منذ البداية)</option>
+              <option value="daily">☀️ تسديد يومي (اليوم)</option>
+              <option value="weekly">📆 تسديد أسبوعي (آخر 7 أيام)</option>
+              <option value="monthly">🗓️ تسديد شهري (آخر 30 يوماً)</option>
+              <option value="quarterly">📊 تسديد كل 3 أشهر (ربع سنوي)</option>
+              <option value="semiannual">📈 تسديد كل 6 أشهر (نصف سنوي)</option>
+              <option value="yearly">🏆 تسديد سنوي (آخر 365 يوماً)</option>
+            </select>
           </div>
         </div>
       </div>
@@ -801,6 +933,7 @@ img:not(.no-lightbox) { cursor: zoom-in; }
       <div class="sec-title"><span>☁️ النسخ الاحتياطي وتصدير Excel</span></div>
       <div class="grid-2">
         <button class="btn btn-green" onclick="pushAllToCloud(true)">☁️ مزامنة كاملة للسحابة الآن</button>
+        <button class="btn btn-danger" onclick="openTrashModal()">🗑️ فتح سلة المحذوفات الشاملة</button>
         <button class="btn btn-gold" onclick="exportExcelCsv()">📊 تصدير الطلبات Excel CSV</button>
         <button class="btn btn-outline" onclick="exportJsonBackup()">⬇️ تحميل نسخة JSON</button>
         <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">⬆️ استعادة نسخة JSON</button>
@@ -947,14 +1080,21 @@ img:not(.no-lightbox) { cursor: zoom-in; }
         </select>
       </div>
       <div>
-        <label>المحفظة / الصندوق</label>
-        <select id="bk_wallet">
-          <option value="شام كاش (سوريا)">شام كاش (سوريا)</option>
-          <option value="Whish Money (لبنان)">Whish Money (لبنان)</option>
-          <option value="صندوق دبي (خارجي)">صندوق دبي (خارجي)</option>
-          <option value="كاش">كاش</option>
+        <label>المحفظة / الصندوق (تتبدل بيانات الـ QR تلقائياً)</label>
+        <select id="bk_wallet" onchange="updateBookingWalletAutoInfo()">
+          <option value="شام كاش (سوريا)">🟢★ شام كاش — صندوق الشام (سوريا)</option>
+          <option value="Whish Money (لبنان)">🇱🇧 Whish Money — صندوق لبنان</option>
+          <option value="صندوق دبي (خارجي)">🇦🇪 صندوق دبي (خارجي)</option>
+          <option value="كاش">💵 كاش</option>
         </select>
       </div>
+    </div>
+
+    <div id="bk_walletAutoInfo" class="auto-notice"></div>
+
+    <div class="grid-2">
+      <div><label>عدد المعتمرين / المسافرين</label><input type="number" id="bk_pilgrimsCount" min="1" max="100" value="1"></div>
+      <div><label>تاريخ السفر المقترح (اختياري)</label><input type="text" id="bk_travelDate" placeholder="مثال: 2026-12-20"></div>
     </div>
 
     <!-- PASSPORT CUSTODY & EXPIRY -->
@@ -1035,7 +1175,7 @@ img:not(.no-lightbox) { cursor: zoom-in; }
       <div>
         <label>الصندوق الإقليمي المنفّذ *</label>
         <select id="dp_country">
-          <option value="syria">🇸🇾 صندوق سوريا (شام كاش)</option>
+          <option value="syria">🟢★ صندوق الشام — سوريا (شام كاش)</option>
           <option value="lebanon">🇱🇧 صندوق لبنان (Whish Money)</option>
           <option value="dubai">🇦🇪 صندوق دبي (الدفع الخارجي / العالمي)</option>
         </select>
@@ -1095,8 +1235,17 @@ img:not(.no-lightbox) { cursor: zoom-in; }
     <label id="ent_nameLbl">الاسم *</label>
     <input type="text" id="ent_name">
     <div id="ent_sheikhWrap" style="display:none;">
-      <label>اسم الشيخ المسؤول *</label>
-      <input type="text" id="ent_sheikh">
+      <label>اسم الشيخ / الشيخة المسؤول(ة) *</label>
+      <input type="text" id="ent_sheikh" placeholder="مثال: الشيخ أبو محمد / الشيخة أم أنس">
+      <label>دورة التسديد المتفق عليها للجامع</label>
+      <select id="ent_cycle">
+        <option value="daily">☀️ تسديد يومي</option>
+        <option value="weekly">📆 تسديد أسبوعي</option>
+        <option value="monthly" selected>🗓️ تسديد شهري</option>
+        <option value="quarterly">📊 تسديد كل 3 أشهر</option>
+        <option value="semiannual">📈 تسديد كل 6 أشهر</option>
+        <option value="yearly">🏆 تسديد سنوي</option>
+      </select>
     </div>
     <label>رقم الهاتف</label>
     <div class="phone-row">
@@ -1322,6 +1471,7 @@ img:not(.no-lightbox) { cursor: zoom-in; }
       <h3 style="margin:0; font-size:16px;">🔔 مركز الإشعارات والمهام</h3>
       <div style="display:flex; gap:5px;">
         <button type="button" class="ord-btn pin" onclick="SkyNotif.markAllRead()">✓ الكل مقروء</button>
+        <button type="button" class="ord-btn" onclick="SkyNotif.clearRead()">🧹 إخفاء المقروء</button>
         <button type="button" class="ord-btn" onclick="SkyNotif.close()">✕</button>
       </div>
     </div>
@@ -1349,6 +1499,115 @@ img:not(.no-lightbox) { cursor: zoom-in; }
   </div>
 </div>
 
+
+<!-- MANAGER SYSTEM MODE MODAL (MANUAL / AUTOPILOT / HOLIDAY) -->
+<div class="modal-bg" id="sysModeModal" onclick="closeModal('sysModeModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3 style="margin:0 0 8px; font-size:16px;">🎛️ وضع تشغيل النظام (العمل العادي / الطيار الآلي / العطلة)</h3>
+    <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">تحكّم بطريقة تشغيل النظام بالكامل بضغطة زر واحدة؛ يتعمم الاختيار فوراً على جميع البوابات:</p>
+
+    <div class="mode-opt-card" id="modeCard_manual" onclick="pickSystemModeUI('manual')">
+      <strong>🟢 الوضع العادي (تشغيل وإشراف يدوي)</strong>
+      <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">تراجع الإيصالات والطلبات وتعتمد ترحيلها لصندوق الشام / لبنان / دبي يدوياً.</div>
+    </div>
+    <div class="mode-opt-card" id="modeCard_autopilot" onclick="pickSystemModeUI('autopilot')">
+      <strong>🤖 وضع الطيار الآلي (Autopilot — النظام يعمل وحده)</strong>
+      <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">عند استلام طلب جديد يولّد النظام كود تتبّع (ST-XXXX) ويرحّل الدفعات المسبقة والمنجزة تلقائياً لصندوق الشام / لبنان / دبي دون تدخل يدوي!</div>
+    </div>
+    <div class="mode-opt-card" id="modeCard_holiday" onclick="pickSystemModeUI('holiday')">
+      <strong>🏖️ وضع العطلة / إيقاف العمل مؤقتاً</strong>
+      <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">يُظهر تنبيهاً لبقاً بموعد العودة على جميع البوابات للراحة خلال أيام الإجازة.</div>
+    </div>
+
+    <div id="holidayConfigBox" style="display:none; background:rgba(198,40,40,0.06); border:1px dashed var(--danger); border-radius:12px; padding:10px; margin-top:8px;">
+      <label style="margin-top:0;">رسالة العطلة التي تظهر للزبائن والمسوّقين</label>
+      <textarea id="sm_holidayMsg" placeholder="الإدارة في إجازة مؤقتة — سنعود قريباً..."></textarea>
+      <label>تاريخ العودة للعمل (عجلة الأرقام — اختياري)</label>
+      <input type="hidden" id="sm_returnDate">
+      <button type="button" class="dial-trigger" id="sm_returnDateTrig" onclick="openAdminDateWheel('sm_returnDate','sm_returnDateTrig','🔐 تاريخ العودة من العطلة', true)"></button>
+      <label style="display:flex; align-items:center; gap:7px; margin-top:10px; font-size:12px;">
+        <input type="checkbox" id="sm_allowInHoliday" style="width:auto;" checked>
+        السماح باستقبال وحفظ الطلبات في قائمة الانتظار أثناء العطلة (لا يضيع أي زبون)
+      </label>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="btn btn-green" onclick="saveSystemModeConfig()">💾 اعتماد الوضع ومزامنته على كل النظام ☁️</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('sysModeModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROFESSIONAL CLIENT RECEIPT & TRACKING MODAL -->
+<div class="modal-bg" id="clientReceiptModal" onclick="closeModal('clientReceiptModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3 style="margin:0 0 8px; font-size:16px;">🧾 تجهيز إيصال الزبون + كود ورابط التتبّع</h3>
+    <input type="hidden" id="rc_bkId">
+    <div id="rc_headerInfo" style="background:var(--green-soft); border-radius:12px; padding:9px 11px; font-size:12.5px; font-weight:800; margin-bottom:8px;"></div>
+
+    <div class="grid-2">
+      <div>
+        <label style="margin-top:4px;">وسيلة الدفع المرفقة (تبديل تلقائي للـ QR)</label>
+        <select id="rc_payMethod" onchange="rebuildClientReceiptText()">
+          <option value="shamcash">🟢★ شام كاش — سوريا</option>
+          <option value="whish">🇱🇧 Whish Money — لبنان</option>
+          <option value="dubai">🇦🇪 صندوق دبي / عالمي</option>
+        </select>
+      </div>
+      <div style="display:flex; align-items:flex-end; padding-bottom:6px;">
+        <label style="display:flex; align-items:center; gap:6px; margin:0; font-size:12px; cursor:pointer;">
+          <input type="checkbox" id="rc_includePay" style="width:auto;" checked onchange="rebuildClientReceiptText()">
+          إرفاق بيانات الدفع والرسالة اللبقة
+        </label>
+      </div>
+    </div>
+
+    <div id="rc_qrBox" class="pay-qr-panel" style="display:none; text-align:center;">
+      <div style="font-size:12px; font-weight:900; color:var(--maroon);" id="rc_qrTitle"></div>
+      <img id="rc_qrImg" class="pay-qr-img" style="width:140px; height:140px;" alt="باركود الدفع">
+      <div id="rc_walletNum" style="font-size:12.5px; font-weight:900; direction:ltr;"></div>
+    </div>
+
+    <label>نص الإيصال الاحترافي الجاهز للإرسال (قابل للتعديل)</label>
+    <textarea id="rc_text" style="min-height:175px; line-height:1.65;"></textarea>
+
+    <div style="display:flex; flex-direction:column; gap:7px; margin-top:10px;">
+      <button class="btn btn-green" onclick="sendClientReceiptWa()">📲 إرسال الإيصال للزبون عبر واتساب فوراً</button>
+      <div class="grid-2">
+        <button class="btn btn-gold btn-sm" style="width:100%;" onclick="shareClientReceiptWithQr()">📤 مشاركة الإيصال + باركود QR</button>
+        <button class="btn btn-outline btn-sm" style="width:100%;" onclick="copyClientReceiptText()">📋 نسخ نص الإيصال</button>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-blue btn-sm" style="width:100%;" onclick="copyClientTrackLink()">🔗 نسخ رابط التتبّع فقط</button>
+        <button class="btn btn-outline btn-sm" style="width:100%;" onclick="closeModal('clientReceiptModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIVERSAL TRASH / RECYCLE BIN MODAL -->
+<div class="modal-bg" id="trashModal" onclick="closeModal('trashModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+      <h3 style="margin:0; font-size:16px;">🗑️ سلة المحذوفات الشاملة</h3>
+      <div style="display:flex; gap:5px;">
+        <button type="button" class="ord-btn" style="color:var(--danger);" onclick="emptyTrash()">🔥 إفراغ الكل</button>
+        <button type="button" class="ord-btn" onclick="closeModal('trashModal')">✕</button>
+      </div>
+    </div>
+    <p style="font-size:11.5px; color:var(--muted); margin:0 0 8px;">أي طلب أو جامع أو خدمة تُحذف من النظام تُحفظ هنا بأمان. عند حذف أي طلب يُبلّغ المسوّق فوراً بأنه «ملغي من الإدارة — لا عمولة».</p>
+    <div class="filter-bar" id="trashFilterBar">
+      <button type="button" class="s-pill active" onclick="setTrashFilter('all', this)">الكل</button>
+      <button type="button" class="s-pill" onclick="setTrashFilter('booking', this)">الطلبات</button>
+      <button type="button" class="s-pill" onclick="setTrashFilter('lead', this)">الوارد</button>
+      <button type="button" class="s-pill" onclick="setTrashFilter('mosque', this)">الجوامع</button>
+      <button type="button" class="s-pill" onclick="setTrashFilter('network', this)">الشبكة</button>
+      <button type="button" class="s-pill" onclick="setTrashFilter('other', this)">الخدمات والباقي</button>
+    </div>
+    <div id="trashList"></div>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
@@ -1362,7 +1621,7 @@ const FIREBASE_CONFIG = {
 };
 
 const DEFAULT_LOGO = "data:image/jpeg;base64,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";
-const COUNTRY_CODES = [{"code": "+963", "label": "🇸🇾 +963 سوريا"}, {"code": "+961", "label": "🇱🇧 +961 لبنان"}, {"code": "+962", "label": "🇯🇴 +962 الأردن"}, {"code": "+966", "label": "🇸🇦 +966 السعودية"}, {"code": "+971", "label": "🇦🇪 +971 الإمارات"}, {"code": "+964", "label": "🇮🇶 +964 العراق"}, {"code": "+20", "label": "🇪🇬 +20 مصر"}, {"code": "+90", "label": "🇹🇷 +90 تركيا"}, {"code": "+965", "label": "🇰🇼 +965 الكويت"}, {"code": "+974", "label": "🇶🇦 +974 قطر"}, {"code": "+973", "label": "🇧🇭 +973 البحرين"}, {"code": "+968", "label": "🇴🇲 +968 عُمان"}, {"code": "+49", "label": "🇩🇪 +49 ألمانيا"}, {"code": "+46", "label": "🇸🇪 +46 السويد"}, {"code": "+31", "label": "🇳🇱 +31 هولندا"}, {"code": "+1", "label": "🇺🇸 +1 أمريكا"}];
+const COUNTRY_CODES = [{"code": "+963", "label": "🟢★ +963 سوريا"}, {"code": "+961", "label": "🇱🇧 +961 لبنان"}, {"code": "+962", "label": "🇯🇴 +962 الأردن"}, {"code": "+966", "label": "🇸🇦 +966 السعودية"}, {"code": "+971", "label": "🇦🇪 +971 الإمارات"}, {"code": "+964", "label": "🇮🇶 +964 العراق"}, {"code": "+20", "label": "🇪🇬 +20 مصر"}, {"code": "+90", "label": "🇹🇷 +90 تركيا"}, {"code": "+965", "label": "🇰🇼 +965 الكويت"}, {"code": "+974", "label": "🇶🇦 +974 قطر"}, {"code": "+973", "label": "🇧🇭 +973 البحرين"}, {"code": "+968", "label": "🇴🇲 +968 عُمان"}, {"code": "+49", "label": "🇩🇪 +49 ألمانيا"}, {"code": "+46", "label": "🇸🇪 +46 السويد"}, {"code": "+31", "label": "🇳🇱 +31 هولندا"}, {"code": "+1", "label": "🇺🇸 +1 أمريكا"}];
 const SkyPhone = (function() {
   const knownCodes = COUNTRY_CODES.map(c => c.code.replace('+', '')).sort((a, b) => b.length - a.length);
   function toLatinDigits(str) {
@@ -1750,8 +2009,54 @@ const SkyWheel = (function() {
 
 
 const INIT_STATE = {"commissions": {"mktPct": 20, "msqPct": 10, "brkPct": 10, "advPct": 50}, "rates": {"syp": 155, "lbp": 89500, "aed": 3.67}, "announcement": "🕋 عروض الموسم الجديد — مبادرة الجوامع للعمرة الكاملة وفيز السعودية عبر سكاي تورز، وخدمات النقل VIP والتأشيرات عبر سكاي تايتن.", "links": {"primaryPhone": "+96176684703", "waChannel": "", "waMarketersGroup": "", "instagram": "https://instagram.com/skytitan.travel"}, "settings": {"pin": "", "adminName": "سكندر تشيللو", "adminEmail": "skndartshello3@gmail.com", "currency": "USD", "defaultPayFlow": "prepaid_company"}, "mosques": [], "marketers": [], "advertisers": [{"id": "adv_hussein", "name": "حسين (المسيو جاني) — الإعلانات الممولة", "dedicatedPhone": "", "contactPhone": "", "defaultPct": 50, "notes": "شريك الإعلانات الممولة 50%"}], "suppliers": [], "b2bBuyers": [], "services": [{"id": "svc_umrah_full", "name": "باقة العمرة الكاملة الشاملة — سكاي تورز 🕋", "brand": "سكاي تورز", "category": "umrah_saudi", "cost": 500, "sell": 600, "extraFee": 0, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق كامل عبر شام كاش مع وصل رسمي", "desc": "ألف مبروك نية العمرة وطريق الطمأنينة نحو مكة المكرمة 🕋✨ رحلة متكاملة (فيزا + نقل + فنادق + دليل) مع سكاي تورز، والدفع عبر شام كاش مع استلام وصل رسمي.", "docs": "• هنيئاً لك هذه الخطوة المباركة؛ فالذهاب إلى بيت الله ليس مجرد سفر، بل سكينة تُرمّم القلب.\n• الأوراق: صورة واضحة لجواز سفر صالح 6 أشهر + صورة شخصية بخلفية بيضاء.\n• تثبيت الحجز عبر شام كاش مع استلام وصل رسمي معتمد فوراً.", "img": ""}, {"id": "svc_umrah_visa", "name": "فيزا عمرة إلكترونية فقط — سكاي تورز 🕋", "brand": "سكاي تورز", "category": "umrah_saudi", "cost": 160, "sell": 220, "extraFee": 0, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق مع وصل رسمي", "desc": "استخراج تأشيرة عمرة إلكترونية سريعة ومضمونة بإشراف سكاي تورز.", "docs": "• صورة جواز سفر صالح 6 أشهر + صورة شخصية بخلفية بيضاء.", "img": ""}, {"id": "svc_saudi_visit", "name": "فيزا زيارة شخصية / عائلية للسعودية 🇸🇦", "brand": "سكاي تورز", "category": "umrah_saudi", "cost": 210, "sell": 280, "extraFee": 0, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق مع وصل رسمي", "desc": "إنجاز تأشيرات الزيارة الشخصية والعائلية للسعودية بمتابعة كاملة.", "docs": "• صورة جواز سفر صالح 6 أشهر + صورة شخصية بخلفية بيضاء.", "img": ""}, {"id": "svc_egypt_security", "name": "موافقات أمنية لدخول مصر — سكاي تايتن", "brand": "سكاي تايتن للسفر", "category": "other", "cost": 180, "sell": 250, "extraFee": 10, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق كامل لشركتنا", "desc": "استخراج موافقات أمنية لدخول الأراضي المصرية بسرعة ومتابعة لحظية.", "docs": "• صورة واضحة لجواز السفر صالح 6 أشهر + صورة شخصية بخلفية بيضاء.", "img": ""}, {"id": "svc_vip_transport", "name": "نقل بري VIP (سوريا ↔ لبنان ↔ الأردن) — سكاي تايتن", "brand": "سكاي تايتن للسفر", "category": "other", "cost": 35, "sell": 50, "extraFee": 0, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق لشركتنا (أو عند الوصول حسب الاتفاق)", "desc": "رحلات نقل بري VIP مريحة وآمنة على خطوط سوريا — لبنان — الأردن.", "docs": "• صورة الهوية أو جواز السفر وموعد الرحلة المطلوب.", "img": ""}, {"id": "svc_libya_visa", "name": "فيزا ليبيا — سكاي تايتن", "brand": "سكاي تايتن للسفر", "category": "other", "cost": 250, "sell": 330, "extraFee": 10, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق كامل لشركتنا", "desc": "تأشيرات ليبيا بمتابعة مباشرة.", "docs": "• صورة جواز سفر واضح + صورة شخصية.", "img": ""}, {"id": "svc_iraq_visa", "name": "فيزا العراق — سكاي تايتن", "brand": "سكاي تايتن للسفر", "category": "other", "cost": 120, "sell": 170, "extraFee": 5, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق كامل لشركتنا", "desc": "تأشيرات دخول إلى العراق.", "docs": "• صورة جواز سفر صالح 6 أشهر.", "img": ""}, {"id": "svc_lebanon_approval", "name": "موافقات دخول إلى لبنان — سكاي تايتن", "brand": "سكاي تايتن للسفر", "category": "other", "cost": 140, "sell": 200, "extraFee": 10, "defaultPayFlow": "prepaid_company", "payRule": "دفع مسبق كامل لشركتنا", "desc": "إنجاز موافقات الدخول إلى الأراضي اللبنانية.", "docs": "• صورة جواز السفر / الهوية وسبب الزيارة.", "img": ""}], "bookings": [], "settlements": [], "replies": [{"id": "rep_msq_1", "cat": "mosque", "badge": "مبادرة الجوامع 🕌", "title": "تهنئة العمرة + الدفع عبر شام كاش مع وصل", "body": "ألف مبروك نية العمرة وطريق الطمأنينة نحو مكة المكرمة 🕋✨ رحلة متكاملة (فيزا + نقل + فنادق + دليل) مع سكاي تورز، والدفع الآمن عبر شام كاش مع تسليمك وصلاً رسمياً معتمداً بالمبلغ فوراً."}, {"id": "rep_sheikh_1", "cat": "mosque", "badge": "إقناع الشيخ 🕌", "title": "الاتفاق الرسمي مع شيخ الجامع (10% لصندوق الجامع)", "body": "السلام عليكم فضيلة الشيخ، نحن سكاي تورز لرحلات العمرة الكاملة وفيز السعودية 🕋 نطلق حملة عمرة باسم الجامع ونخصّص 10% من صافي الأرباح كدعم مباشر لصندوق الجامع عن كل معتمر، وتُحوّل مستحقاتكم عبر شام كاش أو ويسترن يونيون أو تحويل عالمي مع كشف حساب شفاف."}], "ideas": []};
-const DEFAULT_CASHIERS = {"syria": {"id": "syria", "title": "🇸🇾 صندوق سوريا (شام كاش)", "wallet": "شام كاش (سوريا)", "currency": "SYP", "currencyName": "ليرة سورية", "rateKey": "syp", "cashierName": "محاسب سوريا", "phone": "", "code": "SY-2026", "txLimit": 1500, "dailyLimit": 5000, "requireApproval": false, "requireReceipt": true}, "lebanon": {"id": "lebanon", "title": "🇱🇧 صندوق لبنان (Whish Money)", "wallet": "Whish Money (لبنان)", "currency": "LBP", "currencyName": "ليرة لبنانية", "rateKey": "lbp", "cashierName": "حسين — لبنان", "phone": "", "code": "LB-2026", "txLimit": 2000, "dailyLimit": 7000, "requireApproval": false, "requireReceipt": true}, "dubai": {"id": "dubai", "title": "🇦🇪 صندوق دبي (الدفع الخارجي)", "wallet": "صندوق دبي (خارجي)", "currency": "AED", "currencyName": "درهم إماراتي", "rateKey": "aed", "cashierName": "محاسب دبي", "phone": "", "code": "AE-2026", "txLimit": 3000, "dailyLimit": 10000, "requireApproval": false, "requireReceipt": true}};
+const DEFAULT_CASHIERS = {"syria": {"id": "syria", "title": "🟢★ صندوق الشام — سوريا (شام كاش)", "wallet": "شام كاش (سوريا)", "currency": "SYP", "currencyName": "ليرة سورية", "rateKey": "syp", "cashierName": "محاسب سوريا", "phone": "", "code": "SY-2026", "txLimit": 1500, "dailyLimit": 5000, "requireApproval": false, "requireReceipt": true}, "lebanon": {"id": "lebanon", "title": "🇱🇧 صندوق لبنان (Whish Money)", "wallet": "Whish Money (لبنان)", "currency": "LBP", "currencyName": "ليرة لبنانية", "rateKey": "lbp", "cashierName": "حسين — لبنان", "phone": "", "code": "LB-2026", "txLimit": 2000, "dailyLimit": 7000, "requireApproval": false, "requireReceipt": true}, "dubai": {"id": "dubai", "title": "🇦🇪 صندوق دبي (الدفع الخارجي)", "wallet": "صندوق دبي (خارجي)", "currency": "AED", "currencyName": "درهم إماراتي", "rateKey": "aed", "cashierName": "محاسب دبي", "phone": "", "code": "AE-2026", "txLimit": 3000, "dailyLimit": 10000, "requireApproval": false, "requireReceipt": true}};
 const LS_ERP = 'skytitan_erp_v9_state';
+const SYRIA_FLAG_SVG = "<svg class=\"sy-flag\" viewBox=\"0 0 36 24\" width=\"18\" height=\"12\" aria-label=\"علم سوريا الأخضر\" style=\"display:inline-block;vertical-align:middle;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,0.22);margin-left:4px;flex-shrink:0;\"><rect width=\"36\" height=\"8\" y=\"0\" fill=\"#007A3D\"/><rect width=\"36\" height=\"8\" y=\"8\" fill=\"#FFFFFF\"/><rect width=\"36\" height=\"8\" y=\"16\" fill=\"#000000\"/><polygon points=\"9,9.2 9.7,11.3 11.9,11.3 10.1,12.6 10.8,14.7 9,13.4 7.2,14.7 7.9,12.6 6.1,11.3 8.3,11.3\" fill=\"#CE1126\"/><polygon points=\"18,9.2 18.7,11.3 20.9,11.3 19.1,12.6 19.8,14.7 18,13.4 16.2,14.7 16.9,12.6 15.1,11.3 17.3,11.3\" fill=\"#CE1126\"/><polygon points=\"27,9.2 27.7,11.3 29.9,11.3 28.1,12.6 28.8,14.7 27,13.4 25.2,14.7 25.9,12.6 24.1,11.3 26.3,11.3\" fill=\"#CE1126\"/></svg>";
+const CYCLE_LABELS = {
+  daily: 'تسديد يومي ☀️',
+  weekly: 'تسديد أسبوعي 📆',
+  monthly: 'تسديد شهري 🗓️',
+  quarterly: 'كل 3 أشهر 📊',
+  semiannual: 'كل 6 أشهر 📈',
+  yearly: 'تسديد سنوي 🏆'
+};
+const DEFAULT_SYSTEM_MODE = {
+  mode: 'manual',
+  holidayMessage: 'الإدارة في إجازة مؤقتة للراحة — يمكنك إرسال طلبك الآن وسيتم البدء بتنفيذه فور عودتنا بإذن الله 🌸',
+  returnDate: '',
+  allowOrdersInHoliday: true,
+  updatedAt: 0
+};
+const DEFAULT_PAYMENT_METHODS = {
+  shamcash: {
+    key: 'shamcash',
+    title: 'شام كاش (صندوق الشام — سوريا)',
+    country: 'syria',
+    accountNumber: '',
+    accountName: 'سكاي تايتن | سكاي تورز',
+    politeMessage: 'أهلاً بك بكل محبة 🌸 لتثبيت حجزكم بكل راحة وأمان عبر *شام كاش*، يمكنكم التحويل على رقم المحفظة أو مسح باركود الدفع المباشر (QR) المرفق، وإرسال صورة الإشعار هنا لنصدر لكم وصلكم الرسمي وكود التتبّع فوراً ✅'
+  },
+  whish: {
+    key: 'whish',
+    title: 'Whish Money (لبنان)',
+    country: 'lebanon',
+    accountNumber: '',
+    accountName: 'سكاي تايتن | سكاي تورز',
+    politeMessage: 'أهلاً بك بكل محبة 🌸 لتثبيت حجزكم بكل راحة وأمان عبر *Whish Money (لبنان)*، يمكنكم التحويل على الرقم أو مسح باركود الدفع المباشر (QR) المرفق، وإرسال صورة الإيصال هنا لنصدر لكم وصلكم الرسمي وكود التتبّع فوراً ✅'
+  },
+  dubai: {
+    key: 'dubai',
+    title: 'صندوق دبي / تحويل عالمي',
+    country: 'dubai',
+    accountNumber: '',
+    accountName: 'سكاي تايتن | سكاي تورز',
+    politeMessage: 'أهلاً بك بكل محبة 🌸 لإتمام الدفع بكل أمان عبر *صندوق دبي / التحويل العالمي*، يرجى التحويل على البيانات المرفقة وإرسال صورة الإيصال لنصدر لكم الوصل الرسمي وكود التتبّع فوراً ✅'
+  }
+};
+let paymentQrCache = { shamcashQr: '', whishQr: '', dubaiQr: '' };
+let activeTrashFilter = 'all';
+let selectedSystemModeDraft = 'manual';
+
 
 (function injectSelfManifest() {
   try {
@@ -1794,6 +2099,16 @@ function normalizeState(raw) {
   if (!merged.announcementObj || typeof merged.announcementObj !== 'object') {
     merged.announcementObj = { text: merged.announcement || '', img: '', link: '', linkLabel: '', target: 'all', updatedAt: Date.now() };
   }
+  if (!Array.isArray(merged.trash)) merged.trash = [];
+  if (!Array.isArray(merged.deletedMosques)) merged.deletedMosques = [];
+  merged.systemMode = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SYSTEM_MODE)), merged.systemMode || {});
+  const pmBase = JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS));
+  if (merged.paymentMethods && typeof merged.paymentMethods === 'object') {
+    ['shamcash', 'whish', 'dubai'].forEach(k => {
+      if (merged.paymentMethods[k]) pmBase[k] = Object.assign(pmBase[k], merged.paymentMethods[k]);
+    });
+  }
+  merged.paymentMethods = pmBase;
   return merged;
 }
 
@@ -1888,10 +2203,11 @@ function computeBalances() {
     res.msqEarned += sp.msq;
     res.mktEarned += sp.mkt + sp.brk;
 
-    if (b.mosqueId && sp.msq > 0) {
-      res.byMosque[b.mosqueId] = (res.byMosque[b.mosqueId] || { earned:0, paid:0, count:0 });
+    if (b.mosqueId) {
+      res.byMosque[b.mosqueId] = (res.byMosque[b.mosqueId] || { earned:0, paid:0, count:0, pilgrims:0 });
       res.byMosque[b.mosqueId].earned += sp.msq;
       res.byMosque[b.mosqueId].count++;
+      res.byMosque[b.mosqueId].pilgrims = (res.byMosque[b.mosqueId].pilgrims || 0) + (Number(b.pilgrimsCount) || 1);
     }
     if (b.marketerId && sp.mkt > 0) {
       res.byMarketer[b.marketerId] = (res.byMarketer[b.marketerId] || { earned:0, paid:0, count:0 });
@@ -2051,6 +2367,8 @@ async function pushPublicConfig() {
       links: state.links,
       services: publicServices,
       replies: state.replies || [],
+      systemMode: state.systemMode || DEFAULT_SYSTEM_MODE,
+      paymentMethods: state.paymentMethods || DEFAULT_PAYMENT_METHODS,
       updatedAt: Date.now()
     }, { merge: true });
   } catch(e) { console.error(e); }
@@ -2084,6 +2402,10 @@ async function syncPublicOrder(b) {
       brand: b.brand,
       sellPrice: Number(b.sellPrice || 0),
       paidAmount: Number(b.paidAmount || 0),
+      wallet: b.wallet || 'شام كاش (سوريا)',
+      payFlow: b.payFlow || 'prepaid_company',
+      travelDate: b.travelDate || b.date || '',
+      pilgrimsCount: Number(b.pilgrimsCount || 1),
       status: b.status,
       statusLabel: labels[b.status] || 'قيد المتابعة',
       updatedAt: Date.now()
@@ -2115,7 +2437,7 @@ function renderDashboard() {
 }
 
 function renderIncomingLeads() {
-  const activeLeads = liveLeads.filter(l => l.status !== 'archived' && l.status !== 'converted')
+  const activeLeads = liveLeads.filter(l => l.status !== 'archived' && l.status !== 'converted' && l.status !== 'cancelled_by_admin' && l.status !== 'completed')
     .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   refreshAdminNotifications();
   document.getElementById('leadsLiveCount').textContent = activeLeads.length + ' جديد';
@@ -2164,11 +2486,19 @@ function openWaNumber(phone) {
 }
 
 async function archiveLead(id) {
-  if (!db) return;
-  try {
-    await db.collection('incoming_leads').doc(id).update({ status: 'archived' });
-    toast('تمت الأرشفة');
-  } catch(e) {}
+  const lead = liveLeads.find(l => l.id === id);
+  if (!confirm('هل تريد إلغاء/نقل هذا الطلب الوارد إلى سلة المحذوفات؟ سيظهر للمسوّق كـ «ملغي من الإدارة — لا عمولة».')) return;
+  if (lead) {
+    moveToTrash('lead', `طلب وارد: ${lead.clientName || '—'} (${lead.service || ''})`, lead, { leadId: id });
+  }
+  if (db) {
+    try {
+      await db.collection('incoming_leads').doc(id).update({ status: 'cancelled_by_admin', cancelledAt: Date.now(), commissionZeroed: true });
+    } catch(e) {}
+  }
+  await pushAllToCloud(false);
+  renderAll();
+  toast('تم النقل إلى سلة المحذوفات وإبلاغ المسوّق بالإلغاء 🗑️');
 }
 
 function runQuickCalc() {
@@ -2253,7 +2583,7 @@ function renderBookings() {
           </div>
           <div style="font-weight:900; font-size:14.5px; color:var(--green); white-space:nowrap;">صافي: ${fmtMoney(sp.owner)}</div>
         </div>
-        <div style="font-weight:900; font-size:14px; margin-top:6px;">👤 ${esc(b.clientName)} — <span style="font-weight:700; color:var(--muted);">${esc(b.service)}</span></div>
+        <div style="font-weight:900; font-size:14px; margin-top:6px;">👤 ${esc(b.clientName)}${Number(b.pilgrimsCount||1) > 1 ? ` <span class="badge gold">${Number(b.pilgrimsCount)} أشخاص</span>` : ''} — <span style="font-weight:700; color:var(--muted);">${esc(b.service)}</span></div>
         <div style="font-size:12px; color:var(--muted); margin-top:3px;">
           بيع: ${fmtMoney(sell)} | تكلفة: ${fmtMoney(b.costPrice)} ${Number(b.extraFee||0)>0 ? `| مصاريف: ${fmtMoney(b.extraFee)}` : ''} | ربح: ${fmtMoney(sp.gross)}
           ${sp.msq > 0 ? ` | 🕌 جامع (${b.msqPct}%): <strong style="color:var(--green);">${fmtMoney(sp.msq)}</strong>` : ''}
@@ -2266,12 +2596,13 @@ function renderBookings() {
         ${isMsq ? `<div style="font-size:12px; margin-top:4px; color:var(--green); font-weight:700;">🕌 ${esc(b.mosqueName||'—')} • 👳 الشيخ ${esc(b.sheikhName||'—')} (<span dir="ltr">${esc(b.sheikhPhone||'—')}</span>)</div>` : ''}
         ${b.proofImage ? `<img class="receipt-thumb" src="${b.proofImage}" onclick="viewBookingProof('${esc(b.id)}')" alt="إثبات">` : ''}
         <div class="row-actions">
-          ${rem > 0 && b.status !== 'cancelled' ? `<button class="btn btn-blue btn-sm" onclick="openCollectFromBooking('${esc(b.id)}')">📥 إرسال أمر تحصيل للصندوق (${fmtMoney(rem)})</button>` : ''}
+          ${b.status !== 'cancelled' && !b.sentToCashier && !b.cashierVerifiedPaid ? `<button class="btn btn-blue btn-sm" onclick="approveAndSendToCashier('${esc(b.id)}')">🏦 اعتماد الدفع وترحيله للصندوق</button>` : (b.sentToCashier && !b.cashierVerifiedPaid ? '<span class="badge blue">📤 مُرسل للصندوق</span>' : '')}
+          ${rem > 0 && b.status !== 'cancelled' ? `<button class="btn btn-outline btn-sm" onclick="openCollectFromBooking('${esc(b.id)}')">📥 تحصيل متبقي (${fmtMoney(rem)})</button>` : ''}
           ${b.status === 'active' ? `<button class="btn btn-green btn-sm" onclick="markBookingCompleted('${esc(b.id)}')">✅ تم بنجاح</button>` : ''}
           <button class="btn btn-outline btn-sm" onclick="openBookingModal('${esc(b.id)}')">✏️ تعديل</button>
-          ${b.clientPhone ? `<button class="btn btn-outline btn-sm" onclick="openWaNumber('${esc(b.clientPhone)}')">📲 الزبون</button>` : ''}
-          ${b.sheikhPhone ? `<button class="btn btn-gold btn-sm" onclick="openWaNumber('${esc(b.sheikhPhone)}')">🕌 الشيخ</button>` : ''}
-          <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteBooking('${esc(b.id)}')">حذف</button>
+          <button class="btn btn-gold btn-sm" onclick="openClientReceiptModal('${esc(b.id)}')">🧾 إيصال الزبون</button>
+          ${b.sheikhPhone ? `<button class="btn btn-outline btn-sm" onclick="openWaNumber('${esc(b.sheikhPhone)}')">🕌 الشيخ/ة</button>` : ''}
+          <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteBooking('${esc(b.id)}')">🗑️ حذف</button>
         </div>
       </div>
     `;
@@ -2482,6 +2813,8 @@ function openBookingModal(editId, prefillLead) {
   document.getElementById('bk_tripTime').value = '';
   SkyWheel.setValue('bk_tripClock', 'bk_tripClockTrig', '', 'time');
   document.getElementById('bk_notes').value = '';
+  document.getElementById('bk_pilgrimsCount').value = 1;
+  document.getElementById('bk_travelDate').value = '';
 
   if (editId) {
     const b = (state.bookings || []).find(x => x.id === editId);
@@ -2519,6 +2852,9 @@ function openBookingModal(editId, prefillLead) {
       document.getElementById('bk_custody').value = b.custody || 'not_needed';
       SkyWheel.setValue('bk_passExpiry', 'bk_passExpiryTrig', b.passExpiry || '', 'date');
       document.getElementById('bk_tripTime').value = b.tripTime || '';
+      document.getElementById('bk_leadId').value = b.leadId || '';
+      document.getElementById('bk_pilgrimsCount').value = Number(b.pilgrimsCount || 1);
+      document.getElementById('bk_travelDate').value = b.travelDate || '';
       document.getElementById('bk_notes').value = b.notes || '';
       if (b.proofImage) {
         tempBkProof = b.proofImage;
@@ -2537,6 +2873,8 @@ function openBookingModal(editId, prefillLead) {
     if (svcMatch) document.getElementById('bk_service').value = svcMatch.name;
     onBookingServiceChange(true);
     const cnt = Number(prefillLead.pilgrimsCount) || 1;
+    document.getElementById('bk_pilgrimsCount').value = cnt;
+    document.getElementById('bk_travelDate').value = prefillLead.travelDate || '';
     if (cnt > 1 && svcMatch) {
       document.getElementById('bk_sell').value = Number(svcMatch.sell || 0) * cnt;
       document.getElementById('bk_cost').value = Number(svcMatch.cost || 0) * cnt;
@@ -2557,6 +2895,7 @@ function openBookingModal(editId, prefillLead) {
   }
 
   onBookingSourceChange();
+  updateBookingWalletAutoInfo();
   updateBookingPreview();
   document.getElementById('bookingModal').classList.add('open');
 }
@@ -2673,6 +3012,11 @@ async function saveBooking() {
 
   const record = {
     id: editId || ('bk_' + Date.now()),
+    leadId: leadId || (existing ? (existing.leadId || '') : ''),
+    pilgrimsCount: Math.max(1, parseInt(document.getElementById('bk_pilgrimsCount').value || '1', 10)),
+    travelDate: document.getElementById('bk_travelDate').value.trim(),
+    sentToCashier: existing ? Boolean(existing.sentToCashier) : false,
+    cashierOpId: existing ? (existing.cashierOpId || '') : '',
     code: bkCode,
     date: document.getElementById('bk_date').value || new Date().toISOString().slice(0, 10),
     status: document.getElementById('bk_status').value,
@@ -2720,11 +3064,18 @@ async function saveBooking() {
     try { await db.collection('cashier_ops').doc(matchedOpId).update({ autoMatchedToBooking: true, matchedBookingCode: bkCode }); } catch(e) {}
   }
 
+  if (record.status === 'cancelled') {
+    await syncLeadCancellation(record);
+  }
   closeModal('bookingModal');
   await pushAllToCloud(false);
   await syncPublicOrder(record);
+  // In Autopilot mode, auto-dispatch prepaid bookings straight to the regional cashier box!
+  if ((state.systemMode || {}).mode === 'autopilot' && record.status !== 'cancelled' && record.payFlow === 'prepaid_company' && !record.sentToCashier && !record.cashierVerifiedPaid) {
+    await approveAndSendToCashier(record.id, true);
+  }
   renderAll();
-  toast('تم حفظ الحجز (' + bkCode + ') ومزامنته مع الصناديق ☁️✅');
+  toast('تم حفظ الحجز (' + bkCode + ') ومزامنته سحابياً ☁️✅');
 }
 
 function openCollectFromBooking(bkId) {
@@ -2755,6 +3106,14 @@ async function markBookingCompleted(id) {
   const b = (state.bookings || []).find(x => x.id === id);
   if (!b) return;
   b.status = 'completed';
+  await syncLeadStatusForBooking(b, 'completed');
+  // For pay_on_completion, automatically or with confirmation send collection task to regional box
+  if (b.payFlow === 'pay_on_completion' && !b.sentToCashier && !b.cashierVerifiedPaid) {
+    const isAuto = (state.systemMode || {}).mode === 'autopilot';
+    if (isAuto || confirm('هذا الطلب «دفع عند الإنجاز». هل تريد ترحيل أمر تحصيل المبلغ تلقائياً إلى الصندوق المالي المناسب الآن؟')) {
+      await approveAndSendToCashier(b.id, true);
+    }
+  }
   await pushAllToCloud(false);
   await syncPublicOrder(b);
   renderAll();
@@ -2762,11 +3121,17 @@ async function markBookingCompleted(id) {
 }
 
 async function deleteBooking(id) {
-  if (!confirm('هل تريد حذف هذا الحجز؟')) return;
+  const b = (state.bookings || []).find(x => x.id === id);
+  if (!b) return;
+  if (!confirm('سيتم نقل الحجز إلى سلة المحذوفات وإبلاغ المسوّق فورياً بأن الطلب «ملغي من الإدارة — لا عمولة». هل تريد المتابعة؟')) return;
+  b.status = 'cancelled';
+  moveToTrash('booking', `${b.code || 'ST'} — ${b.clientName || ''} (${b.service || ''})`, b, { code: b.code, leadId: b.leadId || '' });
   state.bookings = (state.bookings || []).filter(x => x.id !== id);
+  await syncPublicOrder(b);
+  await syncLeadCancellation(b);
   await pushAllToCloud(false);
   renderAll();
-  toast('تم الحذف');
+  toast('تم نقل الحجز لسلة المحذوفات وتصفير عمولة المسوّق 🗑️✅');
 }
 
 // NETWORK
@@ -2790,27 +3155,32 @@ function renderNetwork() {
   const wrap = document.getElementById('networkList');
   if (activeNetTab === 'mosques') {
     const arr = state.mosques || [];
-    if (!arr.length) { wrap.innerHTML = '<div class="empty-note">لا توجد جوامع مسجلة بعد. تُضاف تلقائياً من بوابة الجوامع أو عبر زر "+ إضافة جديد".</div>'; return; }
+    if (!arr.length) { wrap.innerHTML = '<div class="empty-note">لا توجد جوامع مسجلة بعد. تُضاف تلقائياً فور تسجيلها من المسوّقين أو عبر زر "+ إضافة جديد".</div>'; return; }
     wrap.innerHTML = arr.map(m => {
-      const st = bal.byMosque[m.id] || { earned:0, paid:0, count:0 };
+      const st = bal.byMosque[m.id] || { earned:0, paid:0, count:0, pilgrims:0 };
       const rem = Math.max(0, st.earned - st.paid);
+      const cycLbl = CYCLE_LABELS[m.settlementCycle || 'monthly'] || CYCLE_LABELS.monthly;
       return `
         <div class="item-card mosque-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
             <strong style="font-size:15px;">🕌 ${esc(m.name)}</strong>
-            <span class="badge green">المتبقي للجامع: ${fmtMoney(rem)}</span>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <span class="badge blue">${cycLbl}</span>
+              <span class="badge green">المتبقي للجامع: ${fmtMoney(rem)}</span>
+            </div>
           </div>
           <div style="font-size:12.5px; margin-top:5px;">
-            👳 <strong>الشيخ:</strong> ${esc(m.sheikh || '—')} &nbsp;|&nbsp; 📞 <span dir="ltr">${esc(m.phone || '—')}</span>
+            👳 <strong>الشيخ/الشيخة:</strong> ${esc(m.sheikh || '—')} &nbsp;|&nbsp; 📞 <span dir="ltr">${esc(m.phone || '—')}</span>
           </div>
           <div style="font-size:12px; color:var(--muted); margin-top:4px;">
-            الرحلات: ${st.count} • المستحق (${m.defaultPct||10}%): ${fmtMoney(st.earned)} • المدفوع: ${fmtMoney(st.paid)}
+            👥 المعتمرين: <strong>${st.pilgrims || 0}</strong> • الطلبات: ${st.count} • نسبة الجامع (${m.defaultPct||10}%): <strong>${fmtMoney(st.earned)}</strong> • المدفوع: ${fmtMoney(st.paid)}
           </div>
           <div class="row-actions">
-            <button class="btn btn-green btn-sm" onclick="openDispatchForMosque('${esc(m.id)}')">💸 صرف مستحقات الشيخ عبر الصندوق</button>
-            <button class="btn btn-gold btn-sm" onclick="jumpToStatement('mosque', '${esc(m.id)}')">📄 كشف الجامع</button>
-            ${m.phone ? `<button class="btn btn-outline btn-sm" onclick="openWaNumber('${esc(m.phone)}')">📲 واتساب الشيخ</button>` : ''}
-            <button class="btn btn-outline btn-sm" onclick="openEntityModal('${esc(m.id)}')">✏️</button>
+            <button class="btn btn-green btn-sm" onclick="openDispatchForMosque('${esc(m.id)}')">💸 صرف عبر الصندوق</button>
+            <button class="btn btn-gold btn-sm" onclick="jumpToStatement('mosque', '${esc(m.id)}')">📄 كشف المعتمرين والأرباح</button>
+            ${m.phone ? `<button class="btn btn-outline btn-sm" onclick="openWaNumber('${esc(m.phone)}')">📲 واتساب</button>` : ''}
+            <button class="btn btn-outline btn-sm" onclick="openEntityModal('${esc(m.id)}')">✏️ تعديل</button>
+            <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteEntity('mosques', '${esc(m.id)}')">🗑️ حذف</button>
           </div>
         </div>
       `;
@@ -2828,6 +3198,7 @@ function renderNetwork() {
           <div class="row-actions">
             <button class="btn btn-gold btn-sm" onclick="jumpToStatement('marketer', '${esc(m.id)}')">📄 كشف حساب</button>
             <button class="btn btn-outline btn-sm" onclick="openEntityModal('${esc(m.id)}')">✏️ تعديل</button>
+            <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteEntity('marketers', '${esc(m.id)}')">🗑️ حذف</button>
           </div>
         </div>
       `;
@@ -2843,6 +3214,7 @@ function renderNetwork() {
           <div class="row-actions">
             <button class="btn btn-gold btn-sm" onclick="jumpToStatement('advertiser', '${esc(a.id)}')">📄 كشف حساب</button>
             <button class="btn btn-outline btn-sm" onclick="openEntityModal('${esc(a.id)}')">✏️ تعديل</button>
+            <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteEntity('advertisers', '${esc(a.id)}')">🗑️ حذف</button>
           </div>
         </div>
       `;
@@ -2859,6 +3231,7 @@ function renderNetwork() {
           <div class="row-actions">
             <button class="btn btn-gold btn-sm" onclick="jumpToStatement('supplier', '${esc(s.id)}')">📄 كشف</button>
             <button class="btn btn-outline btn-sm" onclick="openEntityModal('${esc(s.id)}')">✏️ تعديل</button>
+            <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteEntity('suppliers', '${esc(s.id)}')">🗑️ حذف</button>
           </div>
         </div>
       `;
@@ -2871,7 +3244,7 @@ function renderNetwork() {
       return `
         <div class="item-card">
           <div style="display:flex; justify-content:space-between;"><strong>🌐 ${esc(b.name)}</strong><span class="badge blue">لنا بذمتهم: ${fmtMoney(Math.max(0, st.due - st.paid))}</span></div>
-          <div class="row-actions"><button class="btn btn-outline btn-sm" onclick="openEntityModal('${esc(b.id)}')">✏️ تعديل</button></div>
+          <div class="row-actions"><button class="btn btn-outline btn-sm" onclick="openEntityModal('${esc(b.id)}')">✏️ تعديل</button><button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteEntity('b2b', '${esc(b.id)}')">🗑️ حذف</button></div>
         </div>
       `;
     }).join('');
@@ -2889,6 +3262,7 @@ function openEntityModal(editId) {
   document.getElementById('ent_nameLbl').textContent = activeNetTab === 'mosques' ? 'اسم الجامع *' : 'الاسم *';
   document.getElementById('ent_name').value = item ? item.name : '';
   document.getElementById('ent_sheikh').value = item ? (item.sheikh || '') : '';
+  document.getElementById('ent_cycle').value = item && item.settlementCycle ? item.settlementCycle : 'monthly';
   SkyPhone.setPhone('ent_code', 'ent_phone', item ? (item.phone || item.phoneRaw || '') : '', item ? (item.code || '+963') : '+963');
   document.getElementById('ent_pct').value = item && item.defaultPct != null ? item.defaultPct : (activeNetTab === 'mosques' ? state.commissions.msqPct : (activeNetTab === 'advertisers' ? state.commissions.advPct : state.commissions.mktPct));
   document.getElementById('ent_notes').value = item ? (item.notes || '') : '';
@@ -2906,6 +3280,7 @@ async function saveEntity() {
     id: editId || (t + '_' + Date.now()),
     name,
     sheikh: document.getElementById('ent_sheikh').value.trim(),
+    settlementCycle: document.getElementById('ent_cycle').value || 'monthly',
     code, phoneRaw, phone: fullPhone,
     defaultPct: Number(document.getElementById('ent_pct').value || 10),
     notes: document.getElementById('ent_notes').value.trim()
@@ -2925,11 +3300,16 @@ async function saveEntity() {
 
 // ACCOUNTING: DISPATCH TO CASHIER & LIVE OPS
 function switchAccTab(tab, btn) {
-  ['ops', 'branches', 'rates', 'statements'].forEach(t => document.getElementById('acc_' + t).classList.toggle('active', t === tab));
+  ['ops', 'payments', 'branches', 'rates', 'statements'].forEach(t => {
+    const el = document.getElementById('acc_' + t);
+    if (el) el.classList.toggle('active', t === tab);
+  });
   document.querySelectorAll('#accSubBar .s-pill').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  if (tab === 'payments') loadPaymentMethodsUI();
   if (tab === 'statements') { populateStatementTargets(); renderStatement(); renderSettlements(); }
-  if (tab === 'branches') renderBranchesConfig(); refreshAdminNotifications();
+  if (tab === 'branches') renderBranchesConfig();
+  refreshAdminNotifications();
 }
 
 function openDispatchModal() {
@@ -3035,7 +3415,7 @@ function renderAdminOps() {
     wrap.innerHTML = '<div class="empty-note">لا توجد حركات صناديق حالياً. أي قبض من الزبائن في الصندوق يتطابق تلقائياً مع حجوزاتهم هنا.</div>';
     return;
   }
-  const cLabel = { syria: '🇸🇾 سوريا', lebanon: '🇱🇧 لبنان', dubai: '🇦🇪 دبي' };
+  const cLabel = { syria: SYRIA_FLAG_SVG + ' صندوق الشام (سوريا)', lebanon: '🇱🇧 لبنان', dubai: '🇦🇪 دبي' };
   wrap.innerHTML = sorted.slice(0, 40).map(o => {
     const isSh = o.kind === 'pay_sheikh_mosque';
     const isCol = o.kind === 'collect_client';
@@ -3132,7 +3512,7 @@ function renderBranchesConfig() {
     const c = cashiersCfg[k] || DEFAULT_CASHIERS[k];
     return `
       <div class="item-card">
-        <div style="font-weight:900; font-size:14.5px; margin-bottom:6px;">${esc(c.title)}</div>
+        <div style="font-weight:900; font-size:14.5px; margin-bottom:6px;">${k === 'syria' ? (SYRIA_FLAG_SVG + ' ' + esc((c.title || 'صندوق الشام — سوريا (شام كاش)').replace(/🟢★|\uD83C\uDDF8\uD83C\uDDFE/g, '').trim())) : esc(c.title)}</div>
         <div class="grid-2">
           <div><label>اسم المحاسب</label><input type="text" id="bc_name_${k}" value="${esc(c.cashierName||'')}"></div>
           <div><label>رمز الدخول السري</label><input type="text" id="bc_code_${k}" value="${esc(c.code||'')}" dir="ltr"></div>
@@ -3235,11 +3615,11 @@ async function fetchGlobalRates() {
 function jumpToStatement(type, targetId) {
   switchTab('acc');
   const btns = document.querySelectorAll('#accSubBar .s-pill');
-  switchAccTab('statements', btns[3]);
+  switchAccTab('statements', btns[4]);
   document.getElementById('st_type').value = type;
   populateStatementTargets();
   document.getElementById('st_target').value = targetId;
-  renderStatement();
+  onStatementTargetChange();
 }
 
 function populateStatementTargets() {
@@ -3257,22 +3637,61 @@ function populateStatementTargets() {
   renderStatement();
 }
 
+function onStatementTargetChange() {
+  const t = document.getElementById('st_type').value;
+  const tid = document.getElementById('st_target').value;
+  if (t === 'mosque' && tid) {
+    const m = (state.mosques || []).find(x => x.id === tid);
+    if (m && m.settlementCycle) {
+      document.getElementById('st_period').value = m.settlementCycle;
+    }
+  }
+  renderStatement();
+}
+
+function getPeriodRange(period) {
+  const now = new Date();
+  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+  if (!period || period === 'all') return { startTs: 0, endTs: end.getTime(), label: 'الكل (منذ البداية)' };
+  const daysMap = { daily: 0, weekly: 6, monthly: 29, quarterly: 89, semiannual: 179, yearly: 364 };
+  const back = daysMap[period] != null ? daysMap[period] : 29;
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back, 0, 0, 0, 0);
+  const sStr = start.toISOString().slice(0, 10);
+  const eStr = end.toISOString().slice(0, 10);
+  const lbl = (CYCLE_LABELS[period] || period) + (period === 'daily' ? ` (${eStr})` : ` (${sStr} ← ${eStr})`);
+  return { startTs: start.getTime(), endTs: end.getTime(), label: lbl };
+}
+
+function isDateInRange(dateStr, createdAt, range) {
+  if (!range || range.startTs === 0) return true;
+  let ts = 0;
+  if (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    ts = new Date(dateStr + 'T12:00:00').getTime();
+  } else if (createdAt) {
+    ts = Number(createdAt);
+  }
+  if (!ts) return true;
+  return ts >= range.startTs && ts <= range.endTs;
+}
+
 function renderStatement() {
   const t = document.getElementById('st_type').value;
   const tid = document.getElementById('st_target').value;
+  const period = (document.getElementById('st_period') || {}).value || 'all';
+  const range = getPeriodRange(period);
   const box = document.getElementById('statementArea');
   const today = new Date().toLocaleDateString('ar-EG');
   let title = 'كشف حساب رسمي — سكاي تايتن | سكاي تورز';
   let sub = '';
   let rows = [];
-  let totalEarned = 0, totalPaid = 0;
+  let totalEarned = 0, totalPaid = 0, totalPilgrims = 0;
 
   if (t === 'treasury') {
     const bal = computeBalances();
     title = 'كشف الخزينة العام الشامل';
     box.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div><strong>${title}</strong><div style="font-size:11.5px; color:var(--muted);">التاريخ: ${today}</div></div>
+        <div><strong>${title}</strong><div style="font-size:11.5px; color:var(--muted);">التاريخ: ${today} • الفترة: ${esc(range.label)}</div></div>
         <img src="${document.getElementById('brandLogoImg').src}" style="width:42px; height:42px; border-radius:10px;" alt="ST">
       </div>
       <table class="st-table">
@@ -3283,10 +3702,11 @@ function renderStatement() {
         <tr><td>صافي أرباح المباشر و B2B</td><td>${fmtMoney(bal.chDirect)}</td></tr>
         <tr><td>المصاريف العامة</td><td>-${fmtMoney(bal.generalExpenses)}</td></tr>
         <tr><th>صافي الربح النهائي للإدارة</th><th>${fmtMoney(bal.ownerFinalNet)}</th></tr>
-        <tr><td>متبقي مستحقات الجوامع والشيوخ (10%)</td><td>${fmtMoney(Math.max(0, bal.msqEarned - bal.msqPaid))}</td></tr>
+        <tr><td>متبقي مستحقات الجوامع والشيوخ</td><td>${fmtMoney(Math.max(0, bal.msqEarned - bal.msqPaid))}</td></tr>
         <tr><td>متبقي عمولات المسوّقين</td><td>${fmtMoney(Math.max(0, bal.mktEarned - bal.mktPaid))}</td></tr>
       </table>
     `;
+    window._lastStatementPhone = '';
     window._lastStatementText = `${title} (${today})\nصافي الربح النهائي: ${fmtMoney(bal.ownerFinalNet)}\nمتبقي للجوامع: ${fmtMoney(Math.max(0, bal.msqEarned - bal.msqPaid))}`;
     return;
   }
@@ -3294,16 +3714,23 @@ function renderStatement() {
   const keyMap = { mosque:'mosques', marketer:'marketers', advertiser:'advertisers', supplier:'suppliers', b2b:'b2bBuyers' };
   const entity = (state[keyMap[t]] || []).find(x => x.id === tid);
   if (!entity) { box.innerHTML = '<div class="empty-note">اختر طرفاً لعرض كشفه الرسمي.</div>'; return; }
-  title = (t === 'mosque' ? '🕌 كشف مستحقات الجامع: ' : '📄 كشف حساب: ') + entity.name;
-  sub = entity.sheikh ? `الشيخ المسؤول: ${entity.sheikh} | هاتف: ${entity.phone || '—'}` : (entity.phone || '');
+  title = (t === 'mosque' ? '🕌 كشف معتمرين وأرباح الجامع: ' : '📄 كشف حساب: ') + entity.name;
+  sub = entity.sheikh ? `الشيخ/الشيخة: ${entity.sheikh} | هاتف: ${entity.phone || '—'}` : (entity.phone || '');
+  const msqPctVal = entity.defaultPct != null ? entity.defaultPct : ((state.commissions || {}).msqPct || 10);
 
-  (state.bookings || []).filter(b => b.status !== 'cancelled').forEach(b => {
+  const pilgrimLines = [];
+  (state.bookings || []).filter(b => b.status !== 'cancelled' && isDateInRange(b.date, b.createdAt, range)).forEach(b => {
     const sp = calcBookingSplit(b);
-    if (t === 'mosque' && b.mosqueId === tid) {
+    const pCnt = Number(b.pilgrimsCount || 1);
+    if (t === 'mosque' && (b.mosqueId === tid || (b.mosqueName && b.mosqueName.trim().toLowerCase() === entity.name.trim().toLowerCase()))) {
       totalEarned += sp.msq;
-      rows.push([b.date, `${b.clientName} — ${b.service}`, `+${fmtMoney(sp.msq)}`]);
+      totalPilgrims += pCnt;
+      const pctUsed = b.msqPct != null ? b.msqPct : msqPctVal;
+      rows.push([b.date, `${b.clientName} (${pCnt} معتمر) — ${b.service} [${pctUsed}%]`, `+${fmtMoney(sp.msq)}`]);
+      pilgrimLines.push(`• ${b.date || ''} | ${b.clientName} (العدد: ${pCnt}) — ${b.service} | حصة الجامع (${pctUsed}%): ${fmtMoney(sp.msq)}`);
     } else if (t === 'marketer' && b.marketerId === tid) {
       totalEarned += sp.mkt;
+      totalPilgrims += pCnt;
       rows.push([b.date, `${b.clientName} — ${b.service}`, `+${fmtMoney(sp.mkt)}`]);
     } else if (t === 'advertiser' && b.advertiserId === tid) {
       totalEarned += sp.adv;
@@ -3316,29 +3743,53 @@ function renderStatement() {
   });
 
   const stTypeMatch = { mosque:'pay_mosque', marketer:'pay_marketer', advertiser:'pay_advertiser', supplier:'pay_supplier', b2b:'receive_b2b' }[t];
-  (state.settlements || []).filter(s => s.targetId === tid && (s.type === stTypeMatch || (t === 'supplier' && s.type === 'receive_supplier'))).forEach(s => {
+  (state.settlements || []).filter(s => s.targetId === tid && isDateInRange(s.date, null, range) && (s.type === stTypeMatch || (t === 'supplier' && s.type === 'receive_supplier'))).forEach(s => {
     totalPaid += Number(s.amount || 0);
-    rows.push([s.date, `دفعة عبر ${s.wallet} (${s.note || 'تسوية'})`, `-${fmtMoney(s.amount)}`]);
+    rows.push([s.date, `دفعة تسديد عبر ${s.wallet} (${s.note || 'تسوية'})`, `-${fmtMoney(s.amount)}`]);
   });
 
   const rem = totalEarned - totalPaid;
   box.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <div><strong>${esc(title)}</strong><div style="font-size:11.5px; color:var(--muted);">${esc(sub)} • ${today}</div></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div>
+        <strong>${esc(title)}</strong>
+        <div style="font-size:11.5px; color:var(--muted);">${esc(sub)}</div>
+        <div style="font-size:11.5px; color:var(--green); font-weight:800; margin-top:2px;">📅 الفترة: ${esc(range.label)}${t === 'mosque' ? ` • نسبة المسجد: ${msqPctVal}% • إجمالي المعتمرين: ${totalPilgrims}` : ''}</div>
+      </div>
       <img src="${document.getElementById('brandLogoImg').src}" style="width:42px; height:42px; border-radius:10px;" alt="ST">
     </div>
     <table class="st-table">
-      <tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th></tr>
-      ${rows.length ? rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><strong>${esc(r[2])}</strong></td></tr>`).join('') : '<tr><td colspan="3">لا توجد حركات مسجلة</td></tr>'}
-      <tr><th colspan="2">إجمالي المستحق</th><th>${fmtMoney(totalEarned)}</th></tr>
+      <tr><th>التاريخ</th><th>البيان ${t === 'mosque' ? '(أسماء المعتمرين والعدد)' : ''}</th><th>المبلغ</th></tr>
+      ${rows.length ? rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><strong>${esc(r[2])}</strong></td></tr>`).join('') : '<tr><td colspan="3">لا توجد حركات مسجلة في هذه الفترة</td></tr>'}
+      ${t === 'mosque' ? `<tr><th colspan="2">👥 إجمالي عدد المعتمرين من طرف المسجد</th><th>${totalPilgrims} معتمر</th></tr>` : ''}
+      <tr><th colspan="2">إجمالي الأرباح المستحقة ${t === 'mosque' ? `(${msqPctVal}%)` : ''}</th><th>${fmtMoney(totalEarned)}</th></tr>
       <tr><th colspan="2">إجمالي المدفوع</th><th>${fmtMoney(totalPaid)}</th></tr>
-      <tr><th colspan="2">الرصيد المتبقي</th><th>${fmtMoney(rem)}</th></tr>
+      <tr><th colspan="2">الرصيد المتبقي للتسديد</th><th>${fmtMoney(rem)}</th></tr>
     </table>
   `;
   window._lastStatementPhone = entity.phone || '';
-  window._lastStatementText = `${title}\n${sub}\nالتاريخ: ${today}\n━━━━━━━━━━\n` +
-    rows.map(r => `• ${r[0]} | ${r[1]} : ${r[2]}`).join('\n') +
-    `\n━━━━━━━━━━\nالإجمالي المستحق: ${fmtMoney(totalEarned)}\nالمدفوع: ${fmtMoney(totalPaid)}\nالرصيد المتبقي: ${fmtMoney(rem)}`;
+  if (t === 'mosque') {
+    window._lastStatementText =
+      `🕋 *كشف معتمرين وأرباح المسجد — سكاي تورز* 🕌\n` +
+      `━━━━━━━━━━━━━━━━━━\n` +
+      `🕌 *الجامع:* ${entity.name}\n` +
+      `👳 *الشيخ/الشيخة:* ${entity.sheikh || '—'}\n` +
+      `📅 *دورة وفترة التسديد:* ${range.label}\n` +
+      `👥 *إجمالي عدد المعتمرين:* ${totalPilgrims} معتمر\n` +
+      `📊 *نسبة أرباح المسجد:* ${msqPctVal}%\n` +
+      `━━━━━━━━━━━━━━━━━━\n` +
+      `*كشف المعتمرين:*\n` +
+      (pilgrimLines.length ? pilgrimLines.join('\n') : '• لا يوجد معتمرون مسجّلون في هذه الفترة') +
+      `\n━━━━━━━━━━━━━━━━━━\n` +
+      `💰 *إجمالي أرباح المسجد:* ${fmtMoney(totalEarned)}\n` +
+      `✅ *المدفوع للمسجد:* ${fmtMoney(totalPaid)}\n` +
+      `📌 *المتبقي للتسديد:* ${fmtMoney(rem)}\n` +
+      `جزاكم الله خيراً على تعاونكم المبارك 🌿`;
+  } else {
+    window._lastStatementText = `${title}\n${sub}\nالفترة: ${range.label}\n━━━━━━━━━━\n` +
+      rows.map(r => `• ${r[0]} | ${r[1]} : ${r[2]}`).join('\n') +
+      `\n━━━━━━━━━━\nالإجمالي المستحق: ${fmtMoney(totalEarned)}\nالمدفوع: ${fmtMoney(totalPaid)}\nالرصيد المتبقي: ${fmtMoney(rem)}`;
+  }
 }
 
 function copyStatement() {
@@ -3404,9 +3855,13 @@ function renderSettlements() {
 }
 
 async function deleteSettlement(id) {
+  const s = (state.settlements || []).find(x => x.id === id);
+  if (!s || !confirm('نقل هذه الحركة المالية إلى سلة المحذوفات؟')) return;
+  moveToTrash('settlement', `تسوية ${fmtMoney(s.amount)} (${s.note || s.type})`, s);
   state.settlements = (state.settlements || []).filter(x => x.id !== id);
   await pushAllToCloud(false);
   renderAll();
+  toast('تم النقل لسلة المحذوفات 🗑️');
 }
 
 // SERVICES
@@ -3647,9 +4102,13 @@ async function saveServiceItem() {
 }
 
 async function deleteService(id) {
+  const s = (state.services || []).find(x => x.id === id);
+  if (!s || !confirm('نقل هذه الخدمة إلى سلة المحذوفات؟')) return;
+  moveToTrash('service', `خدمة: ${s.name}`, s);
   state.services = (state.services || []).filter(x => x.id !== id);
   await pushAllToCloud(false);
-  renderServices();
+  renderAll();
+  toast('تم نقل الخدمة لسلة المحذوفات 🗑️');
 }
 
 async function saveAnnouncement() {
@@ -3701,7 +4160,7 @@ function renderIntel() {
   SkyDragSort.attach('adminRepliesList', dragReorderAdminReply);
   const iWrap = document.getElementById('ideasList');
   iWrap.innerHTML = (state.ideas || []).length
-    ? state.ideas.map(i => `<div class="item-card"><strong>${esc(i.title)}</strong><div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc(i.details)}</div></div>`).join('')
+    ? state.ideas.map(i => `<div class="item-card" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;"><div><strong>${esc(i.title)}</strong><div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc(i.details)}</div></div><button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteIdea('${esc(i.id)}')">🗑️</button></div>`).join('')
     : '<div class="empty-note">لا توجد أفكار مسجلة بعد.</div>';
 }
 
@@ -3724,9 +4183,13 @@ async function saveReplyItem() {
 }
 
 async function deleteReply(id) {
+  const r = (state.replies || []).find(x => x.id === id);
+  if (!r || !confirm('نقل هذا الرد إلى سلة المحذوفات؟')) return;
+  moveToTrash('reply', `رد جاهز: ${r.title}`, r);
   state.replies = (state.replies || []).filter(x => x.id !== id);
   await pushAllToCloud(false);
-  renderIntel();
+  renderAll();
+  toast('تم نقل الرد لسلة المحذوفات 🗑️');
 }
 
 async function saveLinks() {
@@ -3863,6 +4326,9 @@ function renderAll() {
   renderServices();
   renderIntel();
   fillRatesAndCommInputs();
+  loadPaymentMethodsUI();
+  renderSystemModeUI();
+  updateTrashBadge();
   document.getElementById('studio_pin').value = (state.settings || {}).pin || '';
 }
 
@@ -3894,6 +4360,7 @@ function initCloud() {
       const arr = [];
       snap.forEach(d => arr.push(Object.assign({ id: d.id }, d.data())));
       liveLeads = arr;
+      autoSyncMosquesFromLeads(arr);
       renderIncomingLeads();
     }, () => {});
 
@@ -3928,6 +4395,24 @@ function initCloud() {
         if (p) { p.src = bd.welcomeHeroDataUrl; p.style.display = 'block'; }
       }
     }, () => {});
+
+    db.collection('public_config').doc('payment_qr').onSnapshot(doc => {
+      if (!doc.exists) return;
+      const d = doc.data() || {};
+      paymentQrCache = {
+        shamcashQr: d.shamcashQr || '',
+        whishQr: d.whishQr || '',
+        dubaiQr: d.dubaiQr || ''
+      };
+      loadPaymentMethodsUI();
+      updateBookingWalletAutoInfo();
+    }, () => {});
+
+    db.collection('shared_mosques').onSnapshot(snap => {
+      const incoming = [];
+      snap.forEach(doc => incoming.push(Object.assign({ docId: doc.id }, doc.data())));
+      autoSyncIncomingMosques(incoming);
+    }, () => {});
   } catch(e) {
     document.getElementById('syncDot').classList.add('off');
     document.getElementById('syncText').textContent = 'محلي';
@@ -3943,9 +4428,9 @@ function initCloud() {
         regs.forEach(r => r.unregister().catch(() => {}));
       }).catch(() => {});
     }
-    if ('caches' in window && !localStorage.getItem('st_cache_cleared_v94')) {
+    if ('caches' in window && !localStorage.getItem('st_cache_cleared_v95')) {
       caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
-      localStorage.setItem('st_cache_cleared_v94', '1');
+      localStorage.setItem('st_cache_cleared_v95', '1');
     }
   } catch(e) {}
 })();
@@ -3985,18 +4470,39 @@ const SkyLightbox = (function() {
 
 // === V9.4 INTERACTIVE NOTIFICATION CENTER (BELL + OPEN + MARK UNREAD) ===
 const SkyNotif = (function() {
-  let lsKey = 'st_notif_read_v94';
+  let lsKey = 'st_notif_read_v95';
+  let hideKey = 'st_notif_hide_v95';
   let items = [];
   let filter = 'all';
 
   function init(portalKey) {
-    lsKey = 'st_notif_read_' + portalKey + '_v94';
+    lsKey = 'st_notif_read_' + portalKey + '_v95';
+    hideKey = 'st_notif_hide_' + portalKey + '_v95';
   }
   function getReadSet() {
     try { return new Set(JSON.parse(localStorage.getItem(lsKey) || '[]')); } catch(e) { return new Set(); }
   }
   function saveReadSet(set) {
     localStorage.setItem(lsKey, JSON.stringify(Array.from(set).slice(-300)));
+  }
+  function getHiddenSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(hideKey) || '[]')); } catch(e) { return new Set(); }
+  }
+  function saveHiddenSet(set) {
+    localStorage.setItem(hideKey, JSON.stringify(Array.from(set).slice(-300)));
+  }
+  function clearRead() {
+    const readSet = getReadSet();
+    const hiddenSet = getHiddenSet();
+    let cnt = 0;
+    items.forEach(it => {
+      const sid = String(it.id);
+      if (readSet.has(sid) && !hiddenSet.has(sid)) { hiddenSet.add(sid); cnt++; }
+    });
+    saveHiddenSet(hiddenSet);
+    updateBadge();
+    render();
+    if (typeof toast === 'function') toast(cnt ? `🧹 تم إخفاء ${cnt} إشعار مقروء` : 'لا توجد إشعارات مقروءة لإخفائها');
   }
   function setItems(list) {
     items = Array.isArray(list) ? list : [];
@@ -4056,7 +4562,8 @@ const SkyNotif = (function() {
   }
   function getFilteredItems() {
     const readSet = getReadSet();
-    return items.filter(it => filter === 'all' || !readSet.has(String(it.id)));
+    const hiddenSet = getHiddenSet();
+    return items.filter(it => !hiddenSet.has(String(it.id)) && (filter === 'all' || !readSet.has(String(it.id))));
   }
   function render() {
     const wrap = document.getElementById('skyNotifList');
@@ -4108,7 +4615,7 @@ const SkyNotif = (function() {
     if (!ts) return '';
     try { return new Date(ts).toLocaleString('ar-EG', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }); } catch(e) { return ''; }
   }
-  return { init, setItems, open, close, setFilter, toggleRead, markAllRead, triggerItem, fmtTime };
+  return { init, setItems, open, close, setFilter, toggleRead, markAllRead, clearRead, triggerItem, fmtTime };
 })();
 
 // === V9.4 RICH TARGETED LIVE ANNOUNCEMENT RENDERER ===
@@ -4421,7 +4928,7 @@ function refreshAdminNotifications() {
       onOpen: () => {
         switchTab('acc');
         const btns = document.querySelectorAll('#accSubBar .s-pill');
-        switchAccTab('branches', btns[1]);
+        switchAccTab('branches', btns[2]);
       }
     });
   });
@@ -4496,6 +5003,607 @@ SkyTour.configure('admin', [
     beforeShow: () => switchTab('dash')
   }
 ]);
+
+
+// === V9.5 CORE ENGINE: CASHIER APPROVAL, CLIENT RECEIPT, PAYMENT QR, SYSTEM MODE, TRASH, AUTO-MOSQUES ===
+function walletToCountry(wallet) {
+  const w = String(wallet || '').toLowerCase();
+  if (w.includes('whish') || w.includes('لبنان')) return 'lebanon';
+  if (w.includes('دبي') || w.includes('عالمي') || w.includes('دولي')) return 'dubai';
+  return 'syria';
+}
+
+function walletToPayKey(wallet) {
+  const w = String(wallet || '').toLowerCase();
+  if (w.includes('whish') || w.includes('لبنان')) return 'whish';
+  if (w.includes('دبي') || w.includes('عالمي') || w.includes('دولي')) return 'dubai';
+  return 'shamcash';
+}
+
+async function approveAndSendToCashier(bkId, silent) {
+  const b = (state.bookings || []).find(x => x.id === bkId);
+  if (!b) return;
+  if (!db) { if (!silent) toast('السحابة غير متصلة'); return; }
+  const country = walletToCountry(b.wallet);
+  const amount = Number(b.paidAmount || 0) > 0 ? Number(b.paidAmount) : Number(b.sellPrice || 0);
+  if (amount <= 0) { if (!silent) toast('المبلغ يساوي 0 — عدّل سعر البيع أو المدفوع أولاً'); return; }
+  const opId = 'OP_APR_' + Date.now();
+  const opDoc = {
+    id: opId,
+    country,
+    wallet: (cashiersCfg[country] || DEFAULT_CASHIERS[country]).wallet || b.wallet || 'شام كاش (سوريا)',
+    payoutChannel: b.wallet || 'شام كاش (سوريا)',
+    kind: 'collect_client',
+    amount,
+    beneficiaryName: b.clientName || 'زبون',
+    bookingCode: b.code || '',
+    clientPhone: b.clientPhone || '',
+    receiptImage: b.proofImage || '',
+    note: `معتمد من الإدارة — ${b.service || ''} (${b.code || ''})${b.payFlow === 'pay_on_completion' ? ' [دفع عند الإنجاز]' : ''}`,
+    status: 'pending',
+    adminApprovedPayment: true,
+    syncedToLedger: false,
+    autoMatchedToBooking: false,
+    createdBy: 'admin',
+    createdAt: Date.now()
+  };
+  try {
+    await db.collection('cashier_ops').doc(opId).set(opDoc);
+    b.sentToCashier = true;
+    b.cashierOpId = opId;
+    b.paymentApproval = 'approved';
+    await pushAllToCloud(false);
+    await syncPublicOrder(b);
+    renderAll();
+    if (!silent) {
+      const boxName = country === 'syria' ? 'صندوق الشام (سوريا)' : (country === 'lebanon' ? 'صندوق لبنان' : 'صندوق دبي');
+      toast(`✅ تم اعتماد الدفع وإرساله فوراً إلى ${boxName}!`);
+    }
+  } catch(e) {
+    console.error(e);
+    if (!silent) toast('تعذّر الإرسال للصندوق');
+  }
+}
+
+async function syncLeadCancellation(booking) {
+  if (!db || !booking) return;
+  const targets = new Set();
+  if (booking.leadId) targets.add(booking.leadId);
+  const code = (booking.code || '').toUpperCase();
+  const tail = normPhoneTail(booking.clientPhone);
+  const cname = (booking.clientName || '').trim().toLowerCase();
+  (liveLeads || []).forEach(l => {
+    if (code && (l.bookingCode || '').toUpperCase() === code) targets.add(l.id);
+    else if (tail && normPhoneTail(l.clientPhone) === tail && (l.clientName || '').trim().toLowerCase() === cname) targets.add(l.id);
+  });
+  for (const lid of targets) {
+    try {
+      await db.collection('incoming_leads').doc(lid).update({
+        status: 'cancelled_by_admin',
+        cancelledAt: Date.now(),
+        commissionZeroed: true
+      });
+    } catch(e) {}
+  }
+}
+
+async function syncLeadStatusForBooking(booking, newStatus) {
+  if (!db || !booking) return;
+  const targets = new Set();
+  if (booking.leadId) targets.add(booking.leadId);
+  const code = (booking.code || '').toUpperCase();
+  (liveLeads || []).forEach(l => {
+    if (code && (l.bookingCode || '').toUpperCase() === code) targets.add(l.id);
+  });
+  for (const lid of targets) {
+    try {
+      await db.collection('incoming_leads').doc(lid).update({ status: newStatus, commissionZeroed: newStatus === 'cancelled_by_admin' });
+    } catch(e) {}
+  }
+}
+
+// === UNIVERSAL TRASH ===
+function moveToTrash(entityType, label, dataObj, meta) {
+  state.trash = state.trash || [];
+  state.trash.unshift({
+    trashId: 'tr_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+    entityType,
+    label: label || 'عنصر محذوف',
+    deletedAt: Date.now(),
+    meta: meta || {},
+    data: JSON.parse(JSON.stringify(dataObj || {}))
+  });
+  state.trash = state.trash.slice(0, 150);
+  updateTrashBadge();
+}
+
+function updateTrashBadge() {
+  const el = document.getElementById('trashCount');
+  if (!el) return;
+  const cnt = (state.trash || []).length;
+  el.textContent = cnt;
+  el.classList.toggle('zero', cnt === 0);
+}
+
+function openTrashModal() {
+  renderTrashList();
+  document.getElementById('trashModal').classList.add('open');
+}
+
+function setTrashFilter(f, btn) {
+  activeTrashFilter = f;
+  document.querySelectorAll('#trashFilterBar .s-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTrashList();
+}
+
+function renderTrashList() {
+  const wrap = document.getElementById('trashList');
+  if (!wrap) return;
+  const arr = (state.trash || []).filter(it => {
+    if (activeTrashFilter === 'all') return true;
+    if (activeTrashFilter === 'booking') return it.entityType === 'booking';
+    if (activeTrashFilter === 'lead') return it.entityType === 'lead';
+    if (activeTrashFilter === 'mosque') return it.entityType === 'mosques';
+    if (activeTrashFilter === 'network') return ['marketers', 'advertisers', 'suppliers', 'b2b'].includes(it.entityType);
+    return ['service', 'reply', 'settlement', 'idea'].includes(it.entityType);
+  });
+  if (!arr.length) {
+    wrap.innerHTML = '<div class="empty-note">🎉 سلة المحذوفات فارغة في هذا القسم.</div>';
+    return;
+  }
+  const typeLbl = {
+    booking: '✈️ حجز/طلب', lead: '📥 طلب وارد', mosques: '🕌 جامع', marketers: '🤝 مسوّق',
+    advertisers: '📢 معلن', suppliers: '🏢 مورّد', b2b: '🌐 B2B',
+    service: '🎯 خدمة', reply: '💬 رد جاهز', settlement: '🧾 تسوية', idea: '💡 فكرة'
+  };
+  wrap.innerHTML = arr.map(it => `
+    <div class="trash-item">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span class="badge red">${typeLbl[it.entityType] || it.entityType}</span>
+        <span style="font-size:11px; color:var(--muted);">${SkyNotif.fmtTime(it.deletedAt)}</span>
+      </div>
+      <div style="font-weight:900; font-size:13.5px; margin-top:5px;">${esc(it.label)}</div>
+      <div class="row-actions">
+        <button class="btn btn-green btn-sm" onclick="restoreFromTrash('${esc(it.trashId)}')">♻️ استعادة</button>
+        <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="permanentDeleteTrash('${esc(it.trashId)}')">❌ حذف نهائي</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function restoreFromTrash(trashId) {
+  const idx = (state.trash || []).findIndex(x => x.trashId === trashId);
+  if (idx < 0) return;
+  const item = state.trash[idx];
+  const d = item.data;
+  if (item.entityType === 'booking') {
+    d.status = 'active';
+    state.bookings.unshift(d);
+    await syncPublicOrder(d);
+    await syncLeadStatusForBooking(d, 'converted');
+  } else if (item.entityType === 'lead') {
+    if (db && d.id) {
+      try { await db.collection('incoming_leads').doc(d.id).update({ status: 'new', commissionZeroed: false }); } catch(e) {}
+    }
+  } else if (item.entityType === 'mosques') {
+    state.mosques.unshift(d);
+    state.deletedMosques = (state.deletedMosques || []).filter(n => n !== (d.name || '').trim().toLowerCase());
+  } else if (['marketers', 'advertisers', 'suppliers', 'b2b'].includes(item.entityType)) {
+    const keyMap = { marketers:'marketers', advertisers:'advertisers', suppliers:'suppliers', b2b:'b2bBuyers' };
+    state[keyMap[item.entityType]].unshift(d);
+  } else if (item.entityType === 'service') {
+    state.services.unshift(d);
+  } else if (item.entityType === 'reply') {
+    state.replies.unshift(d);
+  } else if (item.entityType === 'settlement') {
+    state.settlements.unshift(d);
+  } else if (item.entityType === 'idea') {
+    state.ideas.unshift(d);
+  }
+  state.trash.splice(idx, 1);
+  await pushAllToCloud(false);
+  renderAll();
+  renderTrashList();
+  toast('♻️ تمت الاستعادة بنجاح ✅');
+}
+
+async function permanentDeleteTrash(trashId) {
+  if (!confirm('حذف هذا العنصر نهائياً من السلة؟ لا يمكن التراجع بعد ذلك.')) return;
+  state.trash = (state.trash || []).filter(x => x.trashId !== trashId);
+  await pushAllToCloud(false);
+  updateTrashBadge();
+  renderTrashList();
+  toast('تم الحذف النهائي');
+}
+
+async function emptyTrash() {
+  if (!(state.trash || []).length) return;
+  if (!confirm('هل تريد إفراغ سلة المحذوفات بالكامل نهائياً؟')) return;
+  state.trash = [];
+  await pushAllToCloud(false);
+  updateTrashBadge();
+  renderTrashList();
+  toast('تم إفراغ سلة المحذوفات');
+}
+
+async function deleteEntity(type, id) {
+  const keyMap = { mosques:'mosques', marketers:'marketers', advertisers:'advertisers', suppliers:'suppliers', b2b:'b2bBuyers' };
+  const key = keyMap[type];
+  if (!key) return;
+  const item = (state[key] || []).find(x => x.id === id);
+  if (!item) return;
+  if (!confirm(`هل تريد نقل «${item.name}» إلى سلة المحذوفات؟`)) return;
+  moveToTrash(type, `${item.name}${item.sheikh ? ' — ' + item.sheikh : ''}`, item);
+  state[key] = (state[key] || []).filter(x => x.id !== id);
+  if (type === 'mosques') {
+    const nmLow = (item.name || '').trim().toLowerCase();
+    state.deletedMosques = state.deletedMosques || [];
+    if (nmLow && !state.deletedMosques.includes(nmLow)) state.deletedMosques.push(nmLow);
+    if (db) {
+      try {
+        const snap = await db.collection('shared_mosques').where('nameLower', '==', nmLow).get();
+        snap.forEach(doc => doc.ref.update({ deletedByAdmin: true }).catch(() => {}));
+      } catch(e) {}
+    }
+  }
+  await pushAllToCloud(false);
+  renderAll();
+  toast('تم النقل إلى سلة المحذوفات 🗑️');
+}
+
+async function deleteIdea(id) {
+  const item = (state.ideas || []).find(x => x.id === id);
+  if (!item || !confirm('نقل هذه الفكرة إلى سلة المحذوفات؟')) return;
+  moveToTrash('idea', item.title, item);
+  state.ideas = (state.ideas || []).filter(x => x.id !== id);
+  await pushAllToCloud(false);
+  renderAll();
+  toast('تم النقل لسلة المحذوفات 🗑️');
+}
+
+// === AUTO-SYNC MOSQUES FROM MARKETERS TO ADMIN ===
+async function autoSyncIncomingMosques(sharedList) {
+  if (!Array.isArray(sharedList) || !sharedList.length) return;
+  let added = 0;
+  let updated = 0;
+  const deletedSet = new Set((state.deletedMosques || []).map(x => String(x).trim().toLowerCase()));
+  sharedList.forEach(sm => {
+    if (sm.deletedByAdmin) return;
+    const nm = (sm.mosqueName || '').trim();
+    if (!nm) return;
+    const nmLow = nm.toLowerCase();
+    if (deletedSet.has(nmLow)) return;
+    const existing = (state.mosques || []).find(m => (m.name || '').trim().toLowerCase() === nmLow);
+    const fullPh = sm.sheikhFullPhone || ((sm.sheikhCode || '+963') + String(sm.sheikhPhone || '').replace(/^0+/, ''));
+    if (!existing) {
+      state.mosques.push({
+        id: 'msq_auto_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        name: nm,
+        sheikh: (sm.sheikhName || '').trim(),
+        code: sm.sheikhCode || '+963',
+        phoneRaw: sm.sheikhPhone || '',
+        phone: fullPh,
+        defaultPct: (state.commissions || {}).msqPct || 10,
+        settlementCycle: 'monthly',
+        notes: sm.addedBy ? `أُضيف تلقائياً عبر المسوّق: ${sm.addedBy}` : 'أُضيف تلقائياً من بوابة الجوامع'
+      });
+      added++;
+    } else {
+      if (!existing.sheikh && sm.sheikhName) { existing.sheikh = sm.sheikhName.trim(); updated++; }
+      if (!existing.phone && fullPh) { existing.phone = fullPh; existing.code = sm.sheikhCode || '+963'; existing.phoneRaw = sm.sheikhPhone || ''; updated++; }
+    }
+  });
+  if (added > 0 || updated > 0) {
+    await pushAllToCloud(false);
+    renderNetwork();
+    if (added > 0) toast(`🕌 تمت إضافة ${added} جامع جديد تلقائياً من المسوّقين!`);
+  }
+}
+
+function autoSyncMosquesFromLeads(leadsArr) {
+  if (!Array.isArray(leadsArr) || !leadsArr.length) return;
+  const mapped = leadsArr.filter(l => l.mosqueName && l.status !== 'cancelled_by_admin').map(l => ({
+    mosqueName: l.mosqueName,
+    sheikhName: l.sheikhName || '',
+    sheikhCode: l.sheikhCountryCode || '+963',
+    sheikhPhone: l.sheikhPhoneRaw || '',
+    sheikhFullPhone: l.sheikhPhone || '',
+    addedBy: l.partnerName || ''
+  }));
+  if (mapped.length) autoSyncIncomingMosques(mapped);
+}
+
+// === MANAGER SYSTEM MODE (MANUAL / AUTOPILOT / HOLIDAY) ===
+function renderSystemModeUI() {
+  const sm = state.systemMode || DEFAULT_SYSTEM_MODE;
+  const btn = document.getElementById('sysModeBtn');
+  const ban = document.getElementById('sysModeBanner');
+  if (btn) {
+    btn.classList.remove('mode-pill-manual', 'mode-pill-autopilot', 'mode-pill-holiday');
+    if (sm.mode === 'autopilot') {
+      btn.classList.add('mode-pill-autopilot');
+      btn.textContent = '🤖 طيار آلي';
+    } else if (sm.mode === 'holiday') {
+      btn.classList.add('mode-pill-holiday');
+      btn.textContent = '🏖️ عطلة';
+    } else {
+      btn.classList.add('mode-pill-manual');
+      btn.textContent = '🟢 عمل عادي';
+    }
+  }
+  if (ban) {
+    ban.classList.remove('holiday', 'autopilot');
+    if (sm.mode === 'autopilot') {
+      ban.style.display = 'block';
+      ban.classList.add('autopilot');
+      ban.innerHTML = '🤖 <strong>وضع الطيار الآلي (Autopilot) مفعّل:</strong> الطلبات الجديدة تأخذ كود تتبّع تلقائياً وتُرحّل الدفعات المسبقة والمنجزة مباشرة للصندوق المالي المناسب.';
+    } else if (sm.mode === 'holiday') {
+      ban.style.display = 'block';
+      ban.classList.add('holiday');
+      ban.innerHTML = `🏖️ <strong>وضع العطلة مفعّل:</strong> ${esc(sm.holidayMessage || '')}${sm.returnDate ? ` — <strong>العودة: ${esc(sm.returnDate)}</strong>` : ''}`;
+    } else {
+      ban.style.display = 'none';
+    }
+  }
+}
+
+function openSystemModeModal() {
+  const sm = state.systemMode || DEFAULT_SYSTEM_MODE;
+  selectedSystemModeDraft = sm.mode || 'manual';
+  document.getElementById('sm_holidayMsg').value = sm.holidayMessage || DEFAULT_SYSTEM_MODE.holidayMessage;
+  SkyWheel.setValue('sm_returnDate', 'sm_returnDateTrig', sm.returnDate || '', 'date');
+  document.getElementById('sm_allowInHoliday').checked = sm.allowOrdersInHoliday !== false;
+  pickSystemModeUI(selectedSystemModeDraft);
+  document.getElementById('sysModeModal').classList.add('open');
+}
+
+function pickSystemModeUI(m) {
+  selectedSystemModeDraft = m;
+  ['manual', 'autopilot', 'holiday'].forEach(k => {
+    const el = document.getElementById('modeCard_' + k);
+    if (el) el.classList.toggle('active', k === m);
+  });
+  document.getElementById('holidayConfigBox').style.display = m === 'holiday' ? 'block' : 'none';
+}
+
+async function saveSystemModeConfig() {
+  state.systemMode = {
+    mode: selectedSystemModeDraft || 'manual',
+    holidayMessage: document.getElementById('sm_holidayMsg').value.trim() || DEFAULT_SYSTEM_MODE.holidayMessage,
+    returnDate: document.getElementById('sm_returnDate').value || '',
+    allowOrdersInHoliday: document.getElementById('sm_allowInHoliday').checked,
+    updatedAt: Date.now()
+  };
+  closeModal('sysModeModal');
+  await pushAllToCloud(false);
+  renderSystemModeUI();
+  const labels = { manual: '🟢 الوضع العادي', autopilot: '🤖 وضع الطيار الآلي', holiday: '🏖️ وضع العطلة' };
+  toast(`تم تفعيل ${labels[state.systemMode.mode]} وتعميمه على جميع البوابات ☁️✅`);
+}
+
+// === PAYMENT METHODS & QR CONFIG (ADMIN ONLY) ===
+function loadPaymentMethodsUI() {
+  const pm = state.paymentMethods || DEFAULT_PAYMENT_METHODS;
+  ['shamcash', 'whish', 'dubai'].forEach(k => {
+    const obj = pm[k] || DEFAULT_PAYMENT_METHODS[k];
+    const nEl = document.getElementById(`pm_${k}_num`);
+    const nmEl = document.getElementById(`pm_${k}_name`);
+    const mEl = document.getElementById(`pm_${k}_msg`);
+    const pEl = document.getElementById(`pm_${k}_prev`);
+    const cEl = document.getElementById(`pm_${k}_clr`);
+    if (nEl) nEl.value = obj.accountNumber || '';
+    if (nmEl) nmEl.value = obj.accountName || '';
+    if (mEl) mEl.value = obj.politeMessage || '';
+    const qr = paymentQrCache[k + 'Qr'] || '';
+    if (pEl) {
+      if (qr) { pEl.src = qr; pEl.style.display = 'block'; }
+      else pEl.style.display = 'none';
+    }
+    if (cEl) cEl.style.display = qr ? 'inline-flex' : 'none';
+  });
+}
+
+function compressPayQr(input, key) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const sc = Math.min(1, 520 / Math.max(img.width, img.height));
+      c.width = Math.round(img.width * sc);
+      c.height = Math.round(img.height * sc);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      const dataUrl = c.toDataURL('image/jpeg', 0.82);
+      paymentQrCache[key + 'Qr'] = dataUrl;
+      const pEl = document.getElementById(`pm_${key}_prev`);
+      const cEl = document.getElementById(`pm_${key}_clr`);
+      if (pEl) { pEl.src = dataUrl; pEl.style.display = 'block'; }
+      if (cEl) cEl.style.display = 'inline-flex';
+      toast('تم تجهيز صورة باركود QR — اضغط زر الحفظ للتعميم ☁️');
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+function clearPayQr(key) {
+  paymentQrCache[key + 'Qr'] = '';
+  const pEl = document.getElementById(`pm_${key}_prev`);
+  const cEl = document.getElementById(`pm_${key}_clr`);
+  const fEl = document.getElementById(`pm_${key}_file`);
+  if (pEl) pEl.style.display = 'none';
+  if (cEl) cEl.style.display = 'none';
+  if (fEl) fEl.value = '';
+}
+
+async function savePaymentMethodsConfig() {
+  state.paymentMethods = state.paymentMethods || JSON.parse(JSON.stringify(DEFAULT_PAYMENT_METHODS));
+  ['shamcash', 'whish', 'dubai'].forEach(k => {
+    state.paymentMethods[k] = Object.assign({}, DEFAULT_PAYMENT_METHODS[k], state.paymentMethods[k] || {}, {
+      accountNumber: (document.getElementById(`pm_${k}_num`)?.value || '').trim(),
+      accountName: (document.getElementById(`pm_${k}_name`)?.value || '').trim() || 'سكاي تايتن | سكاي تورز',
+      politeMessage: (document.getElementById(`pm_${k}_msg`)?.value || '').trim() || DEFAULT_PAYMENT_METHODS[k].politeMessage
+    });
+  });
+  await pushAllToCloud(false);
+  if (db) {
+    try {
+      await db.collection('public_config').doc('payment_qr').set({
+        shamcashQr: paymentQrCache.shamcashQr || '',
+        whishQr: paymentQrCache.whishQr || '',
+        dubaiQr: paymentQrCache.dubaiQr || '',
+        updatedAt: Date.now()
+      }, { merge: true });
+    } catch(e) { console.error(e); }
+  }
+  updateBookingWalletAutoInfo();
+  toast('💳 تم حفظ حسابات الدفع وباركود QR وتعميمها تلقائياً على جميع البوابات ☁️✅');
+}
+
+function updateBookingWalletAutoInfo() {
+  const box = document.getElementById('bk_walletAutoInfo');
+  const wSel = document.getElementById('bk_wallet');
+  if (!box || !wSel) return;
+  const key = walletToPayKey(wSel.value);
+  const pm = (state.paymentMethods || DEFAULT_PAYMENT_METHODS)[key] || {};
+  const hasQr = Boolean(paymentQrCache[key + 'Qr']);
+  if (pm.accountNumber || hasQr) {
+    box.style.display = 'block';
+    box.innerHTML = `💳 بيانات الدفع المرتبطة تلقائياً بـ <strong>${esc(pm.title || wSel.value)}</strong>: ` +
+      (pm.accountNumber ? `رقم المحفظة: <strong dir="ltr">${esc(pm.accountNumber)}</strong>` : 'رقم المحفظة غير مضبوط بعد') +
+      (hasQr ? ' • ✅ باركود QR جاهز' : ' • ⚠️ لم يُرفع باركود QR بعد');
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+// === PROFESSIONAL CLIENT RECEIPT & TRACKING GENERATOR ===
+function openClientReceiptModal(bkId) {
+  const b = (state.bookings || []).find(x => x.id === bkId);
+  if (!b) return;
+  document.getElementById('rc_bkId').value = b.id;
+  const sell = Number(b.sellPrice || 0);
+  const paid = Number(b.paidAmount || 0);
+  const rem = Math.max(0, sell - paid);
+  document.getElementById('rc_headerInfo').innerHTML =
+    `👤 ${esc(b.clientName)} &nbsp;|&nbsp; 🔖 <strong>${esc(b.code || 'ST')}</strong> &nbsp;|&nbsp; 📱 <span dir="ltr">${esc(b.clientPhone || 'بدون رقم')}</span><br>` +
+    `💵 الإجمالي: ${fmtMoney(sell)} • ✅ المدفوع: ${fmtMoney(paid)} • ${rem > 0 ? `<span style="color:var(--danger);">المتبقي: ${fmtMoney(rem)}</span>` : '<span style="color:var(--green);">مدفوع بالكامل</span>'}`;
+  document.getElementById('rc_payMethod').value = walletToPayKey(b.wallet);
+  document.getElementById('rc_includePay').checked = rem > 0;
+  rebuildClientReceiptText();
+  document.getElementById('clientReceiptModal').classList.add('open');
+}
+
+function getTrackUrlForCode(code) {
+  return 'https://skytitan-travel.github.io/?v=15&track=' + encodeURIComponent(code || '');
+}
+
+function rebuildClientReceiptText() {
+  const bkId = document.getElementById('rc_bkId').value;
+  const b = (state.bookings || []).find(x => x.id === bkId);
+  if (!b) return;
+  const payKey = document.getElementById('rc_payMethod').value || 'shamcash';
+  const incPay = document.getElementById('rc_includePay').checked;
+  const pm = (state.paymentMethods || DEFAULT_PAYMENT_METHODS)[payKey] || DEFAULT_PAYMENT_METHODS.shamcash;
+  const qr = paymentQrCache[payKey + 'Qr'] || '';
+
+  const qrBox = document.getElementById('rc_qrBox');
+  if (incPay && (qr || pm.accountNumber)) {
+    qrBox.style.display = 'block';
+    document.getElementById('rc_qrTitle').innerHTML = (payKey === 'shamcash' ? SYRIA_FLAG_SVG + ' ' : '') + esc(pm.title);
+    const qImg = document.getElementById('rc_qrImg');
+    if (qr) { qImg.src = qr; qImg.style.display = 'block'; } else qImg.style.display = 'none';
+    document.getElementById('rc_walletNum').textContent = pm.accountNumber ? ('رقم المحفظة: ' + pm.accountNumber) : 'ارفع باركود/رقم المحفظة من تبويب المحاسبة ← شام كاش & Whish';
+  } else {
+    qrBox.style.display = 'none';
+  }
+
+  const sell = Number(b.sellPrice || 0);
+  const paid = Number(b.paidAmount || 0);
+  const rem = Math.max(0, sell - paid);
+  const stMap = { active: 'قيد المتابعة والتنفيذ ⏳', completed: 'مكتمل بنجاح ✅', cancelled: 'ملغي ❌' };
+  const trackUrl = getTrackUrlForCode(b.code);
+
+  let msg =
+    `✈️ *سكاي تايتن للسفر والشحن | سكاي تورز* 🕋\n` +
+    `📄 *إيصال رسمي ومتابعة طلب*\n` +
+    `━━━━━━━━━━━━━━━━━━\n` +
+    `👤 *الاسم:* ${b.clientName}\n` +
+    `🔖 *كود التتبّع:* ${b.code || 'ST'}\n` +
+    `🎯 *الخدمة:* ${b.service}\n` +
+    (Number(b.pilgrimsCount || 1) > 1 ? `👥 *عدد الأشخاص:* ${Number(b.pilgrimsCount)}\n` : '') +
+    (b.travelDate ? `📅 *تاريخ السفر:* ${b.travelDate}\n` : '') +
+    (b.tripTime ? `🚗 *الموعد / المسار:* ${b.tripTime}\n` : '') +
+    `📌 *حالة الطلب:* ${stMap[b.status] || 'قيد المتابعة'}\n` +
+    `━━━━━━━━━━━━━━━━━━\n` +
+    `💵 *إجمالي المبلغ:* ${fmtMoney(sell)}\n` +
+    `✅ *المدفوع:* ${fmtMoney(paid)}\n` +
+    (rem > 0 ? `⏳ *المتبقي:* ${fmtMoney(rem)}\n` : `🎉 *الحالة المالية:* مدفوع بالكامل\n`) +
+    `💳 *الوسيلة:* ${b.wallet || pm.title}\n` +
+    `━━━━━━━━━━━━━━━━━━\n` +
+    `🔍 *رابط تتبّع حالة طلبك مباشرة:*\n${trackUrl}\n`;
+
+  if (incPay) {
+    msg += `\n💳 *بيانات الدفع المباشر (${pm.title}):*\n`;
+    if (pm.accountName) msg += `• باسم: ${pm.accountName}\n`;
+    if (pm.accountNumber) msg += `• رقم المحفظة / الحساب: ${pm.accountNumber}\n`;
+    if (pm.politeMessage) msg += `\n${pm.politeMessage}\n`;
+  } else {
+    msg += `\nنشكركم على ثقتكم بنا، ونسعد بخدمتكم في كل وقت 🌸`;
+  }
+
+  document.getElementById('rc_text').value = msg;
+}
+
+function sendClientReceiptWa() {
+  const bkId = document.getElementById('rc_bkId').value;
+  const b = (state.bookings || []).find(x => x.id === bkId);
+  const txt = document.getElementById('rc_text').value.trim();
+  const clean = String((b && b.clientPhone) || '').replace(/[^0-9]/g, '');
+  if (!clean) { toast('رقم هاتف الزبون غير مسجل — يمكنك نسخ الإيصال وإرساله يدوياً'); return; }
+  window.open('https://wa.me/' + clean + '?text=' + encodeURIComponent(txt), '_blank');
+}
+
+async function dataUrlToFile(dataUrl, filename) {
+  const res = await fetch(dataUrl);
+  const blob = await res.blob();
+  return new File([blob], filename, { type: blob.type || 'image/jpeg' });
+}
+
+async function shareClientReceiptWithQr() {
+  const txt = document.getElementById('rc_text').value.trim();
+  const payKey = document.getElementById('rc_payMethod').value || 'shamcash';
+  const qr = paymentQrCache[payKey + 'Qr'] || '';
+  if (qr && navigator.canShare && navigator.share) {
+    try {
+      const f = await dataUrlToFile(qr, `SkyTitan_${payKey}_QR.jpg`);
+      if (navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], text: txt, title: 'إيصال وباركود الدفع — سكاي تايتن' });
+        return;
+      }
+    } catch(e) {}
+  }
+  sendClientReceiptWa();
+  if (qr) toast('تم فتح واتساب — يمكنك حفظ صورة الـ QR وإرفاقها مباشرة');
+}
+
+function copyClientReceiptText() {
+  const txt = document.getElementById('rc_text').value.trim();
+  navigator.clipboard.writeText(txt).then(() => toast('تم نسخ الإيصال بالكامل ✅'));
+}
+
+function copyClientTrackLink() {
+  const bkId = document.getElementById('rc_bkId').value;
+  const b = (state.bookings || []).find(x => x.id === bkId);
+  if (!b) return;
+  navigator.clipboard.writeText(getTrackUrlForCode(b.code)).then(() => toast('تم نسخ رابط التتبّع المباشر 🔗✅'));
+}
 
 // INIT
 document.getElementById('brandLogoImg').src = DEFAULT_LOGO;
