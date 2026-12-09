@@ -3,154 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#5a0f24">
+<meta name="theme-color" content="#0f3d56">
+<meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="صندوق سكاي تايتن 💼">
-<title>بوابة المحاسبين وصناديق الدول — سكاي تايتن | سكاي تورز</title>
+<meta name="apple-mobile-web-app-title" content="صناديق الدول 💼">
+<title>بوابة المحاسبين وصناديق الدول — سكاي تايتن | سكاي تورز 💼</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skytitan-travel.github.io/cashier.html">
-<meta property="og:title" content="بوابة المحاسبين وصناديق الدول — سكاي تايتن | سكاي تورز">
-<meta property="og:description" content="إدارة صناديق سوريا ولبنان ودبي ومستحقات الجوامع — سكاي تايتن بإدارة الأخوة سكندر تشيللو والمسيو جاني">
+<meta property="og:title" content="بوابة المحاسبين وصناديق الدول — سكاي تايتن | سكاي تورز 💼">
+<meta property="og:description" content="إدارة صناديق سوريا (شام كاش) ولبنان (Whish Money) ودبي مع الربط السحابي الحي بلوحة الإدارة">
 <meta property="og:image" content="https://skytitan-travel.github.io/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://skytitan-travel.github.io/preview.jpg">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 :root {
-  --bg-grad: radial-gradient(circle at top right, #f7ece4 0%, #f4f6f9 55%, #eef2f6 100%);
-  --card: rgba(255, 255, 255, 0.9);
+  --bg-grad: radial-gradient(circle at top right, #e2f0f8 0%, #f3f6f9 55%, #eef2f6 100%);
+  --card: rgba(255, 255, 255, 0.92);
   --card-solid: #ffffff;
-  --text: #1a1c20;
-  --muted: #616b78;
-  --border: rgba(90, 15, 36, 0.14);
-  --maroon: #5a0f24;
-  --maroon-light: #811a36;
+  --text: #14202b;
+  --muted: #5a6978;
+  --border: rgba(15, 61, 86, 0.15);
+  --primary: #0f3d56;
+  --primary-grad: linear-gradient(135deg, #0f3d56, #1a638a);
   --gold: #c6932f;
-  --gold-soft: rgba(198, 147, 47, 0.14);
+  --gold-soft: rgba(198, 147, 47, 0.15);
   --green: #0d6e52;
   --green-soft: rgba(13, 110, 82, 0.12);
-  --blue: #1558a8;
   --danger: #c62828;
-  --shadow: 0 10px 28px rgba(32, 24, 34, 0.08);
+  --shadow: 0 10px 28px rgba(15, 42, 66, 0.09);
   --radius: 18px;
 }
 body.dark {
-  --bg-grad: radial-gradient(circle at top right, #231018 0%, #10141a 60%, #0b0e12 100%);
-  --card: rgba(22, 26, 34, 0.9);
-  --card-solid: #171c24;
-  --text: #eef2f7;
-  --muted: #9aa5b5;
+  --bg-grad: radial-gradient(circle at top right, #0e2536 0%, #0d131a 60%, #090c10 100%);
+  --card: rgba(20, 28, 38, 0.92);
+  --card-solid: #141c26;
+  --text: #eef4fa;
+  --muted: #97aab8;
   --border: rgba(198, 147, 47, 0.22);
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --primary: #2177a6;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
   margin: 0; font-family: 'Cairo', sans-serif; background: var(--bg-grad); background-attachment: fixed;
-  color: var(--text); min-height: 100vh; padding-bottom: 92px;
+  color: var(--text); min-height: 100vh; padding-bottom: 94px;
 }
 .topbar {
   position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 14px;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--card); border-bottom: 1px solid var(--border); padding: 9px 12px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
 }
-.brand-box { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand-logo { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
-.brand-title { font-size: 14px; font-weight: 900; line-height: 1.2; }
-.brand-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
-.top-actions { display: flex; align-items: center; gap: 6px; }
+.brand-box { display: flex; align-items: center; gap: 9px; flex: 1 1 200px; min-width: 0; }
+.brand-text { min-width: 0; flex: 1; }
+.brand-logo { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
+.brand-title { font-size: 13.5px; font-weight: 900; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 10.5px; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; margin-right: auto; }
+@media (max-width: 480px) {
+  .brand-box { flex: 1 1 100%; }
+  .top-actions { width: 100%; justify-content: flex-end; padding-top: 3px; border-top: 1px dashed var(--border); }
+}
 .pill-btn {
   border: 1px solid var(--border); background: var(--card-solid); color: var(--text);
-  border-radius: 999px; padding: 6px 10px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 999px; padding: 5px 9px; font-family: inherit; font-size: 11px; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
 }
 .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; display: inline-block; }
 .sync-dot.off { background: #d97706; }
 
-.container { max-width: 720px; margin: 0 auto; padding: 14px 12px; }
+.container { max-width: 680px; margin: 0 auto; padding: 12px; }
 .card {
   background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow);
+  border-radius: var(--radius); padding: 15px; margin-bottom: 13px; box-shadow: var(--shadow);
 }
-.branch-hero {
-  background: linear-gradient(135deg, #4b0c1e 0%, #731731 55%, #0e5a44 100%);
-  color: #fff; border: 1px solid rgba(198,147,47,0.45);
-}
-.branch-hero h2 { margin: 0 0 6px; font-size: 17px; font-weight: 900; }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 12px; font-weight: 800; }
-.hero-chip { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px; }
-
-label { display: block; font-size: 12.5px; font-weight: 800; margin: 10px 0 5px; }
+.sec-title { font-size: 14.5px; font-weight: 900; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+label { display: block; font-size: 12.5px; font-weight: 800; margin: 9px 0 4px; }
 input, select, textarea {
-  width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid var(--border);
-  background: var(--card-solid); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600; outline: none;
+  width: 100%; padding: 10px 11px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: var(--card-solid); color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 600; outline: none;
 }
-input:focus, select:focus, textarea:focus { border-color: var(--maroon); }
-textarea { min-height: 70px; resize: vertical; }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+textarea { min-height: 68px; resize: vertical; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.phone-row { display: grid; grid-template-columns: 146px 1fr; gap: 7px; direction: rtl; }
+.phone-row select { font-size: 12.5px; padding: 10px 6px; font-weight: 800; }
+.phone-row input { direction: ltr; text-align: left; }
+@media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } .phone-row { grid-template-columns: 138px 1fr; } }
 
 .btn {
-  width: 100%; border: none; border-radius: 13px; padding: 12px 15px; font-family: inherit;
-  font-size: 14px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; border: none; border-radius: 13px; padding: 11px 14px; font-family: inherit;
+  font-size: 13.5px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
-.btn-maroon { background: linear-gradient(135deg, #5a0f24, #871c3a); color: #fff; }
-.btn-green { background: linear-gradient(135deg, #0d6e52, #15946f); color: #fff; }
+.btn-primary { background: var(--primary-grad); color: #fff; }
+.btn-green { background: linear-gradient(135deg, #0d6e52, #16946f); color: #fff; }
 .btn-gold { background: linear-gradient(135deg, #b88420, #d9a841); color: #fff; }
 .btn-outline { background: var(--card-solid); color: var(--text); border: 1.5px solid var(--border); }
-.btn-danger { background: #c62828; color: #fff; }
 .btn-sm { width: auto; padding: 7px 11px; font-size: 12px; border-radius: 10px; }
 
-.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-.kpi-box { background: var(--card-solid); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
-.kpi-val { font-size: 19px; font-weight: 900; color: var(--maroon); }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+.kpi-box { background: var(--card-solid); border: 1px solid var(--border); border-radius: 14px; padding: 11px; text-align: center; }
+.kpi-val { font-size: 18px; font-weight: 900; color: var(--primary); }
 .kpi-val.green { color: var(--green); }
-.kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.kpi-val.gold { color: var(--gold); }
+.kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
-.filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
-.filter-bar::-webkit-scrollbar { display: none; }
-.f-pill {
-  flex-shrink: 0; border: 1px solid var(--border); background: var(--card-solid); color: var(--text);
-  padding: 6px 12px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
-}
-.f-pill.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
-
-.op-card {
-  background: var(--card-solid); border: 1.5px solid var(--border); border-radius: 16px; padding: 13px; margin-bottom: 11px;
-}
-.op-card.sheikh-op {
-  border-color: var(--green); background: linear-gradient(135deg, var(--card-solid), rgba(13,110,82,0.07));
-}
-.op-card.completed { opacity: 0.92; border-color: rgba(21,128,61,0.35); }
-.op-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-.badge {
-  display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
-  background: rgba(90,15,36,0.1); color: var(--maroon);
-}
+.item-card { background: var(--card-solid); border: 1.5px solid var(--border); border-radius: 15px; padding: 12px; margin-bottom: 10px; }
+.item-card.pending { border-color: var(--gold); background: linear-gradient(135deg, var(--card-solid), rgba(198,147,47,0.08)); }
+.item-card.done { border-color: var(--green); }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: rgba(15,61,86,0.12); color: var(--primary); }
 .badge.green { background: var(--green-soft); color: var(--green); }
 .badge.gold { background: var(--gold-soft); color: var(--gold); }
-.badge.blue { background: rgba(21,88,168,0.12); color: var(--blue); }
 .badge.red { background: rgba(198,40,40,0.12); color: var(--danger); }
-.amount-big { font-size: 19px; font-weight: 900; color: var(--maroon); white-space: nowrap; }
-.sheikh-box {
-  background: rgba(13,110,82,0.09); border: 1px dashed var(--green); border-radius: 12px;
-  padding: 9px 11px; margin: 8px 0; font-size: 12.5px; line-height: 1.7;
-}
-.auto-link-box {
-  background: rgba(21,88,168,0.08); border: 1.5px dashed var(--blue); border-radius: 12px;
-  padding: 10px 12px; margin-top: 8px;
-}
 .row-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
-.receipt-thumb { width: 96px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; margin-top: 6px; }
+.receipt-thumb { width: 96px; height: 68px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); margin-top: 7px; display: block; }
 
 .bottom-nav {
   position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: calc(100% - 20px);
-  max-width: 700px; background: var(--card); backdrop-filter: blur(18px); border: 1px solid var(--border);
+  max-width: 660px; background: var(--card); backdrop-filter: blur(18px); border: 1px solid var(--border);
   border-radius: 22px; padding: 6px; box-shadow: 0 12px 32px rgba(0,0,0,0.16);
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; z-index: 60;
 }
@@ -160,43 +136,39 @@ textarea { min-height: 70px; resize: vertical; }
   display: flex; flex-direction: column; align-items: center; gap: 3px;
 }
 .nav-item .ico { font-size: 18px; }
-.nav-item.active { background: var(--maroon); color: #fff; }
-
+.nav-item.active { background: var(--primary); color: #fff; }
 .section { display: none; }
 .section.active { display: block; }
 
-.login-screen { max-width: 460px; margin: 28px auto; padding: 14px; }
+.filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+.filter-bar::-webkit-scrollbar { display: none; }
+.f-pill { flex-shrink: 0; border: 1px solid var(--border); background: var(--card-solid); color: var(--text); padding: 6px 12px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.f-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.ord-btn { border: 1px solid var(--border); background: var(--card-solid); color: var(--text); border-radius: 8px; padding: 4px 8px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
+.ord-btn.pin { background: var(--gold-soft); color: var(--gold); border-color: rgba(198,147,47,0.45); }
+
 .modal-bg {
   position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(6px);
   display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px;
 }
 .modal-bg.open { display: flex; }
-.modal-box {
-  background: var(--card-solid); border-radius: 20px; width: 100%; max-width: 480px; max-height: 90vh;
-  overflow-y: auto; padding: 18px; border: 1px solid var(--border);
+.modal-box { background: var(--card-solid); border-radius: 20px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 17px; border: 1px solid var(--border); }
+.login-gate {
+  position: fixed; inset: 0; background: linear-gradient(155deg, #0b2333 0%, #163d54 100%);
+  color: #fff; z-index: 260; display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.login-gate.hidden { display: none; }
+.login-card {
+  background: rgba(255,255,255,0.08); backdrop-filter: blur(18px); border: 1.5px solid rgba(198,147,47,0.55);
+  border-radius: 22px; padding: 20px; width: 100%; max-width: 410px;
 }
 .toast {
   position: fixed; top: 72px; left: 50%; transform: translateX(-50%) translateY(-16px);
-  background: #5a0f24; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
-  opacity: 0; pointer-events: none; transition: all .25s; z-index: 200;
+  background: var(--primary); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+  opacity: 0; pointer-events: none; transition: all .25s; z-index: 350; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-.empty-note { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 10px; }
-
-/* === ZERO-OVERLAP RESPONSIVE TOPBAR === */
-.topbar { flex-wrap: wrap !important; }
-.brand-box { flex: 1 1 200px; min-width: 0; }
-.brand-box > div { min-width: 0; flex: 1; }
-.brand-title, .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.top-actions { flex-shrink: 0; margin-right: auto; }
-@media (max-width: 480px) {
-  .brand-box { flex: 1 1 100%; }
-  .top-actions { width: 100%; justify-content: flex-end; padding-top: 3px; border-top: 1px dashed var(--border); }
-}
-.phone-row { display: grid; grid-template-columns: 146px 1fr; gap: 7px; direction: rtl; }
-.phone-row select { font-size: 12.5px; padding: 10px 6px; font-weight: 800; }
-.phone-row input { direction: ltr; text-align: left; }
-@media (max-width: 480px) { .phone-row { grid-template-columns: 138px 1fr; } }
+.empty-note { text-align: center; color: var(--muted); font-size: 13px; padding: 18px 8px; }
 /* === BRIEFCASE COMBINATION DIAL TRIGGER === */
 .dial-trigger {
   width: 100%; border: 1.5px solid var(--border); border-radius: 13px;
@@ -287,270 +259,317 @@ textarea { min-height: 70px; resize: vertical; }
 }
 
 
+
+
+/* === V9.4 UNIVERSAL LIGHTBOX, NOTIFICATIONS, RICH ANNOUNCEMENT, GUIDED TOUR, DRAG-SORT === */
+img:not(.no-lightbox) { cursor: zoom-in; }
+.hero-zoom-btn {
+  position: absolute; top: 9px; left: 9px; z-index: 5;
+  border: 1px solid rgba(255,255,255,0.45); background: rgba(0,0,0,0.48); color: #fff;
+  border-radius: 999px; padding: 4px 9px; font-family: inherit; font-size: 11px; font-weight: 800;
+  cursor: pointer; backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 4px;
+}
+.hero-zoom-btn:active { transform: scale(0.95); }
+
+/* Universal Lightbox */
+.sky-lb-bg {
+  position: fixed; inset: 0; background: rgba(6, 8, 12, 0.90); backdrop-filter: blur(10px);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 450; padding: 14px;
+}
+.sky-lb-bg.open { display: flex; }
+.sky-lb-toolbar {
+  width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 10px;
+}
+.sky-lb-title { color: #f8e5b8; font-size: 12.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sky-lb-stage {
+  width: 100%; max-width: 720px; max-height: 78vh; overflow: auto; display: flex;
+  align-items: center; justify-content: center; border-radius: 16px;
+}
+.sky-lb-img {
+  max-width: 100%; max-height: 76vh; border-radius: 14px; object-fit: contain;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.65); transition: transform .22s ease; cursor: zoom-in;
+}
+.sky-lb-img.zoomed { transform: scale(1.65); transform-origin: center center; cursor: zoom-out; }
+
+/* Interactive Notification Bell & Modal */
+.bell-cnt {
+  background: #c62828; color: #fff; border-radius: 999px; padding: 1px 6px;
+  font-size: 10px; font-weight: 900; min-width: 18px; text-align: center;
+}
+.bell-cnt.zero { background: rgba(120,120,130,0.22); color: var(--muted); }
+.notif-item {
+  border: 1.5px solid var(--border); border-radius: 14px; padding: 11px; margin-bottom: 9px;
+  background: var(--card-solid); transition: border-color .2s, background .2s;
+}
+.notif-item.unread {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--card-solid), rgba(198,147,47,0.10));
+}
+.notif-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.notif-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: #c62828; display: inline-block; flex-shrink: 0; margin-top: 5px;
+}
+.notif-item:not(.unread) .notif-dot { background: #16a34a; opacity: 0.45; }
+.notif-click-zone { cursor: pointer; }
+.notif-title { font-size: 13px; font-weight: 900; line-height: 1.4; }
+.notif-body { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+.notif-meta { font-size: 10.5px; color: var(--muted); margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
+/* Rich Live Announcement Card */
+.ann-bar {
+  background: linear-gradient(135deg, var(--card-solid), rgba(198,147,47,0.13));
+  border: 1.5px solid var(--gold); border-radius: 16px;
+  padding: 12px 13px; margin-bottom: 13px; box-shadow: var(--shadow); display: none;
+}
+.ann-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.ann-bar-text { font-size: 12.5px; font-weight: 800; line-height: 1.65; white-space: pre-line; }
+.ann-bar-img {
+  width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px;
+  margin-top: 9px; border: 1px solid rgba(198,147,47,0.35); display: block;
+}
+.ann-bar-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 9px; padding: 8px 14px; border-radius: 11px; text-decoration: none;
+  background: linear-gradient(135deg, #b88420, #d9a841); color: #fff; font-size: 12.5px; font-weight: 900;
+}
+
+/* Long-Press Drag & Drop */
+.drag-handle {
+  cursor: grab; user-select: none; touch-action: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 3px 8px; border-radius: 8px; border: 1px dashed var(--gold);
+  background: var(--gold-soft); color: var(--gold); font-size: 12px; font-weight: 900;
+}
+.drag-handle:active { cursor: grabbing; }
+.draggable-card { transition: transform .15s, box-shadow .15s, border-color .15s; user-select: none; }
+.draggable-card.dragging-active {
+  border-color: var(--gold) !important;
+  box-shadow: 0 14px 34px rgba(198,147,47,0.34) !important;
+  transform: scale(1.018);
+  opacity: 0.94;
+  position: relative;
+  z-index: 25;
+}
+.draggable-card.drag-over-target {
+  border: 2px dashed var(--gold) !important;
+  background: rgba(198,147,47,0.08) !important;
+}
+.drag-hint-pill {
+  font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 9px;
+  display: flex; align-items: center; gap: 5px;
+}
+
+/* Interactive Guided Tour Coachmark Bubbles */
+.sky-tour-backdrop {
+  position: fixed; inset: 0; background: rgba(10, 12, 18, 0.56);
+  z-index: 380; display: none;
+}
+.sky-tour-backdrop.open { display: block; }
+.sky-tour-ring {
+  position: fixed; z-index: 385; border: 3px solid #f3c65f; border-radius: 16px;
+  box-shadow: 0 0 0 9999px rgba(10, 12, 18, 0.56), 0 0 24px rgba(243, 198, 95, 0.78);
+  pointer-events: none; transition: all .26s ease; display: none;
+}
+.sky-tour-ring.open { display: block; }
+.sky-tour-bubble {
+  position: fixed; z-index: 390; width: min(350px, calc(100vw - 24px));
+  background: linear-gradient(165deg, #1d1522 0%, #12151e 100%);
+  color: #fff; border: 2px solid #e5b84f; border-radius: 20px; padding: 14px 15px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55); display: none;
+}
+.sky-tour-bubble.open { display: block; animation: tourPop .22s ease; }
+@keyframes tourPop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.sky-tour-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sky-tour-step { font-size: 11px; font-weight: 900; color: #f6d98e; background: rgba(246,217,142,0.15); padding: 3px 9px; border-radius: 999px; }
+.sky-tour-skip {
+  border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08); color: #f1f5f9;
+  border-radius: 999px; padding: 3px 10px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.sky-tour-title { font-size: 14.5px; font-weight: 900; color: #fff6db; margin-bottom: 5px; }
+.sky-tour-desc { font-size: 12.5px; line-height: 1.65; color: #e2e8f0; margin-bottom: 12px; }
+.sky-tour-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sky-tour-btn { border: none; border-radius: 11px; padding: 8px 14px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; }
+.sky-tour-btn.next { background: linear-gradient(135deg, #c6932f, #e8ba54); color: #1a1206; flex: 1; }
+.sky-tour-btn.prev { background: rgba(255,255,255,0.12); color: #fff; }
+.flash-highlight { animation: flashGold 1.4s ease; }
+@keyframes flashGold { 0%, 100% { box-shadow: none; } 30%, 70% { box-shadow: 0 0 0 3px #e5b84f; } }
+
 </style>
 </head>
 <body>
 
+<!-- BRANCH LOGIN GATE -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div style="text-align:center; margin-bottom:14px;">
+      <img id="gateLogoImg" style="width:62px; height:62px; border-radius:16px; border:2px solid #c6932f;" alt="سكاي تايتن">
+      <h2 style="margin:8px 0 4px; font-size:18px;">💼 بوابة المحاسبين وصناديق الدول</h2>
+      <div style="font-size:12px; opacity:0.85;">سكاي تايتن للسفر | سكاي تورز — ربط سحابي حي</div>
+    </div>
+    <label style="color:#f6d98e;">اختر صندوق الدولة *</label>
+    <select id="lg_branch">
+      <option value="syria">🇸🇾 صندوق سوريا (شام كاش)</option>
+      <option value="lebanon">🇱🇧 صندوق لبنان (Whish Money)</option>
+      <option value="dubai">🇦🇪 صندوق دبي (الدفع الخارجي)</option>
+    </select>
+    <label style="color:#f6d98e;">رمز الدخول السري *</label>
+    <input type="password" id="lg_code" placeholder="مثال: SY-2026" dir="ltr" style="text-align:center; letter-spacing:2px; background:#fff; color:#111;">
+    <button class="btn btn-gold" style="margin-top:14px;" onclick="attemptBranchLogin()">🔓 دخول إلى الصندوق</button>
+    <div id="lg_statusMsg" style="margin-top:10px; font-size:12px; text-align:center; color:#fde68a; font-weight:800;"></div>
+  </div>
+</div>
+
 <div class="topbar">
   <div class="brand-box">
-    <img id="brandLogoImg" class="brand-logo" alt="ST">
-    <div>
-      <div class="brand-title">بوابة الصناديق والمحاسبين 💼</div>
-      <div class="brand-sub" id="topBranchSub">سكاي تايتن • سكاي تورز</div>
+    <img id="brandLogoImg" class="brand-logo" alt="سكاي تايتن">
+    <div class="brand-text">
+      <div class="brand-title" id="branchHeaderTitle">💼 صندوق الدولة</div>
+      <div class="brand-sub" id="branchHeaderSub">سكاي تايتن | سكاي تورز — ربط مباشر مع الإدارة</div>
     </div>
   </div>
   <div class="top-actions">
+    <button class="pill-btn" id="notifBellBtn" onclick="SkyNotif.open()" title="الإشعارات والمهام">🔔<span class="bell-cnt zero" id="bellCount">0</span></button>
+    <button class="pill-btn" id="tourHelpBtn" onclick="SkyTour.start(true)" title="دليل الاستعمال">❓</button>
     <span class="pill-btn"><span class="sync-dot" id="syncDot"></span><span id="syncText">متصل</span></span>
-    <button class="pill-btn" id="logoutBtn" style="display:none;" onclick="logoutCashier()">خروج</button>
+    <button class="pill-btn" onclick="logoutBranch()">🚪 خروج</button>
     <button class="pill-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
   </div>
 </div>
 
-<!-- LOGIN VIEW -->
-<div id="loginView" class="login-screen">
-  <div class="card" style="text-align:center;">
-    <img id="loginLogoImg" style="width:74px; height:74px; border-radius:18px; border:2.5px solid var(--gold); margin-bottom:10px;" alt="ST">
-    <h2 style="margin:0 0 6px; font-size:19px;">🔐 دخول مسؤول الصندوق الإقليمي</h2>
-    <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">اختر صندوق دولتك وأدخل رمز الدخول المعتمد من الإدارة لتأكيد دفعات الزبائن وصرف مستحقات الشيوخ.</p>
+<div class="container">
+  <div id="liveAnnBar" class="ann-bar"></div>
 
-    <label style="text-align:right;">اختر صندوق الدولة</label>
-    <select id="login_branch">
-      <option value="syria">🇸🇾 صندوق سوريا — شام كاش</option>
-      <option value="lebanon">🇱🇧 صندوق لبنان — Whish Money</option>
-      <option value="dubai">🇦🇪 صندوق دبي — الدفع الخارجي / العالمي</option>
-    </select>
+  <div class="kpi-grid">
+    <div class="kpi-box"><div class="kpi-val gold" id="c_pendingCnt">0</div><div class="kpi-lbl">⏳ مهام بانتظار التنفيذ</div></div>
+    <div class="kpi-box"><div class="kpi-val green" id="c_inTotal">$0</div><div class="kpi-lbl">📥 إجمالي المقبوضات</div></div>
+    <div class="kpi-box"><div class="kpi-val" id="c_outTotal">$0</div><div class="kpi-lbl">📤 إجمالي المصروفات</div></div>
+    <div class="kpi-box"><div class="kpi-val green" id="c_netBox">$0</div><div class="kpi-lbl">🏦 صافي رصيد الصندوق</div></div>
+  </div>
 
-    <label style="text-align:right;">رمز الدخول السري</label>
-    <input type="password" id="login_code" placeholder="أدخل رمز الصندوق المرسل من الإدارة" dir="ltr" style="text-align:center; letter-spacing:2px;">
+  <!-- TAB 1: PENDING & COMPLETED TASKS -->
+  <div id="tab_tasks" class="section active">
+    <div class="card">
+      <div class="sec-title">
+        <span>⏳ مهام واردة من الإدارة (صرف شيوخ / تحصيل زبائن)</span>
+        <span class="badge gold" id="pendingBadge">0 معلّق</span>
+      </div>
+      <div id="pendingOpsList"></div>
+    </div>
 
-    <button class="btn btn-maroon" style="margin-top:14px;" onclick="attemptLogin()">دخول للصندوق 🚀</button>
-
-    <div id="approvalWaitBox" style="display:none; margin-top:14px; padding:12px; border-radius:14px; background:var(--gold-soft); border:1px dashed var(--gold); font-size:12.5px; font-weight:800;">
-      ⏳ تم إرسال طلب دخول للإدارة — بانتظار موافقة المدير من لوحة الإدارة...
+    <div class="card">
+      <div class="sec-title"><span>✅ آخر الحركات المنفّذة في هذا الصندوق</span></div>
+      <div id="completedOpsList"></div>
     </div>
   </div>
-</div>
 
-<!-- MAIN APP VIEW -->
-<div id="appView" style="display:none;">
-  <div class="container">
-    <div class="card branch-hero">
-      <h2 id="heroBranchTitle">🇸🇾 صندوق سوريا (شام كاش)</h2>
-      <div style="font-size:12.5px; opacity:0.93;" id="heroCashierInfo">المسؤول: محاسب سوريا</div>
-      <div class="hero-meta">
-        <span class="hero-chip" id="chipRate">سعر الصرف: —</span>
-        <span class="hero-chip" id="chipTxCap">سقف العملية: $1500</span>
-        <span class="hero-chip" id="chipReceipt">الإشعار: إجباري</span>
-      </div>
-    </div>
-
-    <!-- TAB 1: TASKS -->
-    <div id="tab_tasks" class="section active">
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <div class="kpi-val" id="kpiPendingCount">0</div>
-          <div class="kpi-lbl">مهام بانتظار التنفيذ</div>
+  <!-- TAB 2: DIRECT CLIENT COLLECTION (AUTO-RECONCILES IN ADMIN!) -->
+  <div id="tab_collect" class="section">
+    <div class="card">
+      <div class="sec-title"><span>📥 تسجيل قبض دفع مسبق من زبون (يتأكد تلقائياً في الإدارة ✅)</span></div>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">بمجرد حفظ الدفعة هنا برقم هاتف الزبون أو كود الحجز (ST-XXXX)، يتم تأكيد دفعه أوتوماتيكياً داخل لوحة الإدارة!</p>
+      <div class="grid-2">
+        <div>
+          <label>اسم الزبون / المعتمر *</label>
+          <input type="text" id="col_name" placeholder="الاسم الكامل">
         </div>
-        <div class="kpi-box">
-          <div class="kpi-val green" id="kpiSheikhPending">0</div>
-          <div class="kpi-lbl">🕌 دفعات شيوخ وجوامع معلقة</div>
+        <div>
+          <label>كود الطلب (إن وجد — مثال: ST-4821)</label>
+          <input type="text" id="col_code" dir="ltr" placeholder="ST-XXXX" style="text-align:center; font-weight:900;">
         </div>
       </div>
 
-      <div class="card">
-        <div class="filter-bar" id="taskFilterBar">
-          <button class="f-pill active" onclick="setTaskFilter('pending', this)">⏳ قيد التنفيذ</button>
-          <button class="f-pill" onclick="setTaskFilter('sheikh', this)">🕌 مستحقات الشيوخ والجوامع</button>
-          <button class="f-pill" onclick="setTaskFilter('completed', this)">✅ المكتملة</button>
-          <button class="f-pill" onclick="setTaskFilter('all', this)">الكل</button>
-        </div>
-        <div id="tasksList"></div>
+      <label>رقم واتساب الزبون *</label>
+      <div class="phone-row">
+        <select id="col_phoneCode"></select>
+        <input type="tel" id="col_phone" placeholder="9XXXXXXXX">
       </div>
-    </div>
+      <span id="col_phonePrev" class="phone-preview-chip"></span>
 
-    <!-- TAB 2: RECORD NEW MOVEMENT (WITH LIVE CLIENT ORDER AUTO-SYNC) -->
-    <div id="tab_new" class="section">
-      <div class="card">
-        <h3 style="margin:0 0 10px; font-size:15.5px;">➕ تسجيل حركة مالية / قبض دفع مسبق من زبون</h3>
-        <label>نوع الحركة *</label>
-        <select id="n_kind" onchange="toggleNewKindFields()">
-          <option value="collect_client">📥 قبض دفع مسبق من معتمر / زبون (يحدّث طلبه تلقائياً بالإدارة ✅)</option>
-          <option value="pay_sheikh_mosque">🕌 صرف مستحقات جامع / شيخ (10%)</option>
-          <option value="pay_marketer">🤝 صرف عمولة مسوّق</option>
-          <option value="pay_supplier">✈️ دفعة لمورّد / مكتب عمرة / نقل</option>
-          <option value="transfer_out">🔄 تحويل مقاصة لصندوق دولة أخرى</option>
-          <option value="expense">🧾 مصروف تشغيلي</option>
-        </select>
+      <div class="grid-2">
+        <div>
+          <label>المبلغ المقبوض بالدولار ($) *</label>
+          <input type="number" id="col_amount" step="0.01" placeholder="600" oninput="updateLocalCurrencyHint()">
+          <div id="col_localHint" style="font-size:11.5px; color:var(--green); font-weight:800; margin-top:4px;"></div>
+        </div>
+        <div>
+          <label>تاريخ القبض (دولاب الأرقام)</label>
+          <input type="hidden" id="col_date">
+          <button type="button" class="dial-trigger" id="col_dateTrig" onclick="openCashierDateWheel()"></button>
+        </div>
+      </div>
 
-        <!-- AUTO-LINK TO CLIENT ORDER BLOCK -->
-        <div id="n_orderLinkBlock" class="auto-link-box">
-          <label style="margin-top:0; color:var(--blue);">🔗 ربط مباشر بطلب زبون (لتحديث حالة الدفع أوتوماتيكياً في لوحة الإدارة)</label>
-          <select id="n_orderSelect" onchange="onSelectClientOrder()">
-            <option value="">— زبون جديد / دفع مسبق قبل تسجيل الطلب —</option>
+      <div class="grid-2">
+        <div>
+          <label>قناة الاستلام *</label>
+          <select id="col_channel">
+            <option value="شام كاش (سوريا)">شام كاش (سوريا)</option>
+            <option value="Whish Money (لبنان)">Whish Money (لبنان)</option>
+            <option value="صندوق دبي (خارجي)">صندوق دبي / تحويل عالمي</option>
+            <option value="كاش باليد">كاش باليد</option>
           </select>
-          <div class="grid-2">
-            <div>
-              <label>كود الطلب (إن وجد)</label>
-              <input type="text" id="n_bookingCode" placeholder="مثال: ST-4521" dir="ltr">
-            </div>
-            <div>
-              <label>رقم واتساب الزبون (للربط التلقائي)</label>
-              <div class="phone-row">
-                <select id="n_clientCode"></select>
-                <input type="tel" id="n_clientPhone" placeholder="9XXXXXXXX">
-              </div>
-              <span id="n_clientPhonePrev" class="phone-preview-chip"></span>
-            </div>
-          </div>
         </div>
-
-        <div id="n_sheikhBlock" style="display:none; background:var(--green-soft); padding:10px; border-radius:12px; margin-top:10px;">
-          <label style="margin-top:0;">اسم الجامع *</label>
-          <input type="text" id="n_mosqueName" placeholder="مثال: جامع النور">
-          <label>اسم الشيخ المستلم *</label>
-          <input type="text" id="n_sheikhName" placeholder="مثال: الشيخ أبو عبد الله">
-          <label>رقم هاتف الشيخ</label>
-          <div class="phone-row">
-            <select id="n_sheikhCode"></select>
-            <input type="tel" id="n_sheikhPhone" placeholder="9XXXXXXXX">
-          </div>
-          <span id="n_sheikhPhonePrev" class="phone-preview-chip"></span>
-        </div>
-
-        <label id="n_benefLbl">اسم الزبون / الطرف *</label>
-        <input type="text" id="n_benefName" placeholder="اكتب الاسم الكامل">
-
-        <div class="grid-2">
-          <div>
-            <label>المبلغ بالدولار ($) *</label>
-            <input type="number" id="n_amount" step="0.01" placeholder="100" oninput="updateNewLocalPreview()">
-          </div>
-          <div>
-            <label>قناة التحويل / الدفع *</label>
-            <select id="n_channel">
-              <option value="شام كاش (سوريا)">شام كاش (Sham Cash)</option>
-              <option value="Whish Money (لبنان)">Whish Money (لبنان)</option>
-              <option value="ويسترن يونيون (Western Union)">ويسترن يونيون (Western Union)</option>
-              <option value="تحويل عالمي (International Transfer)">تحويل عالمي (International Transfer)</option>
-              <option value="صندوق دبي (خارجي)">تحويل بنكي دبي / صرافة</option>
-              <option value="كاش باليد">كاش باليد</option>
-            </select>
-          </div>
-        </div>
-        <div id="n_localPreview" style="font-size:12px; font-weight:800; color:var(--green); margin-top:6px;"></div>
-
-        <label>رقم الحوالة / المرجع / MTCN (اختياري)</label>
-        <input type="text" id="n_refCode" placeholder="رقم العملية أو MTCN لو ويسترن يونيون" dir="ltr">
-
-        <label>صورة الوصل / الإشعار</label>
-        <input type="file" id="n_receiptFile" accept="image/*" onchange="handleFileCompress(this, 'new')">
-        <img id="n_receiptPreview" class="receipt-thumb" style="display:none;" alt="معاينة الوصل">
-
-        <div class="grid-2">
-          <div>
-            <label>تاريخ الحركة (عجلة الأرقام)</label>
-            <input type="hidden" id="n_opDate">
-            <button type="button" class="dial-trigger" id="n_opDateTrig" onclick="openCashierDateWheel()"></button>
-          </div>
-          <div>
-            <label>وقت الحركة (عجلة الأرقام)</label>
-            <input type="hidden" id="n_opTime">
-            <button type="button" class="dial-trigger" id="n_opTimeTrig" onclick="openCashierTimeWheel()"></button>
-          </div>
-        </div>
-
-        <label>ملاحظات</label>
-        <textarea id="n_note" placeholder="تفاصيل إضافية للحركة..."></textarea>
-
-        <button class="btn btn-green" style="margin-top:12px;" onclick="createCashierMovement()">💾 حفظ وتأكيد الدفع أوتوماتيكياً للإدارة ✅</button>
-      </div>
-    </div>
-
-    <!-- TAB 3: DAILY RECONCILIATION -->
-    <div id="tab_audit" class="section">
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <div class="kpi-val green" id="audIn">$0</div>
-          <div class="kpi-lbl">إجمالي المقبوضات</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-val" id="audOut">$0</div>
-          <div class="kpi-lbl">إجمالي المدفوعات</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-val green" id="audSheikhTotal">$0</div>
-          <div class="kpi-lbl">🕌 إجمالي مدفوعات الشيوخ</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-val" id="audNet">$0</div>
-          <div class="kpi-lbl">الرصيد الدفتري في الصندوق</div>
+        <div>
+          <label>رقم مرجع العملية / الوصل</label>
+          <input type="text" id="col_ref" dir="ltr" placeholder="رقم الحوالة / الإشعار">
         </div>
       </div>
 
-      <div class="card">
-        <h3 style="margin:0 0 8px; font-size:15.5px;">⚖️ مطابقة الجرد اليومي وإغلاق الوردية</h3>
-        <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">أدخل الرصيد الفعلي الموجود حالياً في محفظتك (بالدولار) لمقارنته مع الرصيد المسجّل في النظام:</p>
-        <label>الرصيد الفعلي الموجود بيدك / في المحفظة ($)</label>
-        <input type="number" id="aud_actual" step="0.01" placeholder="أدخل المبلغ الفعلي" oninput="calcAuditDiff()">
-        <div id="audDiffBox" style="margin-top:10px; font-size:13.5px; font-weight:900;"></div>
+      <label>صورة وصل الدفع / إشعار شام كاش (تُفتح للتكبير عند الضغط)</label>
+      <input type="file" id="col_receiptFile" accept="image/*" onchange="compressCashierImg(this, 'collect')">
+      <img id="col_receiptPrev" class="receipt-thumb" style="display:none;" alt="معاينة وصل القبض">
 
-        <button class="btn btn-maroon" style="margin-top:14px;" onclick="sendShiftReportWa()">📲 إرسال تقرير الجرد اليومي للإدارة واتساب</button>
-      </div>
+      <label>ملاحظات</label>
+      <textarea id="col_note" placeholder="مثال: دفعة عمرة كاملة لشخصين..."></textarea>
+
+      <button class="btn btn-green" style="margin-top:12px;" onclick="submitDirectCollection()">💾 تأكيد القبض ومزامنته مع الإدارة ☁️</button>
     </div>
   </div>
 
-  <div class="bottom-nav">
-    <button class="nav-item active" id="nav_tasks" onclick="switchTab('tasks')">
-      <span class="ico">📋</span><span>مهام الصرف</span>
-    </button>
-    <button class="nav-item" id="nav_new" onclick="switchTab('new')">
-      <span class="ico">➕</span><span>قبض / حركة</span>
-    </button>
-    <button class="nav-item" id="nav_audit" onclick="switchTab('audit')">
-      <span class="ico">⚖️</span><span>الجرد اليومي</span>
-    </button>
+  <!-- TAB 3: LIVE CURRENCY CALCULATOR -->
+  <div id="tab_calc" class="section">
+    <div class="card">
+      <div class="sec-title"><span>💱 حاسبة أسعار الصرف المعتمدة من الإدارة</span></div>
+      <div class="grid-2">
+        <div>
+          <label>المبلغ بالدولار ($)</label>
+          <input type="number" id="calc_usd" value="100" step="0.01" oninput="runRateCalc()">
+        </div>
+        <div>
+          <label>العملة المحلية للفرع</label>
+          <input type="text" id="calc_localOut" readonly style="font-weight:900; color:var(--green);">
+        </div>
+      </div>
+      <div id="ratesSummaryBox" style="margin-top:12px; font-size:12.5px; line-height:1.8; font-weight:700; color:var(--muted);"></div>
+    </div>
   </div>
 </div>
 
-<!-- EXECUTE TASK MODAL -->
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+  <button class="nav-item active" id="nav_tasks" onclick="switchTab('tasks')"><span class="ico">📋</span><span>المهام والصندوق</span></button>
+  <button class="nav-item" id="nav_collect" onclick="switchTab('collect')"><span class="ico">📥</span><span>قبض من زبون</span></button>
+  <button class="nav-item" id="nav_calc" onclick="switchTab('calc')"><span class="ico">💱</span><span>حاسبة الصرف</span></button>
+</div>
+
+<!-- EXECUTE PENDING TASK MODAL -->
 <div class="modal-bg" id="execModal">
   <div class="modal-box">
-    <h3 style="margin:0 0 8px; font-size:16px;">✅ تنفيذ المهمة وإرفاق الوصل</h3>
+    <h3 style="margin:0 0 8px; font-size:16px;">✅ تأكيد تنفيذ المهمة وإرفاق الوصل</h3>
     <input type="hidden" id="ex_opId">
-    <div id="ex_summary" style="background:var(--gold-soft); padding:10px; border-radius:12px; font-size:12.5px; line-height:1.7; margin-bottom:10px;"></div>
-
-    <label>قناة التحويل الفعلية المستخدمة</label>
-    <select id="ex_channel">
-      <option value="شام كاش (سوريا)">شام كاش (Sham Cash)</option>
-      <option value="ويسترن يونيون (Western Union)">ويسترن يونيون (Western Union)</option>
-      <option value="تحويل عالمي (International Transfer)">تحويل عالمي (International Transfer)</option>
-      <option value="Whish Money (لبنان)">Whish Money (لبنان)</option>
-      <option value="صندوق دبي (خارجي)">تحويل بنكي دبي / صرافة</option>
-      <option value="كاش باليد">كاش باليد</option>
-    </select>
-
-    <label>رقم الحوالة / المرجع / كود MTCN</label>
-    <input type="text" id="ex_refCode" placeholder="مثال: رقم إشعار شام كاش أو MTCN ويسترن يونيون" dir="ltr">
-
-    <label id="ex_receiptLbl">صورة الوصل / الإشعار *</label>
-    <input type="file" id="ex_receiptFile" accept="image/*" onchange="handleFileCompress(this, 'exec')">
-    <img id="ex_receiptPreview" class="receipt-thumb" style="display:none;" alt="معاينة الإشعار">
-
-    <label>ملاحظة المحاسب (اختياري)</label>
-    <textarea id="ex_note" placeholder="تم التنفيذ بنجاح..."></textarea>
-
+    <div id="ex_summary" style="background:var(--gold-soft); border-radius:12px; padding:10px; font-size:12.5px; font-weight:800; margin-bottom:10px;"></div>
+    <label>رقم المرجع / الحوالة</label>
+    <input type="text" id="ex_ref" dir="ltr" placeholder="رقم إشعار شام كاش / ويسترن يونيون">
+    <label>صورة الوصل / الإشعار <span id="ex_recReqLbl" style="color:var(--danger);"></span></label>
+    <input type="file" id="ex_receiptFile" accept="image/*" onchange="compressCashierImg(this, 'exec')">
+    <img id="ex_receiptPrev" class="receipt-thumb" style="display:none;" alt="معاينة وصل التنفيذ">
+    <label>ملاحظة للإدارة (اختياري)</label>
+    <input type="text" id="ex_note" placeholder="تم التحويل والتسليم بنجاح">
     <div style="display:flex; gap:8px; margin-top:12px;">
-      <button class="btn btn-green" onclick="confirmExecuteOp()">تأكيد التنفيذ وحفظ الوصل ✅</button>
+      <button class="btn btn-green" onclick="confirmExecuteOp()">✅ اعتماد التنفيذ وإرساله للإدارة</button>
       <button class="btn btn-outline btn-sm" onclick="closeModal('execModal')">إلغاء</button>
     </div>
-  </div>
-</div>
-
-<!-- FULL RECEIPT MODAL -->
-<div class="modal-bg" id="imgModal" onclick="closeModal('imgModal')">
-  <div class="modal-box" style="padding:8px; text-align:center;" onclick="event.stopPropagation()">
-    <img id="fullImg" style="width:100%; border-radius:12px; display:block;" alt="الوصل">
-    <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="closeModal('imgModal')">إغلاق</button>
   </div>
 </div>
 
@@ -596,6 +615,57 @@ textarea { min-height: 70px; resize: vertical; }
 </div>
 
 
+
+
+<!-- UNIVERSAL IMAGE LIGHTBOX -->
+<div class="sky-lb-bg" id="skyLightboxModal" onclick="SkyLightbox.close()">
+  <div class="sky-lb-toolbar" onclick="event.stopPropagation()">
+    <div class="sky-lb-title" id="skyLbTitle">🖼️ عرض الصورة</div>
+    <div style="display:flex; gap:6px;">
+      <button type="button" class="pill-btn" style="background:#262b35; color:#f6d98e; border-color:rgba(212,175,90,0.4);" onclick="SkyLightbox.toggleZoom()">🔍 تكبير</button>
+      <a id="skyLbDownload" class="pill-btn" style="background:#262b35; color:#fff; border-color:rgba(255,255,255,0.22); text-decoration:none;" download="skytitan-image.jpg">⬇️ حفظ</a>
+      <button type="button" class="pill-btn" style="background:#7f1d1d; color:#fff; border-color:#ef4444;" onclick="SkyLightbox.close()">✕ إغلاق</button>
+    </div>
+  </div>
+  <div class="sky-lb-stage" onclick="event.stopPropagation()">
+    <img id="skyLbImg" class="sky-lb-img no-lightbox" onclick="SkyLightbox.toggleZoom()" alt="معاينة كاملة">
+  </div>
+</div>
+
+<!-- INTERACTIVE NOTIFICATIONS MODAL -->
+<div class="modal-bg" id="skyNotifModal" onclick="SkyNotif.close()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+      <h3 style="margin:0; font-size:16px;">🔔 مركز الإشعارات والمهام</h3>
+      <div style="display:flex; gap:5px;">
+        <button type="button" class="ord-btn pin" onclick="SkyNotif.markAllRead()">✓ الكل مقروء</button>
+        <button type="button" class="ord-btn" onclick="SkyNotif.close()">✕</button>
+      </div>
+    </div>
+    <div class="filter-bar" style="margin-bottom:10px;">
+      <button type="button" class="f-pill active" id="sn_f_all" onclick="SkyNotif.setFilter('all')">الكل</button>
+      <button type="button" class="f-pill" id="sn_f_unread" onclick="SkyNotif.setFilter('unread')">🔴 غير مقروء فقط</button>
+    </div>
+    <div id="skyNotifList"></div>
+  </div>
+</div>
+
+<!-- GUIDED TOUR BUBBLE OVERLAY -->
+<div class="sky-tour-backdrop" id="skyTourBackdrop" onclick="SkyTour.skip()"></div>
+<div class="sky-tour-ring" id="skyTourRing"></div>
+<div class="sky-tour-bubble" id="skyTourBubble">
+  <div class="sky-tour-top">
+    <span class="sky-tour-step" id="skyTourStep">دليل سريع 1</span>
+    <button type="button" class="sky-tour-skip" onclick="SkyTour.skip()">تخطي الشرح ✕</button>
+  </div>
+  <div class="sky-tour-title" id="skyTourTitle"></div>
+  <div class="sky-tour-desc" id="skyTourDesc"></div>
+  <div class="sky-tour-foot">
+    <button type="button" class="sky-tour-btn prev" id="skyTourPrev" onclick="SkyTour.prev()">→ السابق</button>
+    <button type="button" class="sky-tour-btn next" id="skyTourNext" onclick="SkyTour.next()">التالي ←</button>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
@@ -607,11 +677,11 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "149973635247",
   appId: "1:149973635247:web:30ccf8b26ef3d738cb445a"
 };
-
 const DEFAULT_LOGO = "data:image/jpeg;base64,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";
-const DEFAULT_CASHIERS = {"syria": {"id": "syria", "title": "🇸🇾 صندوق سوريا (شام كاش)", "wallet": "شام كاش (سوريا)", "currency": "SYP", "currencyName": "ليرة سورية", "rateKey": "syp", "cashierName": "محاسب سوريا", "phone": "", "code": "SY-2026", "txLimit": 1500, "dailyLimit": 5000, "requireApproval": false, "requireReceipt": true}, "lebanon": {"id": "lebanon", "title": "🇱🇧 صندوق لبنان (Whish Money)", "wallet": "Whish Money (لبنان)", "currency": "LBP", "currencyName": "ليرة لبنانية", "rateKey": "lbp", "cashierName": "حسين — لبنان", "phone": "", "code": "LB-2026", "txLimit": 2000, "dailyLimit": 7000, "requireApproval": false, "requireReceipt": true}, "dubai": {"id": "dubai", "title": "🇦🇪 صندوق دبي (الدفع الخارجي)", "wallet": "صندوق دبي (خارجي)", "currency": "AED", "currencyName": "درهم إماراتي", "rateKey": "aed", "cashierName": "محاسب دبي", "phone": "", "code": "AE-2026", "txLimit": 3000, "dailyLimit": 10000, "requireApproval": false, "requireReceipt": true}};
-const LS_SESSION = 'st_cashier_session_v9';
 const COUNTRY_CODES = [{"code": "+963", "label": "🇸🇾 +963 سوريا"}, {"code": "+961", "label": "🇱🇧 +961 لبنان"}, {"code": "+962", "label": "🇯🇴 +962 الأردن"}, {"code": "+966", "label": "🇸🇦 +966 السعودية"}, {"code": "+971", "label": "🇦🇪 +971 الإمارات"}, {"code": "+964", "label": "🇮🇶 +964 العراق"}, {"code": "+20", "label": "🇪🇬 +20 مصر"}, {"code": "+90", "label": "🇹🇷 +90 تركيا"}, {"code": "+965", "label": "🇰🇼 +965 الكويت"}, {"code": "+974", "label": "🇶🇦 +974 قطر"}, {"code": "+973", "label": "🇧🇭 +973 البحرين"}, {"code": "+968", "label": "🇴🇲 +968 عُمان"}, {"code": "+49", "label": "🇩🇪 +49 ألمانيا"}, {"code": "+46", "label": "🇸🇪 +46 السويد"}, {"code": "+31", "label": "🇳🇱 +31 هولندا"}, {"code": "+1", "label": "🇺🇸 +1 أمريكا"}];
+const DEFAULT_CASHIERS = {"syria": {"id": "syria", "title": "🇸🇾 صندوق سوريا (شام كاش)", "wallet": "شام كاش (سوريا)", "currency": "SYP", "currencyName": "ليرة سورية", "rateKey": "syp", "cashierName": "محاسب سوريا", "phone": "", "code": "SY-2026", "txLimit": 1500, "dailyLimit": 5000, "requireApproval": false, "requireReceipt": true}, "lebanon": {"id": "lebanon", "title": "🇱🇧 صندوق لبنان (Whish Money)", "wallet": "Whish Money (لبنان)", "currency": "LBP", "currencyName": "ليرة لبنانية", "rateKey": "lbp", "cashierName": "حسين — لبنان", "phone": "", "code": "LB-2026", "txLimit": 2000, "dailyLimit": 7000, "requireApproval": false, "requireReceipt": true}, "dubai": {"id": "dubai", "title": "🇦🇪 صندوق دبي (الدفع الخارجي)", "wallet": "صندوق دبي (خارجي)", "currency": "AED", "currencyName": "درهم إماراتي", "rateKey": "aed", "cashierName": "محاسب دبي", "phone": "", "code": "AE-2026", "txLimit": 3000, "dailyLimit": 10000, "requireApproval": false, "requireReceipt": true}};
+const LS_BRANCH_SESSION = 'st_cashier_session_v94';
+
 const SkyPhone = (function() {
   const knownCodes = COUNTRY_CODES.map(c => c.code.replace('+', '')).sort((a, b) => b.length - a.length);
   function toLatinDigits(str) {
@@ -1004,13 +1074,13 @@ const SkyWheel = (function() {
     const url = window.location.href.split('#')[0];
     const mf = {
       id: "skytitan-cashier-portal",
-      name: "بوابة الصناديق والمحاسبين — سكاي تايتن",
-      short_name: "المحاسبين 💼",
+      name: "بوابة المحاسبين وصناديق الدول — سكاي تايتن",
+      short_name: "الصناديق 💼",
       start_url: url,
       scope: url,
       display: "standalone",
-      background_color: "#5a0f24",
-      theme_color: "#5a0f24"
+      background_color: "#0f3d56",
+      theme_color: "#0f3d56"
     };
     const link = document.createElement('link');
     link.rel = 'manifest';
@@ -1022,528 +1092,803 @@ const SkyWheel = (function() {
 let db = null;
 let cashiersCfg = JSON.parse(JSON.stringify(DEFAULT_CASHIERS));
 let liveRates = { syp: 155, lbp: 89500, aed: 3.67 };
-let adminWaNumber = '96176684703';
-let activeBranch = null;
-let allOps = [];
-let livePublicOrders = [];
-let taskFilter = 'pending';
-let compressedReceipts = { new: '', exec: '' };
-let pendingLoginReqId = null;
+let activeBranchId = null;
+let branchOps = [];
+let tempColReceipt = '';
+let tempExecReceipt = '';
+let pendingApprovalReqId = null;
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
 }
-
+function fmtMoney(n) {
+  return '$' + (Number(n || 0)).toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(window._tTmr);
-  window._tTmr = setTimeout(() => el.classList.remove('show'), 2800);
+  window._tTmr = setTimeout(() => el.classList.remove('show'), 2900);
+}
+function fillCountrySelect(id, defCode) {
+  const sel = document.getElementById(id);
+  if (!sel) return;
+  sel.innerHTML = COUNTRY_CODES.map(c => `<option value="${c.code}">${c.label}</option>`).join('');
+  sel.value = defCode || '+963';
+}
+function openCashierDateWheel() {
+  SkyWheel.open({
+    mode: 'date',
+    inputId: 'col_date',
+    triggerId: 'col_dateTrig',
+    title: '🔐 لفّ العجلات لتاريخ القبض',
+    allowClear: false
+  });
 }
 
-function fmtMoney(n) {
-  return '$' + (Number(n || 0)).toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+// === V9.4 AUTO CLEAR STALE SERVICE WORKER CACHE ===
+(function clearStaleCaches() {
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister().catch(() => {}));
+      }).catch(() => {});
+    }
+    if ('caches' in window && !localStorage.getItem('st_cache_cleared_v94')) {
+      caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
+      localStorage.setItem('st_cache_cleared_v94', '1');
+    }
+  } catch(e) {}
+})();
+
+// === V9.4 UNIVERSAL IMAGE LIGHTBOX (TAP ANY IMAGE TO OPEN) ===
+const SkyLightbox = (function() {
+  function open(src, title) {
+    if (!src) return;
+    const modal = document.getElementById('skyLightboxModal');
+    const img = document.getElementById('skyLbImg');
+    const ttl = document.getElementById('skyLbTitle');
+    const dl = document.getElementById('skyLbDownload');
+    if (!modal || !img) return;
+    img.classList.remove('zoomed');
+    img.src = src;
+    if (ttl) ttl.textContent = title ? ('🖼️ ' + title) : '🖼️ معاينة الصورة بالحجم الكامل';
+    if (dl) dl.href = src;
+    modal.classList.add('open');
+  }
+  function close() {
+    const modal = document.getElementById('skyLightboxModal');
+    if (modal) modal.classList.remove('open');
+  }
+  function toggleZoom() {
+    const img = document.getElementById('skyLbImg');
+    if (img) img.classList.toggle('zoomed');
+  }
+  document.addEventListener('click', function(e) {
+    const img = e.target && e.target.closest ? e.target.closest('img') : null;
+    if (!img || img.classList.contains('no-lightbox')) return;
+    if (!img.src || img.src.endsWith('#')) return;
+    e.stopPropagation();
+    open(img.src, img.alt || 'صورة');
+  }, true);
+  return { open, close, toggleZoom };
+})();
+
+// === V9.4 INTERACTIVE NOTIFICATION CENTER (BELL + OPEN + MARK UNREAD) ===
+const SkyNotif = (function() {
+  let lsKey = 'st_notif_read_v94';
+  let items = [];
+  let filter = 'all';
+
+  function init(portalKey) {
+    lsKey = 'st_notif_read_' + portalKey + '_v94';
+  }
+  function getReadSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(lsKey) || '[]')); } catch(e) { return new Set(); }
+  }
+  function saveReadSet(set) {
+    localStorage.setItem(lsKey, JSON.stringify(Array.from(set).slice(-300)));
+  }
+  function setItems(list) {
+    items = Array.isArray(list) ? list : [];
+    updateBadge();
+    const modal = document.getElementById('skyNotifModal');
+    if (modal && modal.classList.contains('open')) render();
+  }
+  function updateBadge() {
+    const readSet = getReadSet();
+    const unreadCnt = items.filter(it => !readSet.has(String(it.id))).length;
+    const el = document.getElementById('bellCount');
+    if (!el) return;
+    el.textContent = unreadCnt;
+    el.classList.toggle('zero', unreadCnt === 0);
+  }
+  function setFilter(f) {
+    filter = f;
+    const bAll = document.getElementById('sn_f_all');
+    const bUn = document.getElementById('sn_f_unread');
+    if (bAll) bAll.classList.toggle('active', f === 'all');
+    if (bUn) bUn.classList.toggle('active', f === 'unread');
+    render();
+  }
+  function toggleRead(id, forceRead) {
+    const readSet = getReadSet();
+    const sid = String(id);
+    const shouldRead = (typeof forceRead === 'boolean') ? forceRead : !readSet.has(sid);
+    if (shouldRead) readSet.add(sid);
+    else readSet.delete(sid);
+    saveReadSet(readSet);
+    updateBadge();
+    render();
+    if (typeof toast === 'function') {
+      toast(shouldRead ? 'تم التعيين كمقروء ✓' : '🔴 تم التعيين كغير مقروء لمتابعته لاحقاً');
+    }
+  }
+  function markAllRead() {
+    const readSet = getReadSet();
+    items.forEach(it => readSet.add(String(it.id)));
+    saveReadSet(readSet);
+    updateBadge();
+    render();
+    if (typeof toast === 'function') toast('تم تعيين جميع الإشعارات كمقروءة ✓');
+  }
+  function triggerItem(idx) {
+    const shown = getFilteredItems();
+    const it = shown[idx];
+    if (!it) return;
+    const readSet = getReadSet();
+    readSet.add(String(it.id));
+    saveReadSet(readSet);
+    updateBadge();
+    close();
+    if (typeof it.onOpen === 'function') {
+      try { it.onOpen(); } catch(e) { console.error(e); }
+    }
+  }
+  function getFilteredItems() {
+    const readSet = getReadSet();
+    return items.filter(it => filter === 'all' || !readSet.has(String(it.id)));
+  }
+  function render() {
+    const wrap = document.getElementById('skyNotifList');
+    if (!wrap) return;
+    const readSet = getReadSet();
+    const list = getFilteredItems();
+    if (!list.length) {
+      wrap.innerHTML = `<div class="empty-note">${filter === 'unread' ? '🎉 لا توجد إشعارات غير مقروءة حالياً.' : 'لا توجد إشعارات حالياً.'}</div>`;
+      return;
+    }
+    wrap.innerHTML = list.map((it, idx) => {
+      const isUnread = !readSet.has(String(it.id));
+      const safeId = String(it.id).replace(/'/g, "\'");
+      return `
+        <div class="notif-item ${isUnread ? 'unread' : ''}">
+          <div class="notif-click-zone" onclick="SkyNotif.triggerItem(${idx})">
+            <div class="notif-head">
+              <div style="display:flex; align-items:flex-start; gap:7px; flex:1;">
+                <span class="notif-dot"></span>
+                <div>
+                  <div class="notif-title">${esc(it.icon || '🔔')} ${esc(it.title || '')}</div>
+                  ${it.body ? `<div class="notif-body">${esc(it.body)}</div>` : ''}
+                </div>
+              </div>
+              <span class="badge ${isUnread ? 'gold' : ''}">${isUnread ? 'غير مقروء' : 'مقروء'}</span>
+            </div>
+          </div>
+          <div class="notif-meta">
+            <span>${esc(it.timeText || '')}</span>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="ord-btn pin" onclick="SkyNotif.triggerItem(${idx})">دخول ↗</button>
+              <button type="button" class="ord-btn" onclick="SkyNotif.toggleRead('${safeId}', ${isUnread ? 'true' : 'false'})">${isUnread ? '✓ كمقروء' : '🔴 كغير مقروء'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  function open() {
+    render();
+    const modal = document.getElementById('skyNotifModal');
+    if (modal) modal.classList.add('open');
+  }
+  function close() {
+    const modal = document.getElementById('skyNotifModal');
+    if (modal) modal.classList.remove('open');
+  }
+  function fmtTime(ts) {
+    if (!ts) return '';
+    try { return new Date(ts).toLocaleString('ar-EG', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }); } catch(e) { return ''; }
+  }
+  return { init, setItems, open, close, setFilter, toggleRead, markAllRead, triggerItem, fmtTime };
+})();
+
+// === V9.4 RICH TARGETED LIVE ANNOUNCEMENT RENDERER ===
+function isAnnouncementForPortal(annObj, portalRole) {
+  if (!annObj) return false;
+  const tgt = annObj.target || 'all';
+  if (tgt === 'all') return true;
+  if (tgt === 'clients') return portalRole === 'clients';
+  if (tgt === 'partners_mosques') return portalRole === 'partner' || portalRole === 'mosques';
+  if (tgt === 'mosques_only') return portalRole === 'mosques';
+  if (tgt === 'cashiers') return portalRole === 'cashier';
+  return true;
+}
+function renderRichAnnouncement(barId, dataDoc, portalRole) {
+  const el = document.getElementById(barId);
+  if (!el) return null;
+  const rawObj = (dataDoc && dataDoc.announcementObj && typeof dataDoc.announcementObj === 'object')
+    ? dataDoc.announcementObj
+    : { text: (dataDoc && dataDoc.announcement) || '', img: '', link: '', linkLabel: '', target: 'all', updatedAt: (dataDoc && dataDoc.updatedAt) || 0 };
+  const text = (rawObj.text || '').trim();
+  const img = (rawObj.img || '').trim();
+  const link = (rawObj.link || '').trim();
+  const linkLabel = (rawObj.linkLabel || '').trim() || 'فتح الرابط المباشر ↗';
+  if ((!text && !img && !link) || !isAnnouncementForPortal(rawObj, portalRole)) {
+    el.style.display = 'none';
+    el.innerHTML = '';
+    return null;
+  }
+  const safeHref = /^https?:\/\//i.test(link) ? link : (link ? ('https://' + link) : '');
+  el.style.display = 'block';
+  el.innerHTML = `
+    <div class="ann-bar-top">
+      <span class="badge gold">📢 إعلان وتعميم مباشر من الإدارة</span>
+      ${img ? '<span style="font-size:10.5px; color:var(--muted); font-weight:700;">اضغط على الصورة للتكبير 🔍</span>' : ''}
+    </div>
+    ${text ? `<div class="ann-bar-text">${esc(text)}</div>` : ''}
+    ${img ? `<img class="ann-bar-img" src="${img}" alt="صورة الإعلان الرسمي">` : ''}
+    ${safeHref ? `<a class="ann-bar-link" href="${esc(safeHref)}" target="_blank" rel="noopener">🔗 ${esc(linkLabel)}</a>` : ''}
+  `;
+  return Object.assign({}, rawObj, { text, img, link: safeHref, linkLabel });
 }
 
-function getBranchRate(branchKey) {
-  const b = cashiersCfg[branchKey] || DEFAULT_CASHIERS[branchKey];
-  if (!b) return { rate: 1, curr: 'USD' };
-  const r = Number(liveRates[b.rateKey] || 1);
-  return { rate: r, curr: b.currency || 'USD', name: b.currencyName || '' };
+// === V9.4 LONG-PRESS MOBILE & DESKTOP DRAG-AND-DROP REORDER ENGINE ===
+const SkyDragSort = (function() {
+  function attach(containerId, onReorder) {
+    const container = document.getElementById(containerId);
+    if (!container || container._dragBound) return;
+    container._dragBound = true;
+
+    let draggingEl = null;
+    let fromIdx = -1;
+    let currentOverIdx = -1;
+    let holdTimer = null;
+    let startX = 0, startY = 0;
+    let isDragging = false;
+
+    function getCards() {
+      return Array.from(container.querySelectorAll('.draggable-card'));
+    }
+    function clearVisuals() {
+      getCards().forEach(c => {
+        c.classList.remove('dragging-active');
+        c.classList.remove('drag-over-target');
+      });
+    }
+    function startDrag(card) {
+      const cards = getCards();
+      fromIdx = cards.indexOf(card);
+      if (fromIdx < 0 || cards.length < 2) return;
+      isDragging = true;
+      draggingEl = card;
+      currentOverIdx = fromIdx;
+      card.classList.add('dragging-active');
+      if (navigator.vibrate) { try { navigator.vibrate(25); } catch(e) {} }
+      if (typeof toast === 'function') toast('✋ اسحب للأعلى أو للأسفل ثم ارفع إصبعك للترتيب');
+    }
+    function handleMove(clientX, clientY) {
+      if (!isDragging || !draggingEl) return;
+      const cards = getCards();
+      cards.forEach(c => c.classList.remove('drag-over-target'));
+      for (let i = 0; i < cards.length; i++) {
+        const rect = cards[i].getBoundingClientRect();
+        if (clientY >= rect.top && clientY <= rect.bottom) {
+          currentOverIdx = i;
+          if (i !== fromIdx) cards[i].classList.add('drag-over-target');
+          break;
+        }
+      }
+      if (clientY < 90) window.scrollBy(0, -10);
+      else if (clientY > window.innerHeight - 90) window.scrollBy(0, 10);
+    }
+    function finishDrag() {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+      if (isDragging && fromIdx >= 0 && currentOverIdx >= 0 && fromIdx !== currentOverIdx) {
+        const f = fromIdx, t = currentOverIdx;
+        clearVisuals();
+        isDragging = false;
+        draggingEl = null;
+        fromIdx = -1;
+        currentOverIdx = -1;
+        if (typeof onReorder === 'function') onReorder(f, t);
+        return;
+      }
+      clearVisuals();
+      isDragging = false;
+      draggingEl = null;
+      fromIdx = -1;
+      currentOverIdx = -1;
+    }
+
+    container.addEventListener('touchstart', function(e) {
+      if (e.touches.length !== 1) return;
+      const target = e.target;
+      if (target.closest('button, a, input, select, textarea, img')) {
+        if (!target.closest('.drag-handle')) return;
+      }
+      const card = target.closest('.draggable-card');
+      if (!card) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      const isHandle = Boolean(target.closest('.drag-handle'));
+      clearTimeout(holdTimer);
+      if (isHandle) {
+        startDrag(card);
+      } else {
+        holdTimer = setTimeout(() => startDrag(card), 340);
+      }
+    }, { passive: true });
+
+    container.addEventListener('touchmove', function(e) {
+      if (e.touches.length !== 1) return;
+      const tx = e.touches[0].clientX, ty = e.touches[0].clientY;
+      if (!isDragging) {
+        if (Math.hypot(tx - startX, ty - startY) > 10) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+        return;
+      }
+      e.preventDefault();
+      handleMove(tx, ty);
+    }, { passive: false });
+
+    container.addEventListener('touchend', finishDrag);
+    container.addEventListener('touchcancel', finishDrag);
+
+    container.addEventListener('mousedown', function(e) {
+      if (e.button !== 0) return;
+      const target = e.target;
+      if (target.closest('button, a, input, select, textarea, img') && !target.closest('.drag-handle')) return;
+      const card = target.closest('.draggable-card');
+      if (!card) return;
+      startX = e.clientX; startY = e.clientY;
+      const isHandle = Boolean(target.closest('.drag-handle'));
+      clearTimeout(holdTimer);
+      if (isHandle) {
+        e.preventDefault();
+        startDrag(card);
+      } else {
+        holdTimer = setTimeout(() => startDrag(card), 340);
+      }
+    });
+    window.addEventListener('mousemove', function(e) {
+      if (!isDragging) {
+        if (holdTimer && Math.hypot(e.clientX - startX, e.clientY - startY) > 8) {
+          clearTimeout(holdTimer); holdTimer = null;
+        }
+        return;
+      }
+      e.preventDefault();
+      handleMove(e.clientX, e.clientY);
+    });
+    window.addEventListener('mouseup', function() {
+      if (holdTimer || isDragging) finishDrag();
+    });
+  }
+  return { attach };
+})();
+
+// === V9.4 INTERACTIVE COACHMARK BUBBLE TOUR (WITH SKIP & REPLAY) ===
+const SkyTour = (function() {
+  let tourKey = 'st_tour_done_v94';
+  let steps = [];
+  let idx = 0;
+  let active = false;
+
+  function configure(portalKey, stepList) {
+    tourKey = 'st_tour_done_' + portalKey + '_v94';
+    steps = Array.isArray(stepList) ? stepList : [];
+  }
+  function start(force) {
+    if (!steps.length) return;
+    if (!force && localStorage.getItem(tourKey) === '1') return;
+    active = true;
+    idx = 0;
+    document.getElementById('skyTourBackdrop').classList.add('open');
+    document.getElementById('skyTourBubble').classList.add('open');
+    showStep(0);
+  }
+  function showStep(i) {
+    if (!active || !steps[i]) { skip(); return; }
+    idx = i;
+    const st = steps[i];
+    if (typeof st.beforeShow === 'function') {
+      try { st.beforeShow(); } catch(e) {}
+    }
+    const target = st.selector ? document.querySelector(st.selector) : null;
+    const ring = document.getElementById('skyTourRing');
+    const bubble = document.getElementById('skyTourBubble');
+    document.getElementById('skyTourStep').textContent = `دليل سريع ${i + 1} / ${steps.length}`;
+    document.getElementById('skyTourTitle').textContent = st.title || '';
+    document.getElementById('skyTourDesc').textContent = st.desc || '';
+    document.getElementById('skyTourPrev').style.display = i > 0 ? 'inline-flex' : 'none';
+    document.getElementById('skyTourNext').textContent = (i === steps.length - 1) ? 'فهمت، ابدأ الآن ✅' : 'التالي ←';
+
+    setTimeout(() => {
+      if (!active) return;
+      if (target && target.offsetParent !== null) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          if (!active) return;
+          const r = target.getBoundingClientRect();
+          const pad = 5;
+          ring.style.top = Math.max(4, r.top - pad) + 'px';
+          ring.style.left = Math.max(4, r.left - pad) + 'px';
+          ring.style.width = Math.min(window.innerWidth - 8, r.width + pad * 2) + 'px';
+          ring.style.height = (r.height + pad * 2) + 'px';
+          ring.classList.add('open');
+
+          const bw = bubble.offsetWidth || 320;
+          const bh = bubble.offsetHeight || 175;
+          let topPos = r.bottom + 14;
+          if (topPos + bh > window.innerHeight - 16) {
+            topPos = Math.max(14, r.top - bh - 14);
+          }
+          if (topPos + bh > window.innerHeight - 16) {
+            topPos = Math.max(14, (window.innerHeight - bh) / 2);
+          }
+          let leftPos = r.left + (r.width / 2) - (bw / 2);
+          leftPos = Math.max(12, Math.min(window.innerWidth - bw - 12, leftPos));
+          bubble.style.top = topPos + 'px';
+          bubble.style.left = leftPos + 'px';
+        }, 220);
+      } else {
+        ring.classList.remove('open');
+        const bw = bubble.offsetWidth || 320;
+        const bh = bubble.offsetHeight || 175;
+        bubble.style.top = Math.max(20, (window.innerHeight - bh) / 2) + 'px';
+        bubble.style.left = Math.max(12, (window.innerWidth - bw) / 2) + 'px';
+      }
+    }, 60);
+  }
+  function next() {
+    if (idx < steps.length - 1) showStep(idx + 1);
+    else skip();
+  }
+  function prev() {
+    if (idx > 0) showStep(idx - 1);
+  }
+  function skip() {
+    active = false;
+    localStorage.setItem(tourKey, '1');
+    document.getElementById('skyTourBackdrop').classList.remove('open');
+    document.getElementById('skyTourRing').classList.remove('open');
+    document.getElementById('skyTourBubble').classList.remove('open');
+  }
+  function maybeAutoStart(delayMs) {
+    if (localStorage.getItem(tourKey) === '1') return;
+    setTimeout(() => {
+      const anyModalOpen = document.querySelector('.modal-bg.open, .pin-overlay.open');
+      if (!anyModalOpen) start(false);
+    }, delayMs || 700);
+  }
+  return { configure, start, next, prev, skip, maybeAutoStart };
+})();
+
+
+function getBranchCfg() {
+  return (activeBranchId && cashiersCfg[activeBranchId]) ? cashiersCfg[activeBranchId] : DEFAULT_CASHIERS.syria;
 }
 
-function formatLocalAmount(usd, branchKey) {
-  const info = getBranchRate(branchKey);
-  const loc = Number(usd || 0) * info.rate;
-  return loc.toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' ' + info.curr;
-}
-
-function handleFileCompress(input, slot) {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    const img = new Image();
-    img.onload = function() {
-      const canvas = document.createElement('canvas');
-      const maxW = 720;
-      const scale = Math.min(1, maxW / img.width);
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
-      compressedReceipts[slot] = dataUrl;
-      const prevEl = document.getElementById(slot === 'new' ? 'n_receiptPreview' : 'ex_receiptPreview');
-      prevEl.src = dataUrl;
-      prevEl.style.display = 'block';
-      toast('تم تجهيز وضغط صورة الوصل ✅');
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-async function attemptLogin() {
-  const br = document.getElementById('login_branch').value;
-  const code = document.getElementById('login_code').value.trim();
+async function attemptBranchLogin() {
+  const br = document.getElementById('lg_branch').value;
+  const entered = document.getElementById('lg_code').value.trim();
   const cfg = cashiersCfg[br] || DEFAULT_CASHIERS[br];
-  if (!code) { toast('أدخل رمز الدخول'); return; }
-  if (code !== String(cfg.code || '').trim()) {
-    toast('❌ رمز الدخول غير صحيح لهذا الصندوق');
+  const msgEl = document.getElementById('lg_statusMsg');
+  if (!entered || entered.toLowerCase() !== String(cfg.code || '').toLowerCase()) {
+    msgEl.textContent = '❌ رمز الدخول غير صحيح لهذا الصندوق';
     return;
   }
-
   if (cfg.requireApproval && db) {
-    const reqId = 'LOGIN_' + br + '_' + Date.now();
-    pendingLoginReqId = reqId;
-    document.getElementById('approvalWaitBox').style.display = 'block';
+    const reqId = 'REQ_' + br + '_' + Date.now();
+    pendingApprovalReqId = reqId;
+    msgEl.textContent = '⏳ تم إرسال طلب موافقة الدخول للإدارة — بانتظار القبول...';
     try {
       await db.collection('public_config').doc('cashiers').set({
         loginRequests: {
-          [reqId]: {
-            id: reqId, branch: br, branchTitle: cfg.title, cashierName: cfg.cashierName,
-            status: 'pending', createdAt: Date.now()
-          }
+          [reqId]: { id: reqId, branchId: br, branchTitle: cfg.title, cashierName: cfg.cashierName || br, status: 'pending', createdAt: Date.now() }
         }
       }, { merge: true });
-      toast('بانتظار موافقة الإدارة على دخولك...');
-    } catch(e) {
-      completeLogin(br);
-    }
+    } catch(e) {}
     return;
   }
-  completeLogin(br);
+  enterBranch(br);
 }
 
-function completeLogin(br) {
-  activeBranch = br;
-  pendingLoginReqId = null;
-  document.getElementById('approvalWaitBox').style.display = 'none';
-  localStorage.setItem(LS_SESSION, JSON.stringify({ branch: br, at: Date.now() }));
-  document.getElementById('loginView').style.display = 'none';
-  document.getElementById('appView').style.display = 'block';
-  document.getElementById('logoutBtn').style.display = 'inline-flex';
-  updateBranchHeader();
-  renderTasks();
-  renderAudit();
-  renderClientOrdersDropdown();
-  toast('تم فتح الصندوق بنجاح ✅');
+function enterBranch(br) {
+  activeBranchId = br;
+  pendingApprovalReqId = null;
+  localStorage.setItem(LS_BRANCH_SESSION, br);
+  document.getElementById('loginGate').classList.add('hidden');
+  const cfg = getBranchCfg();
+  document.getElementById('branchHeaderTitle').textContent = cfg.title || 'صندوق الدولة';
+  document.getElementById('branchHeaderSub').textContent = `${cfg.cashierName || 'المحاسب'} • السقف: ${fmtMoney(cfg.txLimit || 1500)}`;
+  const chSel = document.getElementById('col_channel');
+  if (cfg.wallet && Array.from(chSel.options).some(o => o.value === cfg.wallet)) chSel.value = cfg.wallet;
+  renderBranchOps();
+  runRateCalc();
+  updateLocalCurrencyHint();
+  SkyTour.maybeAutoStart(650);
 }
 
-function logoutCashier() {
-  activeBranch = null;
-  localStorage.removeItem(LS_SESSION);
-  document.getElementById('appView').style.display = 'none';
-  document.getElementById('loginView').style.display = 'block';
-  document.getElementById('logoutBtn').style.display = 'none';
-  document.getElementById('login_code').value = '';
+function logoutBranch() {
+  activeBranchId = null;
+  localStorage.removeItem(LS_BRANCH_SESSION);
+  document.getElementById('lg_code').value = '';
+  document.getElementById('lg_statusMsg').textContent = '';
+  document.getElementById('loginGate').classList.remove('hidden');
 }
 
-function updateBranchHeader() {
-  if (!activeBranch) return;
-  const cfg = cashiersCfg[activeBranch] || DEFAULT_CASHIERS[activeBranch];
-  const rInfo = getBranchRate(activeBranch);
-  document.getElementById('heroBranchTitle').textContent = cfg.title;
-  document.getElementById('topBranchSub').textContent = cfg.title;
-  document.getElementById('heroCashierInfo').textContent = `المسؤول: ${cfg.cashierName || 'المحاسب'} • القناة الأساسية: ${cfg.wallet}`;
-  document.getElementById('chipRate').textContent = `1$ = ${rInfo.rate.toLocaleString('en-US')} ${rInfo.curr}`;
-  document.getElementById('chipTxCap').textContent = `سقف العملية: $${cfg.txLimit || 1500}`;
-  document.getElementById('chipReceipt').textContent = cfg.requireReceipt ? 'الوصل: إجباري 🔒' : 'الوصل: اختياري';
-  const chSel = document.getElementById('n_channel');
-  if (activeBranch === 'syria') chSel.value = 'شام كاش (سوريا)';
-  else if (activeBranch === 'lebanon') chSel.value = 'Whish Money (لبنان)';
-  else if (activeBranch === 'dubai') chSel.value = 'صندوق دبي (خارجي)';
-}
-
-function renderClientOrdersDropdown() {
-  const sel = document.getElementById('n_orderSelect');
-  if (!sel) return;
-  const activeOrders = livePublicOrders
-    .filter(o => o.status !== 'cancelled')
-    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  sel.innerHTML = '<option value="">— زبون جديد / دفع مسبق قبل تسجيل الطلب —</option>' +
-    activeOrders.map(o => {
-      const sell = Number(o.sellPrice || 0);
-      const paid = Number(o.paidAmount || 0);
-      const rem = Math.max(0, sell - paid);
-      const remStr = sell > 0 ? (rem > 0 ? ` — متبقي $${rem}` : ' — مدفوع ✅') : '';
-      return `<option value="${esc(o.code)}">${esc(o.code)} | ${esc(o.clientName || 'زبون')} (${esc(o.service || '')})${remStr}</option>`;
-    }).join('');
-}
-
-function onSelectClientOrder() {
-  const code = document.getElementById('n_orderSelect').value;
-  if (!code) return;
-  const o = livePublicOrders.find(x => x.code === code);
-  if (!o) return;
-  document.getElementById('n_bookingCode').value = o.code || '';
-  document.getElementById('n_benefName').value = o.clientName || '';
-  SkyPhone.setPhone('n_clientCode', 'n_clientPhone', o.clientPhone || '', '+963');
-  const rem = Math.max(0, Number(o.sellPrice || 0) - Number(o.paidAmount || 0));
-  document.getElementById('n_amount').value = rem > 0 ? rem : (Number(o.sellPrice || 0) || '');
-  document.getElementById('n_note').value = `دفع مسبق لطلب ${o.code} — ${o.service || ''}`;
-  updateNewLocalPreview();
-  toast('تم تعبئة بيانات طلب الزبون تلقائياً ✅');
-}
-
-function setTaskFilter(f, btn) {
-  taskFilter = f;
-  document.querySelectorAll('#taskFilterBar .f-pill').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  renderTasks();
-}
-
-function getBranchOps() {
-  return allOps.filter(o => !activeBranch || o.country === activeBranch)
-    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-}
-
-function getKindMeta(kind) {
-  const map = {
-    pay_sheikh_mosque: { lbl: '🕌 صرف مستحقات جامع / شيخ (10%)', cls: 'green', dir: 'out' },
-    pay_marketer: { lbl: '🤝 صرف عمولة مسوّق', cls: 'gold', dir: 'out' },
-    pay_supplier: { lbl: '✈️ دفعة لمورّد / مكتب', cls: 'blue', dir: 'out' },
-    collect_client: { lbl: '📥 قبض دفع مسبق من زبون', cls: 'green', dir: 'in' },
-    transfer_in: { lbl: '🔄 مقاصة واردة من صندوق', cls: 'green', dir: 'in' },
-    transfer_out: { lbl: '🔄 تحويل مقاصة لصندوق آخر', cls: 'gold', dir: 'out' },
-    expense: { lbl: '🧾 مصروف تشغيلي', cls: 'red', dir: 'out' }
+function compressCashierImg(input, target) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const sc = Math.min(1, 720 / img.width);
+      c.width = Math.round(img.width * sc);
+      c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const dataUrl = c.toDataURL('image/jpeg', 0.68);
+      if (target === 'collect') {
+        tempColReceipt = dataUrl;
+        const p = document.getElementById('col_receiptPrev');
+        p.src = dataUrl; p.style.display = 'block';
+      } else {
+        tempExecReceipt = dataUrl;
+        const p = document.getElementById('ex_receiptPrev');
+        p.src = dataUrl; p.style.display = 'block';
+      }
+    };
+    img.src = ev.target.result;
   };
-  return map[kind] || { lbl: kind || 'حركة مالية', cls: '', dir: 'out' };
+  r.readAsDataURL(file);
 }
 
-function renderTasks() {
-  if (!activeBranch) return;
-  const ops = getBranchOps();
-  const pending = ops.filter(o => o.status === 'pending');
-  const sheikhPending = pending.filter(o => o.kind === 'pay_sheikh_mosque');
-  document.getElementById('kpiPendingCount').textContent = pending.length;
-  document.getElementById('kpiSheikhPending').textContent = sheikhPending.length;
+function renderBranchOps() {
+  if (!activeBranchId) return;
+  const mine = branchOps.filter(o => o.country === activeBranchId)
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const pending = mine.filter(o => o.status === 'pending');
+  const completed = mine.filter(o => o.status === 'completed');
 
-  let filtered = ops;
-  if (taskFilter === 'pending') filtered = pending;
-  else if (taskFilter === 'sheikh') filtered = ops.filter(o => o.kind === 'pay_sheikh_mosque');
-  else if (taskFilter === 'completed') filtered = ops.filter(o => o.status === 'completed');
+  let inTot = 0, outTot = 0;
+  completed.forEach(o => {
+    const amt = Number(o.amount || 0);
+    if (o.kind === 'collect_client') inTot += amt;
+    else outTot += amt;
+  });
 
-  const wrap = document.getElementById('tasksList');
-  if (!filtered.length) {
-    wrap.innerHTML = '<div class="empty-note">لا توجد مهام في هذا القسم حالياً.</div>';
-    return;
-  }
+  document.getElementById('c_pendingCnt').textContent = pending.length;
+  document.getElementById('pendingBadge').textContent = pending.length + ' معلّق';
+  document.getElementById('c_inTotal').textContent = fmtMoney(inTot);
+  document.getElementById('c_outTotal').textContent = fmtMoney(outTot);
+  document.getElementById('c_netBox').textContent = fmtMoney(inTot - outTot);
 
-  wrap.innerHTML = filtered.map(o => {
-    const km = getKindMeta(o.kind);
-    const isSheikh = o.kind === 'pay_sheikh_mosque';
-    const stBadge = o.status === 'completed'
-      ? '<span class="badge green">✅ تم التنفيذ</span>'
-      : (o.status === 'cancelled' ? '<span class="badge red">❌ ملغاة</span>' : '<span class="badge gold">⏳ بانتظار التنفيذ</span>');
-    const localStr = formatLocalAmount(o.amount, o.country || activeBranch);
-    const dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString('ar-EG', { dateStyle:'short', timeStyle:'short' }) : '';
+  const kindLbl = {
+    pay_sheikh_mosque: '🕌 صرف مستحقات شيخ / جامع',
+    collect_client: '📥 تحصيل دفع مسبق من زبون',
+    pay_marketer: '🤝 صرف عمولة مسوّق',
+    pay_supplier: '✈️ دفع لمورّد / مكتب',
+    transfer_out: '🔄 تحويل مقاصة',
+    expense: '🧾 مصروف عام'
+  };
 
-    return `
-      <div class="op-card ${isSheikh ? 'sheikh-op' : ''} ${o.status === 'completed' ? 'completed' : ''}">
-        <div class="op-head">
-          <div>
-            <span class="badge ${km.cls}">${km.lbl}</span>
-            ${stBadge}
-            ${o.bookingCode ? `<span class="badge blue">${esc(o.bookingCode)}</span>` : ''}
-          </div>
-          <div style="text-align:left;">
-            <div class="amount-big">${fmtMoney(o.amount)}</div>
-            <div style="font-size:11px; color:var(--muted); font-weight:700;">≈ ${localStr}</div>
-          </div>
-        </div>
-
-        ${isSheikh ? `
-          <div class="sheikh-box">
-            <div>🕌 <strong>الجامع:</strong> ${esc(o.mosqueName || o.beneficiaryName || '—')}</div>
-            <div>👳 <strong>الشيخ المستلم:</strong> ${esc(o.sheikhName || '—')}</div>
-            <div>📞 <strong>هاتف الشيخ:</strong> <span dir="ltr">${esc(o.sheikhPhone || '—')}</span></div>
-            <div>💳 <strong>طريقة التحويل:</strong> <span class="badge gold">${esc(o.payoutChannel || o.wallet || 'شام كاش')}</span></div>
-          </div>
-        ` : `
-          <div style="font-size:13.5px; font-weight:800; margin-top:4px;">👤 ${esc(o.beneficiaryName || '—')}</div>
-          <div style="font-size:12px; color:var(--muted);">💳 القناة: ${esc(o.payoutChannel || o.wallet || '—')} ${o.clientPhone ? `• 📱 <span dir="ltr">${esc(o.clientPhone)}</span>` : ''}</div>
-        `}
-
-        ${o.refCode ? `<div style="font-size:12px; margin-top:4px;">🔢 المرجع / MTCN: <strong dir="ltr">${esc(o.refCode)}</strong></div>` : ''}
-        ${o.note ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">📝 ${esc(o.note)}</div>` : ''}
-        <div style="font-size:11px; color:var(--muted); margin-top:4px;">🕒 ${dateStr}</div>
-
-        ${o.receiptImage ? `<img class="receipt-thumb" src="${o.receiptImage}" onclick="viewFullReceipt('${esc(o.id)}')" alt="وصل">` : ''}
-
-        <div class="row-actions">
-          ${o.status === 'pending' ? `<button class="btn btn-green btn-sm" onclick="openExecModal('${esc(o.id)}')">✅ تنفيذ وإرفاق الوصل</button>` : ''}
-          ${isSheikh && o.sheikhPhone ? `<button class="btn btn-gold btn-sm" onclick="waSheikhReceipt('${esc(o.id)}')">📲 إرسال تأكيد للشيخ واتساب</button>` : ''}
-          <button class="btn btn-outline btn-sm" onclick="waAdminOp('${esc(o.id)}')">📩 إبلاغ الإدارة</button>
-        </div>
+  const pWrap = document.getElementById('pendingOpsList');
+  pWrap.innerHTML = pending.length ? pending.map(o => `
+    <div class="item-card pending">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <span class="badge gold">${kindLbl[o.kind] || o.kind}</span>
+        <strong style="font-size:15.5px;">${fmtMoney(o.amount)}</strong>
       </div>
-    `;
-  }).join('');
+      <div style="font-weight:900; font-size:14px; margin-top:5px;">${esc(o.beneficiaryName || '—')}</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:3px;">💳 ${esc(o.payoutChannel || o.wallet || '—')} ${o.bookingCode ? '• 🔖 ' + esc(o.bookingCode) : ''}</div>
+      ${o.sheikhPhone ? `<div style="font-size:12px; color:var(--green); font-weight:700; margin-top:3px;">📞 هاتف الشيخ: <span dir="ltr">${esc(o.sheikhPhone)}</span></div>` : ''}
+      ${o.note ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">📝 ${esc(o.note)}</div>` : ''}
+      <div class="row-actions">
+        <button class="btn btn-green btn-sm" onclick="openExecModal('${esc(o.id)}')">✅ تنفيذ وإرفاق الوصل</button>
+        ${o.sheikhPhone ? `<button class="btn btn-outline btn-sm" onclick="openWa('${esc(o.sheikhPhone)}')">📲 واتساب الشيخ</button>` : ''}
+        ${o.clientPhone ? `<button class="btn btn-outline btn-sm" onclick="openWa('${esc(o.clientPhone)}')">📲 واتساب الزبون</button>` : ''}
+      </div>
+    </div>
+  `).join('') : '<div class="empty-note">🎉 لا توجد مهام معلّقة حالياً في هذا الصندوق.</div>';
+
+  const cWrap = document.getElementById('completedOpsList');
+  cWrap.innerHTML = completed.length ? completed.slice(0, 30).map(o => `
+    <div class="item-card done">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <span class="badge green">${kindLbl[o.kind] || o.kind}</span>
+        <strong style="font-size:14.5px;">${fmtMoney(o.amount)}</strong>
+      </div>
+      <div style="font-weight:800; font-size:13.5px; margin-top:5px;">${esc(o.beneficiaryName || '—')}</div>
+      <div style="font-size:11.5px; color:var(--muted);">💳 ${esc(o.payoutChannel || o.wallet || '—')} ${o.refCode ? '• 🔢 ' + esc(o.refCode) : ''}</div>
+      ${o.receiptImage ? `<img class="receipt-thumb" src="${o.receiptImage}" alt="وصل العملية">` : ''}
+    </div>
+  `).join('') : '<div class="empty-note">لا توجد حركات منفّذة بعد.</div>';
+
+  refreshCashierNotifications(pending);
 }
 
-function viewFullReceipt(id) {
-  const op = allOps.find(x => x.id === id);
-  if (!op || !op.receiptImage) return;
-  document.getElementById('fullImg').src = op.receiptImage;
-  document.getElementById('imgModal').classList.add('open');
+function openWa(ph) {
+  const clean = String(ph || '').replace(/[^0-9]/g, '');
+  if (clean) window.open('https://wa.me/' + clean, '_blank');
 }
 
-function openExecModal(id) {
-  const op = allOps.find(x => x.id === id);
-  if (!op) return;
-  const cfg = cashiersCfg[activeBranch] || DEFAULT_CASHIERS[activeBranch];
-  compressedReceipts.exec = '';
-  document.getElementById('ex_opId').value = op.id;
-  document.getElementById('ex_refCode').value = op.refCode || '';
+function openExecModal(opId) {
+  const o = branchOps.find(x => x.id === opId);
+  if (!o) return;
+  const cfg = getBranchCfg();
+  tempExecReceipt = '';
+  document.getElementById('ex_opId').value = o.id;
+  document.getElementById('ex_ref').value = '';
   document.getElementById('ex_note').value = '';
   document.getElementById('ex_receiptFile').value = '';
-  document.getElementById('ex_receiptPreview').style.display = 'none';
-  document.getElementById('ex_receiptLbl').textContent = cfg.requireReceipt ? 'صورة الوصل / الإشعار (إجباري 🔒) *' : 'صورة الوصل / الإشعار (اختياري)';
-  const chSel = document.getElementById('ex_channel');
-  if (op.payoutChannel && Array.from(chSel.options).some(opt => opt.value === op.payoutChannel)) {
-    chSel.value = op.payoutChannel;
-  }
-
-  const isSheikh = op.kind === 'pay_sheikh_mosque';
-  document.getElementById('ex_summary').innerHTML =
-    `<div><strong>المبلغ:</strong> ${fmtMoney(op.amount)} (≈ ${formatLocalAmount(op.amount, activeBranch)})</div>` +
-    (isSheikh
-      ? `<div><strong>🕌 الجامع:</strong> ${esc(op.mosqueName || op.beneficiaryName)}</div><div><strong>👳 الشيخ:</strong> ${esc(op.sheikhName)} (<span dir="ltr">${esc(op.sheikhPhone)}</span>)</div>`
-      : `<div><strong>المستفيد/الزبون:</strong> ${esc(op.beneficiaryName)} ${op.bookingCode ? '(' + esc(op.bookingCode) + ')' : ''}</div>`);
-
+  document.getElementById('ex_receiptPrev').style.display = 'none';
+  document.getElementById('ex_recReqLbl').textContent = cfg.requireReceipt ? '(إجباري 🔒)' : '(اختياري)';
+  document.getElementById('ex_summary').innerHTML = `المستفيد: <strong>${esc(o.beneficiaryName)}</strong><br>المبلغ: <strong>${fmtMoney(o.amount)}</strong> عبر <strong>${esc(o.payoutChannel || o.wallet)}</strong>`;
   document.getElementById('execModal').classList.add('open');
 }
 
 async function confirmExecuteOp() {
-  const id = document.getElementById('ex_opId').value;
-  const op = allOps.find(x => x.id === id);
-  if (!op) return;
-  const cfg = cashiersCfg[activeBranch] || DEFAULT_CASHIERS[activeBranch];
-  if (cfg.requireReceipt && !compressedReceipts.exec) {
-    toast('⚠️ صورة الوصل إجبارية حسب إعدادات الإدارة');
+  const opId = document.getElementById('ex_opId').value;
+  const cfg = getBranchCfg();
+  if (cfg.requireReceipt && !tempExecReceipt) {
+    toast('صورة الوصل إجبارية لإتمام العملية 🔒');
     return;
   }
-  const updateData = {
-    status: 'completed',
-    payoutChannel: document.getElementById('ex_channel').value,
-    refCode: document.getElementById('ex_refCode').value.trim(),
-    cashierNote: document.getElementById('ex_note').value.trim(),
-    receiptImage: compressedReceipts.exec || op.receiptImage || '',
-    completedAt: Date.now(),
-    cashierName: cfg.cashierName || 'المحاسب'
-  };
+  if (!db) { toast('السحابة غير متصلة'); return; }
   try {
-    await db.collection('cashier_ops').doc(id).update(updateData);
+    await db.collection('cashier_ops').doc(opId).update({
+      status: 'completed',
+      refCode: document.getElementById('ex_ref').value.trim(),
+      cashierNote: document.getElementById('ex_note').value.trim(),
+      receiptImage: tempExecReceipt || '',
+      completedBy: cfg.cashierName || activeBranchId,
+      completedAt: Date.now()
+    });
     closeModal('execModal');
-    toast('تم تنفيذ العملية وإبلاغ لوحة الإدارة تلقائياً ✅');
+    toast('✅ تم تنفيذ المهمة وإرسال الوصل للإدارة لحظياً ☁️');
   } catch(e) {
-    console.error(e);
-    toast('حدث خطأ في الاتصال بالسحابة');
-  }
-}
-
-function waSheikhReceipt(id) {
-  const op = allOps.find(x => x.id === id);
-  if (!op || !op.sheikhPhone) { toast('رقم الشيخ غير متوفر'); return; }
-  const num = String(op.sheikhPhone).replace(/[^0-9]/g, '');
-  const msg = `السلام عليكم فضيلة الشيخ ${op.sheikhName || ''} 🕌\n` +
-    `تحية طيبة من *سكاي تورز — مبادرة الجوامع للعمرة* 🕋\n\n` +
-    `تم تحويل مستحقات صندوق *${op.mosqueName || op.beneficiaryName}*:\n` +
-    `💵 *المبلغ:* ${fmtMoney(op.amount)} (≈ ${formatLocalAmount(op.amount, op.country || activeBranch)})\n` +
-    `💳 *قناة التحويل:* ${op.payoutChannel || op.wallet || 'شام كاش'}\n` +
-    (op.refCode ? `🔢 *رقم المرجع / الحوالة:* ${op.refCode}\n` : '') +
-    `✅ *الحالة:* ${op.status === 'completed' ? 'تم التحويل بنجاح' : 'قيد التحويل الآن'}\n\n` +
-    `جزاكم الله خيراً وبارك في جهودكم.`;
-  window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank');
-}
-
-function waAdminOp(id) {
-  const op = allOps.find(x => x.id === id);
-  if (!op) return;
-  const cleanWa = String(adminWaNumber || '96176684703').replace(/[^0-9]/g, '');
-  const msg = `💼 *تحديث حركة صندوق (${activeBranch})*\n` +
-    `النوع: ${getKindMeta(op.kind).lbl}\n` +
-    (op.bookingCode ? `كود الطلب: ${op.bookingCode}\n` : '') +
-    `الطرف: ${op.mosqueName ? (op.mosqueName + ' — الشيخ ' + (op.sheikhName||'')) : op.beneficiaryName}\n` +
-    `المبلغ: ${fmtMoney(op.amount)} عبر ${op.payoutChannel || op.wallet}\n` +
-    (op.refCode ? `المرجع: ${op.refCode}\n` : '') +
-    `الحالة: ${op.status === 'completed' ? 'مكتمل ✅' : 'قيد الانتظار ⏳'}`;
-  window.open('https://wa.me/' + cleanWa + '?text=' + encodeURIComponent(msg), '_blank');
-}
-
-function toggleNewKindFields() {
-  const k = document.getElementById('n_kind').value;
-  const isSh = k === 'pay_sheikh_mosque';
-  const isCollect = k === 'collect_client';
-  document.getElementById('n_sheikhBlock').style.display = isSh ? 'block' : 'none';
-  document.getElementById('n_orderLinkBlock').style.display = isCollect ? 'block' : 'none';
-  document.getElementById('n_benefLbl').style.display = isSh ? 'none' : 'block';
-  document.getElementById('n_benefName').style.display = isSh ? 'none' : 'block';
-}
-
-function updateNewLocalPreview() {
-  const amt = Number(document.getElementById('n_amount').value || 0);
-  const el = document.getElementById('n_localPreview');
-  if (!amt || !activeBranch) { el.textContent = ''; return; }
-  el.textContent = 'المعادل بالعملة المحلية: ' + formatLocalAmount(amt, activeBranch);
-}
-
-async function createCashierMovement() {
-  if (!activeBranch) return;
-  const cfg = cashiersCfg[activeBranch] || DEFAULT_CASHIERS[activeBranch];
-  const kind = document.getElementById('n_kind').value;
-  const amount = Number(document.getElementById('n_amount').value || 0);
-  const channel = document.getElementById('n_channel').value;
-  const refCode = document.getElementById('n_refCode').value.trim();
-  const note = document.getElementById('n_note').value.trim();
-
-  let benefName = document.getElementById('n_benefName').value.trim();
-  let mosqueName = '', sheikhName = '', sheikhPhone = '';
-  let bookingCode = '', clientPhone = '';
-
-  if (kind === 'collect_client') {
-    bookingCode = document.getElementById('n_bookingCode').value.trim();
-    clientPhone = SkyPhone.getFull('n_clientCode', 'n_clientPhone').full;
-  }
-
-  if (kind === 'pay_sheikh_mosque') {
-    mosqueName = document.getElementById('n_mosqueName').value.trim();
-    sheikhName = document.getElementById('n_sheikhName').value.trim();
-    sheikhPhone = SkyPhone.getFull('n_sheikhCode', 'n_sheikhPhone').full;
-    if (!mosqueName || !sheikhName) { toast('أدخل اسم الجامع واسم الشيخ'); return; }
-    benefName = mosqueName + ' — الشيخ ' + sheikhName;
-  } else if (!benefName) {
-    toast('أدخل اسم الزبون / الطرف'); return;
-  }
-  if (amount <= 0) { toast('أدخل مبلغاً صحيحاً'); return; }
-  if (cfg.requireReceipt && !compressedReceipts.new) {
-    toast('⚠️ صورة الوصل إجبارية لإتمام التسجيل');
-    return;
-  }
-
-  const opId = 'OP_' + activeBranch.toUpperCase() + '_' + Date.now();
-  const payload = {
-    id: opId,
-    country: activeBranch,
-    wallet: cfg.wallet,
-    payoutChannel: channel,
-    kind,
-    amount,
-    beneficiaryName: benefName,
-    bookingCode,
-    clientPhone,
-    mosqueName,
-    sheikhName,
-    sheikhPhone,
-    refCode,
-    note,
-    receiptImage: compressedReceipts.new || '',
-    status: 'completed',
-    autoMatchedToBooking: false,
-    createdBy: 'cashier',
-    cashierName: cfg.cashierName || 'المحاسب',
-    opDate: document.getElementById('n_opDate').value || SkyWheel.todayISO(),
-    opTime: document.getElementById('n_opTime').value || SkyWheel.nowTime12(),
-    createdAt: Date.now(),
-    completedAt: Date.now()
-  };
-
-  try {
-    await db.collection('cashier_ops').doc(opId).set(payload);
-    document.getElementById('n_amount').value = '';
-    document.getElementById('n_benefName').value = '';
-    document.getElementById('n_orderSelect').value = '';
-    document.getElementById('n_bookingCode').value = '';
-    SkyPhone.setPhone('n_clientCode', 'n_clientPhone', '', '+963');
-    document.getElementById('n_mosqueName').value = '';
-    document.getElementById('n_sheikhName').value = '';
-    SkyPhone.setPhone('n_sheikhCode', 'n_sheikhPhone', '', '+963');
-    document.getElementById('n_refCode').value = '';
-    document.getElementById('n_note').value = '';
-    document.getElementById('n_receiptFile').value = '';
-    document.getElementById('n_receiptPreview').style.display = 'none';
-    compressedReceipts.new = '';
-    updateNewLocalPreview();
-    toast(kind === 'collect_client' ? '✅ تم تسجيل القبض وتعبئة الدفع تلقائياً في لوحة الإدارة!' : 'تم تسجيل الحركة ومزامنتها سحابياً ✅');
-    switchTab('tasks');
-  } catch(e) {
-    console.error(e);
     toast('تعذّر الحفظ في السحابة');
   }
 }
 
-function computeAuditTotals() {
-  const done = getBranchOps().filter(o => o.status === 'completed');
-  let totalIn = 0, totalOut = 0, totalSheikh = 0;
-  done.forEach(o => {
-    const amt = Number(o.amount || 0);
-    const dir = getKindMeta(o.kind).dir;
-    if (dir === 'in') totalIn += amt;
-    else totalOut += amt;
-    if (o.kind === 'pay_sheikh_mosque') totalSheikh += amt;
-  });
-  return { totalIn, totalOut, totalSheikh, net: totalIn - totalOut, count: done.length };
-}
-
-function renderAudit() {
-  if (!activeBranch) return;
-  const t = computeAuditTotals();
-  document.getElementById('audIn').textContent = fmtMoney(t.totalIn);
-  document.getElementById('audOut').textContent = fmtMoney(t.totalOut);
-  document.getElementById('audSheikhTotal').textContent = fmtMoney(t.totalSheikh);
-  document.getElementById('audNet').textContent = fmtMoney(t.net);
-  calcAuditDiff();
-}
-
-function calcAuditDiff() {
-  const val = document.getElementById('aud_actual').value;
-  const box = document.getElementById('audDiffBox');
-  if (val === '') { box.textContent = ''; return; }
-  const t = computeAuditTotals();
-  const diff = Number(val) - t.net;
-  if (Math.abs(diff) < 0.01) {
-    box.style.color = '#15803d';
-    box.textContent = '✅ الجرد مطابق 100% — ممتاز!';
-  } else if (diff > 0) {
-    box.style.color = '#b88420';
-    box.textContent = `⚠️ يوجد فائض قدره +${fmtMoney(diff)}`;
-  } else {
-    box.style.color = '#c62828';
-    box.textContent = `❌ يوجد عجز قدره -${fmtMoney(Math.abs(diff))} — راجع الإشعارات`;
+async function submitDirectCollection() {
+  if (!activeBranchId) return;
+  const cfg = getBranchCfg();
+  const name = document.getElementById('col_name').value.trim();
+  const ph = SkyPhone.getFull('col_phoneCode', 'col_phone');
+  const amt = Number(document.getElementById('col_amount').value || 0);
+  if (!name || !ph.local || amt <= 0) { toast('أكمل اسم الزبون ورقم هاتفه والمبلغ'); return; }
+  if (cfg.txLimit && amt > Number(cfg.txLimit)) {
+    toast('⚠️ المبلغ يتجاوز سقف العملية المسموح (' + fmtMoney(cfg.txLimit) + ')');
+    return;
+  }
+  if (cfg.requireReceipt && !tempColReceipt) {
+    toast('صورة وصل الدفع إجبارية حسب إعدادات الإدارة 🔒');
+    return;
+  }
+  const opId = 'OP_COL_' + Date.now();
+  const opDoc = {
+    id: opId,
+    country: activeBranchId,
+    wallet: cfg.wallet || document.getElementById('col_channel').value,
+    payoutChannel: document.getElementById('col_channel').value,
+    kind: 'collect_client',
+    amount: amt,
+    beneficiaryName: name,
+    bookingCode: document.getElementById('col_code').value.trim().toUpperCase(),
+    clientPhone: ph.full,
+    refCode: document.getElementById('col_ref').value.trim(),
+    receiptImage: tempColReceipt || '',
+    note: document.getElementById('col_note').value.trim(),
+    date: document.getElementById('col_date').value || SkyWheel.todayISO(),
+    status: 'completed',
+    autoMatchedToBooking: false,
+    syncedToLedger: false,
+    createdBy: cfg.cashierName || activeBranchId,
+    createdAt: Date.now(),
+    completedAt: Date.now()
+  };
+  if (!db) { toast('السحابة غير متصلة'); return; }
+  try {
+    await db.collection('cashier_ops').doc(opId).set(opDoc);
+    document.getElementById('col_name').value = '';
+    document.getElementById('col_code').value = '';
+    SkyPhone.setPhone('col_phoneCode', 'col_phone', '', '+963');
+    document.getElementById('col_amount').value = '';
+    document.getElementById('col_ref').value = '';
+    document.getElementById('col_note').value = '';
+    document.getElementById('col_receiptFile').value = '';
+    document.getElementById('col_receiptPrev').style.display = 'none';
+    tempColReceipt = '';
+    updateLocalCurrencyHint();
+    toast('✅ تم تسجيل القبض وإرساله تلقائياً لتأكيد الحجز في الإدارة ☁️');
+    switchTab('tasks');
+  } catch(e) {
+    toast('حدث خطأ أثناء الحفظ');
   }
 }
 
-function sendShiftReportWa() {
-  if (!activeBranch) return;
-  const cfg = cashiersCfg[activeBranch] || DEFAULT_CASHIERS[activeBranch];
-  const t = computeAuditTotals();
-  const actual = document.getElementById('aud_actual').value;
-  const cleanWa = String(adminWaNumber || '96176684703').replace(/[^0-9]/g, '');
-  const msg = `⚖️ *تقرير الجرد اليومي — ${cfg.title}*\n` +
-    `المسؤول: ${cfg.cashierName}\n` +
-    `━━━━━━━━━━━━━━━━━━\n` +
-    `📥 إجمالي المقبوضات: ${fmtMoney(t.totalIn)}\n` +
-    `📤 إجمالي المدفوعات: ${fmtMoney(t.totalOut)}\n` +
-    `🕌 منها مستحقات الجوامع والشيوخ: ${fmtMoney(t.totalSheikh)}\n` +
-    `💰 الرصيد الدفتري: ${fmtMoney(t.net)} (≈ ${formatLocalAmount(t.net, activeBranch)})\n` +
-    (actual !== '' ? `💵 الرصيد الفعلي بالمحفظة: ${fmtMoney(actual)}\n` : '') +
-    `عدد الحركات المكتملة: ${t.count}`;
-  window.open('https://wa.me/' + cleanWa + '?text=' + encodeURIComponent(msg), '_blank');
+function updateLocalCurrencyHint() {
+  const cfg = getBranchCfg();
+  const usd = Number(document.getElementById('col_amount').value || 0);
+  const r = Number(liveRates[cfg.rateKey] || 1);
+  const el = document.getElementById('col_localHint');
+  if (el) el.textContent = usd > 0 ? `≈ ${(usd * r).toLocaleString('en-US', { maximumFractionDigits: 0 })} ${cfg.currencyName || cfg.currency}` : '';
+}
+
+function runRateCalc() {
+  const cfg = getBranchCfg();
+  const usd = Number(document.getElementById('calc_usd').value || 0);
+  const r = Number(liveRates[cfg.rateKey] || 1);
+  document.getElementById('calc_localOut').value = `${(usd * r).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${cfg.currency}`;
+  document.getElementById('ratesSummaryBox').innerHTML =
+    `🇸🇾 سوريا: 1$ = <strong>${Number(liveRates.syp||155).toLocaleString('en-US')} SYP</strong><br>` +
+    `🇱🇧 لبنان: 1$ = <strong>${Number(liveRates.lbp||89500).toLocaleString('en-US')} LBP</strong><br>` +
+    `🇦🇪 دبي: 1$ = <strong>${Number(liveRates.aed||3.67)} AED</strong>`;
+}
+
+function refreshCashierNotifications(pendingList) {
+  const list = [];
+  if (window._activeAnn) {
+    const a = window._activeAnn;
+    list.push({
+      id: 'ann_' + (a.updatedAt || (a.text || '').slice(0, 20)),
+      icon: '📢',
+      title: 'تعميم مباشر من الإدارة',
+      body: a.text || 'اضغط لعرض التعميم',
+      timeText: SkyNotif.fmtTime(a.updatedAt),
+      onOpen: () => {
+        if (a.link) window.open(a.link, '_blank');
+        else {
+          const el = document.getElementById('liveAnnBar');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    });
+  }
+  (pendingList || []).forEach(o => {
+    list.push({
+      id: 'task_' + o.id,
+      icon: o.kind === 'pay_sheikh_mosque' ? '🕌' : '💸',
+      title: `مهمة معلّقة: ${fmtMoney(o.amount)} — ${o.beneficiaryName || ''}`,
+      body: `القناة: ${o.payoutChannel || o.wallet || '—'}${o.note ? ' • ' + o.note : ''}`,
+      timeText: SkyNotif.fmtTime(o.createdAt),
+      onOpen: () => {
+        switchTab('tasks');
+        openExecModal(o.id);
+      }
+    });
+  });
+  SkyNotif.setItems(list);
 }
 
 function switchTab(tab) {
-  ['tasks', 'new', 'audit'].forEach(t => {
+  ['tasks', 'collect', 'calc'].forEach(t => {
     document.getElementById('tab_' + t).classList.toggle('active', t === tab);
     document.getElementById('nav_' + t).classList.toggle('active', t === tab);
   });
-  if (tab === 'audit') renderAudit();
-  if (tab === 'new') { toggleNewKindFields(); renderClientOrdersDropdown(); }
+  if (tab === 'calc') runRateCalc();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
 function toggleTheme() {
   const dark = document.body.classList.toggle('dark');
   localStorage.setItem('st_cashier_theme', dark ? 'dark' : 'light');
@@ -1561,9 +1906,10 @@ function initCloud() {
       if (!doc.exists) return;
       const d = doc.data() || {};
       if (d.rates) liveRates = Object.assign(liveRates, d.rates);
-      if (d.links && d.links.primaryPhone) adminWaNumber = d.links.primaryPhone;
-      updateBranchHeader();
-      renderTasks();
+      window._activeAnn = renderRichAnnouncement('liveAnnBar', d, 'cashier');
+      runRateCalc();
+      updateLocalCurrencyHint();
+      renderBranchOps();
     }, () => {
       document.getElementById('syncDot').classList.add('off');
       document.getElementById('syncText').textContent = 'محلي';
@@ -1575,38 +1921,35 @@ function initCloud() {
       ['syria', 'lebanon', 'dubai'].forEach(k => {
         if (d[k]) cashiersCfg[k] = Object.assign({}, DEFAULT_CASHIERS[k], d[k]);
       });
-      if (pendingLoginReqId && d.loginRequests && d.loginRequests[pendingLoginReqId]) {
-        const req = d.loginRequests[pendingLoginReqId];
-        if (req.status === 'approved') completeLogin(req.branch);
-        else if (req.status === 'rejected') {
-          pendingLoginReqId = null;
-          document.getElementById('approvalWaitBox').style.display = 'none';
-          toast('❌ تم رفض طلب الدخول من الإدارة');
+      if (pendingApprovalReqId && d.loginRequests && d.loginRequests[pendingApprovalReqId]) {
+        const st = d.loginRequests[pendingApprovalReqId].status;
+        if (st === 'approved') enterBranch(d.loginRequests[pendingApprovalReqId].branchId);
+        else if (st === 'rejected') {
+          document.getElementById('lg_statusMsg').textContent = '❌ تم رفض طلب الدخول من الإدارة';
+          pendingApprovalReqId = null;
         }
       }
-      updateBranchHeader();
+      if (activeBranchId) {
+        const cfg = getBranchCfg();
+        document.getElementById('branchHeaderTitle').textContent = cfg.title || 'صندوق الدولة';
+        document.getElementById('branchHeaderSub').textContent = `${cfg.cashierName || 'المحاسب'} • السقف: ${fmtMoney(cfg.txLimit || 1500)}`;
+      }
     }, () => {});
 
     db.collection('public_config').doc('brand_assets').onSnapshot(doc => {
-      if (doc.exists && doc.data().logoDataUrl) {
-        document.getElementById('brandLogoImg').src = doc.data().logoDataUrl;
-        document.getElementById('loginLogoImg').src = doc.data().logoDataUrl;
+      if (!doc.exists) return;
+      const b = doc.data() || {};
+      if (b.logoDataUrl) {
+        document.getElementById('brandLogoImg').src = b.logoDataUrl;
+        document.getElementById('gateLogoImg').src = b.logoDataUrl;
       }
     }, () => {});
 
-    db.collection('public_orders').onSnapshot(snap => {
-      const arr = [];
-      snap.forEach(doc => arr.push(Object.assign({ code: doc.id }, doc.data())));
-      livePublicOrders = arr;
-      renderClientOrdersDropdown();
-    }, () => {});
-
     db.collection('cashier_ops').onSnapshot(snap => {
-      const list = [];
-      snap.forEach(doc => list.push(Object.assign({ id: doc.id }, doc.data())));
-      allOps = list;
-      renderTasks();
-      renderAudit();
+      const arr = [];
+      snap.forEach(doc => arr.push(Object.assign({ id: doc.id }, doc.data())));
+      branchOps = arr;
+      renderBranchOps();
     }, () => {});
   } catch(e) {
     document.getElementById('syncDot').classList.add('off');
@@ -1614,42 +1957,43 @@ function initCloud() {
   }
 }
 
-// Init
+SkyNotif.init('cashier');
+SkyTour.configure('cashier', [
+  {
+    selector: '#notifBellBtn',
+    title: '🔔 جرس مهام الصندوق',
+    desc: 'اضغط على الجرس لتشاهد فوراً المهام الواردة من الإدارة أو تعميمات الصندوق، وتستطيع الدخول للتنفيذ مباشرة أو تعيين المهمة كـ «غير مقروء»!'
+  },
+  {
+    selector: '#pendingOpsList',
+    title: '⏳ تنفيذ مهام الصرف والتحصيل',
+    desc: 'كل مهمة صرف شيخ أو تحصيل زبون تصل هنا لحظياً — اضغط «تنفيذ وإرفاق الوصل» لتتوثق فوراً في الإدارة.',
+    beforeShow: () => switchTab('tasks')
+  },
+  {
+    selector: '#nav_collect',
+    title: '📥 قبض دفع مسبق تلقائي',
+    desc: 'من تبويب «قبض من زبون»، سجّل أي دفعة مستلمة مع دولاب التاريخ وصورة الوصل ليتم تأكيد الحجز أوتوماتيكياً في لوحة الإدارة!',
+    beforeShow: () => switchTab('tasks')
+  }
+]);
+
+// INIT
 document.getElementById('brandLogoImg').src = DEFAULT_LOGO;
-document.getElementById('loginLogoImg').src = DEFAULT_LOGO;
+document.getElementById('gateLogoImg').src = DEFAULT_LOGO;
 if (localStorage.getItem('st_cashier_theme') === 'dark') {
   document.body.classList.add('dark');
   document.getElementById('themeBtn').textContent = '☀️';
 }
+fillCountrySelect('col_phoneCode', '+963');
+SkyPhone.bind('col_phoneCode', 'col_phone', 'col_phonePrev');
+SkyWheel.setValue('col_date', 'col_dateTrig', SkyWheel.todayISO(), 'date');
 
-function fillCountrySelect(id, defCode) {
-  const sel = document.getElementById(id);
-  if (!sel) return;
-  sel.innerHTML = COUNTRY_CODES.map(c => `<option value="${c.code}">${c.label}</option>`).join('');
-  sel.value = defCode || '+963';
+const savedBr = localStorage.getItem(LS_BRANCH_SESSION);
+if (savedBr && DEFAULT_CASHIERS[savedBr]) {
+  enterBranch(savedBr);
 }
-function openCashierDateWheel() {
-  SkyWheel.open({ mode: 'date', inputId: 'n_opDate', triggerId: 'n_opDateTrig', title: '🔐 لفّ العجلات لتاريخ الحركة' });
-}
-function openCashierTimeWheel() {
-  SkyWheel.open({ mode: 'time', inputId: 'n_opTime', triggerId: 'n_opTimeTrig', title: '🔐 لفّ العجلات لوقت الحركة' });
-}
-
-fillCountrySelect('n_clientCode', '+963');
-fillCountrySelect('n_sheikhCode', '+963');
-SkyPhone.bind('n_clientCode', 'n_clientPhone', 'n_clientPhonePrev');
-SkyPhone.bind('n_sheikhCode', 'n_sheikhPhone', 'n_sheikhPhonePrev');
-SkyWheel.setValue('n_opDate', 'n_opDateTrig', SkyWheel.todayISO(), 'date');
-SkyWheel.setValue('n_opTime', 'n_opTimeTrig', SkyWheel.nowTime12(), 'time');
-toggleNewKindFields();
 initCloud();
-
-try {
-  const savedSess = JSON.parse(localStorage.getItem(LS_SESSION) || 'null');
-  if (savedSess && savedSess.branch && DEFAULT_CASHIERS[savedSess.branch]) {
-    completeLogin(savedSess.branch);
-  }
-} catch(e) {}
 </script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="إدارة سكاي تايتن 👑">
-<title>لوحة الإدارة الشاملة — سكاي تايتن | سكاي تورز ERP V9.3</title>
+<title>لوحة الإدارة الشاملة — سكاي تايتن | سكاي تورز ERP V9.4</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skytitan-travel.github.io/admin.html">
 <meta property="og:title" content="لوحة الإدارة الشاملة — سكاي تايتن | سكاي تورز">
@@ -315,6 +315,167 @@ textarea { min-height: 68px; resize: vertical; }
 }
 
 
+
+/* === REORDER / PIN CONTROLS === */
+.reorder-bar {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+}
+.ord-btn {
+  border: 1px solid var(--border); background: var(--card-solid); color: var(--text);
+  border-radius: 8px; padding: 3px 7px; font-family: inherit; font-size: 11px; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  transition: transform .1s, background .15s;
+}
+.ord-btn:active { transform: scale(0.94); }
+.ord-btn.pin {
+  background: var(--gold-soft); color: var(--gold); border-color: rgba(198,147,47,0.45);
+}
+.ord-btn:disabled { opacity: 0.35; cursor: default; }
+.section-swap-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--card); border: 1.5px dashed var(--gold); border-radius: 14px;
+  padding: 8px 12px; margin-bottom: 12px; font-size: 12px; font-weight: 800;
+}
+.offer-card.pinned-top, .reply-card.pinned-top {
+  border-color: var(--gold); box-shadow: 0 6px 18px rgba(198,147,47,0.14);
+}
+
+
+/* === V9.4 UNIVERSAL LIGHTBOX, NOTIFICATIONS, RICH ANNOUNCEMENT, GUIDED TOUR, DRAG-SORT === */
+img:not(.no-lightbox) { cursor: zoom-in; }
+.hero-zoom-btn {
+  position: absolute; top: 9px; left: 9px; z-index: 5;
+  border: 1px solid rgba(255,255,255,0.45); background: rgba(0,0,0,0.48); color: #fff;
+  border-radius: 999px; padding: 4px 9px; font-family: inherit; font-size: 11px; font-weight: 800;
+  cursor: pointer; backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 4px;
+}
+.hero-zoom-btn:active { transform: scale(0.95); }
+
+/* Universal Lightbox */
+.sky-lb-bg {
+  position: fixed; inset: 0; background: rgba(6, 8, 12, 0.90); backdrop-filter: blur(10px);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 450; padding: 14px;
+}
+.sky-lb-bg.open { display: flex; }
+.sky-lb-toolbar {
+  width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 10px;
+}
+.sky-lb-title { color: #f8e5b8; font-size: 12.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sky-lb-stage {
+  width: 100%; max-width: 720px; max-height: 78vh; overflow: auto; display: flex;
+  align-items: center; justify-content: center; border-radius: 16px;
+}
+.sky-lb-img {
+  max-width: 100%; max-height: 76vh; border-radius: 14px; object-fit: contain;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.65); transition: transform .22s ease; cursor: zoom-in;
+}
+.sky-lb-img.zoomed { transform: scale(1.65); transform-origin: center center; cursor: zoom-out; }
+
+/* Interactive Notification Bell & Modal */
+.bell-cnt {
+  background: #c62828; color: #fff; border-radius: 999px; padding: 1px 6px;
+  font-size: 10px; font-weight: 900; min-width: 18px; text-align: center;
+}
+.bell-cnt.zero { background: rgba(120,120,130,0.22); color: var(--muted); }
+.notif-item {
+  border: 1.5px solid var(--border); border-radius: 14px; padding: 11px; margin-bottom: 9px;
+  background: var(--card-solid); transition: border-color .2s, background .2s;
+}
+.notif-item.unread {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--card-solid), rgba(198,147,47,0.10));
+}
+.notif-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.notif-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: #c62828; display: inline-block; flex-shrink: 0; margin-top: 5px;
+}
+.notif-item:not(.unread) .notif-dot { background: #16a34a; opacity: 0.45; }
+.notif-click-zone { cursor: pointer; }
+.notif-title { font-size: 13px; font-weight: 900; line-height: 1.4; }
+.notif-body { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+.notif-meta { font-size: 10.5px; color: var(--muted); margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
+/* Rich Live Announcement Card */
+.ann-bar {
+  background: linear-gradient(135deg, var(--card-solid), rgba(198,147,47,0.13));
+  border: 1.5px solid var(--gold); border-radius: 16px;
+  padding: 12px 13px; margin-bottom: 13px; box-shadow: var(--shadow); display: none;
+}
+.ann-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.ann-bar-text { font-size: 12.5px; font-weight: 800; line-height: 1.65; white-space: pre-line; }
+.ann-bar-img {
+  width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px;
+  margin-top: 9px; border: 1px solid rgba(198,147,47,0.35); display: block;
+}
+.ann-bar-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 9px; padding: 8px 14px; border-radius: 11px; text-decoration: none;
+  background: linear-gradient(135deg, #b88420, #d9a841); color: #fff; font-size: 12.5px; font-weight: 900;
+}
+
+/* Long-Press Drag & Drop */
+.drag-handle {
+  cursor: grab; user-select: none; touch-action: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 3px 8px; border-radius: 8px; border: 1px dashed var(--gold);
+  background: var(--gold-soft); color: var(--gold); font-size: 12px; font-weight: 900;
+}
+.drag-handle:active { cursor: grabbing; }
+.draggable-card { transition: transform .15s, box-shadow .15s, border-color .15s; user-select: none; }
+.draggable-card.dragging-active {
+  border-color: var(--gold) !important;
+  box-shadow: 0 14px 34px rgba(198,147,47,0.34) !important;
+  transform: scale(1.018);
+  opacity: 0.94;
+  position: relative;
+  z-index: 25;
+}
+.draggable-card.drag-over-target {
+  border: 2px dashed var(--gold) !important;
+  background: rgba(198,147,47,0.08) !important;
+}
+.drag-hint-pill {
+  font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 9px;
+  display: flex; align-items: center; gap: 5px;
+}
+
+/* Interactive Guided Tour Coachmark Bubbles */
+.sky-tour-backdrop {
+  position: fixed; inset: 0; background: rgba(10, 12, 18, 0.56);
+  z-index: 380; display: none;
+}
+.sky-tour-backdrop.open { display: block; }
+.sky-tour-ring {
+  position: fixed; z-index: 385; border: 3px solid #f3c65f; border-radius: 16px;
+  box-shadow: 0 0 0 9999px rgba(10, 12, 18, 0.56), 0 0 24px rgba(243, 198, 95, 0.78);
+  pointer-events: none; transition: all .26s ease; display: none;
+}
+.sky-tour-ring.open { display: block; }
+.sky-tour-bubble {
+  position: fixed; z-index: 390; width: min(350px, calc(100vw - 24px));
+  background: linear-gradient(165deg, #1d1522 0%, #12151e 100%);
+  color: #fff; border: 2px solid #e5b84f; border-radius: 20px; padding: 14px 15px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55); display: none;
+}
+.sky-tour-bubble.open { display: block; animation: tourPop .22s ease; }
+@keyframes tourPop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.sky-tour-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sky-tour-step { font-size: 11px; font-weight: 900; color: #f6d98e; background: rgba(246,217,142,0.15); padding: 3px 9px; border-radius: 999px; }
+.sky-tour-skip {
+  border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08); color: #f1f5f9;
+  border-radius: 999px; padding: 3px 10px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.sky-tour-title { font-size: 14.5px; font-weight: 900; color: #fff6db; margin-bottom: 5px; }
+.sky-tour-desc { font-size: 12.5px; line-height: 1.65; color: #e2e8f0; margin-bottom: 12px; }
+.sky-tour-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sky-tour-btn { border: none; border-radius: 11px; padding: 8px 14px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; }
+.sky-tour-btn.next { background: linear-gradient(135deg, #c6932f, #e8ba54); color: #1a1206; flex: 1; }
+.sky-tour-btn.prev { background: rgba(255,255,255,0.12); color: #fff; }
+.flash-highlight { animation: flashGold 1.4s ease; }
+@keyframes flashGold { 0%, 100% { box-shadow: none; } 30%, 70% { box-shadow: 0 0 0 3px #e5b84f; } }
+
 </style>
 </head>
 <body>
@@ -334,11 +495,12 @@ textarea { min-height: 68px; resize: vertical; }
     <img id="brandLogoImg" class="brand-logo" alt="ST">
     <div>
       <div class="brand-title">إدارة سكاي تايتن • سكاي تورز 👑</div>
-      <div class="brand-sub">ERP V9.3 • تعبئة تلقائية + ربط حي مع الصناديق</div>
+      <div class="brand-sub">ERP V9.4 • تعبئة تلقائية + ربط حي مع الصناديق</div>
     </div>
   </div>
   <div class="top-actions">
-    <button class="pill-btn" onclick="switchTab('dash')" title="الوارد الحي">🔔<span class="bell-cnt" id="bellCount">0</span></button>
+    <button class="pill-btn" id="notifBellBtn" onclick="SkyNotif.open()" title="مركز الإشعارات والمهام">🔔<span class="bell-cnt zero" id="bellCount">0</span></button>
+    <button class="pill-btn" id="tourHelpBtn" onclick="SkyTour.start(true)" title="دليل الاستعمال السريع">❓</button>
     <span class="pill-btn"><span class="sync-dot" id="syncDot"></span><span id="syncText">متصل</span></span>
     <button class="pill-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
   </div>
@@ -537,10 +699,38 @@ textarea { min-height: 68px; resize: vertical; }
 
   <!-- TAB 5: SERVICES -->
   <div id="tab_services" class="section">
-    <div class="card">
-      <div class="sec-title"><span>📢 الإعلان الترحيبي الحي</span></div>
-      <textarea id="ann_text"></textarea>
-      <button class="btn btn-gold btn-sm" style="margin-top:8px;" onclick="saveAnnouncement()">حفظ ومزامنة الإعلان ☁️</button>
+    <div class="card" id="adminAnnEditorCard">
+      <div class="sec-title"><span>📢 إدارة الإعلان الحي (نص + صورة + رابط مباشر + استهداف البوابات)</span></div>
+      <label>أين يظهر هذا الإعلان؟ (الافتراضي: الكل)</label>
+      <select id="ann_target">
+        <option value="all">🌐 الكل — جميع البوابات (افتراضي)</option>
+        <option value="clients">✈️ بوابة الزبائن والحجز المباشر فقط (index.html)</option>
+        <option value="partners_mosques">🤝 بوابات المسوّقين والجوامع فقط (الشركاء + الجوامع)</option>
+        <option value="mosques_only">🕋 بوابتي مبادرة الجوامع للعمرة فقط (رجال + نساء)</option>
+        <option value="cashiers">💼 بوابة المحاسبين وصناديق الدول فقط (cashier.html)</option>
+      </select>
+      <label>نص الإعلان</label>
+      <textarea id="ann_text" placeholder="اكتب نص الإعلان أو العرض الترويجي..."></textarea>
+      <div class="grid-2">
+        <div>
+          <label>رابط مباشر داخل الإعلان (اختياري)</label>
+          <input type="url" id="ann_link" dir="ltr" placeholder="https://wa.me/96176684703 أو رابط عرض">
+        </div>
+        <div>
+          <label>عنوان زر الرابط</label>
+          <input type="text" id="ann_linkLabel" placeholder="مثال: احجز الآن ⚡ / تواصل معنا">
+        </div>
+      </div>
+      <label>صورة الإعلان (اختياري — تُفتح للتكبير عند الضغط في كل البوابات)</label>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input type="file" id="ann_imgFile" accept="image/*" style="flex:1; min-width:190px;" onchange="compressAnnouncementImg(this)">
+        <button type="button" class="btn btn-outline btn-sm" id="ann_clearImgBtn" style="display:none; color:var(--danger);" onclick="clearAnnouncementImg()">🗑️ حذف الصورة</button>
+      </div>
+      <img id="ann_imgPreview" class="receipt-thumb" style="display:none; width:100%; max-height:160px; object-fit:cover;" alt="معاينة صورة الإعلان">
+      <div class="row-actions" style="margin-top:10px;">
+        <button class="btn btn-gold btn-sm" onclick="saveAnnouncement()">💾 نشر وتعميم الإعلان سحابياً ☁️</button>
+        <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="clearFullAnnouncement()">🧹 إخفاء الإعلان</button>
+      </div>
     </div>
 
     <div class="card">
@@ -548,7 +738,8 @@ textarea { min-height: 68px; resize: vertical; }
         <span>✈️ إدارة الخدمات وتسعيرها التلقائي (بيع + تكلفة + مصاريف إضافية)</span>
         <button class="btn btn-maroon btn-sm" onclick="openServiceModal()">+ خدمة جديدة</button>
       </div>
-      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">أي سعر بيع وتكلفة ومصاريف إضافية تضبطها هنا تتعبّأ أوتوماتيكياً بالكامل عند اختيار الخدمة في نافذة الحجز.</p>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 6px;">أي سعر بيع وتكلفة ومصاريف إضافية تضبطها هنا تتعبّأ أوتوماتيكياً بالكامل عند اختيار الخدمة في نافذة الحجز.</p>
+      <div class="drag-hint-pill">✋ اضغط مطوّلاً على أي خدمة (أو اسحب من <strong>☰</strong>) لترتيبها وتعميم الترتيب تلقائياً على جميع البوابات ودليل المسافر!</div>
       <div id="servicesList"></div>
     </div>
   </div>
@@ -560,6 +751,7 @@ textarea { min-height: 68px; resize: vertical; }
         <span>💬 الردود الجاهزة (ردود «مبادرة الجوامع» تتزامن حياً لـ mosques.html)</span>
         <button class="btn btn-green btn-sm" onclick="openReplyModal()">+ رد جديد</button>
       </div>
+      <div class="drag-hint-pill">✋ اسحب من <strong>☰</strong> أو اضغط مطوّلاً لترتيب الردود ومزامنتها لجميع المسوّقين.</div>
       <div id="adminRepliesList"></div>
     </div>
 
@@ -1107,6 +1299,56 @@ textarea { min-height: 68px; resize: vertical; }
 </div>
 
 
+
+<!-- UNIVERSAL IMAGE LIGHTBOX -->
+<div class="sky-lb-bg" id="skyLightboxModal" onclick="SkyLightbox.close()">
+  <div class="sky-lb-toolbar" onclick="event.stopPropagation()">
+    <div class="sky-lb-title" id="skyLbTitle">🖼️ عرض الصورة</div>
+    <div style="display:flex; gap:6px;">
+      <button type="button" class="pill-btn" style="background:#262b35; color:#f6d98e; border-color:rgba(212,175,90,0.4);" onclick="SkyLightbox.toggleZoom()">🔍 تكبير</button>
+      <a id="skyLbDownload" class="pill-btn" style="background:#262b35; color:#fff; border-color:rgba(255,255,255,0.22); text-decoration:none;" download="skytitan-image.jpg">⬇️ حفظ</a>
+      <button type="button" class="pill-btn" style="background:#7f1d1d; color:#fff; border-color:#ef4444;" onclick="SkyLightbox.close()">✕ إغلاق</button>
+    </div>
+  </div>
+  <div class="sky-lb-stage" onclick="event.stopPropagation()">
+    <img id="skyLbImg" class="sky-lb-img no-lightbox" onclick="SkyLightbox.toggleZoom()" alt="معاينة كاملة">
+  </div>
+</div>
+
+<!-- INTERACTIVE NOTIFICATIONS MODAL -->
+<div class="modal-bg" id="skyNotifModal" onclick="SkyNotif.close()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+      <h3 style="margin:0; font-size:16px;">🔔 مركز الإشعارات والمهام</h3>
+      <div style="display:flex; gap:5px;">
+        <button type="button" class="ord-btn pin" onclick="SkyNotif.markAllRead()">✓ الكل مقروء</button>
+        <button type="button" class="ord-btn" onclick="SkyNotif.close()">✕</button>
+      </div>
+    </div>
+    <div class="filter-bar" style="margin-bottom:10px;">
+      <button type="button" class="f-pill active" id="sn_f_all" onclick="SkyNotif.setFilter('all')">الكل</button>
+      <button type="button" class="f-pill" id="sn_f_unread" onclick="SkyNotif.setFilter('unread')">🔴 غير مقروء فقط</button>
+    </div>
+    <div id="skyNotifList"></div>
+  </div>
+</div>
+
+<!-- GUIDED TOUR BUBBLE OVERLAY -->
+<div class="sky-tour-backdrop" id="skyTourBackdrop" onclick="SkyTour.skip()"></div>
+<div class="sky-tour-ring" id="skyTourRing"></div>
+<div class="sky-tour-bubble" id="skyTourBubble">
+  <div class="sky-tour-top">
+    <span class="sky-tour-step" id="skyTourStep">دليل سريع 1</span>
+    <button type="button" class="sky-tour-skip" onclick="SkyTour.skip()">تخطي الشرح ✕</button>
+  </div>
+  <div class="sky-tour-title" id="skyTourTitle"></div>
+  <div class="sky-tour-desc" id="skyTourDesc"></div>
+  <div class="sky-tour-foot">
+    <button type="button" class="sky-tour-btn prev" id="skyTourPrev" onclick="SkyTour.prev()">→ السابق</button>
+    <button type="button" class="sky-tour-btn next" id="skyTourNext" onclick="SkyTour.next()">التالي ←</button>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
@@ -1540,6 +1782,7 @@ let liveOps = [];
 let activeNetTab = 'mosques';
 let activeOrderFilter = 'all';
 let tempSvcImg = '';
+let tempAnnImg = '';
 let tempBkProof = '';
 let paidManuallyEdited = false;
 
@@ -1548,6 +1791,9 @@ function normalizeState(raw) {
   merged.services = (merged.services || []).map(s => Object.assign({
     cost: 0, sell: 0, extraFee: 0, defaultPayFlow: 'prepaid_company', category: 'other', brand: 'سكاي تايتن للسفر'
   }, s));
+  if (!merged.announcementObj || typeof merged.announcementObj !== 'object') {
+    merged.announcementObj = { text: merged.announcement || '', img: '', link: '', linkLabel: '', target: 'all', updatedAt: Date.now() };
+  }
   return merged;
 }
 
@@ -1801,6 +2047,7 @@ async function pushPublicConfig() {
       commissions: state.commissions,
       rates: state.rates,
       announcement: state.announcement,
+      announcementObj: state.announcementObj || { text: state.announcement || '', img: '', link: '', linkLabel: '', target: 'all', updatedAt: Date.now() },
       links: state.links,
       services: publicServices,
       replies: state.replies || [],
@@ -1870,7 +2117,7 @@ function renderDashboard() {
 function renderIncomingLeads() {
   const activeLeads = liveLeads.filter(l => l.status !== 'archived' && l.status !== 'converted')
     .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  document.getElementById('bellCount').textContent = activeLeads.length;
+  refreshAdminNotifications();
   document.getElementById('leadsLiveCount').textContent = activeLeads.length + ' جديد';
   const wrap = document.getElementById('incomingLeadsList');
   if (!activeLeads.length) {
@@ -2682,7 +2929,7 @@ function switchAccTab(tab, btn) {
   document.querySelectorAll('#accSubBar .s-pill').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   if (tab === 'statements') { populateStatementTargets(); renderStatement(); renderSettlements(); }
-  if (tab === 'branches') renderBranchesConfig();
+  if (tab === 'branches') renderBranchesConfig(); refreshAdminNotifications();
 }
 
 function openDispatchModal() {
@@ -3163,16 +3410,160 @@ async function deleteSettlement(id) {
 }
 
 // SERVICES
+async function reorderAdminService(idx, dir) {
+  const arr = state.services || [];
+  if (idx < 0 || idx >= arr.length) return;
+  const item = arr[idx];
+  if (dir === 'top') {
+    if (idx === 0) return;
+    arr.splice(idx, 1);
+    arr.unshift(item);
+    toast('📌 تم رفع الخدمة لأول القائمة وتعميمها سحابياً ☁️');
+  } else if (dir === -1 && idx > 0) {
+    [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+    toast('⬆️ تم رفع الخدمة للأعلى ومزامنتها ☁️');
+  } else if (dir === 1 && idx < arr.length - 1) {
+    [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
+    toast('⬇️ تم تنزيل الخدمة للأسفل ومزامنتها ☁️');
+  } else {
+    return;
+  }
+  state.services = arr;
+  renderServices();
+  await pushAllToCloud(false);
+}
+
+async function reorderAdminReply(idx, dir) {
+  const arr = state.replies || [];
+  if (idx < 0 || idx >= arr.length) return;
+  const item = arr[idx];
+  if (dir === 'top') {
+    if (idx === 0) return;
+    arr.splice(idx, 1);
+    arr.unshift(item);
+    toast('📌 تم رفع الرد لأول القائمة ومزامنته ☁️');
+  } else if (dir === -1 && idx > 0) {
+    [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+    toast('⬆️ تم رفع الرد للأعلى ومزامنته ☁️');
+  } else if (dir === 1 && idx < arr.length - 1) {
+    [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
+    toast('⬇️ تم تنزيل الرد للأسفل ومزامنته ☁️');
+  } else {
+    return;
+  }
+  state.replies = arr;
+  renderIntel();
+  await pushAllToCloud(false);
+}
+
+async function dragReorderAdminService(fromIdx, toIdx) {
+  const arr = state.services || [];
+  if (fromIdx < 0 || toIdx < 0 || fromIdx >= arr.length || toIdx >= arr.length || fromIdx === toIdx) return;
+  const [moved] = arr.splice(fromIdx, 1);
+  arr.splice(toIdx, 0, moved);
+  state.services = arr;
+  renderServices();
+  await pushAllToCloud(false);
+  toast('✅ تم سحب الخدمة وإعادة ترتيبها في جميع البوابات ☁️');
+}
+
+async function dragReorderAdminReply(fromIdx, toIdx) {
+  const arr = state.replies || [];
+  if (fromIdx < 0 || toIdx < 0 || fromIdx >= arr.length || toIdx >= arr.length || fromIdx === toIdx) return;
+  const [moved] = arr.splice(fromIdx, 1);
+  arr.splice(toIdx, 0, moved);
+  state.replies = arr;
+  renderIntel();
+  await pushAllToCloud(false);
+  toast('✅ تم ترتيب الردود ومزامنتها لجميع البوابات ☁️');
+}
+
+function loadAnnouncementEditorUI() {
+  const ao = state.announcementObj || { text: state.announcement || '', img: '', link: '', linkLabel: '', target: 'all' };
+  const tEl = document.getElementById('ann_text');
+  if (tEl) tEl.value = ao.text != null ? ao.text : (state.announcement || '');
+  const tgtEl = document.getElementById('ann_target');
+  if (tgtEl) tgtEl.value = ao.target || 'all';
+  const lEl = document.getElementById('ann_link');
+  if (lEl) lEl.value = ao.link || '';
+  const llEl = document.getElementById('ann_linkLabel');
+  if (llEl) llEl.value = ao.linkLabel || '';
+  tempAnnImg = ao.img || '';
+  const prev = document.getElementById('ann_imgPreview');
+  const clr = document.getElementById('ann_clearImgBtn');
+  if (prev) {
+    if (tempAnnImg) { prev.src = tempAnnImg; prev.style.display = 'block'; }
+    else { prev.style.display = 'none'; }
+  }
+  if (clr) clr.style.display = tempAnnImg ? 'inline-flex' : 'none';
+}
+
+function compressAnnouncementImg(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const sc = Math.min(1, 760 / img.width);
+      c.width = Math.round(img.width * sc);
+      c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      tempAnnImg = c.toDataURL('image/jpeg', 0.72);
+      const prev = document.getElementById('ann_imgPreview');
+      const clr = document.getElementById('ann_clearImgBtn');
+      if (prev) { prev.src = tempAnnImg; prev.style.display = 'block'; }
+      if (clr) clr.style.display = 'inline-flex';
+      toast('تم تجهيز صورة الإعلان — اضغط نشر وتعميم ☁️');
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+function clearAnnouncementImg() {
+  tempAnnImg = '';
+  const prev = document.getElementById('ann_imgPreview');
+  const clr = document.getElementById('ann_clearImgBtn');
+  const fi = document.getElementById('ann_imgFile');
+  if (prev) prev.style.display = 'none';
+  if (clr) clr.style.display = 'none';
+  if (fi) fi.value = '';
+}
+
+async function clearFullAnnouncement() {
+  tempAnnImg = '';
+  state.announcement = '';
+  state.announcementObj = { text: '', img: '', link: '', linkLabel: '', target: 'all', updatedAt: Date.now() };
+  loadAnnouncementEditorUI();
+  await pushAllToCloud(false);
+  toast('تم إخفاء الإعلان من جميع البوابات ✅');
+}
+
 function renderServices() {
-  document.getElementById('ann_text').value = state.announcement || '';
+  loadAnnouncementEditorUI();
   const wrap = document.getElementById('servicesList');
-  wrap.innerHTML = (state.services || []).map(s => `
-    <div class="item-card ${s.category === 'umrah_saudi' ? 'mosque-card' : ''}">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <strong>${esc(s.name)}</strong>
-        <span class="badge ${s.category === 'umrah_saudi' ? 'green' : ''}">${s.category === 'umrah_saudi' ? '🕋 تظهر في بوابة الجوامع' : '✈️ سكاي تايتن'}</span>
+  const arr = state.services || [];
+  wrap.innerHTML = arr.map((s, i) => `
+    <div class="item-card draggable-card ${s.category === 'umrah_saudi' ? 'mosque-card' : ''}">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+          <span class="drag-handle" title="اسحب لإعادة الترتيب">☰</span>
+          <span class="badge gold">#${i + 1}</span>
+          <strong>${esc(s.name)}</strong>
+        </div>
+        <div class="reorder-bar">
+          <button type="button" class="ord-btn pin" ${i===0?'disabled':''} onclick="reorderAdminService(${i}, 'top')">📌 للأعلى</button>
+          <button type="button" class="ord-btn" ${i===0?'disabled':''} onclick="reorderAdminService(${i}, -1)">⬆️</button>
+          <button type="button" class="ord-btn" ${i===arr.length-1?'disabled':''} onclick="reorderAdminService(${i}, 1)">⬇️</button>
+        </div>
       </div>
-      <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+      ${s.img ? `<img class="receipt-thumb" src="${s.img}" alt="${esc(s.name)}">` : ''}
+      <div style="margin-top:4px;">
+        <span class="badge ${s.category === 'umrah_saudi' ? 'green' : ''}">${s.category === 'umrah_saudi' ? '🕋 تظهر في بوابتي الجوامع' : '✈️ سكاي تايتن'}</span>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-top:5px;">
         بيع: <strong>${fmtMoney(s.sell)}</strong> | تكلفة: <strong>${fmtMoney(s.cost)}</strong> | مصاريف إضافية: <strong>${fmtMoney(s.extraFee || 0)}</strong>
       </div>
       <div style="font-size:11.5px; color:var(--green); font-weight:700; margin-top:2px;">💳 ${esc(s.payRule || 'دفع مسبق لشركتنا')}</div>
@@ -3182,6 +3573,7 @@ function renderServices() {
       </div>
     </div>
   `).join('');
+  SkyDragSort.attach('servicesList', dragReorderAdminService);
 }
 
 function openServiceModal(editId) {
@@ -3261,9 +3653,21 @@ async function deleteService(id) {
 }
 
 async function saveAnnouncement() {
-  state.announcement = document.getElementById('ann_text').value.trim();
+  const txt = document.getElementById('ann_text').value.trim();
+  const tgt = document.getElementById('ann_target').value || 'all';
+  const lnk = document.getElementById('ann_link').value.trim();
+  const lnkLbl = document.getElementById('ann_linkLabel').value.trim();
+  state.announcement = txt;
+  state.announcementObj = {
+    text: txt,
+    img: tempAnnImg || '',
+    link: lnk,
+    linkLabel: lnkLbl,
+    target: tgt,
+    updatedAt: Date.now()
+  };
   await pushAllToCloud(false);
-  toast('تم نشر الإعلان سحابياً ☁️✅');
+  toast('📢 تم نشر الإعلان (مع الصورة والرابط والاستهداف) سحابياً ☁️✅');
 }
 
 // INTEL: REPLIES, LINKS, IDEAS
@@ -3273,17 +3677,28 @@ function renderIntel() {
   document.getElementById('lnk_grp').value = (state.links || {}).waMarketersGroup || '';
 
   const rWrap = document.getElementById('adminRepliesList');
-  rWrap.innerHTML = (state.replies || []).map(r => `
-    <div class="item-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="badge ${r.cat === 'mosque' ? 'green' : ''}">${esc(r.badge || r.cat)}</span>
-        <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="deleteReply('${esc(r.id)}')">حذف</button>
+  const rArr = state.replies || [];
+  rWrap.innerHTML = rArr.map((r, i) => `
+    <div class="item-card draggable-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:5px;">
+          <span class="drag-handle" title="اسحب للترتيب">☰</span>
+          <span class="badge gold">#${i + 1}</span>
+          <span class="badge ${r.cat === 'mosque' ? 'green' : ''}">${esc(r.badge || r.cat)}</span>
+        </div>
+        <div class="reorder-bar">
+          <button type="button" class="ord-btn pin" ${i===0?'disabled':''} onclick="reorderAdminReply(${i}, 'top')">📌 للأعلى</button>
+          <button type="button" class="ord-btn" ${i===0?'disabled':''} onclick="reorderAdminReply(${i}, -1)">⬆️</button>
+          <button type="button" class="ord-btn" ${i===rArr.length-1?'disabled':''} onclick="reorderAdminReply(${i}, 1)">⬇️</button>
+          <button class="btn btn-outline btn-sm" style="color:var(--danger); padding:4px 8px;" onclick="deleteReply('${esc(r.id)}')">حذف</button>
+        </div>
       </div>
       <strong style="display:block; margin:5px 0;">${esc(r.title)}</strong>
       <div style="font-size:12.5px; white-space:pre-line; color:var(--muted);">${esc(r.body)}</div>
     </div>
   `).join('');
 
+  SkyDragSort.attach('adminRepliesList', dragReorderAdminReply);
   const iWrap = document.getElementById('ideasList');
   iWrap.innerHTML = (state.ideas || []).length
     ? state.ideas.map(i => `<div class="item-card"><strong>${esc(i.title)}</strong><div style="font-size:12px; color:var(--muted); margin-top:4px;">${esc(i.details)}</div></div>`).join('')
@@ -3374,7 +3789,7 @@ async function savePinSetting() {
 function unlockPin() {
   const entered = document.getElementById('pinInput').value.trim();
   if (entered === String(state.settings.pin || '')) {
-    document.getElementById('pinOverlay').classList.remove('open');
+    document.getElementById('pinOverlay').classList.remove('open'); SkyTour.maybeAutoStart(500);
   } else {
     toast('❌ رمز PIN غير صحيح');
   }
@@ -3425,7 +3840,7 @@ function switchTab(tab) {
     document.getElementById('tab_' + t).classList.toggle('active', t === tab);
     document.getElementById('nav_' + t).classList.toggle('active', t === tab);
   });
-  if (tab === 'acc') renderAdminOps();
+  if (tab === 'acc') renderAdminOps(); refreshAdminNotifications();
   if (tab === 'network') renderNetwork();
   if (tab === 'services') renderServices();
   if (tab === 'intel') renderIntel();
@@ -3444,7 +3859,7 @@ function renderAll() {
   renderDashboard();
   renderBookings();
   renderNetwork();
-  renderAdminOps();
+  renderAdminOps(); refreshAdminNotifications();
   renderServices();
   renderIntel();
   fillRatesAndCommInputs();
@@ -3486,7 +3901,7 @@ function initCloud() {
       const arr = [];
       snap.forEach(d => arr.push(Object.assign({ id: d.id }, d.data())));
       liveOps = arr;
-      renderAdminOps();
+      renderAdminOps(); refreshAdminNotifications();
       autoReconcileCashierPayments();
     }, () => {});
 
@@ -3498,7 +3913,7 @@ function initCloud() {
       const d = doc.data() || {};
       ['syria','lebanon','dubai'].forEach(k => { if (d[k]) cashiersCfg[k] = Object.assign({}, DEFAULT_CASHIERS[k], d[k]); });
       loginRequests = d.loginRequests || {};
-      renderBranchesConfig();
+      renderBranchesConfig(); refreshAdminNotifications();
     }, () => {});
 
     db.collection('public_config').doc('brand_assets').onSnapshot(doc => {
@@ -3518,6 +3933,569 @@ function initCloud() {
     document.getElementById('syncText').textContent = 'محلي';
   }
 }
+
+
+// === V9.4 AUTO CLEAR STALE SERVICE WORKER CACHE ===
+(function clearStaleCaches() {
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister().catch(() => {}));
+      }).catch(() => {});
+    }
+    if ('caches' in window && !localStorage.getItem('st_cache_cleared_v94')) {
+      caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
+      localStorage.setItem('st_cache_cleared_v94', '1');
+    }
+  } catch(e) {}
+})();
+
+// === V9.4 UNIVERSAL IMAGE LIGHTBOX (TAP ANY IMAGE TO OPEN) ===
+const SkyLightbox = (function() {
+  function open(src, title) {
+    if (!src) return;
+    const modal = document.getElementById('skyLightboxModal');
+    const img = document.getElementById('skyLbImg');
+    const ttl = document.getElementById('skyLbTitle');
+    const dl = document.getElementById('skyLbDownload');
+    if (!modal || !img) return;
+    img.classList.remove('zoomed');
+    img.src = src;
+    if (ttl) ttl.textContent = title ? ('🖼️ ' + title) : '🖼️ معاينة الصورة بالحجم الكامل';
+    if (dl) dl.href = src;
+    modal.classList.add('open');
+  }
+  function close() {
+    const modal = document.getElementById('skyLightboxModal');
+    if (modal) modal.classList.remove('open');
+  }
+  function toggleZoom() {
+    const img = document.getElementById('skyLbImg');
+    if (img) img.classList.toggle('zoomed');
+  }
+  document.addEventListener('click', function(e) {
+    const img = e.target && e.target.closest ? e.target.closest('img') : null;
+    if (!img || img.classList.contains('no-lightbox')) return;
+    if (!img.src || img.src.endsWith('#')) return;
+    e.stopPropagation();
+    open(img.src, img.alt || 'صورة');
+  }, true);
+  return { open, close, toggleZoom };
+})();
+
+// === V9.4 INTERACTIVE NOTIFICATION CENTER (BELL + OPEN + MARK UNREAD) ===
+const SkyNotif = (function() {
+  let lsKey = 'st_notif_read_v94';
+  let items = [];
+  let filter = 'all';
+
+  function init(portalKey) {
+    lsKey = 'st_notif_read_' + portalKey + '_v94';
+  }
+  function getReadSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(lsKey) || '[]')); } catch(e) { return new Set(); }
+  }
+  function saveReadSet(set) {
+    localStorage.setItem(lsKey, JSON.stringify(Array.from(set).slice(-300)));
+  }
+  function setItems(list) {
+    items = Array.isArray(list) ? list : [];
+    updateBadge();
+    const modal = document.getElementById('skyNotifModal');
+    if (modal && modal.classList.contains('open')) render();
+  }
+  function updateBadge() {
+    const readSet = getReadSet();
+    const unreadCnt = items.filter(it => !readSet.has(String(it.id))).length;
+    const el = document.getElementById('bellCount');
+    if (!el) return;
+    el.textContent = unreadCnt;
+    el.classList.toggle('zero', unreadCnt === 0);
+  }
+  function setFilter(f) {
+    filter = f;
+    const bAll = document.getElementById('sn_f_all');
+    const bUn = document.getElementById('sn_f_unread');
+    if (bAll) bAll.classList.toggle('active', f === 'all');
+    if (bUn) bUn.classList.toggle('active', f === 'unread');
+    render();
+  }
+  function toggleRead(id, forceRead) {
+    const readSet = getReadSet();
+    const sid = String(id);
+    const shouldRead = (typeof forceRead === 'boolean') ? forceRead : !readSet.has(sid);
+    if (shouldRead) readSet.add(sid);
+    else readSet.delete(sid);
+    saveReadSet(readSet);
+    updateBadge();
+    render();
+    if (typeof toast === 'function') {
+      toast(shouldRead ? 'تم التعيين كمقروء ✓' : '🔴 تم التعيين كغير مقروء لمتابعته لاحقاً');
+    }
+  }
+  function markAllRead() {
+    const readSet = getReadSet();
+    items.forEach(it => readSet.add(String(it.id)));
+    saveReadSet(readSet);
+    updateBadge();
+    render();
+    if (typeof toast === 'function') toast('تم تعيين جميع الإشعارات كمقروءة ✓');
+  }
+  function triggerItem(idx) {
+    const shown = getFilteredItems();
+    const it = shown[idx];
+    if (!it) return;
+    const readSet = getReadSet();
+    readSet.add(String(it.id));
+    saveReadSet(readSet);
+    updateBadge();
+    close();
+    if (typeof it.onOpen === 'function') {
+      try { it.onOpen(); } catch(e) { console.error(e); }
+    }
+  }
+  function getFilteredItems() {
+    const readSet = getReadSet();
+    return items.filter(it => filter === 'all' || !readSet.has(String(it.id)));
+  }
+  function render() {
+    const wrap = document.getElementById('skyNotifList');
+    if (!wrap) return;
+    const readSet = getReadSet();
+    const list = getFilteredItems();
+    if (!list.length) {
+      wrap.innerHTML = `<div class="empty-note">${filter === 'unread' ? '🎉 لا توجد إشعارات غير مقروءة حالياً.' : 'لا توجد إشعارات حالياً.'}</div>`;
+      return;
+    }
+    wrap.innerHTML = list.map((it, idx) => {
+      const isUnread = !readSet.has(String(it.id));
+      const safeId = String(it.id).replace(/'/g, "\'");
+      return `
+        <div class="notif-item ${isUnread ? 'unread' : ''}">
+          <div class="notif-click-zone" onclick="SkyNotif.triggerItem(${idx})">
+            <div class="notif-head">
+              <div style="display:flex; align-items:flex-start; gap:7px; flex:1;">
+                <span class="notif-dot"></span>
+                <div>
+                  <div class="notif-title">${esc(it.icon || '🔔')} ${esc(it.title || '')}</div>
+                  ${it.body ? `<div class="notif-body">${esc(it.body)}</div>` : ''}
+                </div>
+              </div>
+              <span class="badge ${isUnread ? 'gold' : ''}">${isUnread ? 'غير مقروء' : 'مقروء'}</span>
+            </div>
+          </div>
+          <div class="notif-meta">
+            <span>${esc(it.timeText || '')}</span>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="ord-btn pin" onclick="SkyNotif.triggerItem(${idx})">دخول ↗</button>
+              <button type="button" class="ord-btn" onclick="SkyNotif.toggleRead('${safeId}', ${isUnread ? 'true' : 'false'})">${isUnread ? '✓ كمقروء' : '🔴 كغير مقروء'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  function open() {
+    render();
+    const modal = document.getElementById('skyNotifModal');
+    if (modal) modal.classList.add('open');
+  }
+  function close() {
+    const modal = document.getElementById('skyNotifModal');
+    if (modal) modal.classList.remove('open');
+  }
+  function fmtTime(ts) {
+    if (!ts) return '';
+    try { return new Date(ts).toLocaleString('ar-EG', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }); } catch(e) { return ''; }
+  }
+  return { init, setItems, open, close, setFilter, toggleRead, markAllRead, triggerItem, fmtTime };
+})();
+
+// === V9.4 RICH TARGETED LIVE ANNOUNCEMENT RENDERER ===
+function isAnnouncementForPortal(annObj, portalRole) {
+  if (!annObj) return false;
+  const tgt = annObj.target || 'all';
+  if (tgt === 'all') return true;
+  if (tgt === 'clients') return portalRole === 'clients';
+  if (tgt === 'partners_mosques') return portalRole === 'partner' || portalRole === 'mosques';
+  if (tgt === 'mosques_only') return portalRole === 'mosques';
+  if (tgt === 'cashiers') return portalRole === 'cashier';
+  return true;
+}
+function renderRichAnnouncement(barId, dataDoc, portalRole) {
+  const el = document.getElementById(barId);
+  if (!el) return null;
+  const rawObj = (dataDoc && dataDoc.announcementObj && typeof dataDoc.announcementObj === 'object')
+    ? dataDoc.announcementObj
+    : { text: (dataDoc && dataDoc.announcement) || '', img: '', link: '', linkLabel: '', target: 'all', updatedAt: (dataDoc && dataDoc.updatedAt) || 0 };
+  const text = (rawObj.text || '').trim();
+  const img = (rawObj.img || '').trim();
+  const link = (rawObj.link || '').trim();
+  const linkLabel = (rawObj.linkLabel || '').trim() || 'فتح الرابط المباشر ↗';
+  if ((!text && !img && !link) || !isAnnouncementForPortal(rawObj, portalRole)) {
+    el.style.display = 'none';
+    el.innerHTML = '';
+    return null;
+  }
+  const safeHref = /^https?:\/\//i.test(link) ? link : (link ? ('https://' + link) : '');
+  el.style.display = 'block';
+  el.innerHTML = `
+    <div class="ann-bar-top">
+      <span class="badge gold">📢 إعلان وتعميم مباشر من الإدارة</span>
+      ${img ? '<span style="font-size:10.5px; color:var(--muted); font-weight:700;">اضغط على الصورة للتكبير 🔍</span>' : ''}
+    </div>
+    ${text ? `<div class="ann-bar-text">${esc(text)}</div>` : ''}
+    ${img ? `<img class="ann-bar-img" src="${img}" alt="صورة الإعلان الرسمي">` : ''}
+    ${safeHref ? `<a class="ann-bar-link" href="${esc(safeHref)}" target="_blank" rel="noopener">🔗 ${esc(linkLabel)}</a>` : ''}
+  `;
+  return Object.assign({}, rawObj, { text, img, link: safeHref, linkLabel });
+}
+
+// === V9.4 LONG-PRESS MOBILE & DESKTOP DRAG-AND-DROP REORDER ENGINE ===
+const SkyDragSort = (function() {
+  function attach(containerId, onReorder) {
+    const container = document.getElementById(containerId);
+    if (!container || container._dragBound) return;
+    container._dragBound = true;
+
+    let draggingEl = null;
+    let fromIdx = -1;
+    let currentOverIdx = -1;
+    let holdTimer = null;
+    let startX = 0, startY = 0;
+    let isDragging = false;
+
+    function getCards() {
+      return Array.from(container.querySelectorAll('.draggable-card'));
+    }
+    function clearVisuals() {
+      getCards().forEach(c => {
+        c.classList.remove('dragging-active');
+        c.classList.remove('drag-over-target');
+      });
+    }
+    function startDrag(card) {
+      const cards = getCards();
+      fromIdx = cards.indexOf(card);
+      if (fromIdx < 0 || cards.length < 2) return;
+      isDragging = true;
+      draggingEl = card;
+      currentOverIdx = fromIdx;
+      card.classList.add('dragging-active');
+      if (navigator.vibrate) { try { navigator.vibrate(25); } catch(e) {} }
+      if (typeof toast === 'function') toast('✋ اسحب للأعلى أو للأسفل ثم ارفع إصبعك للترتيب');
+    }
+    function handleMove(clientX, clientY) {
+      if (!isDragging || !draggingEl) return;
+      const cards = getCards();
+      cards.forEach(c => c.classList.remove('drag-over-target'));
+      for (let i = 0; i < cards.length; i++) {
+        const rect = cards[i].getBoundingClientRect();
+        if (clientY >= rect.top && clientY <= rect.bottom) {
+          currentOverIdx = i;
+          if (i !== fromIdx) cards[i].classList.add('drag-over-target');
+          break;
+        }
+      }
+      if (clientY < 90) window.scrollBy(0, -10);
+      else if (clientY > window.innerHeight - 90) window.scrollBy(0, 10);
+    }
+    function finishDrag() {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+      if (isDragging && fromIdx >= 0 && currentOverIdx >= 0 && fromIdx !== currentOverIdx) {
+        const f = fromIdx, t = currentOverIdx;
+        clearVisuals();
+        isDragging = false;
+        draggingEl = null;
+        fromIdx = -1;
+        currentOverIdx = -1;
+        if (typeof onReorder === 'function') onReorder(f, t);
+        return;
+      }
+      clearVisuals();
+      isDragging = false;
+      draggingEl = null;
+      fromIdx = -1;
+      currentOverIdx = -1;
+    }
+
+    container.addEventListener('touchstart', function(e) {
+      if (e.touches.length !== 1) return;
+      const target = e.target;
+      if (target.closest('button, a, input, select, textarea, img')) {
+        if (!target.closest('.drag-handle')) return;
+      }
+      const card = target.closest('.draggable-card');
+      if (!card) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      const isHandle = Boolean(target.closest('.drag-handle'));
+      clearTimeout(holdTimer);
+      if (isHandle) {
+        startDrag(card);
+      } else {
+        holdTimer = setTimeout(() => startDrag(card), 340);
+      }
+    }, { passive: true });
+
+    container.addEventListener('touchmove', function(e) {
+      if (e.touches.length !== 1) return;
+      const tx = e.touches[0].clientX, ty = e.touches[0].clientY;
+      if (!isDragging) {
+        if (Math.hypot(tx - startX, ty - startY) > 10) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+        return;
+      }
+      e.preventDefault();
+      handleMove(tx, ty);
+    }, { passive: false });
+
+    container.addEventListener('touchend', finishDrag);
+    container.addEventListener('touchcancel', finishDrag);
+
+    container.addEventListener('mousedown', function(e) {
+      if (e.button !== 0) return;
+      const target = e.target;
+      if (target.closest('button, a, input, select, textarea, img') && !target.closest('.drag-handle')) return;
+      const card = target.closest('.draggable-card');
+      if (!card) return;
+      startX = e.clientX; startY = e.clientY;
+      const isHandle = Boolean(target.closest('.drag-handle'));
+      clearTimeout(holdTimer);
+      if (isHandle) {
+        e.preventDefault();
+        startDrag(card);
+      } else {
+        holdTimer = setTimeout(() => startDrag(card), 340);
+      }
+    });
+    window.addEventListener('mousemove', function(e) {
+      if (!isDragging) {
+        if (holdTimer && Math.hypot(e.clientX - startX, e.clientY - startY) > 8) {
+          clearTimeout(holdTimer); holdTimer = null;
+        }
+        return;
+      }
+      e.preventDefault();
+      handleMove(e.clientX, e.clientY);
+    });
+    window.addEventListener('mouseup', function() {
+      if (holdTimer || isDragging) finishDrag();
+    });
+  }
+  return { attach };
+})();
+
+// === V9.4 INTERACTIVE COACHMARK BUBBLE TOUR (WITH SKIP & REPLAY) ===
+const SkyTour = (function() {
+  let tourKey = 'st_tour_done_v94';
+  let steps = [];
+  let idx = 0;
+  let active = false;
+
+  function configure(portalKey, stepList) {
+    tourKey = 'st_tour_done_' + portalKey + '_v94';
+    steps = Array.isArray(stepList) ? stepList : [];
+  }
+  function start(force) {
+    if (!steps.length) return;
+    if (!force && localStorage.getItem(tourKey) === '1') return;
+    active = true;
+    idx = 0;
+    document.getElementById('skyTourBackdrop').classList.add('open');
+    document.getElementById('skyTourBubble').classList.add('open');
+    showStep(0);
+  }
+  function showStep(i) {
+    if (!active || !steps[i]) { skip(); return; }
+    idx = i;
+    const st = steps[i];
+    if (typeof st.beforeShow === 'function') {
+      try { st.beforeShow(); } catch(e) {}
+    }
+    const target = st.selector ? document.querySelector(st.selector) : null;
+    const ring = document.getElementById('skyTourRing');
+    const bubble = document.getElementById('skyTourBubble');
+    document.getElementById('skyTourStep').textContent = `دليل سريع ${i + 1} / ${steps.length}`;
+    document.getElementById('skyTourTitle').textContent = st.title || '';
+    document.getElementById('skyTourDesc').textContent = st.desc || '';
+    document.getElementById('skyTourPrev').style.display = i > 0 ? 'inline-flex' : 'none';
+    document.getElementById('skyTourNext').textContent = (i === steps.length - 1) ? 'فهمت، ابدأ الآن ✅' : 'التالي ←';
+
+    setTimeout(() => {
+      if (!active) return;
+      if (target && target.offsetParent !== null) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          if (!active) return;
+          const r = target.getBoundingClientRect();
+          const pad = 5;
+          ring.style.top = Math.max(4, r.top - pad) + 'px';
+          ring.style.left = Math.max(4, r.left - pad) + 'px';
+          ring.style.width = Math.min(window.innerWidth - 8, r.width + pad * 2) + 'px';
+          ring.style.height = (r.height + pad * 2) + 'px';
+          ring.classList.add('open');
+
+          const bw = bubble.offsetWidth || 320;
+          const bh = bubble.offsetHeight || 175;
+          let topPos = r.bottom + 14;
+          if (topPos + bh > window.innerHeight - 16) {
+            topPos = Math.max(14, r.top - bh - 14);
+          }
+          if (topPos + bh > window.innerHeight - 16) {
+            topPos = Math.max(14, (window.innerHeight - bh) / 2);
+          }
+          let leftPos = r.left + (r.width / 2) - (bw / 2);
+          leftPos = Math.max(12, Math.min(window.innerWidth - bw - 12, leftPos));
+          bubble.style.top = topPos + 'px';
+          bubble.style.left = leftPos + 'px';
+        }, 220);
+      } else {
+        ring.classList.remove('open');
+        const bw = bubble.offsetWidth || 320;
+        const bh = bubble.offsetHeight || 175;
+        bubble.style.top = Math.max(20, (window.innerHeight - bh) / 2) + 'px';
+        bubble.style.left = Math.max(12, (window.innerWidth - bw) / 2) + 'px';
+      }
+    }, 60);
+  }
+  function next() {
+    if (idx < steps.length - 1) showStep(idx + 1);
+    else skip();
+  }
+  function prev() {
+    if (idx > 0) showStep(idx - 1);
+  }
+  function skip() {
+    active = false;
+    localStorage.setItem(tourKey, '1');
+    document.getElementById('skyTourBackdrop').classList.remove('open');
+    document.getElementById('skyTourRing').classList.remove('open');
+    document.getElementById('skyTourBubble').classList.remove('open');
+  }
+  function maybeAutoStart(delayMs) {
+    if (localStorage.getItem(tourKey) === '1') return;
+    setTimeout(() => {
+      const anyModalOpen = document.querySelector('.modal-bg.open, .pin-overlay.open');
+      if (!anyModalOpen) start(false);
+    }, delayMs || 700);
+  }
+  return { configure, start, next, prev, skip, maybeAutoStart };
+})();
+
+function refreshAdminNotifications() {
+  const list = [];
+  // 1. Active incoming leads
+  const activeLeads = (liveLeads || []).filter(l => l.status !== 'archived' && l.status !== 'converted')
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  activeLeads.forEach(l => {
+    const isWomen = l.sourcePortal === 'umrah_women' || l.portalGender === 'women';
+    const isMsq = isWomen || l.sourcePortal === 'mosques' || l.dealType === 'mosque_umrah' || l.mosqueName;
+    list.push({
+      id: 'lead_' + l.id,
+      icon: isWomen ? '🌸' : (isMsq ? '🕌' : '📥'),
+      title: `طلب وارد جديد: ${l.clientName || 'مسافر'}`,
+      body: `${l.service || ''} • ${l.mosqueName ? ('جامع: ' + l.mosqueName + ' | ') : ''}المسوّق: ${l.partnerName || 'مباشر'}`,
+      timeText: SkyNotif.fmtTime(l.createdAt),
+      onOpen: () => {
+        switchTab('dash');
+        setTimeout(() => {
+          const el = document.getElementById('incomingLeadsList');
+          if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash-highlight'); setTimeout(() => el.classList.remove('flash-highlight'), 1400); }
+        }, 120);
+      }
+    });
+  });
+
+  // 2. Pending cashier login requests
+  Object.values(loginRequests || {}).filter(r => r && r.status === 'pending').forEach(r => {
+    list.push({
+      id: 'lreq_' + r.id,
+      icon: '🔐',
+      title: `طلب دخول محاسب معلّق: ${r.cashierName || ''}`,
+      body: `فرع: ${r.branchTitle || ''} — بانتظار موافقتك`,
+      timeText: SkyNotif.fmtTime(r.createdAt),
+      onOpen: () => {
+        switchTab('acc');
+        const btns = document.querySelectorAll('#accSubBar .s-pill');
+        switchAccTab('branches', btns[1]);
+      }
+    });
+  });
+
+  // 3. Cashier ops completed but not yet posted to ledger, or pending
+  (liveOps || []).filter(o => o.status === 'completed' && !o.syncedToLedger && o.kind !== 'collect_client').forEach(o => {
+    list.push({
+      id: 'op_sync_' + o.id,
+      icon: '💸',
+      title: `حركة صندوق منجزة تنتظر الترحيل: ${fmtMoney(o.amount)}`,
+      body: `${o.beneficiaryName || ''} (${o.payoutChannel || o.wallet || ''})`,
+      timeText: SkyNotif.fmtTime(o.completedAt || o.createdAt),
+      onOpen: () => {
+        switchTab('acc');
+        const btns = document.querySelectorAll('#accSubBar .s-pill');
+        switchAccTab('ops', btns[0]);
+      }
+    });
+  });
+
+  // 4. Passports expiring in < 6 months on active bookings
+  const sixM = Date.now() + (180 * 24 * 60 * 60 * 1000);
+  (state.bookings || []).filter(b => b.status === 'active' && b.passExpiry).forEach(b => {
+    const expTs = new Date(b.passExpiry).getTime();
+    if (expTs && expTs < sixM) {
+      list.push({
+        id: 'pass_' + b.id,
+        icon: '⚠️',
+        title: `تنبيه صلاحية جواز أقل من 6 أشهر: ${b.clientName}`,
+        body: `كود ${b.code} • انتهاء الجواز: ${b.passExpiry}`,
+        timeText: b.date || '',
+        onOpen: () => {
+          switchTab('orders');
+          openBookingModal(b.id);
+        }
+      });
+    }
+  });
+
+  SkyNotif.setItems(list);
+}
+
+SkyNotif.init('admin');
+SkyTour.configure('admin', [
+  {
+    selector: '#notifBellBtn',
+    title: '🔔 مركز الإشعارات والمهام السريعة',
+    desc: 'اضغط على الجرس في أي وقت لترى كل الطلبات الواردة، طلبات المحاسبين، وتنبيهات الجوازات. يمكنك الدخول لأي إشعار أو إعادة تعيينه كـ «غير مقروء» لمتابعته لاحقاً!'
+  },
+  {
+    selector: '#incomingLeadsList',
+    title: '📥 الوارد الحي من كل البوابات',
+    desc: 'أي معتمر أو زبون يرسله المسوّقون أو الزبائن يصل هنا لحظياً، وبضغطة «تحويل لحجز رسمي» تتعبّأ كل الأسعار والتكاليف تلقائياً.',
+    beforeShow: () => switchTab('dash')
+  },
+  {
+    selector: '#adminAnnEditorCard',
+    title: '📢 الإعلان الذكي بصورة ورابط واستهداف',
+    desc: 'أضف إعلاناً مع صورة ورابط مباشر، وحدّد إن كان سيظهر لكل البوابات أو للزبائن فقط أو للمسوّقين والجوامع فقط.',
+    beforeShow: () => switchTab('services')
+  },
+  {
+    selector: '#servicesList',
+    title: '✋ ترتيب الخدمات بالسحب المطوّل',
+    desc: 'اضغط مطوّلاً على أي خدمة (أو اسحب من ☰) لتغيير ترتيبها، وسيتحدث الترتيب والترقيم فوراً في بوابة الزبائن ودليل المسافر وكل البوابات!',
+    beforeShow: () => switchTab('services')
+  },
+  {
+    selector: '#nav_acc',
+    title: '💼 المحاسبة وصناديق الدول',
+    desc: 'من هنا تصرف مستحقات الشيوخ والمسوّقين عبر صناديق سوريا ولبنان ودبي وتصدر الكشوفات الرسمية، وأي صورة في النظام تُفتح بالحجم الكامل عند الضغط عليها!',
+    beforeShow: () => switchTab('dash')
+  }
+]);
 
 // INIT
 document.getElementById('brandLogoImg').src = DEFAULT_LOGO;
@@ -3566,7 +4544,9 @@ if (state.settings && state.settings.pin) {
   document.getElementById('pinOverlay').classList.add('open');
 }
 renderAll();
+refreshAdminNotifications();
 initCloud();
+SkyTour.maybeAutoStart(900);
 </script>
 </body>
 </html>

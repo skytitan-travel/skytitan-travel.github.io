@@ -101,7 +101,7 @@ body {
 }
 .hero-bg-img {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: left center; z-index: 1;
+  object-fit: cover; object-position: 18% 22%; z-index: 1;
 }
 .hero-overlay {
   position: absolute; inset: 0; background: var(--hero-overlay); z-index: 2;
@@ -354,6 +354,167 @@ textarea { min-height: 76px; resize: vertical; }
   padding: 2px 9px; border-radius: 999px;
 }
 
+
+/* === REORDER / PIN CONTROLS === */
+.reorder-bar {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+}
+.ord-btn {
+  border: 1px solid var(--border); background: var(--card-solid); color: var(--text);
+  border-radius: 8px; padding: 3px 7px; font-family: inherit; font-size: 11px; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  transition: transform .1s, background .15s;
+}
+.ord-btn:active { transform: scale(0.94); }
+.ord-btn.pin {
+  background: var(--gold-soft); color: var(--gold); border-color: rgba(198,147,47,0.45);
+}
+.ord-btn:disabled { opacity: 0.35; cursor: default; }
+.section-swap-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--card); border: 1.5px dashed var(--gold); border-radius: 14px;
+  padding: 8px 12px; margin-bottom: 12px; font-size: 12px; font-weight: 800;
+}
+.offer-card.pinned-top, .reply-card.pinned-top {
+  border-color: var(--gold); box-shadow: 0 6px 18px rgba(198,147,47,0.14);
+}
+
+
+/* === V9.4 UNIVERSAL LIGHTBOX, NOTIFICATIONS, RICH ANNOUNCEMENT, GUIDED TOUR, DRAG-SORT === */
+img:not(.no-lightbox) { cursor: zoom-in; }
+.hero-zoom-btn {
+  position: absolute; top: 9px; left: 9px; z-index: 5;
+  border: 1px solid rgba(255,255,255,0.45); background: rgba(0,0,0,0.48); color: #fff;
+  border-radius: 999px; padding: 4px 9px; font-family: inherit; font-size: 11px; font-weight: 800;
+  cursor: pointer; backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 4px;
+}
+.hero-zoom-btn:active { transform: scale(0.95); }
+
+/* Universal Lightbox */
+.sky-lb-bg {
+  position: fixed; inset: 0; background: rgba(6, 8, 12, 0.90); backdrop-filter: blur(10px);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 450; padding: 14px;
+}
+.sky-lb-bg.open { display: flex; }
+.sky-lb-toolbar {
+  width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 10px;
+}
+.sky-lb-title { color: #f8e5b8; font-size: 12.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sky-lb-stage {
+  width: 100%; max-width: 720px; max-height: 78vh; overflow: auto; display: flex;
+  align-items: center; justify-content: center; border-radius: 16px;
+}
+.sky-lb-img {
+  max-width: 100%; max-height: 76vh; border-radius: 14px; object-fit: contain;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.65); transition: transform .22s ease; cursor: zoom-in;
+}
+.sky-lb-img.zoomed { transform: scale(1.65); transform-origin: center center; cursor: zoom-out; }
+
+/* Interactive Notification Bell & Modal */
+.bell-cnt {
+  background: #c62828; color: #fff; border-radius: 999px; padding: 1px 6px;
+  font-size: 10px; font-weight: 900; min-width: 18px; text-align: center;
+}
+.bell-cnt.zero { background: rgba(120,120,130,0.22); color: var(--muted); }
+.notif-item {
+  border: 1.5px solid var(--border); border-radius: 14px; padding: 11px; margin-bottom: 9px;
+  background: var(--card-solid); transition: border-color .2s, background .2s;
+}
+.notif-item.unread {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, var(--card-solid), rgba(198,147,47,0.10));
+}
+.notif-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.notif-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: #c62828; display: inline-block; flex-shrink: 0; margin-top: 5px;
+}
+.notif-item:not(.unread) .notif-dot { background: #16a34a; opacity: 0.45; }
+.notif-click-zone { cursor: pointer; }
+.notif-title { font-size: 13px; font-weight: 900; line-height: 1.4; }
+.notif-body { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+.notif-meta { font-size: 10.5px; color: var(--muted); margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
+/* Rich Live Announcement Card */
+.ann-bar {
+  background: linear-gradient(135deg, var(--card-solid), rgba(198,147,47,0.13));
+  border: 1.5px solid var(--gold); border-radius: 16px;
+  padding: 12px 13px; margin-bottom: 13px; box-shadow: var(--shadow); display: none;
+}
+.ann-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.ann-bar-text { font-size: 12.5px; font-weight: 800; line-height: 1.65; white-space: pre-line; }
+.ann-bar-img {
+  width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px;
+  margin-top: 9px; border: 1px solid rgba(198,147,47,0.35); display: block;
+}
+.ann-bar-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 9px; padding: 8px 14px; border-radius: 11px; text-decoration: none;
+  background: linear-gradient(135deg, #b88420, #d9a841); color: #fff; font-size: 12.5px; font-weight: 900;
+}
+
+/* Long-Press Drag & Drop */
+.drag-handle {
+  cursor: grab; user-select: none; touch-action: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 3px 8px; border-radius: 8px; border: 1px dashed var(--gold);
+  background: var(--gold-soft); color: var(--gold); font-size: 12px; font-weight: 900;
+}
+.drag-handle:active { cursor: grabbing; }
+.draggable-card { transition: transform .15s, box-shadow .15s, border-color .15s; user-select: none; }
+.draggable-card.dragging-active {
+  border-color: var(--gold) !important;
+  box-shadow: 0 14px 34px rgba(198,147,47,0.34) !important;
+  transform: scale(1.018);
+  opacity: 0.94;
+  position: relative;
+  z-index: 25;
+}
+.draggable-card.drag-over-target {
+  border: 2px dashed var(--gold) !important;
+  background: rgba(198,147,47,0.08) !important;
+}
+.drag-hint-pill {
+  font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 9px;
+  display: flex; align-items: center; gap: 5px;
+}
+
+/* Interactive Guided Tour Coachmark Bubbles */
+.sky-tour-backdrop {
+  position: fixed; inset: 0; background: rgba(10, 12, 18, 0.56);
+  z-index: 380; display: none;
+}
+.sky-tour-backdrop.open { display: block; }
+.sky-tour-ring {
+  position: fixed; z-index: 385; border: 3px solid #f3c65f; border-radius: 16px;
+  box-shadow: 0 0 0 9999px rgba(10, 12, 18, 0.56), 0 0 24px rgba(243, 198, 95, 0.78);
+  pointer-events: none; transition: all .26s ease; display: none;
+}
+.sky-tour-ring.open { display: block; }
+.sky-tour-bubble {
+  position: fixed; z-index: 390; width: min(350px, calc(100vw - 24px));
+  background: linear-gradient(165deg, #1d1522 0%, #12151e 100%);
+  color: #fff; border: 2px solid #e5b84f; border-radius: 20px; padding: 14px 15px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55); display: none;
+}
+.sky-tour-bubble.open { display: block; animation: tourPop .22s ease; }
+@keyframes tourPop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.sky-tour-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sky-tour-step { font-size: 11px; font-weight: 900; color: #f6d98e; background: rgba(246,217,142,0.15); padding: 3px 9px; border-radius: 999px; }
+.sky-tour-skip {
+  border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08); color: #f1f5f9;
+  border-radius: 999px; padding: 3px 10px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.sky-tour-title { font-size: 14.5px; font-weight: 900; color: #fff6db; margin-bottom: 5px; }
+.sky-tour-desc { font-size: 12.5px; line-height: 1.65; color: #e2e8f0; margin-bottom: 12px; }
+.sky-tour-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sky-tour-btn { border: none; border-radius: 11px; padding: 8px 14px; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; }
+.sky-tour-btn.next { background: linear-gradient(135deg, #c6932f, #e8ba54); color: #1a1206; flex: 1; }
+.sky-tour-btn.prev { background: rgba(255,255,255,0.12); color: #fff; }
+.flash-highlight { animation: flashGold 1.4s ease; }
+@keyframes flashGold { 0%, 100% { box-shadow: none; } 30%, 70% { box-shadow: 0 0 0 3px #e5b84f; } }
+
 </style>
 </head>
 <body>
@@ -367,6 +528,8 @@ textarea { min-height: 76px; resize: vertical; }
     </div>
   </div>
   <div class="top-actions">
+    <button class="pill-btn" id="notifBellBtn" onclick="SkyNotif.open()" title="الإشعارات والمهام">🔔<span class="bell-cnt zero" id="bellCount">0</span></button>
+    <button class="pill-btn" id="tourHelpBtn" onclick="SkyTour.start(true)" title="دليل الاستعمال">❓</button>
     <span class="pill-btn" id="syncBadge"><span class="sync-dot" id="syncDot"></span><span id="syncText">متصل</span></span>
     <button class="pill-btn" onclick="openProfileModal()">👤 ملفي</button>
     <button class="pill-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
@@ -377,7 +540,8 @@ textarea { min-height: 76px; resize: vertical; }
 
   <!-- BROTHERS WELCOMING PHOTO HERO BANNER -->
   <div class="hero-welcome">
-    <img id="welcomeHeroImg" class="hero-bg-img" alt="سكندر تشيللو والمسيو جاني">
+    <img id="welcomeHeroImg" class="hero-bg-img" alt="الإخوة سكندر تشيللو والمسيو جاني">
+    <button type="button" class="hero-zoom-btn" onclick="SkyLightbox.open(document.getElementById('welcomeHeroImg').src, 'الإخوة سكندر تشيللو والمسيو جاني')">🔍</button>
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <h2>أهلاً بكِ يا <span id="heroMarketerName">بطلة المبادرة</span> 🌸✨</h2>
@@ -388,6 +552,8 @@ textarea { min-height: 76px; resize: vertical; }
       </div>
     </div>
   </div>
+
+  <div id="liveAnnBar" class="ann-bar"></div>
 
   <!-- TAB 1: SEND PILGRIM -->
   <div id="tab_send" class="section active">
@@ -485,10 +651,17 @@ textarea { min-height: 76px; resize: vertical; }
 
   <!-- TAB 2: REPLIES & OFFERS -->
   <div id="tab_replies" class="section">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+    <div class="section-swap-bar">
+      <span id="secOrderStatusLbl">الترتيب الحالي: العروض بالأعلى 🕋 ثم الردود 💬</span>
+      <button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px;" onclick="swapRepliesOffersOrder()">🔄 تبديل الأعلى</button>
+    </div>
+    <div class="card" id="repliesSectionCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
         <div class="step-title">💬 مكتبة الردود الجاهزة لمسوّقات العمرة النسائية 🌸</div>
-        <button class="btn btn-primary btn-sm" onclick="openAddReplyModal()">+ رد خاص</button>
+        <div style="display:flex; gap:5px; align-items:center;">
+          <button type="button" class="ord-btn" id="resetReplyOrdBtn" style="display:none;" onclick="resetReplyOrder()">↺ افتراضي</button>
+          <button class="btn btn-primary btn-sm" onclick="openAddReplyModal()">+ رد خاص</button>
+        </div>
       </div>
       <div class="filter-bar" id="replyFilterBar">
         <button class="f-pill active" onclick="filterReplies('all', this)">الكل</button>
@@ -497,11 +670,16 @@ textarea { min-height: 76px; resize: vertical; }
         <button class="f-pill" onclick="filterReplies('docs', this)">الأوراق والمحرم وشام كاش 💳</button>
         <button class="f-pill" onclick="filterReplies('saudi', this)">فيز السعودية 🇸🇦</button>
       </div>
+      <div class="drag-hint-pill">✋ اضغط مطوّلاً على أي رد (أو اسحب من <strong>☰</strong>) لتقديمه للأعلى.</div>
       <div id="repliesList"></div>
     </div>
 
-    <div class="card">
-      <div class="step-title" style="margin-bottom:10px;">🕋 باقات العمرة وفيز السعودية المتاحة الآن</div>
+    <div class="card" id="offersSectionCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+        <div class="step-title">🕋 باقات العمرة وفيز السعودية المتاحة الآن</div>
+        <button type="button" class="ord-btn" id="resetOfferOrdBtn" style="display:none;" onclick="resetOfferOrder()">↺ ترتيب افتراضي</button>
+      </div>
+      <div class="drag-hint-pill">✋ اضغط مطوّلاً على أي عرض (أو اسحب من <strong>☰</strong>) لترتيبه كما تحب.</div>
       <div id="offersList"></div>
     </div>
   </div>
@@ -672,6 +850,56 @@ textarea { min-height: 76px; resize: vertical; }
         <button type="button" class="btn btn-outline" style="background:#232833; color:#e2e8f0; border-color:rgba(255,255,255,0.18);" onclick="SkyWheel.close()">إغلاق</button>
       </div>
     </div>
+  </div>
+</div>
+
+
+<!-- UNIVERSAL IMAGE LIGHTBOX -->
+<div class="sky-lb-bg" id="skyLightboxModal" onclick="SkyLightbox.close()">
+  <div class="sky-lb-toolbar" onclick="event.stopPropagation()">
+    <div class="sky-lb-title" id="skyLbTitle">🖼️ عرض الصورة</div>
+    <div style="display:flex; gap:6px;">
+      <button type="button" class="pill-btn" style="background:#262b35; color:#f6d98e; border-color:rgba(212,175,90,0.4);" onclick="SkyLightbox.toggleZoom()">🔍 تكبير</button>
+      <a id="skyLbDownload" class="pill-btn" style="background:#262b35; color:#fff; border-color:rgba(255,255,255,0.22); text-decoration:none;" download="skytitan-image.jpg">⬇️ حفظ</a>
+      <button type="button" class="pill-btn" style="background:#7f1d1d; color:#fff; border-color:#ef4444;" onclick="SkyLightbox.close()">✕ إغلاق</button>
+    </div>
+  </div>
+  <div class="sky-lb-stage" onclick="event.stopPropagation()">
+    <img id="skyLbImg" class="sky-lb-img no-lightbox" onclick="SkyLightbox.toggleZoom()" alt="معاينة كاملة">
+  </div>
+</div>
+
+<!-- INTERACTIVE NOTIFICATIONS MODAL -->
+<div class="modal-bg" id="skyNotifModal" onclick="SkyNotif.close()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+      <h3 style="margin:0; font-size:16px;">🔔 مركز الإشعارات والمهام</h3>
+      <div style="display:flex; gap:5px;">
+        <button type="button" class="ord-btn pin" onclick="SkyNotif.markAllRead()">✓ الكل مقروء</button>
+        <button type="button" class="ord-btn" onclick="SkyNotif.close()">✕</button>
+      </div>
+    </div>
+    <div class="filter-bar" style="margin-bottom:10px;">
+      <button type="button" class="f-pill active" id="sn_f_all" onclick="SkyNotif.setFilter('all')">الكل</button>
+      <button type="button" class="f-pill" id="sn_f_unread" onclick="SkyNotif.setFilter('unread')">🔴 غير مقروء فقط</button>
+    </div>
+    <div id="skyNotifList"></div>
+  </div>
+</div>
+
+<!-- GUIDED TOUR BUBBLE OVERLAY -->
+<div class="sky-tour-backdrop" id="skyTourBackdrop" onclick="SkyTour.skip()"></div>
+<div class="sky-tour-ring" id="skyTourRing"></div>
+<div class="sky-tour-bubble" id="skyTourBubble">
+  <div class="sky-tour-top">
+    <span class="sky-tour-step" id="skyTourStep">دليل سريع 1</span>
+    <button type="button" class="sky-tour-skip" onclick="SkyTour.skip()">تخطي الشرح ✕</button>
+  </div>
+  <div class="sky-tour-title" id="skyTourTitle"></div>
+  <div class="sky-tour-desc" id="skyTourDesc"></div>
+  <div class="sky-tour-foot">
+    <button type="button" class="sky-tour-btn prev" id="skyTourPrev" onclick="SkyTour.prev()">→ السابق</button>
+    <button type="button" class="sky-tour-btn next" id="skyTourNext" onclick="SkyTour.next()">التالي ←</button>
   </div>
 </div>
 
@@ -1163,8 +1391,14 @@ function getCustomReplies() {
 function isUmrahOrSaudiService(svc) {
   if (!svc) return false;
   if (svc.category === 'umrah_saudi' || svc.umrahOnly === true) return true;
+  if (svc.category === 'other') return false;
   const txt = ((svc.name || '') + ' ' + (svc.brand || '') + ' ' + (svc.desc || '')).toLowerCase();
-  return /عمر[ةه]|سعودي|مك[ةه]|مدين[ةه]|حج|سكاي تورز|umrah|saudi/.test(txt);
+  if (/تذاكر|طيران|موافقات|مصر|ليبيا|العراق|لبنان|نقل بري/.test(txt) && !/عمر[ةه]|سعودي|مك[ةه]|مدين[ةه]/.test(txt)) return false;
+  return /عمر[ةه]|سعودي|مك[ةه]|مدين[ةه]|سكاي تورز|umrah|saudi|(?:^|\s)ال?حج(?:\s|$)/.test(txt);
+}
+function getFilteredUmrahOffers() {
+  const filtered = liveServices.filter(isUmrahOrSaudiService);
+  return filtered.length ? filtered : DEFAULT_SERVICES;
 }
 
 function sortMosquesByPerformance(list) {
@@ -1272,9 +1506,137 @@ function setReadiness(val) {
   document.getElementById('ready_explain').classList.toggle('active', val === 'explain');
 }
 
+
+const LS_OFFER_ORDER = 'st_umrah_women_offer_order_v1';
+const LS_REPLY_ORDER = 'st_umrah_women_reply_order_v1';
+const LS_SEC_ORDER = 'st_umrah_women_sec_order_v1';
+
+function getSavedOrder(lsKey) {
+  try { const a = JSON.parse(localStorage.getItem(lsKey) || '[]'); return Array.isArray(a) ? a : []; } catch(e) { return []; }
+}
+function saveOrder(lsKey, arr) { localStorage.setItem(lsKey, JSON.stringify(arr)); }
+function getItemKey(item, fallbackField) {
+  return String((item && (item.id || item[fallbackField])) || '');
+}
+function applySavedOrder(list, lsKey, fallbackField) {
+  const saved = getSavedOrder(lsKey);
+  if (!saved.length) return list.slice();
+  const rank = new Map();
+  saved.forEach((k, idx) => rank.set(String(k), idx));
+  return list.slice().sort((a, b) => {
+    const ka = getItemKey(a, fallbackField);
+    const kb = getItemKey(b, fallbackField);
+    const ra = rank.has(ka) ? rank.get(ka) : 999999;
+    const rb = rank.has(kb) ? rank.get(kb) : 999999;
+    if (ra !== rb) return ra - rb;
+    return 0;
+  });
+}
+function moveOffer(idx, dir) {
+  const visible = window._renderedOffers || [];
+  if (!visible[idx]) return;
+  const fullList = (typeof getFilteredUmrahOffers === 'function') ? getFilteredUmrahOffers() : (liveServices.length ? liveServices : DEFAULT_SERVICES);
+  const orderedFull = applySavedOrder(fullList, LS_OFFER_ORDER, 'name');
+  let order = orderedFull.map(x => getItemKey(x, 'name'));
+  const key = getItemKey(visible[idx], 'name');
+  const visKeys = visible.map(x => getItemKey(x, 'name'));
+
+  order = order.filter(k => k !== key);
+  if (dir === 'top') {
+    order.unshift(key);
+    toast('📌 تم رفع العرض لأول القائمة');
+  } else if (dir === -1 && idx > 0) {
+    const prevKey = visKeys[idx - 1];
+    const pIdx = order.indexOf(prevKey);
+    order.splice(pIdx >= 0 ? pIdx : 0, 0, key);
+    toast('⬆️ تم رفع العرض خطوة للأعلى');
+  } else if (dir === 1 && idx < visKeys.length - 1) {
+    const nextKey = visKeys[idx + 1];
+    const nIdx = order.indexOf(nextKey);
+    order.splice(nIdx >= 0 ? nIdx + 1 : order.length, 0, key);
+    toast('⬇️ تم تنزيل العرض خطوة للأسفل');
+  } else {
+    return;
+  }
+  saveOrder(LS_OFFER_ORDER, order);
+  if (typeof renderServicesDropdownAndOffers === 'function') renderServicesDropdownAndOffers();
+  else {
+    if (typeof renderServicesDropdown === 'function') renderServicesDropdown();
+    if (typeof renderOffersCatalog === 'function') renderOffersCatalog();
+  }
+}
+function resetOfferOrder() {
+  localStorage.removeItem(LS_OFFER_ORDER);
+  if (typeof renderServicesDropdownAndOffers === 'function') renderServicesDropdownAndOffers();
+  else {
+    if (typeof renderServicesDropdown === 'function') renderServicesDropdown();
+    if (typeof renderOffersCatalog === 'function') renderOffersCatalog();
+  }
+  toast('↺ تمت استعادة ترتيب العروض الافتراضي');
+}
+function moveReply(idx, dir) {
+  const visible = window._renderedReplies || [];
+  if (!visible[idx]) return;
+  const fullList = getAllReplies();
+  const orderedFull = applySavedOrder(fullList, LS_REPLY_ORDER, 'title');
+  let order = orderedFull.map(x => getItemKey(x, 'title'));
+  const key = getItemKey(visible[idx], 'title');
+  const visKeys = visible.map(x => getItemKey(x, 'title'));
+
+  order = order.filter(k => k !== key);
+  if (dir === 'top') {
+    order.unshift(key);
+    toast('📌 تم رفع الرد لأول القائمة');
+  } else if (dir === -1 && idx > 0) {
+    const prevKey = visKeys[idx - 1];
+    const pIdx = order.indexOf(prevKey);
+    order.splice(pIdx >= 0 ? pIdx : 0, 0, key);
+    toast('⬆️ تم رفع الرد خطوة للأعلى');
+  } else if (dir === 1 && idx < visKeys.length - 1) {
+    const nextKey = visKeys[idx + 1];
+    const nIdx = order.indexOf(nextKey);
+    order.splice(nIdx >= 0 ? nIdx + 1 : order.length, 0, key);
+    toast('⬇️ تم تنزيل الرد خطوة للأسفل');
+  } else {
+    return;
+  }
+  saveOrder(LS_REPLY_ORDER, order);
+  renderReplies();
+}
+function resetReplyOrder() {
+  localStorage.removeItem(LS_REPLY_ORDER);
+  renderReplies();
+  toast('↺ تمت استعادة ترتيب الردود الافتراضي');
+}
+function applySectionOrder() {
+  const parent = document.getElementById('tab_replies');
+  const offersCard = document.getElementById('offersSectionCard');
+  const repliesCard = document.getElementById('repliesSectionCard');
+  const lbl = document.getElementById('secOrderStatusLbl');
+  if (!parent || !offersCard || !repliesCard) return;
+  const first = localStorage.getItem(LS_SEC_ORDER) || 'offers';
+  if (first === 'offers') {
+    parent.appendChild(offersCard);
+    parent.appendChild(repliesCard);
+    if (lbl) lbl.textContent = 'الترتيب الحالي: العروض بالأعلى 🕋 ثم الردود 💬';
+  } else {
+    parent.appendChild(repliesCard);
+    parent.appendChild(offersCard);
+    if (lbl) lbl.textContent = 'الترتيب الحالي: الردود بالأعلى 💬 ثم العروض 🕋';
+  }
+}
+function swapRepliesOffersOrder() {
+  const cur = localStorage.getItem(LS_SEC_ORDER) || 'offers';
+  localStorage.setItem(LS_SEC_ORDER, cur === 'offers' ? 'replies' : 'offers');
+  applySectionOrder();
+  toast('🔄 تم تبديل مكان قسم العروض والردود ✅');
+}
+
 function renderServicesDropdownAndOffers() {
-  const filtered = liveServices.filter(isUmrahOrSaudiService);
-  const useList = filtered.length ? filtered : DEFAULT_SERVICES;
+  const baseList = getFilteredUmrahOffers();
+  const useList = applySavedOrder(baseList, LS_OFFER_ORDER, 'name');
+  const rstBtn = document.getElementById('resetOfferOrdBtn');
+  if (rstBtn) rstBtn.style.display = getSavedOrder(LS_OFFER_ORDER).length ? 'inline-flex' : 'none';
 
   const sel = document.getElementById('p_service');
   const prev = sel.value;
@@ -1286,13 +1648,21 @@ function renderServicesDropdownAndOffers() {
 
   const offWrap = document.getElementById('offersList');
   offWrap.innerHTML = useList.map((s, i) => `
-    <div class="offer-card">
+    <div class="offer-card draggable-card ${i === 0 && getSavedOrder(LS_OFFER_ORDER).length ? 'pinned-top' : ''}">
       <div class="offer-head">
         <div>
-          <span class="badge">سكاي تورز 🕋</span>
+          <span class="drag-handle" title="اسحب للترتيب" style="margin-left:4px;">☰</span><span class="badge">سكاي تورز 🕋</span>
+          ${i === 0 && getSavedOrder(LS_OFFER_ORDER).length ? '<span class="badge gold" style="margin-right:4px;">📌 بالأعلى</span>' : ''}
           <div style="font-weight:900; font-size:14.5px; margin-top:4px;">${esc(s.name)}</div>
         </div>
-        ${Number(s.sell) > 0 ? `<span class="offer-price">$${Number(s.sell)}</span>` : ''}
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+          ${Number(s.sell) > 0 ? `<span class="offer-price">$${Number(s.sell)}</span>` : ''}
+          <div class="reorder-bar">
+            <button type="button" class="ord-btn pin" title="رفع لأول القائمة" ${i===0?'disabled':''} onclick="moveOffer(${i}, 'top')">📌 للأعلى</button>
+            <button type="button" class="ord-btn" title="رفع للأعلى" ${i===0?'disabled':''} onclick="moveOffer(${i}, -1)">⬆️</button>
+            <button type="button" class="ord-btn" title="تنزيل للأسفل" ${i===useList.length-1?'disabled':''} onclick="moveOffer(${i}, 1)">⬇️</button>
+          </div>
+        </div>
       </div>
       ${s.img ? `<img class="offer-img" src="${s.img}" onclick="previewOfferImg(${i})" alt="صورة العرض">` : ''}
       <div style="font-size:13px; line-height:1.65; color:var(--text);">${esc(s.desc || '')}</div>
@@ -1305,6 +1675,7 @@ ${esc(s.docs)}</div>` : ''}
     </div>
   `).join('');
   window._renderedOffers = useList;
+  SkyDragSort.attach('offersList', dragReorderOffer);
 }
 
 function previewOfferImg(idx) {
@@ -1364,7 +1735,10 @@ function filterReplies(cat, btn) {
 }
 
 function renderReplies() {
-  const list = getAllReplies().filter(r => activeReplyCat === 'all' || r.cat === activeReplyCat);
+  const ordered = applySavedOrder(getAllReplies(), LS_REPLY_ORDER, 'title');
+  const list = ordered.filter(r => activeReplyCat === 'all' || r.cat === activeReplyCat);
+  const rstBtn = document.getElementById('resetReplyOrdBtn');
+  if (rstBtn) rstBtn.style.display = getSavedOrder(LS_REPLY_ORDER).length ? 'inline-flex' : 'none';
   window._renderedReplies = list;
   const wrap = document.getElementById('repliesList');
   if (!list.length) {
@@ -1372,10 +1746,18 @@ function renderReplies() {
     return;
   }
   wrap.innerHTML = list.map((r, i) => `
-    <div class="reply-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <span class="badge ${r.source === 'custom' ? 'gold' : ''}">${esc(r.badge || 'رد جاهز')}</span>
-        ${r.source === 'custom' ? `<button class="btn btn-outline btn-sm" style="color:var(--danger); padding:4px 8px;" onclick="deleteCustomReply('${esc(r.id)}')">حذف</button>` : ''}
+    <div class="reply-card draggable-card ${i === 0 && getSavedOrder(LS_REPLY_ORDER).length ? 'pinned-top' : ''}">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <div>
+          <span class="drag-handle" title="اسحب للترتيب" style="margin-left:4px;">☰</span><span class="badge ${r.source === 'custom' ? 'gold' : ''}">${esc(r.badge || 'رد جاهز')}</span>
+          ${i === 0 && getSavedOrder(LS_REPLY_ORDER).length ? '<span class="badge gold" style="margin-right:4px;">📌 بالأعلى</span>' : ''}
+        </div>
+        <div class="reorder-bar">
+          <button type="button" class="ord-btn pin" title="رفع لأول القائمة" ${i===0?'disabled':''} onclick="moveReply(${i}, 'top')">📌 للأعلى</button>
+          <button type="button" class="ord-btn" title="رفع للأعلى" ${i===0?'disabled':''} onclick="moveReply(${i}, -1)">⬆️</button>
+          <button type="button" class="ord-btn" title="تنزيل للأسفل" ${i===list.length-1?'disabled':''} onclick="moveReply(${i}, 1)">⬇️</button>
+          ${r.source === 'custom' ? `<button type="button" class="ord-btn" style="color:var(--danger);" onclick="deleteCustomReply('${esc(r.id)}')">🗑️</button>` : ''}
+        </div>
       </div>
       <div style="font-weight:900; font-size:14px; margin-top:6px;">${esc(r.title)}</div>
       <div class="reply-body">${esc(r.body)}</div>
@@ -1385,8 +1767,38 @@ function renderReplies() {
       </div>
     </div>
   `).join('');
+  SkyDragSort.attach('repliesList', dragReorderReply);
 }
 
+function dragReorderOffer(fromIdx, toIdx) {
+  const visible = window._renderedOffers || [];
+  if (!visible[fromIdx] || !visible[toIdx] || fromIdx === toIdx) return;
+  const fullList = getFilteredUmrahOffers();
+  const orderedFull = applySavedOrder(fullList, LS_OFFER_ORDER, 'name');
+  let order = orderedFull.map(x => getItemKey(x, 'name'));
+  const movingKey = getItemKey(visible[fromIdx], 'name');
+  const targetKey = getItemKey(visible[toIdx], 'name');
+  order = order.filter(k => k !== movingKey);
+  const tPos = order.indexOf(targetKey);
+  order.splice(tPos >= 0 ? (fromIdx < toIdx ? tPos + 1 : tPos) : 0, 0, movingKey);
+  saveOrder(LS_OFFER_ORDER, order);
+  renderServicesDropdownAndOffers();
+  toast('✅ تم تغيير مكان العرض بنجاح');
+}
+function dragReorderReply(fromIdx, toIdx) {
+  const visible = window._renderedReplies || [];
+  if (!visible[fromIdx] || !visible[toIdx] || fromIdx === toIdx) return;
+  const orderedFull = applySavedOrder(getAllReplies(), LS_REPLY_ORDER, 'title');
+  let order = orderedFull.map(x => getItemKey(x, 'title'));
+  const movingKey = getItemKey(visible[fromIdx], 'title');
+  const targetKey = getItemKey(visible[toIdx], 'title');
+  order = order.filter(k => k !== movingKey);
+  const tPos = order.indexOf(targetKey);
+  order.splice(tPos >= 0 ? (fromIdx < toIdx ? tPos + 1 : tPos) : 0, 0, movingKey);
+  saveOrder(LS_REPLY_ORDER, order);
+  renderReplies();
+  toast('✅ تم تغيير مكان الرد بنجاح');
+}
 function copyReply(idx) {
   const r = (window._renderedReplies || [])[idx];
   if (!r) return;
@@ -1538,6 +1950,7 @@ async function submitPilgrimLead(openWa) {
 
   applyAutoRecallMosque(true);
   renderMyMosquesAndLeads();
+  refreshMosqueNotifications();
 
   if (openWa) {
     const cleanWa = String(adminWaNumber || '96176684703').replace(/[^0-9]/g, '');
@@ -1653,6 +2066,7 @@ function saveMosqueItem() {
   closeModal('mosqueModal');
   applyAutoRecallMosque(false);
   renderMyMosquesAndLeads();
+  refreshMosqueNotifications();
   toast('تم حفظ بيانات الجامع ✅');
 }
 
@@ -1682,7 +2096,9 @@ function saveProfile() {
   closeModal('profileModal');
   applyAutoRecallMosque(true);
   renderMyMosquesAndLeads();
+  refreshMosqueNotifications();
   toast('أهلاً بك ' + name + ' 🕋');
+  SkyTour.maybeAutoStart(500);
 }
 
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1693,6 +2109,7 @@ function switchTab(tab) {
     document.getElementById('nav_' + t).classList.toggle('active', t === tab);
   });
   if (tab === 'mosques') renderMyMosquesAndLeads();
+  refreshMosqueNotifications();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1713,6 +2130,8 @@ function initCloud() {
       if (!doc.exists) return;
       const d = doc.data() || {};
       if (d.links && d.links.primaryPhone) adminWaNumber = d.links.primaryPhone;
+      window._activeAnn = renderRichAnnouncement('liveAnnBar', d, 'mosques');
+      refreshMosqueNotifications();
       if (d.commissions) {
         commSettings.mktPct = Number(d.commissions.mktPct != null ? d.commissions.mktPct : 20);
         commSettings.msqPct = Number(d.commissions.msqPct != null ? d.commissions.msqPct : 10);
@@ -1764,6 +2183,7 @@ function initCloud() {
         if (changed) {
           saveMyLeads(myLocal.slice(0, 100));
           renderMyMosquesAndLeads();
+  refreshMosqueNotifications();
         }
       }, () => {});
     }
@@ -1772,6 +2192,530 @@ function initCloud() {
     document.getElementById('syncText').textContent = 'محلي';
   }
 }
+
+
+// === V9.4 AUTO CLEAR STALE SERVICE WORKER CACHE ===
+(function clearStaleCaches() {
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister().catch(() => {}));
+      }).catch(() => {});
+    }
+    if ('caches' in window && !localStorage.getItem('st_cache_cleared_v94')) {
+      caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
+      localStorage.setItem('st_cache_cleared_v94', '1');
+    }
+  } catch(e) {}
+})();
+
+// === V9.4 UNIVERSAL IMAGE LIGHTBOX (TAP ANY IMAGE TO OPEN) ===
+const SkyLightbox = (function() {
+  function open(src, title) {
+    if (!src) return;
+    const modal = document.getElementById('skyLightboxModal');
+    const img = document.getElementById('skyLbImg');
+    const ttl = document.getElementById('skyLbTitle');
+    const dl = document.getElementById('skyLbDownload');
+    if (!modal || !img) return;
+    img.classList.remove('zoomed');
+    img.src = src;
+    if (ttl) ttl.textContent = title ? ('🖼️ ' + title) : '🖼️ معاينة الصورة بالحجم الكامل';
+    if (dl) dl.href = src;
+    modal.classList.add('open');
+  }
+  function close() {
+    const modal = document.getElementById('skyLightboxModal');
+    if (modal) modal.classList.remove('open');
+  }
+  function toggleZoom() {
+    const img = document.getElementById('skyLbImg');
+    if (img) img.classList.toggle('zoomed');
+  }
+  document.addEventListener('click', function(e) {
+    const img = e.target && e.target.closest ? e.target.closest('img') : null;
+    if (!img || img.classList.contains('no-lightbox')) return;
+    if (!img.src || img.src.endsWith('#')) return;
+    e.stopPropagation();
+    open(img.src, img.alt || 'صورة');
+  }, true);
+  return { open, close, toggleZoom };
+})();
+
+// === V9.4 INTERACTIVE NOTIFICATION CENTER (BELL + OPEN + MARK UNREAD) ===
+const SkyNotif = (function() {
+  let lsKey = 'st_notif_read_v94';
+  let items = [];
+  let filter = 'all';
+
+  function init(portalKey) {
+    lsKey = 'st_notif_read_' + portalKey + '_v94';
+  }
+  function getReadSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(lsKey) || '[]')); } catch(e) { return new Set(); }
+  }
+  function saveReadSet(set) {
+    localStorage.setItem(lsKey, JSON.stringify(Array.from(set).slice(-300)));
+  }
+  function setItems(list) {
+    items = Array.isArray(list) ? list : [];
+    updateBadge();
+    const modal = document.getElementById('skyNotifModal');
+    if (modal && modal.classList.contains('open')) render();
+  }
+  function updateBadge() {
+    const readSet = getReadSet();
+    const unreadCnt = items.filter(it => !readSet.has(String(it.id))).length;
+    const el = document.getElementById('bellCount');
+    if (!el) return;
+    el.textContent = unreadCnt;
+    el.classList.toggle('zero', unreadCnt === 0);
+  }
+  function setFilter(f) {
+    filter = f;
+    const bAll = document.getElementById('sn_f_all');
+    const bUn = document.getElementById('sn_f_unread');
+    if (bAll) bAll.classList.toggle('active', f === 'all');
+    if (bUn) bUn.classList.toggle('active', f === 'unread');
+    render();
+  }
+  function toggleRead(id, forceRead) {
+    const readSet = getReadSet();
+    const sid = String(id);
+    const shouldRead = (typeof forceRead === 'boolean') ? forceRead : !readSet.has(sid);
+    if (shouldRead) readSet.add(sid);
+    else readSet.delete(sid);
+    saveReadSet(readSet);
+    updateBadge();
+    render();
+    if (typeof toast === 'function') {
+      toast(shouldRead ? 'تم التعيين كمقروء ✓' : '🔴 تم التعيين كغير مقروء لمتابعته لاحقاً');
+    }
+  }
+  function markAllRead() {
+    const readSet = getReadSet();
+    items.forEach(it => readSet.add(String(it.id)));
+    saveReadSet(readSet);
+    updateBadge();
+    render();
+    if (typeof toast === 'function') toast('تم تعيين جميع الإشعارات كمقروءة ✓');
+  }
+  function triggerItem(idx) {
+    const shown = getFilteredItems();
+    const it = shown[idx];
+    if (!it) return;
+    const readSet = getReadSet();
+    readSet.add(String(it.id));
+    saveReadSet(readSet);
+    updateBadge();
+    close();
+    if (typeof it.onOpen === 'function') {
+      try { it.onOpen(); } catch(e) { console.error(e); }
+    }
+  }
+  function getFilteredItems() {
+    const readSet = getReadSet();
+    return items.filter(it => filter === 'all' || !readSet.has(String(it.id)));
+  }
+  function render() {
+    const wrap = document.getElementById('skyNotifList');
+    if (!wrap) return;
+    const readSet = getReadSet();
+    const list = getFilteredItems();
+    if (!list.length) {
+      wrap.innerHTML = `<div class="empty-note">${filter === 'unread' ? '🎉 لا توجد إشعارات غير مقروءة حالياً.' : 'لا توجد إشعارات حالياً.'}</div>`;
+      return;
+    }
+    wrap.innerHTML = list.map((it, idx) => {
+      const isUnread = !readSet.has(String(it.id));
+      const safeId = String(it.id).replace(/'/g, "\'");
+      return `
+        <div class="notif-item ${isUnread ? 'unread' : ''}">
+          <div class="notif-click-zone" onclick="SkyNotif.triggerItem(${idx})">
+            <div class="notif-head">
+              <div style="display:flex; align-items:flex-start; gap:7px; flex:1;">
+                <span class="notif-dot"></span>
+                <div>
+                  <div class="notif-title">${esc(it.icon || '🔔')} ${esc(it.title || '')}</div>
+                  ${it.body ? `<div class="notif-body">${esc(it.body)}</div>` : ''}
+                </div>
+              </div>
+              <span class="badge ${isUnread ? 'gold' : ''}">${isUnread ? 'غير مقروء' : 'مقروء'}</span>
+            </div>
+          </div>
+          <div class="notif-meta">
+            <span>${esc(it.timeText || '')}</span>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="ord-btn pin" onclick="SkyNotif.triggerItem(${idx})">دخول ↗</button>
+              <button type="button" class="ord-btn" onclick="SkyNotif.toggleRead('${safeId}', ${isUnread ? 'true' : 'false'})">${isUnread ? '✓ كمقروء' : '🔴 كغير مقروء'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  function open() {
+    render();
+    const modal = document.getElementById('skyNotifModal');
+    if (modal) modal.classList.add('open');
+  }
+  function close() {
+    const modal = document.getElementById('skyNotifModal');
+    if (modal) modal.classList.remove('open');
+  }
+  function fmtTime(ts) {
+    if (!ts) return '';
+    try { return new Date(ts).toLocaleString('ar-EG', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }); } catch(e) { return ''; }
+  }
+  return { init, setItems, open, close, setFilter, toggleRead, markAllRead, triggerItem, fmtTime };
+})();
+
+// === V9.4 RICH TARGETED LIVE ANNOUNCEMENT RENDERER ===
+function isAnnouncementForPortal(annObj, portalRole) {
+  if (!annObj) return false;
+  const tgt = annObj.target || 'all';
+  if (tgt === 'all') return true;
+  if (tgt === 'clients') return portalRole === 'clients';
+  if (tgt === 'partners_mosques') return portalRole === 'partner' || portalRole === 'mosques';
+  if (tgt === 'mosques_only') return portalRole === 'mosques';
+  if (tgt === 'cashiers') return portalRole === 'cashier';
+  return true;
+}
+function renderRichAnnouncement(barId, dataDoc, portalRole) {
+  const el = document.getElementById(barId);
+  if (!el) return null;
+  const rawObj = (dataDoc && dataDoc.announcementObj && typeof dataDoc.announcementObj === 'object')
+    ? dataDoc.announcementObj
+    : { text: (dataDoc && dataDoc.announcement) || '', img: '', link: '', linkLabel: '', target: 'all', updatedAt: (dataDoc && dataDoc.updatedAt) || 0 };
+  const text = (rawObj.text || '').trim();
+  const img = (rawObj.img || '').trim();
+  const link = (rawObj.link || '').trim();
+  const linkLabel = (rawObj.linkLabel || '').trim() || 'فتح الرابط المباشر ↗';
+  if ((!text && !img && !link) || !isAnnouncementForPortal(rawObj, portalRole)) {
+    el.style.display = 'none';
+    el.innerHTML = '';
+    return null;
+  }
+  const safeHref = /^https?:\/\//i.test(link) ? link : (link ? ('https://' + link) : '');
+  el.style.display = 'block';
+  el.innerHTML = `
+    <div class="ann-bar-top">
+      <span class="badge gold">📢 إعلان وتعميم مباشر من الإدارة</span>
+      ${img ? '<span style="font-size:10.5px; color:var(--muted); font-weight:700;">اضغط على الصورة للتكبير 🔍</span>' : ''}
+    </div>
+    ${text ? `<div class="ann-bar-text">${esc(text)}</div>` : ''}
+    ${img ? `<img class="ann-bar-img" src="${img}" alt="صورة الإعلان الرسمي">` : ''}
+    ${safeHref ? `<a class="ann-bar-link" href="${esc(safeHref)}" target="_blank" rel="noopener">🔗 ${esc(linkLabel)}</a>` : ''}
+  `;
+  return Object.assign({}, rawObj, { text, img, link: safeHref, linkLabel });
+}
+
+// === V9.4 LONG-PRESS MOBILE & DESKTOP DRAG-AND-DROP REORDER ENGINE ===
+const SkyDragSort = (function() {
+  function attach(containerId, onReorder) {
+    const container = document.getElementById(containerId);
+    if (!container || container._dragBound) return;
+    container._dragBound = true;
+
+    let draggingEl = null;
+    let fromIdx = -1;
+    let currentOverIdx = -1;
+    let holdTimer = null;
+    let startX = 0, startY = 0;
+    let isDragging = false;
+
+    function getCards() {
+      return Array.from(container.querySelectorAll('.draggable-card'));
+    }
+    function clearVisuals() {
+      getCards().forEach(c => {
+        c.classList.remove('dragging-active');
+        c.classList.remove('drag-over-target');
+      });
+    }
+    function startDrag(card) {
+      const cards = getCards();
+      fromIdx = cards.indexOf(card);
+      if (fromIdx < 0 || cards.length < 2) return;
+      isDragging = true;
+      draggingEl = card;
+      currentOverIdx = fromIdx;
+      card.classList.add('dragging-active');
+      if (navigator.vibrate) { try { navigator.vibrate(25); } catch(e) {} }
+      if (typeof toast === 'function') toast('✋ اسحب للأعلى أو للأسفل ثم ارفع إصبعك للترتيب');
+    }
+    function handleMove(clientX, clientY) {
+      if (!isDragging || !draggingEl) return;
+      const cards = getCards();
+      cards.forEach(c => c.classList.remove('drag-over-target'));
+      for (let i = 0; i < cards.length; i++) {
+        const rect = cards[i].getBoundingClientRect();
+        if (clientY >= rect.top && clientY <= rect.bottom) {
+          currentOverIdx = i;
+          if (i !== fromIdx) cards[i].classList.add('drag-over-target');
+          break;
+        }
+      }
+      if (clientY < 90) window.scrollBy(0, -10);
+      else if (clientY > window.innerHeight - 90) window.scrollBy(0, 10);
+    }
+    function finishDrag() {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+      if (isDragging && fromIdx >= 0 && currentOverIdx >= 0 && fromIdx !== currentOverIdx) {
+        const f = fromIdx, t = currentOverIdx;
+        clearVisuals();
+        isDragging = false;
+        draggingEl = null;
+        fromIdx = -1;
+        currentOverIdx = -1;
+        if (typeof onReorder === 'function') onReorder(f, t);
+        return;
+      }
+      clearVisuals();
+      isDragging = false;
+      draggingEl = null;
+      fromIdx = -1;
+      currentOverIdx = -1;
+    }
+
+    container.addEventListener('touchstart', function(e) {
+      if (e.touches.length !== 1) return;
+      const target = e.target;
+      if (target.closest('button, a, input, select, textarea, img')) {
+        if (!target.closest('.drag-handle')) return;
+      }
+      const card = target.closest('.draggable-card');
+      if (!card) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      const isHandle = Boolean(target.closest('.drag-handle'));
+      clearTimeout(holdTimer);
+      if (isHandle) {
+        startDrag(card);
+      } else {
+        holdTimer = setTimeout(() => startDrag(card), 340);
+      }
+    }, { passive: true });
+
+    container.addEventListener('touchmove', function(e) {
+      if (e.touches.length !== 1) return;
+      const tx = e.touches[0].clientX, ty = e.touches[0].clientY;
+      if (!isDragging) {
+        if (Math.hypot(tx - startX, ty - startY) > 10) {
+          clearTimeout(holdTimer);
+          holdTimer = null;
+        }
+        return;
+      }
+      e.preventDefault();
+      handleMove(tx, ty);
+    }, { passive: false });
+
+    container.addEventListener('touchend', finishDrag);
+    container.addEventListener('touchcancel', finishDrag);
+
+    container.addEventListener('mousedown', function(e) {
+      if (e.button !== 0) return;
+      const target = e.target;
+      if (target.closest('button, a, input, select, textarea, img') && !target.closest('.drag-handle')) return;
+      const card = target.closest('.draggable-card');
+      if (!card) return;
+      startX = e.clientX; startY = e.clientY;
+      const isHandle = Boolean(target.closest('.drag-handle'));
+      clearTimeout(holdTimer);
+      if (isHandle) {
+        e.preventDefault();
+        startDrag(card);
+      } else {
+        holdTimer = setTimeout(() => startDrag(card), 340);
+      }
+    });
+    window.addEventListener('mousemove', function(e) {
+      if (!isDragging) {
+        if (holdTimer && Math.hypot(e.clientX - startX, e.clientY - startY) > 8) {
+          clearTimeout(holdTimer); holdTimer = null;
+        }
+        return;
+      }
+      e.preventDefault();
+      handleMove(e.clientX, e.clientY);
+    });
+    window.addEventListener('mouseup', function() {
+      if (holdTimer || isDragging) finishDrag();
+    });
+  }
+  return { attach };
+})();
+
+// === V9.4 INTERACTIVE COACHMARK BUBBLE TOUR (WITH SKIP & REPLAY) ===
+const SkyTour = (function() {
+  let tourKey = 'st_tour_done_v94';
+  let steps = [];
+  let idx = 0;
+  let active = false;
+
+  function configure(portalKey, stepList) {
+    tourKey = 'st_tour_done_' + portalKey + '_v94';
+    steps = Array.isArray(stepList) ? stepList : [];
+  }
+  function start(force) {
+    if (!steps.length) return;
+    if (!force && localStorage.getItem(tourKey) === '1') return;
+    active = true;
+    idx = 0;
+    document.getElementById('skyTourBackdrop').classList.add('open');
+    document.getElementById('skyTourBubble').classList.add('open');
+    showStep(0);
+  }
+  function showStep(i) {
+    if (!active || !steps[i]) { skip(); return; }
+    idx = i;
+    const st = steps[i];
+    if (typeof st.beforeShow === 'function') {
+      try { st.beforeShow(); } catch(e) {}
+    }
+    const target = st.selector ? document.querySelector(st.selector) : null;
+    const ring = document.getElementById('skyTourRing');
+    const bubble = document.getElementById('skyTourBubble');
+    document.getElementById('skyTourStep').textContent = `دليل سريع ${i + 1} / ${steps.length}`;
+    document.getElementById('skyTourTitle').textContent = st.title || '';
+    document.getElementById('skyTourDesc').textContent = st.desc || '';
+    document.getElementById('skyTourPrev').style.display = i > 0 ? 'inline-flex' : 'none';
+    document.getElementById('skyTourNext').textContent = (i === steps.length - 1) ? 'فهمت، ابدأ الآن ✅' : 'التالي ←';
+
+    setTimeout(() => {
+      if (!active) return;
+      if (target && target.offsetParent !== null) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          if (!active) return;
+          const r = target.getBoundingClientRect();
+          const pad = 5;
+          ring.style.top = Math.max(4, r.top - pad) + 'px';
+          ring.style.left = Math.max(4, r.left - pad) + 'px';
+          ring.style.width = Math.min(window.innerWidth - 8, r.width + pad * 2) + 'px';
+          ring.style.height = (r.height + pad * 2) + 'px';
+          ring.classList.add('open');
+
+          const bw = bubble.offsetWidth || 320;
+          const bh = bubble.offsetHeight || 175;
+          let topPos = r.bottom + 14;
+          if (topPos + bh > window.innerHeight - 16) {
+            topPos = Math.max(14, r.top - bh - 14);
+          }
+          if (topPos + bh > window.innerHeight - 16) {
+            topPos = Math.max(14, (window.innerHeight - bh) / 2);
+          }
+          let leftPos = r.left + (r.width / 2) - (bw / 2);
+          leftPos = Math.max(12, Math.min(window.innerWidth - bw - 12, leftPos));
+          bubble.style.top = topPos + 'px';
+          bubble.style.left = leftPos + 'px';
+        }, 220);
+      } else {
+        ring.classList.remove('open');
+        const bw = bubble.offsetWidth || 320;
+        const bh = bubble.offsetHeight || 175;
+        bubble.style.top = Math.max(20, (window.innerHeight - bh) / 2) + 'px';
+        bubble.style.left = Math.max(12, (window.innerWidth - bw) / 2) + 'px';
+      }
+    }, 60);
+  }
+  function next() {
+    if (idx < steps.length - 1) showStep(idx + 1);
+    else skip();
+  }
+  function prev() {
+    if (idx > 0) showStep(idx - 1);
+  }
+  function skip() {
+    active = false;
+    localStorage.setItem(tourKey, '1');
+    document.getElementById('skyTourBackdrop').classList.remove('open');
+    document.getElementById('skyTourRing').classList.remove('open');
+    document.getElementById('skyTourBubble').classList.remove('open');
+  }
+  function maybeAutoStart(delayMs) {
+    if (localStorage.getItem(tourKey) === '1') return;
+    setTimeout(() => {
+      const anyModalOpen = document.querySelector('.modal-bg.open, .pin-overlay.open');
+      if (!anyModalOpen) start(false);
+    }, delayMs || 700);
+  }
+  return { configure, start, next, prev, skip, maybeAutoStart };
+})();
+
+function refreshMosqueNotifications() {
+  const list = [];
+  if (window._activeAnn) {
+    const a = window._activeAnn;
+    list.push({
+      id: 'ann_' + (a.updatedAt || (a.text || '').slice(0, 20)),
+      icon: '📢',
+      title: 'إعلان مباشر من الإدارة',
+      body: a.text || 'اضغط لعرض الإعلان الجديد',
+      timeText: SkyNotif.fmtTime(a.updatedAt),
+      onOpen: () => {
+        if (a.link) window.open(a.link, '_blank');
+        else {
+          switchTab('send');
+          const el = document.getElementById('liveAnnBar');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    });
+  }
+  const prof = getProfile();
+  if (!prof || !prof.name) {
+    list.push({
+      id: 'prof_incomplete',
+      icon: '👤',
+      title: 'أكمل ملفك الشخصي لتثبيت عمولاتك',
+      body: 'سجّل اسمك ورقم واتساب العمل لربط طلباتك وجوامعك تلقائياً مع الإدارة.',
+      timeText: 'مطلوب',
+      onOpen: () => openProfileModal()
+    });
+  }
+  const stMap = { new: 'بانتظار مراجعة الإدارة', converted: 'تم تثبيت الحجز رسمياً ✅', completed: 'مكتمل بنجاح 🎉' };
+  getMyLeads().slice(0, 15).forEach(l => {
+    list.push({
+      id: 'ld_' + l.id + '_' + (l.status || 'new'),
+      icon: l.status === 'completed' ? '🟢' : (l.status === 'converted' ? '🔵' : '🕋'),
+      title: `${l.clientName || 'طلب'} — ${stMap[l.status] || 'تم الإرسال'}`,
+      body: `${l.service || ''} • جامع: ${l.mosqueName || '—'}`,
+      timeText: SkyNotif.fmtTime(l.createdAt),
+      onOpen: () => switchTab('mosques')
+    });
+  });
+  SkyNotif.setItems(list);
+}
+
+SkyNotif.init('umrah_women');
+SkyTour.configure('umrah_women', [
+  {
+    selector: '#notifBellBtn',
+    title: '🔔 جرس الإشعارات ومتابعة المهام',
+    desc: 'اضغط على الجرس لرؤية كل إعلانات الإدارة وتحديثات طلباتك، ويمكنك تعيين أي إشعار كـ «غير مقروء» لتتذكر متابعته!'
+  },
+  {
+    selector: '#p_travelDateTrig',
+    title: '🔐 دولاب التاريخ والاستحضار الذكي',
+    desc: 'املأ بيانات المعتمرة والمحرم واضغط على دولاب الأرقام لاختيار تاريخ السفر، والجامع الأعلى طلباً يُستحضر تلقائياً!',
+    beforeShow: () => switchTab('send')
+  },
+  {
+    selector: '#offersSectionCard',
+    title: '✋ ترتيب العروض والردود بالسحب المطوّل',
+    desc: 'في تبويب «الردود والعروض»، اضغط مطوّلاً على أي عرض أو رد (أو اسحب من ☰) لتقديم المهم للأعلى، واضغط على أي صورة لتكبيرها!',
+    beforeShow: () => switchTab('replies')
+  },
+  {
+    selector: '#nav_mosques',
+    title: '🕌 جوامعي وطلباتي الحية',
+    desc: 'تابع من هنا جميع الجوامع المسجّلة وأعداد المعتمرين وحالة كل طلب لحظياً.',
+    beforeShow: () => switchTab('send')
+  }
+]);
 
 // INIT
 document.getElementById('brandLogoImg').src = DEFAULT_LOGO;
@@ -1789,6 +2733,7 @@ SkyPhone.bind('m_code', 'm_phone', 'm_phonePrev');
 
 SkyWheel.setValue('p_travelDate', 'p_travelDateTrig', SkyWheel.todayISO(), 'date');
 
+applySectionOrder();
 renderServicesDropdownAndOffers();
 renderReplies();
 
@@ -1800,7 +2745,9 @@ if (!initProf || !initProf.name) {
   applyAutoRecallMosque(true);
 }
 renderMyMosquesAndLeads();
+  refreshMosqueNotifications();
 initCloud();
+SkyTour.maybeAutoStart(850);
 </script>
 </body>
 </html>
