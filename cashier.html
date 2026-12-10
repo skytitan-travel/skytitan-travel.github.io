@@ -1707,11 +1707,11 @@ function getSavedBranchSession() {
     const raw = localStorage.getItem(LS_BRANCH_TRUSTED);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.branchId && DEFAULT_CASHIERS[parsed.branchId]) return parsed;
+      if (parsed && parsed.branchId) return parsed;
     }
   } catch(e) {}
   const legacyBr = localStorage.getItem(LS_BRANCH_SESSION);
-  if (legacyBr && DEFAULT_CASHIERS[legacyBr]) return { branchId: legacyBr, codeHash: '' };
+  if (legacyBr) return { branchId: legacyBr, codeHash: '' };
   return null;
 }
 
@@ -2179,9 +2179,13 @@ function initCloud() {
     db.collection('public_config').doc('cashiers').onSnapshot(doc => {
       if (!doc.exists) return;
       const d = doc.data() || {};
-      ['syria', 'lebanon', 'dubai'].forEach(k => {
-        if (d[k]) cashiersCfg[k] = Object.assign({}, DEFAULT_CASHIERS[k], d[k]);
+      Object.keys(d).forEach(k => {
+        if (k === 'loginRequests' || k === 'updatedAt') return;
+        if (d[k] && typeof d[k] === 'object' && (d[k].title || d[k].code)) {
+          cashiersCfg[k] = Object.assign({}, DEFAULT_CASHIERS[k] || { id: k, title: k, wallet: k, currency: 'USD', currencyName: 'دولار', rateKey: k, cashierName: 'محاسب الفرع', txLimit: 1500, dailyLimit: 5000, requireReceipt: true }, d[k]);
+        }
       });
+      renderBranchLoginOptions();
       if (pendingApprovalReqId && d.loginRequests && d.loginRequests[pendingApprovalReqId]) {
         const st = d.loginRequests[pendingApprovalReqId].status;
         if (st === 'approved') {
@@ -2327,8 +2331,25 @@ fillCountrySelect('col_phoneCode', '+963');
 SkyPhone.bind('col_phoneCode', 'col_phone', 'col_phonePrev');
 SkyWheel.setValue('col_date', 'col_dateTrig', SkyWheel.todayISO(), 'date');
 
+function renderBranchLoginOptions() {
+  const sel = document.getElementById('lg_branch');
+  if (!sel) return;
+  const prev = sel.value;
+  const keys = Object.keys(cashiersCfg).filter(k => cashiersCfg[k] && typeof cashiersCfg[k] === 'object');
+  sel.innerHTML = keys.map(k => `<option value="${esc(k)}">${esc(cashiersCfg[k].title || k)}</option>`).join('');
+  try {
+    const qp = new URLSearchParams(window.location.search).get('branch');
+    if (qp && keys.includes(qp)) { sel.value = qp; return; }
+  } catch(e) {}
+  if (prev && keys.includes(prev)) sel.value = prev;
+}
+renderBranchLoginOptions();
+
 const savedSess = getSavedBranchSession();
-if (savedSess && DEFAULT_CASHIERS[savedSess.branchId]) {
+if (savedSess && savedSess.branchId) {
+  if (!cashiersCfg[savedSess.branchId]) {
+    cashiersCfg[savedSess.branchId] = { id: savedSess.branchId, title: savedSess.branchId, wallet: savedSess.branchId, currency: 'USD', currencyName: 'دولار', rateKey: savedSess.branchId, cashierName: 'محاسب الفرع', txLimit: 1500, dailyLimit: 5000, requireReceipt: true };
+  }
   enterBranch(savedSess.branchId, true);
 }
 SkyLivePatch.initCache();

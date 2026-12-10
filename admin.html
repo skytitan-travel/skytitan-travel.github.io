@@ -611,6 +611,43 @@ body.dark .lp-cnt-pill {
   background: rgba(56,189,248,0.18); color: #7dd3fc;
 }
 
+
+/* === V10.3 ONE-TAP FILE UPLOADER & GITHUB DIRECT DEPLOYER === */
+.upload-hub-grid {
+  display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0;
+}
+.upload-drop-btn {
+  width: 100%; border: 2px dashed #2563eb; border-radius: 16px; padding: 14px 12px;
+  background: linear-gradient(135deg, rgba(37,99,235,0.10), rgba(198,147,47,0.10));
+  color: var(--text); font-family: inherit; cursor: pointer; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  transition: transform .15s, border-color .2s, box-shadow .2s;
+}
+.upload-drop-btn:active { transform: scale(0.985); }
+.upload-drop-btn strong { font-size: 14px; font-weight: 900; color: var(--maroon); }
+body.dark .upload-drop-btn strong { color: #f6d98e; }
+.upload-drop-btn span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.lp-version-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 9px 11px; border-radius: 13px; background: var(--green-soft);
+  border: 1px solid rgba(13,110,82,0.3); font-size: 12px; font-weight: 800; margin: 8px 0;
+}
+.adv-code-details {
+  margin-top: 10px; border: 1px dashed var(--border); border-radius: 13px; padding: 8px 10px;
+  background: rgba(120,130,150,0.05);
+}
+.adv-code-details summary {
+  cursor: pointer; font-size: 12.5px; font-weight: 900; color: var(--muted); user-select: none;
+}
+.gh-file-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 9px 10px; border-radius: 12px; border: 1.2px solid var(--border);
+  background: var(--card-solid); margin-bottom: 7px; font-size: 12px;
+}
+.gh-file-row input[type="text"] {
+  width: 155px; padding: 5px 8px; font-size: 12px; direction: ltr; font-weight: 800;
+}
+
 </style>
 </head>
 <body>
@@ -1217,25 +1254,88 @@ body.dark .lp-cnt-pill {
         </div>
       </div>
 
-      <label>كود التصميم المباشر (Live CSS Patch)</label>
-      <textarea id="lp_css" class="code-editor-area" placeholder="/* مثال: */ .topbar { border-bottom: 2px solid #c6932f; }"></textarea>
-
-      <label>كود البرمجة المباشر (Live JavaScript Patch — يعمل بحماية try/catch)</label>
-      <textarea id="lp_js" class="code-editor-area" placeholder="// مثال: كود JavaScript مخصص يُنفّذ بأمان عند فتح اللوحة"></textarea>
-
-      <div class="row-actions" style="margin-top:10px;">
-        <button class="btn btn-green btn-sm" onclick="saveLivePatch()">💾 حفظ وتطبيق الكود فوراً ☁️</button>
-        <button class="btn btn-outline btn-sm" onclick="disableLivePatch()">⏸️ تعطيل مؤقت</button>
-        <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="clearLivePatch()">🧹 مسح الكود</button>
+      <div id="lpVersionInfoBar" class="lp-version-bar" style="display:none;">
+        <span id="lpVersionText">📦 حزمة تحديث نشطة</span>
+        <span class="badge green" id="lpSizeBadge">0 KB</span>
       </div>
 
+      <!-- 1-TAP READY FILE UPLOAD HUB (NO COPY-PASTE!) -->
+      <div class="upload-hub-grid">
+        <button type="button" class="upload-drop-btn" onclick="document.getElementById('lp_packFile').click()">
+          <strong>📦 رفع ملف تحديث جاهز (.json) بضغطة واحدة ⚡</strong>
+          <span>اختر ملف التحديث الجاهز من جهازك ليُطبّق فوراً على البوابات المحددة دون نسخ أو لصق</span>
+        </button>
+        <input type="file" id="lp_packFile" accept=".json,application/json" style="display:none;" onchange="handlePatchFileUpload(this, 'json')">
+
+        <div class="grid-2">
+          <button type="button" class="btn btn-blue btn-sm" style="width:100%;" onclick="document.getElementById('lp_cssFile').click()">🎨 رفع ملف تصميم (.css)</button>
+          <button type="button" class="btn btn-gold btn-sm" style="width:100%;" onclick="document.getElementById('lp_jsFile').click()">⚡ رفع ملف برمجة (.js)</button>
+        </div>
+        <input type="file" id="lp_cssFile" accept=".css,text/css,text/plain" style="display:none;" onchange="handlePatchFileUpload(this, 'css')">
+        <input type="file" id="lp_jsFile" accept=".js,text/javascript,application/javascript,text/plain" style="display:none;" onchange="handlePatchFileUpload(this, 'js')">
+      </div>
+
+      <div class="row-actions" style="margin-top:8px;">
+        <button class="btn btn-green btn-sm" onclick="saveLivePatch()">💾 حفظ وتطبيق التحديث ☁️</button>
+        <button class="btn btn-outline btn-sm" id="lpRollbackBtn" style="display:none;" onclick="rollbackLivePatch()">↩️ تراجع للنسخة السابقة</button>
+        <button class="btn btn-outline btn-sm" onclick="exportLivePatchJson()">⬇️ تصدير كملف JSON</button>
+        <button class="btn btn-outline btn-sm" onclick="disableLivePatch()">⏸️ تعطيل مؤقت</button>
+        <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="clearLivePatch()">🧹 مسح التحديث</button>
+      </div>
+
+      <details class="adv-code-details" id="lpManualCodeDetails">
+        <summary>🛠️ عرض أو تعديل الكود يدوياً (اختياري للمطورين)</summary>
+        <label>كود التصميم المباشر (Live CSS Patch)</label>
+        <textarea id="lp_css" class="code-editor-area" placeholder="/* مثال: */ .topbar { border-bottom: 2px solid #c6932f; }"></textarea>
+
+        <label>كود البرمجة المباشر (Live JavaScript Patch — يعمل بحماية try/catch)</label>
+        <textarea id="lp_js" class="code-editor-area" placeholder="// مثال: كود JavaScript مخصص يُنفّذ بأمان عند فتح اللوحة"></textarea>
+      </details>
+
       <div style="margin-top:10px; padding:8px 10px; border-radius:11px; background:var(--gold-soft); font-size:11.5px; line-height:1.6;">
-        🛡️ <strong>رابط الطوارئ (لتعطيل أي كود مكسور فوراً):</strong><br>
+        🛡️ <strong>رابط الطوارئ (لتعطيل أي تحديث مكسور فوراً):</strong><br>
         <code dir="ltr" style="word-break:break-all;">https://skytitan-travel.github.io/admin.html?safe=1</code>
         <div style="margin-top:6px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="copySafeModeUrl()">📋 نسخ رابط الطوارئ (?safe=1)</button>
         </div>
       </div>
+    </div>
+
+    <!-- DIRECT GITHUB PORTAL HTML FILE DEPLOYER -->
+    <div class="card" id="githubDeployCard" style="border-color:var(--blue);">
+      <div class="sec-title">
+        <span>🚀 الرفع المباشر لملفات البوابات (.html) إلى GitHub من الإدارة</span>
+        <span class="badge blue" id="ghStatusBadge">جاهز للإعداد</span>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">ارفع أي ملف جاهز (<code>admin.html</code>، <code>index.html</code>، <code>mosques.html</code>، <code>umrah-women.html</code>، <code>partner.html</code>، <code>cashier.html</code>) مباشرة من هنا دون فتح موقع GitHub — ويصحّح النظام تلقائياً أي أرقام يضيفها الهاتف لاسم الملف مثل <code>admin_7.html</code> ← <code>admin.html</code>!</p>
+
+      <button type="button" class="upload-drop-btn" style="border-color:var(--green);" onclick="document.getElementById('gh_htmlFiles').click()">
+        <strong>📂 اختيار ملف أو عدة ملفات جاهزة (.html) للرفع الفوري</strong>
+        <span>يمكنك اختيار ملف واحد أو البوابات الست معاً بضغطة واحدة</span>
+      </button>
+      <input type="file" id="gh_htmlFiles" accept=".html,.htm,.json,.css,.js" multiple style="display:none;" onchange="handlePortalHtmlSelection(this)">
+
+      <div id="ghQueueList" style="margin-top:8px;"></div>
+
+      <div id="ghDeployActions" style="display:none; margin-top:8px;" class="row-actions">
+        <button type="button" class="btn btn-green btn-sm" id="ghDeployRunBtn" onclick="deployQueuedHtmlFiles()">🚀 رفع الملفات المختارة إلى GitHub الآن</button>
+        <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="clearQueuedHtmlFiles()">🗑️ إلغاء القائمة</button>
+      </div>
+
+      <details class="adv-code-details" id="ghConfigDetails" style="margin-top:10px;">
+        <summary>🔐 إعدادات الربط مع مستودع GitHub (تُحفظ مرة واحدة فقط بأمان 🔒)</summary>
+        <div class="grid-3" style="margin-top:6px;">
+          <div><label>اسم حساب GitHub</label><input type="text" id="gh_owner" dir="ltr" placeholder="skytitan-travel"></div>
+          <div><label>اسم المستودع (Repo)</label><input type="text" id="gh_repo" dir="ltr" placeholder="skytitan-travel.github.io"></div>
+          <div><label>الفرع (Branch)</label><input type="text" id="gh_branch" dir="ltr" placeholder="main"></div>
+        </div>
+        <label>مفتاح GitHub السري (Personal Access Token — يُحفظ خاصاً للإدارة فقط 🔒)</label>
+        <input type="password" id="gh_token" dir="ltr" placeholder="ghp_... أو github_pat_...">
+        <div class="row-actions" style="margin-top:8px;">
+          <button type="button" class="btn btn-blue btn-sm" onclick="saveGithubDeployConfig()">💾 حفظ إعدادات GitHub</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="testGithubConnection()">🧪 فحص الاتصال</button>
+        </div>
+      </details>
     </div>
 
     <div class="card">
@@ -2401,10 +2501,20 @@ const DEFAULT_AI_CONFIG = {
   systemPrompt: 'أنت المساعد الذكي الرسمي لإدارة سكاي تايتن للسفر والشحن وسكاي تورز للعمرة. أجب بالعربية بوضوح واختصار، واعتمد دائماً على القواعد والأسعار الثابتة في النظام دون اختراع أسعار أو أكواد من عندك.'
 };
 const LP_ALL_PORTALS = ['admin', 'index', 'mosques', 'umrah_women', 'partner', 'cashier'];
+const LS_GH_CFG = 'st_admin_gh_cfg_v103';
+const DEFAULT_GH_CONFIG = {
+  owner: 'skytitan-travel',
+  repo: 'skytitan-travel.github.io',
+  branch: 'main',
+  token: ''
+};
+let ghQueuedFiles = [];
 const DEFAULT_LIVE_PATCH = {
   enabled: true,
   target: 'all',
   targets: LP_ALL_PORTALS.slice(),
+  version: '',
+  note: '',
   css: '',
   js: '',
   updatedAt: 0
@@ -2469,6 +2579,9 @@ function normalizeState(raw) {
   let localPatch = {};
   try { localPatch = JSON.parse(localStorage.getItem(LS_LIVE_PATCH) || '{}') || {}; } catch(e) {}
   merged.livePatch = Object.assign(JSON.parse(JSON.stringify(DEFAULT_LIVE_PATCH)), localPatch, merged.livePatch || {});
+  let localGh = {};
+  try { localGh = JSON.parse(localStorage.getItem(LS_GH_CFG) || '{}') || {}; } catch(e) {}
+  merged.githubConfig = Object.assign(JSON.parse(JSON.stringify(DEFAULT_GH_CONFIG)), localGh, merged.githubConfig || {});
   return merged;
 }
 
@@ -4811,6 +4924,7 @@ function renderAll() {
   renderSystemModeUI();
   loadAiSettingsUI();
   loadLivePatchUI();
+  loadGithubDeployUI();
   updateTrashBadge();
   document.getElementById('studio_pin').value = (state.settings || {}).pin || '';
 }
@@ -6183,6 +6297,21 @@ function loadLivePatchUI() {
       badge.className = 'badge';
     }
   }
+  const vBar = document.getElementById('lpVersionInfoBar');
+  const vTxt = document.getElementById('lpVersionText');
+  const vSize = document.getElementById('lpSizeBadge');
+  const rbBtn = document.getElementById('lpRollbackBtn');
+  const totalBytes = ((lp.css || '').length + (lp.js || '').length);
+  if (vBar && vTxt && vSize) {
+    if (totalBytes > 0) {
+      vBar.style.display = 'flex';
+      vTxt.textContent = '📦 التحديث المثبّت: ' + (lp.version || 'تحديث مخصص') + (lp.note ? (' — ' + lp.note) : '');
+      vSize.textContent = Math.max(1, Math.round(totalBytes / 1024)) + ' KB';
+    } else {
+      vBar.style.display = 'none';
+    }
+  }
+  if (rbBtn) rbBtn.style.display = state.livePatchPrev ? 'inline-flex' : 'none';
 }
 
 function applyLivePatch() {
@@ -6219,12 +6348,20 @@ function applyLivePatch() {
   }
 }
 
-async function saveLivePatch() {
+async function saveLivePatch(metaOverride) {
+  const prev = state.livePatch && ((state.livePatch.css || '').trim() || (state.livePatch.js || '').trim())
+    ? JSON.parse(JSON.stringify(state.livePatch))
+    : null;
+  if (prev && !(metaOverride && metaOverride.skipBackup)) {
+    state.livePatchPrev = prev;
+  }
   const targets = getSelectedLpTargets();
   const lp = {
     enabled: Boolean(document.getElementById('lp_enabled')?.checked),
     targets: targets,
     target: targets.length === LP_ALL_PORTALS.length ? 'all' : (targets.length === 1 ? targets[0] : 'custom'),
+    version: (metaOverride && metaOverride.version != null) ? metaOverride.version : ((state.livePatch && state.livePatch.version) || ''),
+    note: (metaOverride && metaOverride.note != null) ? metaOverride.note : ((state.livePatch && state.livePatch.note) || ''),
     css: (document.getElementById('lp_css')?.value || ''),
     js: (document.getElementById('lp_js')?.value || ''),
     updatedAt: Date.now()
@@ -6240,7 +6377,298 @@ async function saveLivePatch() {
       await db.collection('public_config').doc('live_patch').set(lp, { merge: true });
     } catch(e) { console.error(e); }
   }
-  toast('💻 تم حفظ الكود وتعميمه على البوابات المحددة (' + targets.length + '/' + LP_ALL_PORTALS.length + ') ☁️✅');
+  toast('📦 تم تطبيق التحديث وتعميمه على البوابات المحددة (' + targets.length + '/' + LP_ALL_PORTALS.length + ') ☁️✅');
+}
+
+function handlePatchFileUpload(input, kind) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async function(ev) {
+    try {
+      const content = String(ev.target.result || '');
+      const fname = file.name || '';
+      const cssEl = document.getElementById('lp_css');
+      const jsEl = document.getElementById('lp_js');
+      const enEl = document.getElementById('lp_enabled');
+
+      if (kind === 'json' || fname.toLowerCase().endsWith('.json')) {
+        const parsed = JSON.parse(content);
+        if (typeof parsed !== 'object' || parsed === null) throw new Error('ملف التحديث JSON غير صالح');
+        if (typeof parsed.css === 'string' && cssEl) cssEl.value = parsed.css;
+        if (typeof parsed.js === 'string' && jsEl) jsEl.value = parsed.js;
+        if (enEl) enEl.checked = parsed.enabled !== false;
+        const targets = resolveLivePatchTargets(parsed);
+        document.querySelectorAll('.lp-portal-chk').forEach(c => {
+          c.checked = targets.includes(c.value);
+        });
+        syncLpTargetsVisuals();
+        const ver = parsed.version || fname.replace(/\.json$/i, '');
+        const note = parsed.note || ('ملف: ' + fname);
+        await saveLivePatch({ version: ver, note: note });
+        if (confirm('✅ تم رفع وتطبيق حزمة التحديث «' + ver + '» سحابياً على جميع البوابات المحددة!\nهل تريد تحديث الصفحة الآن لتفعيل كل التغييرات الجديدة فوراً؟')) {
+          location.reload();
+        }
+      } else if (kind === 'css' || fname.toLowerCase().endsWith('.css')) {
+        if (cssEl) cssEl.value = content;
+        if (enEl) enEl.checked = true;
+        await saveLivePatch({ version: fname, note: 'ملف تصميم CSS مرفوع' });
+      } else {
+        if (jsEl) jsEl.value = content;
+        if (enEl) enEl.checked = true;
+        await saveLivePatch({ version: fname, note: 'ملف برمجة JS مرفوع' });
+        if (confirm('✅ تم رفع وتطبيق ملف البرمجة «' + fname + '»!\nتحديث الصفحة الآن لتشغيل الكود الجديد؟')) {
+          location.reload();
+        }
+      }
+    } catch(err) {
+      console.error(err);
+      toast('❌ خطأ في قراءة ملف التحديث: ' + (err && err.message ? err.message : 'تحقق من صيغة الملف'));
+    } finally {
+      input.value = '';
+    }
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+async function rollbackLivePatch() {
+  if (!state.livePatchPrev) { toast('لا توجد نسخة سابقة للاستعادة'); return; }
+  if (!confirm('هل تريد التراجع واستعادة حزمة التحديث السابقة؟')) return;
+  const prev = JSON.parse(JSON.stringify(state.livePatchPrev));
+  const cssEl = document.getElementById('lp_css');
+  const jsEl = document.getElementById('lp_js');
+  const enEl = document.getElementById('lp_enabled');
+  if (cssEl) cssEl.value = prev.css || '';
+  if (jsEl) jsEl.value = prev.js || '';
+  if (enEl) enEl.checked = prev.enabled !== false;
+  const targets = resolveLivePatchTargets(prev);
+  document.querySelectorAll('.lp-portal-chk').forEach(c => { c.checked = targets.includes(c.value); });
+  syncLpTargetsVisuals();
+  await saveLivePatch({ version: prev.version || 'نسخة مستعادة', note: prev.note || '', skipBackup: true });
+  toast('↩️ تمت استعادة التحديث السابق بنجاح ✅');
+}
+
+function exportLivePatchJson() {
+  const lp = {
+    version: (state.livePatch && state.livePatch.version) || ('SkyTitan-Patch-' + new Date().toISOString().slice(0,10)),
+    note: (state.livePatch && state.livePatch.note) || 'حزمة تحديث سكاي تايتن',
+    enabled: Boolean(document.getElementById('lp_enabled')?.checked),
+    targets: getSelectedLpTargets(),
+    css: (document.getElementById('lp_css')?.value || ''),
+    js: (document.getElementById('lp_js')?.value || ''),
+    exportedAt: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(lp, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'skytitan-update-pack.json';
+  a.click();
+  toast('⬇️ تم تصدير حزمة التحديث كملف JSON جاهز ✅');
+}
+
+// === DIRECT GITHUB PORTAL HTML FILE DEPLOYER ===
+function normalizePortalFilename(rawName) {
+  const clean = String(rawName || '').trim();
+  const low = clean.toLowerCase();
+  if (/^admin(?:[\s_\-(]*\d*[\s_\-)]*)?\.html?$/.test(low)) return 'admin.html';
+  if (/^index(?:[\s_\-(]*\d*[\s_\-)]*)?\.html?$/.test(low)) return 'index.html';
+  if (/^mosques(?:[\s_\-(]*\d*[\s_\-)]*)?\.html?$/.test(low)) return 'mosques.html';
+  if (/^umrah[-_\s]?women(?:[\s_\-(]*\d*[\s_\-)]*)?\.html?$/.test(low)) return 'umrah-women.html';
+  if (/^partner(?:[\s_\-(]*\d*[\s_\-)]*)?\.html?$/.test(low)) return 'partner.html';
+  if (/^cashier(?:[\s_\-(]*\d*[\s_\-)]*)?\.html?$/.test(low)) return 'cashier.html';
+  return clean;
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+function loadGithubDeployUI() {
+  const cfg = state.githubConfig || DEFAULT_GH_CONFIG;
+  const oEl = document.getElementById('gh_owner');
+  const rEl = document.getElementById('gh_repo');
+  const bEl = document.getElementById('gh_branch');
+  const tEl = document.getElementById('gh_token');
+  const badge = document.getElementById('ghStatusBadge');
+  if (oEl && document.activeElement !== oEl) oEl.value = cfg.owner || 'skytitan-travel';
+  if (rEl && document.activeElement !== rEl) rEl.value = cfg.repo || 'skytitan-travel.github.io';
+  if (bEl && document.activeElement !== bEl) bEl.value = cfg.branch || 'main';
+  if (tEl && document.activeElement !== tEl) tEl.value = cfg.token || '';
+  if (badge) {
+    if ((cfg.token || '').trim()) {
+      badge.textContent = '✅ مربوط بـ GitHub';
+      badge.className = 'badge green';
+    } else {
+      badge.textContent = 'أدخل مفتاح GitHub مرة واحدة';
+      badge.className = 'badge gold';
+    }
+  }
+}
+
+async function saveGithubDeployConfig() {
+  const cfg = {
+    owner: (document.getElementById('gh_owner')?.value || 'skytitan-travel').trim(),
+    repo: (document.getElementById('gh_repo')?.value || 'skytitan-travel.github.io').trim(),
+    branch: (document.getElementById('gh_branch')?.value || 'main').trim() || 'main',
+    token: (document.getElementById('gh_token')?.value || '').trim()
+  };
+  state.githubConfig = cfg;
+  localStorage.setItem(LS_GH_CFG, JSON.stringify(cfg));
+  loadGithubDeployUI();
+  await pushAllToCloud(false);
+  toast('🔐 تم حفظ إعدادات الربط مع GitHub بأمان ✅');
+}
+
+async function testGithubConnection() {
+  const cfg = state.githubConfig || DEFAULT_GH_CONFIG;
+  const token = (document.getElementById('gh_token')?.value || cfg.token || '').trim();
+  const owner = (document.getElementById('gh_owner')?.value || cfg.owner || 'skytitan-travel').trim();
+  const repo = (document.getElementById('gh_repo')?.value || cfg.repo || 'skytitan-travel.github.io').trim();
+  if (!token) { toast('أدخل مفتاح GitHub السري (Token) أولاً'); return; }
+  try {
+    const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`, {
+      headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+    });
+    if (res.ok) toast('✅ الاتصال بمستودع GitHub ناجح وجاهز للرفع المباشر!');
+    else toast('❌ فشل التحقق (HTTP ' + res.status + ') — راجع المفتاح وصلاحية Contents: Write');
+  } catch(e) {
+    toast('❌ تعذر الاتصال بـ GitHub حالياً');
+  }
+}
+
+function handlePortalHtmlSelection(input) {
+  const files = Array.from((input && input.files) || []);
+  if (!files.length) return;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const targetName = normalizePortalFilename(file.name);
+      const existingIdx = ghQueuedFiles.findIndex(x => x.targetName === targetName);
+      const item = {
+        origName: file.name,
+        targetName: targetName,
+        sizeKb: Math.max(1, Math.round(file.size / 1024)),
+        content: String(ev.target.result || ''),
+        status: 'ready',
+        statusMsg: 'جاهز للرفع'
+      };
+      if (existingIdx >= 0) ghQueuedFiles[existingIdx] = item;
+      else ghQueuedFiles.push(item);
+      renderGhQueue();
+    };
+    reader.readAsText(file, 'UTF-8');
+  });
+  input.value = '';
+}
+
+function renderGhQueue() {
+  const wrap = document.getElementById('ghQueueList');
+  const act = document.getElementById('ghDeployActions');
+  if (!wrap || !act) return;
+  if (!ghQueuedFiles.length) {
+    wrap.innerHTML = '';
+    act.style.display = 'none';
+    return;
+  }
+  act.style.display = 'flex';
+  wrap.innerHTML = ghQueuedFiles.map((f, i) => `
+    <div class="gh-file-row">
+      <div style="min-width:0; flex:1;">
+        <div style="font-weight:900;">📄 ${esc(f.origName)} <span class="badge">${f.sizeKb} KB</span></div>
+        <div style="font-size:11px; color:var(--muted); margin-top:2px;">الحالة: <strong>${esc(f.statusMsg)}</strong></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:5px;">
+        <span style="font-size:11px; color:var(--muted);">الاسم في GitHub:</span>
+        <input type="text" value="${esc(f.targetName)}" onchange="updateQueuedHtmlTarget(${i}, this.value)">
+        <button type="button" class="ord-btn" style="color:var(--danger);" onclick="removeQueuedHtmlFile(${i})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateQueuedHtmlTarget(idx, val) {
+  if (ghQueuedFiles[idx]) ghQueuedFiles[idx].targetName = String(val || '').trim();
+}
+
+function removeQueuedHtmlFile(idx) {
+  ghQueuedFiles.splice(idx, 1);
+  renderGhQueue();
+}
+
+function clearQueuedHtmlFiles() {
+  ghQueuedFiles = [];
+  renderGhQueue();
+}
+
+async function deployQueuedHtmlFiles() {
+  if (!ghQueuedFiles.length) { toast('اختر ملفاً واحداً على الأقل أولاً'); return; }
+  const cfg = state.githubConfig || DEFAULT_GH_CONFIG;
+  const token = (document.getElementById('gh_token')?.value || cfg.token || '').trim();
+  const owner = (document.getElementById('gh_owner')?.value || cfg.owner || 'skytitan-travel').trim();
+  const repo = (document.getElementById('gh_repo')?.value || cfg.repo || 'skytitan-travel.github.io').trim();
+  const branch = (document.getElementById('gh_branch')?.value || cfg.branch || 'main').trim() || 'main';
+  if (!token) {
+    const det = document.getElementById('ghConfigDetails');
+    if (det) det.open = true;
+    toast('🔐 أدخل مفتاح GitHub السري (Token) مرة واحدة لتفعيل الرفع المباشر');
+    return;
+  }
+  const btn = document.getElementById('ghDeployRunBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الرفع إلى GitHub...'; }
+  let okCnt = 0;
+  for (let i = 0; i < ghQueuedFiles.length; i++) {
+    const item = ghQueuedFiles[i];
+    const path = (item.targetName || item.origName).replace(/^\/+/, '');
+    item.statusMsg = '⏳ جاري الرفع...';
+    renderGhQueue();
+    try {
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+      let sha = undefined;
+      const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(branch), {
+        headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+      });
+      if (getRes.ok) {
+        const gData = await getRes.json();
+        sha = gData.sha;
+      }
+      const bodyObj = {
+        message: `Update ${path} from SkyTitan Admin Studio`,
+        content: utf8ToBase64(item.content),
+        branch: branch
+      };
+      if (sha) bodyObj.sha = sha;
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(bodyObj)
+      });
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || ('HTTP ' + putRes.status));
+      }
+      item.status = 'done';
+      item.statusMsg = '✅ تم الرفع والنشر بنجاح!';
+      okCnt++;
+    } catch(err) {
+      item.status = 'err';
+      item.statusMsg = '❌ فشل: ' + (err && err.message ? err.message : 'خطأ اتصال');
+    }
+    renderGhQueue();
+  }
+  if (btn) { btn.disabled = false; btn.textContent = '🚀 رفع الملفات المختارة إلى GitHub الآن'; }
+  if (okCnt > 0) {
+    toast(`🚀 تم رفع ${okCnt} ملف إلى GitHub بنجاح — سيتحدث الموقع خلال دقيقة ✅`);
+  }
 }
 
 async function disableLivePatch() {
