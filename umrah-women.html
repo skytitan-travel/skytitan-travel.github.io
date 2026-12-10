@@ -2522,7 +2522,7 @@ function initCloud() {
       if (d.links && d.links.primaryPhone) adminWaNumber = d.links.primaryPhone;
       if (d.paymentMethods) { ['shamcash','whish','dubai'].forEach(k => { if (d.paymentMethods[k]) livePaymentMethods[k] = Object.assign({}, DEFAULT_PAY_METHODS_VIEW[k], d.paymentMethods[k]); }); if (document.getElementById('payQrHubModal').classList.contains('open')) renderPayQrHubContent(); }
       if (d.systemMode) { liveSystemMode = d.systemMode; renderPortalSysMode(); }
-      window._activeAnn = renderRichAnnouncement('liveAnnBar', d, 'mosques');
+      window._activeAnn = renderRichAnnouncement('liveAnnBar', d, 'umrah_women');
       refreshMosqueNotifications();
       if (d.commissions) {
         commSettings.mktPct = Number(d.commissions.mktPct != null ? d.commissions.mktPct : 20);
@@ -2798,13 +2798,18 @@ const SkyNotif = (function() {
 // === V9.5 RICH TARGETED LIVE ANNOUNCEMENT RENDERER ===
 function isAnnouncementForPortal(annObj, portalRole) {
   if (!annObj) return false;
+  const role = portalRole === 'clients' ? 'index' : portalRole;
+  if (Array.isArray(annObj.targets)) {
+    return annObj.targets.includes(role);
+  }
   const tgt = annObj.target || 'all';
   if (tgt === 'all') return true;
-  if (tgt === 'clients') return portalRole === 'clients';
-  if (tgt === 'partners_mosques') return portalRole === 'partner' || portalRole === 'mosques';
-  if (tgt === 'mosques_only') return portalRole === 'mosques';
-  if (tgt === 'cashiers') return portalRole === 'cashier';
-  return true;
+  if (tgt === 'none') return false;
+  if (tgt === 'clients' || tgt === 'index') return role === 'index';
+  if (tgt === 'partners_mosques') return role === 'partner' || role === 'mosques' || role === 'umrah_women';
+  if (tgt === 'mosques_only') return role === 'mosques' || role === 'umrah_women';
+  if (tgt === 'cashiers' || tgt === 'cashier') return role === 'cashier';
+  return tgt === role;
 }
 function renderRichAnnouncement(barId, dataDoc, portalRole) {
   const el = document.getElementById(barId);

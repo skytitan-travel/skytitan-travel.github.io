@@ -914,14 +914,78 @@ body.dark .lp-cnt-pill {
   <div id="tab_services" class="section">
     <div class="card" id="adminAnnEditorCard">
       <div class="sec-title"><span>📢 إدارة الإعلان الحي (نص + صورة + رابط مباشر + استهداف البوابات)</span></div>
-      <label>أين يظهر هذا الإعلان؟ (الافتراضي: الكل)</label>
-      <select id="ann_target">
-        <option value="all">🌐 الكل — جميع البوابات (افتراضي)</option>
-        <option value="clients">✈️ بوابة الزبائن والحجز المباشر فقط (index.html)</option>
-        <option value="partners_mosques">🤝 بوابات المسوّقين والجوامع فقط (الشركاء + الجوامع)</option>
-        <option value="mosques_only">🕋 بوابتي مبادرة الجوامع للعمرة فقط (رجال + نساء)</option>
-        <option value="cashiers">💼 بوابة المحاسبين وصناديق الدول فقط (cashier.html)</option>
-      </select>
+      <label>أين يظهر هذا الإعلان؟ (يمكنك اختيار بوابة أو أكثر أو تحديد الكل)</label>
+      <div class="lp-targets-wrap">
+        <label class="lp-select-all is-checked" id="annSelectAllRow">
+          <div class="lp-portal-left">
+            <input type="checkbox" id="ann_selectAll" checked onchange="toggleAllAnnPortals(this.checked)">
+            <div>
+              <div class="lp-portal-name">🌐 تحديد الكل (الظهور في جميع البوابات)</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span class="lp-cnt-pill" id="annSelectedCount">5 / 5</span>
+            <span class="lp-glow-dot"></span>
+          </div>
+        </label>
+
+        <div class="lp-portals-grid" id="annPortalsGrid">
+          <label class="lp-portal-item is-checked" data-ann-portal="index">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="ann-portal-chk" value="index" checked onchange="onAnnPortalToggle()">
+              <div>
+                <span class="lp-portal-name">✈️ بوابة الزبائن</span>
+                <span class="lp-portal-file">index.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
+          </label>
+
+          <label class="lp-portal-item is-checked" data-ann-portal="mosques">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="ann-portal-chk" value="mosques" checked onchange="onAnnPortalToggle()">
+              <div>
+                <span class="lp-portal-name">🕌 بوابة الجوامع (رجال)</span>
+                <span class="lp-portal-file">mosques.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
+          </label>
+
+          <label class="lp-portal-item is-checked" data-ann-portal="umrah_women">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="ann-portal-chk" value="umrah_women" checked onchange="onAnnPortalToggle()">
+              <div>
+                <span class="lp-portal-name">🌸 العمرة النسائية</span>
+                <span class="lp-portal-file">umrah-women.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
+          </label>
+
+          <label class="lp-portal-item is-checked" data-ann-portal="partner">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="ann-portal-chk" value="partner" checked onchange="onAnnPortalToggle()">
+              <div>
+                <span class="lp-portal-name">🤝 الشركاء والمسوّقين</span>
+                <span class="lp-portal-file">partner.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
+          </label>
+
+          <label class="lp-portal-item is-checked" data-ann-portal="cashier">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="ann-portal-chk" value="cashier" checked onchange="onAnnPortalToggle()">
+              <div>
+                <span class="lp-portal-name">💼 المحاسبين والصناديق</span>
+                <span class="lp-portal-file">cashier.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
+          </label>
+        </div>
+      </div>
       <label>نص الإعلان</label>
       <textarea id="ann_text" placeholder="اكتب نص الإعلان أو العرض الترويجي..."></textarea>
       <div class="grid-2">
@@ -4230,16 +4294,68 @@ async function dragReorderAdminReply(fromIdx, toIdx) {
   toast('✅ تم ترتيب الردود ومزامنتها لجميع البوابات ☁️');
 }
 
+const ANN_ALL_PORTALS = ['index', 'mosques', 'umrah_women', 'partner', 'cashier'];
+
+function resolveAnnTargets(ao) {
+  if (!ao) return ANN_ALL_PORTALS.slice();
+  if (Array.isArray(ao.targets)) {
+    return ao.targets.filter(k => ANN_ALL_PORTALS.includes(k));
+  }
+  const t = ao.target || 'all';
+  if (t === 'all') return ANN_ALL_PORTALS.slice();
+  if (t === 'none') return [];
+  if (t === 'clients' || t === 'index') return ['index'];
+  if (t === 'partners_mosques') return ['partner', 'mosques', 'umrah_women'];
+  if (t === 'mosques_only') return ['mosques', 'umrah_women'];
+  if (t === 'cashiers' || t === 'cashier') return ['cashier'];
+  return ANN_ALL_PORTALS.includes(t) ? [t] : ANN_ALL_PORTALS.slice();
+}
+
+function syncAnnTargetsVisuals() {
+  const chks = Array.from(document.querySelectorAll('.ann-portal-chk'));
+  let checkedCnt = 0;
+  chks.forEach(c => {
+    if (c.checked) checkedCnt++;
+    const card = c.closest('.lp-portal-item');
+    if (card) card.classList.toggle('is-checked', c.checked);
+  });
+  const allChecked = chks.length > 0 && checkedCnt === chks.length;
+  const allChk = document.getElementById('ann_selectAll');
+  const allRow = document.getElementById('annSelectAllRow');
+  const cntEl = document.getElementById('annSelectedCount');
+  if (allChk) allChk.checked = allChecked;
+  if (allRow) allRow.classList.toggle('is-checked', allChecked);
+  if (cntEl) cntEl.textContent = checkedCnt + ' / ' + chks.length;
+}
+
+function toggleAllAnnPortals(checked) {
+  document.querySelectorAll('.ann-portal-chk').forEach(c => { c.checked = Boolean(checked); });
+  syncAnnTargetsVisuals();
+}
+
+function onAnnPortalToggle() {
+  syncAnnTargetsVisuals();
+}
+
+function getSelectedAnnTargets() {
+  return Array.from(document.querySelectorAll('.ann-portal-chk'))
+    .filter(c => c.checked)
+    .map(c => c.value);
+}
+
 function loadAnnouncementEditorUI() {
-  const ao = state.announcementObj || { text: state.announcement || '', img: '', link: '', linkLabel: '', target: 'all' };
+  const ao = state.announcementObj || { text: state.announcement || '', img: '', link: '', linkLabel: '', target: 'all', targets: ANN_ALL_PORTALS.slice() };
   const tEl = document.getElementById('ann_text');
-  if (tEl) tEl.value = ao.text != null ? ao.text : (state.announcement || '');
-  const tgtEl = document.getElementById('ann_target');
-  if (tgtEl) tgtEl.value = ao.target || 'all';
+  if (tEl && document.activeElement !== tEl) tEl.value = ao.text != null ? ao.text : (state.announcement || '');
+  const targets = resolveAnnTargets(ao);
+  document.querySelectorAll('.ann-portal-chk').forEach(c => {
+    c.checked = targets.includes(c.value);
+  });
+  syncAnnTargetsVisuals();
   const lEl = document.getElementById('ann_link');
-  if (lEl) lEl.value = ao.link || '';
+  if (lEl && document.activeElement !== lEl) lEl.value = ao.link || '';
   const llEl = document.getElementById('ann_linkLabel');
-  if (llEl) llEl.value = ao.linkLabel || '';
+  if (llEl && document.activeElement !== llEl) llEl.value = ao.linkLabel || '';
   tempAnnImg = ao.img || '';
   const prev = document.getElementById('ann_imgPreview');
   const clr = document.getElementById('ann_clearImgBtn');
@@ -4287,7 +4403,7 @@ function clearAnnouncementImg() {
 async function clearFullAnnouncement() {
   tempAnnImg = '';
   state.announcement = '';
-  state.announcementObj = { text: '', img: '', link: '', linkLabel: '', target: 'all', updatedAt: Date.now() };
+  state.announcementObj = { text: '', img: '', link: '', linkLabel: '', target: 'all', targets: ANN_ALL_PORTALS.slice(), updatedAt: Date.now() };
   loadAnnouncementEditorUI();
   await pushAllToCloud(false);
   toast('تم إخفاء الإعلان من جميع البوابات ✅');
@@ -4410,20 +4526,31 @@ async function deleteService(id) {
 
 async function saveAnnouncement() {
   const txt = document.getElementById('ann_text').value.trim();
-  const tgt = document.getElementById('ann_target').value || 'all';
+  const targets = getSelectedAnnTargets();
   const lnk = document.getElementById('ann_link').value.trim();
   const lnkLbl = document.getElementById('ann_linkLabel').value.trim();
+  if ((txt || tempAnnImg || lnk) && targets.length === 0) {
+    toast('⚠️ اختر بوابة واحدة على الأقل (أو تحديد الكل) لإظهار الإعلان');
+    return;
+  }
+  let legacyTarget = 'custom';
+  if (targets.length === ANN_ALL_PORTALS.length) legacyTarget = 'all';
+  else if (targets.length === 0) legacyTarget = 'none';
+  else if (targets.length === 1 && targets[0] === 'index') legacyTarget = 'clients';
+  else if (targets.length === 1 && targets[0] === 'cashier') legacyTarget = 'cashiers';
+  else if (targets.length === 2 && targets.includes('mosques') && targets.includes('umrah_women')) legacyTarget = 'mosques_only';
   state.announcement = txt;
   state.announcementObj = {
     text: txt,
     img: tempAnnImg || '',
     link: lnk,
     linkLabel: lnkLbl,
-    target: tgt,
+    target: legacyTarget,
+    targets: targets,
     updatedAt: Date.now()
   };
   await pushAllToCloud(false);
-  toast('📢 تم نشر الإعلان (مع الصورة والرابط والاستهداف) سحابياً ☁️✅');
+  toast('📢 تم نشر الإعلان وتعميمه على البوابات المحددة (' + targets.length + '/' + ANN_ALL_PORTALS.length + ') ☁️✅');
 }
 
 // INTEL: REPLIES, LINKS, IDEAS
@@ -4979,13 +5106,18 @@ const SkyNotif = (function() {
 // === V9.4 RICH TARGETED LIVE ANNOUNCEMENT RENDERER ===
 function isAnnouncementForPortal(annObj, portalRole) {
   if (!annObj) return false;
+  const role = portalRole === 'clients' ? 'index' : portalRole;
+  if (Array.isArray(annObj.targets)) {
+    return annObj.targets.includes(role);
+  }
   const tgt = annObj.target || 'all';
   if (tgt === 'all') return true;
-  if (tgt === 'clients') return portalRole === 'clients';
-  if (tgt === 'partners_mosques') return portalRole === 'partner' || portalRole === 'mosques';
-  if (tgt === 'mosques_only') return portalRole === 'mosques';
-  if (tgt === 'cashiers') return portalRole === 'cashier';
-  return true;
+  if (tgt === 'none') return false;
+  if (tgt === 'clients' || tgt === 'index') return role === 'index';
+  if (tgt === 'partners_mosques') return role === 'partner' || role === 'mosques' || role === 'umrah_women';
+  if (tgt === 'mosques_only') return role === 'mosques' || role === 'umrah_women';
+  if (tgt === 'cashiers' || tgt === 'cashier') return role === 'cashier';
+  return tgt === role;
 }
 function renderRichAnnouncement(barId, dataDoc, portalRole) {
   const el = document.getElementById(barId);
