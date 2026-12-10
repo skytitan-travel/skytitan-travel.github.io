@@ -534,6 +534,24 @@ img:not(.no-lightbox) { cursor: zoom-in; }
   border-color:var(--gold); background:var(--gold-soft);
 }
 
+
+/* === LIVE CODE STUDIO & AI TOOLS HUB === */
+.code-editor-area {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  direction: ltr; text-align: left; font-size: 12px; line-height: 1.55;
+  min-height: 110px; background: #10141c; color: #e2e8f0;
+  border: 1.5px solid rgba(198,147,47,0.45); border-radius: 12px; padding: 10px 12px;
+}
+.ai-out-box {
+  background: var(--card-solid); border: 1.5px solid var(--gold); border-radius: 14px;
+  padding: 11px 12px; margin-top: 10px; font-size: 12.5px; line-height: 1.7;
+  white-space: pre-wrap; display: none; max-height: 320px; overflow-y: auto;
+}
+.safe-mode-pill {
+  background: rgba(198,40,40,0.12); border: 1.5px dashed #c62828; border-radius: 12px;
+  padding: 8px 11px; margin-bottom: 10px; font-size: 12px; font-weight: 800; color: #c62828;
+}
+
 </style>
 </head>
 <body>
@@ -882,6 +900,70 @@ img:not(.no-lightbox) { cursor: zoom-in; }
 
   <!-- TAB 6: INTELLIGENCE / REPLIES & LINKS -->
   <div id="tab_intel" class="section">
+    <div class="card" id="aiToolsHubCard" style="border-color:var(--gold);">
+      <div class="sec-title">
+        <span>🤖 ربط أدوات الذكاء الاصطناعي والأتمتة (AI Hub)</span>
+        <span class="badge gold" id="aiStatusBadge">غير مربوط</span>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">اربط اللوحة مباشرة بـ <strong>Gemini</strong> أو <strong>OpenAI</strong> أو <strong>Webhook (Make / n8n / Zapier)</strong>. تبقى مفاتيح API محفوظة بخصوصية تامة في حساب الإدارة الخاص ولا تُنشر أبداً في الملفات العامة.</p>
+
+      <div class="grid-2">
+        <div>
+          <label>مزوّد الذكاء الاصطناعي</label>
+          <select id="ai_provider" onchange="onAiProviderChange()">
+            <option value="gemini">✨ Google Gemini API (AI Studio)</option>
+            <option value="openai">🧠 OpenAI (ChatGPT API)</option>
+            <option value="custom">🔌 رابط API مخصص (OpenAI-Compatible)</option>
+          </select>
+        </div>
+        <div>
+          <label>اسم الموديل</label>
+          <input type="text" id="ai_model" dir="ltr" placeholder="gemini-2.5-flash">
+        </div>
+      </div>
+
+      <label>مفتاح API السري (يُحفظ خاصاً للإدارة فقط 🔒)</label>
+      <input type="password" id="ai_apiKey" dir="ltr" placeholder="AIza... أو sk-...">
+
+      <div id="ai_customEndpointWrap" style="display:none;">
+        <label>رابط Endpoint المخصص</label>
+        <input type="url" id="ai_endpoint" dir="ltr" placeholder="https://api.example.com/v1/chat/completions">
+      </div>
+
+      <label>رابط Webhook للأتمتة (Make / n8n / Zapier / بوت واتساب — اختياري)</label>
+      <input type="url" id="ai_webhookUrl" dir="ltr" placeholder="https://hook.eu2.make.com/...">
+
+      <label style="display:flex; align-items:center; gap:7px; margin-top:8px; font-size:12px; cursor:pointer;">
+        <input type="checkbox" id="ai_autoWebhook" style="width:auto;">
+        إرسال إشعار تلقائي للـ Webhook عند تسجيل أي حجز جديد
+      </label>
+
+      <label>التعليمات الثابتة للمساعد الذكي (System Prompt)</label>
+      <textarea id="ai_systemPrompt" placeholder="توجيهات الذكاء لصياغة الردود والتحليل مع الالتزام بالأسعار والأكواد الرسمية..."></textarea>
+
+      <div class="row-actions" style="margin-top:10px;">
+        <button class="btn btn-green btn-sm" onclick="saveAiSettings()">💾 حفظ إعدادات الذكاء ☁️</button>
+        <button class="btn btn-blue btn-sm" onclick="testAiConnection()">🧪 اختبار الذكاء</button>
+        <button class="btn btn-outline btn-sm" onclick="testAiWebhook()">🚀 اختبار Webhook</button>
+      </div>
+
+      <hr style="border:none; border-top:1px dashed var(--border); margin:13px 0;">
+
+      <div style="font-size:13px; font-weight:900; margin-bottom:6px;">⚡ مساعد الذكاء الفوري داخل اللوحة</div>
+      <div class="row-actions" style="margin-top:0; margin-bottom:8px;">
+        <button type="button" class="s-pill" onclick="fillAiQuickPrompt('stats')">📊 حلّل أرقامي وأرباحي</button>
+        <button type="button" class="s-pill" onclick="fillAiQuickPrompt('reply')">💬 صِغ ردّاً مقنعاً</button>
+        <button type="button" class="s-pill" onclick="fillAiQuickPrompt('css')">🎨 ولّد كود CSS للنظام</button>
+      </div>
+      <textarea id="ai_promptInput" placeholder="اكتب طلبك لأداة الذكاء الاصطناعي (مثال: اكتب عرضاً لرحلة عمرة، أو ولّد كود CSS لتغيير لون الأزرار للأزرق الملكي)..."></textarea>
+      <div class="row-actions" style="margin-top:8px;">
+        <button class="btn btn-gold btn-sm" id="aiRunBtn" onclick="runAdminAiPrompt()">✨ تنفيذ عبر الذكاء الآن</button>
+        <button class="btn btn-outline btn-sm" onclick="copyAiOutput()">📋 نسخ النتيجة</button>
+        <button class="btn btn-maroon btn-sm" onclick="sendAiOutputToLiveCode()">💻 نقل الكود للاستوديو الحي</button>
+      </div>
+      <div id="ai_outputBox" class="ai-out-box"></div>
+    </div>
+
     <div class="card">
       <div class="sec-title">
         <span>💬 الردود الجاهزة (ردود «مبادرة الجوامع» تتزامن حياً لـ mosques.html)</span>
@@ -913,6 +995,56 @@ img:not(.no-lightbox) { cursor: zoom-in; }
 
   <!-- TAB 7: STUDIO & BACKUP -->
   <div id="tab_studio" class="section">
+    <div class="card" id="liveCodeStudioCard" style="border-color:var(--gold);">
+      <div class="sec-title">
+        <span>💻 الاستوديو الحي — مكان وضع الكود لتعديل النظام (CSS / JS Patch)</span>
+        <span class="badge gold" id="lpStatusBadge">بدون كود</span>
+      </div>
+      <div id="lpSafeModeBanner" class="safe-mode-pill" style="display:none;">
+        🛡️ وضع الطوارئ (?safe=1) مفعّل حالياً — تم إيقاف تشغيل الأكواد المخصصة مؤقتاً حتى تتمكن من تعديلها أو مسحها بأمان.
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">ضع هنا أي كود <strong>CSS</strong> أو <strong>JavaScript</strong> لتعديل الألوان أو الشكل أو إضافة ميزة مباشرة في النظام دون إعادة رفع الملفات. يُحفظ الكود سحابياً في <code>public_config/live_patch</code>.</p>
+
+      <div class="grid-2">
+        <div>
+          <label>تطبيق الكود على:</label>
+          <select id="lp_target">
+            <option value="all">🌐 جميع البوابات (افتراضي)</option>
+            <option value="admin">👑 لوحة الإدارة فقط (admin.html)</option>
+            <option value="clients">✈️ بوابة الزبائن (index.html)</option>
+            <option value="partners_mosques">🤝 المسوّقين والجوامع</option>
+            <option value="cashiers">💼 بوابة المحاسبين (cashier.html)</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end; padding-bottom:6px;">
+          <label style="display:flex; align-items:center; gap:7px; margin:0; font-size:12.5px; cursor:pointer;">
+            <input type="checkbox" id="lp_enabled" checked style="width:auto;">
+            تفعيل تشغيل الكود المخصص الآن
+          </label>
+        </div>
+      </div>
+
+      <label>كود التصميم المباشر (Live CSS Patch)</label>
+      <textarea id="lp_css" class="code-editor-area" placeholder="/* مثال: */ .topbar { border-bottom: 2px solid #c6932f; }"></textarea>
+
+      <label>كود البرمجة المباشر (Live JavaScript Patch — يعمل بحماية try/catch)</label>
+      <textarea id="lp_js" class="code-editor-area" placeholder="// مثال: كود JavaScript مخصص يُنفّذ بأمان عند فتح اللوحة"></textarea>
+
+      <div class="row-actions" style="margin-top:10px;">
+        <button class="btn btn-green btn-sm" onclick="saveLivePatch()">💾 حفظ وتطبيق الكود فوراً ☁️</button>
+        <button class="btn btn-outline btn-sm" onclick="disableLivePatch()">⏸️ تعطيل مؤقت</button>
+        <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="clearLivePatch()">🧹 مسح الكود</button>
+      </div>
+
+      <div style="margin-top:10px; padding:8px 10px; border-radius:11px; background:var(--gold-soft); font-size:11.5px; line-height:1.6;">
+        🛡️ <strong>رابط الطوارئ (لتعطيل أي كود مكسور فوراً):</strong><br>
+        <code dir="ltr" style="word-break:break-all;">https://skytitan-travel.github.io/admin.html?safe=1</code>
+        <div style="margin-top:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="copySafeModeUrl()">📋 نسخ رابط الطوارئ (?safe=1)</button>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="sec-title"><span>🎨 هوية الشعار والأصول البصرية (تتعمم حياً على جميع البوابات)</span></div>
       <label>رفع شعار جديد (ST Logo)</label>
@@ -2064,6 +2196,25 @@ const DEFAULT_PAYMENT_METHODS = {
 let paymentQrCache = { shamcashQr: '', whishQr: '', dubaiQr: '' };
 let activeTrashFilter = 'all';
 let selectedSystemModeDraft = 'manual';
+const LS_LIVE_PATCH = 'st_live_patch_cache_v95';
+const LS_AI_CFG = 'st_admin_ai_cfg_v95';
+const DEFAULT_AI_CONFIG = {
+  provider: 'gemini',
+  model: 'gemini-2.5-flash',
+  apiKey: '',
+  endpoint: '',
+  webhookUrl: '',
+  autoWebhook: false,
+  systemPrompt: 'أنت المساعد الذكي الرسمي لإدارة سكاي تايتن للسفر والشحن وسكاي تورز للعمرة. أجب بالعربية بوضوح واختصار، واعتمد دائماً على القواعد والأسعار الثابتة في النظام دون اختراع أسعار أو أكواد من عندك.'
+};
+const DEFAULT_LIVE_PATCH = {
+  enabled: true,
+  target: 'all',
+  css: '',
+  js: '',
+  updatedAt: 0
+};
+let lastAiOutputText = '';
 
 
 (function injectSelfManifest() {
@@ -2117,6 +2268,12 @@ function normalizeState(raw) {
     });
   }
   merged.paymentMethods = pmBase;
+  let localAi = {};
+  try { localAi = JSON.parse(localStorage.getItem(LS_AI_CFG) || '{}') || {}; } catch(e) {}
+  merged.aiConfig = Object.assign(JSON.parse(JSON.stringify(DEFAULT_AI_CONFIG)), localAi, merged.aiConfig || {});
+  let localPatch = {};
+  try { localPatch = JSON.parse(localStorage.getItem(LS_LIVE_PATCH) || '{}') || {}; } catch(e) {}
+  merged.livePatch = Object.assign(JSON.parse(JSON.stringify(DEFAULT_LIVE_PATCH)), localPatch, merged.livePatch || {});
   return merged;
 }
 
@@ -3078,6 +3235,7 @@ async function saveBooking() {
   closeModal('bookingModal');
   await pushAllToCloud(false);
   await syncPublicOrder(record);
+  if (!existing) fireBookingWebhookIfEnabled(record);
   // In Autopilot mode, auto-dispatch prepaid bookings straight to the regional cashier box!
   if ((state.systemMode || {}).mode === 'autopilot' && record.status !== 'cancelled' && record.payFlow === 'prepaid_company' && !record.sentToCashier && !record.cashierVerifiedPaid) {
     await approveAndSendToCashier(record.id, true);
@@ -4393,6 +4551,8 @@ function renderAll() {
   fillRatesAndCommInputs();
   loadPaymentMethodsUI();
   renderSystemModeUI();
+  loadAiSettingsUI();
+  loadLivePatchUI();
   updateTrashBadge();
   document.getElementById('studio_pin').value = (state.settings || {}).pin || '';
 }
@@ -4411,6 +4571,7 @@ function initCloud() {
           state = normalizeState(remote);
           persistLocal();
           syncAdminPinOverlay();
+          applyLivePatch();
           renderAll();
           autoReconcileCashierPayments();
         } catch(e) {}
@@ -5671,6 +5832,360 @@ function copyClientTrackLink() {
   navigator.clipboard.writeText(getTrackUrlForCode(b.code)).then(() => toast('تم نسخ رابط التتبّع المباشر 🔗✅'));
 }
 
+
+// === LIVE CODE STUDIO (CSS & JS PATCH + ?safe=1 EMERGENCY MODE) ===
+function isSafeModeActive() {
+  try {
+    const p = new URLSearchParams(window.location.search);
+    return p.get('safe') === '1' || p.get('safemode') === '1';
+  } catch(e) { return false; }
+}
+
+function loadLivePatchUI() {
+  const lp = state.livePatch || DEFAULT_LIVE_PATCH;
+  const safe = isSafeModeActive();
+  const safeBan = document.getElementById('lpSafeModeBanner');
+  if (safeBan) safeBan.style.display = safe ? 'block' : 'none';
+  const tgt = document.getElementById('lp_target');
+  const en = document.getElementById('lp_enabled');
+  const cssEl = document.getElementById('lp_css');
+  const jsEl = document.getElementById('lp_js');
+  const badge = document.getElementById('lpStatusBadge');
+  if (tgt) tgt.value = lp.target || 'all';
+  if (en) en.checked = lp.enabled !== false;
+  if (cssEl && document.activeElement !== cssEl) cssEl.value = lp.css || '';
+  if (jsEl && document.activeElement !== jsEl) jsEl.value = lp.js || '';
+  if (badge) {
+    const hasCode = Boolean((lp.css || '').trim() || (lp.js || '').trim());
+    if (safe) {
+      badge.textContent = '🛡️ وضع الطوارئ';
+      badge.className = 'badge red';
+    } else if (hasCode && lp.enabled !== false) {
+      badge.textContent = '✅ مفعّل ومطبّق';
+      badge.className = 'badge green';
+    } else if (hasCode) {
+      badge.textContent = '⏸️ معطّل مؤقتاً';
+      badge.className = 'badge gold';
+    } else {
+      badge.textContent = 'بدون كود';
+      badge.className = 'badge';
+    }
+  }
+}
+
+function applyLivePatch() {
+  const safe = isSafeModeActive();
+  let styleEl = document.getElementById('skyLiveCustomCss');
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = 'skyLiveCustomCss';
+    document.head.appendChild(styleEl);
+  }
+  if (safe) {
+    styleEl.textContent = '';
+    return;
+  }
+  const lp = state.livePatch || DEFAULT_LIVE_PATCH;
+  const appliesToAdmin = (lp.target || 'all') === 'all' || lp.target === 'admin';
+  if (!lp.enabled || !appliesToAdmin) {
+    styleEl.textContent = '';
+    return;
+  }
+  styleEl.textContent = lp.css || '';
+  const jsCode = (lp.js || '').trim();
+  const patchStamp = String(lp.updatedAt || '') + '_' + jsCode.length;
+  if (jsCode && window._lastAppliedLiveJsStamp !== patchStamp) {
+    window._lastAppliedLiveJsStamp = patchStamp;
+    try {
+      const fn = new Function('state', 'toast', 'db', jsCode);
+      fn(state, toast, db);
+    } catch(err) {
+      console.error('Live JS Patch Error:', err);
+      toast('⚠️ خطأ في كود JS المخصص: ' + (err && err.message ? err.message : 'تحقق من الكود'));
+    }
+  }
+}
+
+async function saveLivePatch() {
+  const lp = {
+    enabled: Boolean(document.getElementById('lp_enabled')?.checked),
+    target: (document.getElementById('lp_target')?.value || 'all'),
+    css: (document.getElementById('lp_css')?.value || ''),
+    js: (document.getElementById('lp_js')?.value || ''),
+    updatedAt: Date.now()
+  };
+  state.livePatch = lp;
+  localStorage.setItem(LS_LIVE_PATCH, JSON.stringify(lp));
+  window._lastAppliedLiveJsStamp = '';
+  applyLivePatch();
+  loadLivePatchUI();
+  await pushAllToCloud(false);
+  if (db) {
+    try {
+      await db.collection('public_config').doc('live_patch').set(lp, { merge: true });
+    } catch(e) { console.error(e); }
+  }
+  toast('💻 تم حفظ وتطبيق الكود المخصص ومزامنته سحابياً ☁️✅');
+}
+
+async function disableLivePatch() {
+  const en = document.getElementById('lp_enabled');
+  if (en) en.checked = false;
+  await saveLivePatch();
+  toast('⏸️ تم تعطيل الكود المخصص مؤقتاً');
+}
+
+async function clearLivePatch() {
+  if (!confirm('هل تريد مسح كود CSS و JS المخصص بالكامل؟')) return;
+  const cssEl = document.getElementById('lp_css');
+  const jsEl = document.getElementById('lp_js');
+  if (cssEl) cssEl.value = '';
+  if (jsEl) jsEl.value = '';
+  await saveLivePatch();
+  toast('🧹 تم مسح الكود المخصص وعاد النظام للوضع الافتراضي');
+}
+
+function copySafeModeUrl() {
+  const base = window.location.href.split('?')[0].split('#')[0];
+  const url = base + '?safe=1';
+  navigator.clipboard.writeText(url).then(() => toast('تم نسخ رابط الطوارئ (?safe=1) 🛡️✅'));
+}
+
+// === AI TOOLS & AUTOMATION HUB ===
+function onAiProviderChange() {
+  const prov = document.getElementById('ai_provider')?.value || 'gemini';
+  const modelEl = document.getElementById('ai_model');
+  const epWrap = document.getElementById('ai_customEndpointWrap');
+  if (epWrap) epWrap.style.display = prov === 'custom' ? 'block' : 'none';
+  if (modelEl) {
+    const cur = (modelEl.value || '').trim();
+    if (prov === 'gemini' && (!cur || cur.startsWith('gpt-'))) modelEl.value = 'gemini-2.5-flash';
+    else if (prov === 'openai' && (!cur || cur.startsWith('gemini-'))) modelEl.value = 'gpt-4o-mini';
+  }
+}
+
+function loadAiSettingsUI() {
+  const cfg = state.aiConfig || DEFAULT_AI_CONFIG;
+  const pEl = document.getElementById('ai_provider');
+  const mEl = document.getElementById('ai_model');
+  const kEl = document.getElementById('ai_apiKey');
+  const epEl = document.getElementById('ai_endpoint');
+  const whEl = document.getElementById('ai_webhookUrl');
+  const awEl = document.getElementById('ai_autoWebhook');
+  const spEl = document.getElementById('ai_systemPrompt');
+  const badge = document.getElementById('aiStatusBadge');
+  if (pEl) pEl.value = cfg.provider || 'gemini';
+  if (mEl && document.activeElement !== mEl) mEl.value = cfg.model || (cfg.provider === 'openai' ? 'gpt-4o-mini' : 'gemini-2.5-flash');
+  if (kEl && document.activeElement !== kEl) kEl.value = cfg.apiKey || '';
+  if (epEl && document.activeElement !== epEl) epEl.value = cfg.endpoint || '';
+  if (whEl && document.activeElement !== whEl) whEl.value = cfg.webhookUrl || '';
+  if (awEl) awEl.checked = Boolean(cfg.autoWebhook);
+  if (spEl && document.activeElement !== spEl) spEl.value = cfg.systemPrompt || DEFAULT_AI_CONFIG.systemPrompt;
+  onAiProviderChange();
+  if (badge) {
+    const hasKey = Boolean((cfg.apiKey || '').trim());
+    const hasWh = Boolean((cfg.webhookUrl || '').trim());
+    if (hasKey && hasWh) {
+      badge.textContent = '✅ ذكاء + Webhook مربوط';
+      badge.className = 'badge green';
+    } else if (hasKey) {
+      badge.textContent = '✅ API مربوط';
+      badge.className = 'badge green';
+    } else if (hasWh) {
+      badge.textContent = '🔗 Webhook مربوط';
+      badge.className = 'badge blue';
+    } else {
+      badge.textContent = 'غير مربوط بعد';
+      badge.className = 'badge gold';
+    }
+  }
+}
+
+function readAiSettingsFromUI() {
+  return {
+    provider: document.getElementById('ai_provider')?.value || 'gemini',
+    model: (document.getElementById('ai_model')?.value || '').trim() || 'gemini-2.5-flash',
+    apiKey: (document.getElementById('ai_apiKey')?.value || '').trim(),
+    endpoint: (document.getElementById('ai_endpoint')?.value || '').trim(),
+    webhookUrl: (document.getElementById('ai_webhookUrl')?.value || '').trim(),
+    autoWebhook: Boolean(document.getElementById('ai_autoWebhook')?.checked),
+    systemPrompt: (document.getElementById('ai_systemPrompt')?.value || '').trim() || DEFAULT_AI_CONFIG.systemPrompt
+  };
+}
+
+async function saveAiSettings() {
+  const cfg = readAiSettingsFromUI();
+  state.aiConfig = cfg;
+  localStorage.setItem(LS_AI_CFG, JSON.stringify(cfg));
+  loadAiSettingsUI();
+  await pushAllToCloud(false);
+  toast('🤖 تم حفظ إعدادات ربط الذكاء الاصطناعي بأمان ☁️✅');
+}
+
+async function callConfiguredAi(userPrompt) {
+  const cfg = readAiSettingsFromUI();
+  if (!cfg.apiKey) throw new Error('أدخل مفتاح API أولاً في خانة «مفتاح API السري»');
+  if (cfg.provider === 'gemini') {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+    const body = {
+      systemInstruction: { parts: [{ text: cfg.systemPrompt || DEFAULT_AI_CONFIG.systemPrompt }] },
+      contents: [{ role: 'user', parts: [{ text: userPrompt }] }]
+    };
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error((data && data.error && data.error.message) || ('HTTP ' + res.status));
+    const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+    return (parts || []).map(p => p.text || '').join('\n').trim() || 'تم الاتصال بنجاح بدون نص راجع.';
+  } else {
+    const url = cfg.provider === 'custom'
+      ? (cfg.endpoint || '')
+      : 'https://api.openai.com/v1/chat/completions';
+    if (!url) throw new Error('أدخل رابط Endpoint المخصص');
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + cfg.apiKey
+      },
+      body: JSON.stringify({
+        model: cfg.model || 'gpt-4o-mini',
+        messages: [
+          { role: 'system', content: cfg.systemPrompt || DEFAULT_AI_CONFIG.systemPrompt },
+          { role: 'user', content: userPrompt }
+        ]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error((data && data.error && data.error.message) || ('HTTP ' + res.status));
+    return (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '').trim();
+  }
+}
+
+async function testAiConnection() {
+  const out = document.getElementById('ai_outputBox');
+  if (out) { out.style.display = 'block'; out.textContent = '⏳ جاري اختبار الاتصال بأداة الذكاء الاصطناعي...'; }
+  try {
+    const reply = await callConfiguredAi('أجب بجملة عربية قصيرة واحدة تؤكد أن الربط مع لوحة إدارة سكاي تايتن يعمل بنجاح.');
+    lastAiOutputText = reply;
+    if (out) out.textContent = '✅ الاتصال ناجح:\n' + reply;
+    toast('✅ الربط مع الذكاء الاصطناعي يعمل بنجاح!');
+  } catch(err) {
+    if (out) out.textContent = '❌ فشل الاتصال: ' + (err && err.message ? err.message : String(err));
+    toast('❌ تعذّر الاتصال — راجع المفتاح أو الموديل');
+  }
+}
+
+async function testAiWebhook() {
+  const cfg = readAiSettingsFromUI();
+  if (!cfg.webhookUrl) { toast('أدخل رابط Webhook أولاً'); return; }
+  try {
+    const res = await fetch(cfg.webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: 'test_connection',
+        source: 'skytitan_admin_v95',
+        timestamp: new Date().toISOString(),
+        bookingsCount: (state.bookings || []).length
+      })
+    });
+    if (res.ok) toast('🚀 تم إرسال اختبار الـ Webhook بنجاح!');
+    else toast('⚠️ استجاب الـ Webhook بالحالة: ' + res.status);
+  } catch(e) {
+    toast('⚠️ تعذّر الوصول للـ Webhook (قد يكون محظوراً بـ CORS أو الرابط غير صحيح)');
+  }
+}
+
+function fireBookingWebhookIfEnabled(record) {
+  const cfg = state.aiConfig || {};
+  if (!cfg.autoWebhook || !cfg.webhookUrl) return;
+  try {
+    fetch(cfg.webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: 'new_booking',
+        source: 'skytitan_admin_v95',
+        code: record.code,
+        clientName: record.clientName,
+        clientPhone: record.clientPhone,
+        service: record.service,
+        sellPrice: record.sellPrice,
+        paidAmount: record.paidAmount,
+        wallet: record.wallet,
+        createdAt: record.createdAt
+      })
+    }).catch(() => {});
+  } catch(e) {}
+}
+
+function fillAiQuickPrompt(kind) {
+  const inp = document.getElementById('ai_promptInput');
+  if (!inp) return;
+  if (kind === 'stats') {
+    const bal = computeBalances();
+    inp.value = `حلّل وضع عملي باختصار وأعطني 3 توصيات عملية بناءً على الأرقام الحالية:
+- عدد الطلبات: ${(state.bookings||[]).length}
+- صافي ربح الإدارة: ${fmtMoney(bal.ownerFinalNet)}
+- متبقي للجوامع: ${fmtMoney(Math.max(0, bal.msqEarned - bal.msqPaid))}
+- متبقي للمسوّقين: ${fmtMoney(Math.max(0, bal.mktEarned - bal.mktPaid))}
+- عدد الجوامع المسجلة: ${(state.mosques||[]).length}`;
+  } else if (kind === 'reply') {
+    inp.value = 'اكتب رسالة واتساب قصيرة ومقنعة لزبون يسأل عن تفاصيل باقة العمرة الكاملة وطريقة الدفع المسبق الآمن مع وصل رسمي.';
+  } else if (kind === 'css') {
+    inp.value = 'أعطني كود CSS قصير وجاهز فقط (داخل كتلة كود css) لجعل أزرار لوحة الإدارة أكثر فخامة بظل ذهبي ناعم وحواف واضحة.';
+  }
+  inp.focus();
+}
+
+async function runAdminAiPrompt() {
+  const prompt = (document.getElementById('ai_promptInput')?.value || '').trim();
+  if (!prompt) { toast('اكتب طلبك للذكاء الاصطناعي أولاً'); return; }
+  const btn = document.getElementById('aiRunBtn');
+  const out = document.getElementById('ai_outputBox');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري المعالجة...'; }
+  if (out) { out.style.display = 'block'; out.textContent = '⏳ جاري توليد الرد من الذكاء الاصطناعي...'; }
+  try {
+    const reply = await callConfiguredAi(prompt);
+    lastAiOutputText = reply;
+    if (out) out.textContent = reply;
+    toast('✨ تم التوليد بنجاح!');
+  } catch(err) {
+    if (out) out.textContent = '❌ خطأ: ' + (err && err.message ? err.message : String(err));
+    toast('❌ تعذّر التنفيذ — تأكد من مفتاح API');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✨ تنفيذ عبر الذكاء الآن'; }
+  }
+}
+
+function copyAiOutput() {
+  if (!lastAiOutputText) { toast('لا توجد نتيجة لنسخها بعد'); return; }
+  navigator.clipboard.writeText(lastAiOutputText).then(() => toast('تم نسخ نتيجة الذكاء ✅'));
+}
+
+function sendAiOutputToLiveCode() {
+  if (!lastAiOutputText) { toast('ولّد كوداً بالذكاء أولاً'); return; }
+  const cssMatch = lastAiOutputText.match(/\x60\x60\x60css\s*([\s\S]*?)\x60\x60\x60/i);
+  const jsMatch = lastAiOutputText.match(/\x60\x60\x60(?:js|javascript)\s*([\s\S]*?)\x60\x60\x60/i);
+  const cssEl = document.getElementById('lp_css');
+  const jsEl = document.getElementById('lp_js');
+  if (cssMatch && cssEl) {
+    cssEl.value = (cssEl.value.trim() ? cssEl.value.trim() + '\n\n' : '') + cssMatch[1].trim();
+  }
+  if (jsMatch && jsEl) {
+    jsEl.value = (jsEl.value.trim() ? jsEl.value.trim() + '\n\n' : '') + jsMatch[1].trim();
+  }
+  if (!cssMatch && !jsMatch && cssEl) {
+    cssEl.value = (cssEl.value.trim() ? cssEl.value.trim() + '\n\n' : '') + lastAiOutputText.trim();
+  }
+  switchTab('studio');
+  toast('💻 تم نقل الكود إلى الاستوديو الحي — راجعه واضغط حفظ وتطبيق');
+}
+
 // INIT
 document.getElementById('brandLogoImg').src = DEFAULT_LOGO;
 document.getElementById('pinLogoImg').src = DEFAULT_LOGO;
@@ -5715,6 +6230,7 @@ SkyWheel.setValue('bk_date', 'bk_dateTrig', SkyWheel.todayISO(), 'date');
 SkyWheel.setValue('bk_passExpiry', 'bk_passExpiryTrig', '', 'date');
 SkyWheel.setValue('bk_tripClock', 'bk_tripClockTrig', '', 'time');
 syncAdminPinOverlay();
+applyLivePatch();
 renderAll();
 refreshAdminNotifications();
 initCloud();
