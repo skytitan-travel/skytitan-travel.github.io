@@ -2168,10 +2168,98 @@ function toggleTheme() {
   document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
 }
 
+
+// === V9.5 LIVE STUDIO PATCH RECEIVER (?safe=1 EMERGENCY MODE SUPPORT) ===
+const SkyLivePatch = (function() {
+  const PORTAL_KEY = 'partner';
+  const CACHE_KEY = 'st_live_patch_portal_v95';
+  let lastJsStamp = '';
+
+  function isSafeMode() {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      return p.get('safe') === '1' || p.get('safemode') === '1';
+    } catch(e) { return false; }
+  }
+
+  function matchesPortal(lp) {
+    if (!lp || lp.enabled === false) return false;
+    if (Array.isArray(lp.targets)) return lp.targets.includes(PORTAL_KEY);
+    const t = lp.target || 'all';
+    if (t === 'all') return true;
+    if (t === 'clients' || t === 'index') return PORTAL_KEY === 'index';
+    if (t === 'partners_mosques') return PORTAL_KEY === 'partner' || PORTAL_KEY === 'mosques' || PORTAL_KEY === 'umrah_women';
+    if (t === 'cashiers' || t === 'cashier') return PORTAL_KEY === 'cashier';
+    return t === PORTAL_KEY;
+  }
+
+  function apply(lp) {
+    let styleEl = document.getElementById('skyLiveCustomCss');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'skyLiveCustomCss';
+      document.head.appendChild(styleEl);
+    }
+    if (isSafeMode()) {
+      styleEl.textContent = '';
+      return;
+    }
+    if (!matchesPortal(lp)) {
+      styleEl.textContent = '';
+      return;
+    }
+    styleEl.textContent = (lp && lp.css) ? lp.css : '';
+    const jsCode = (lp && lp.js) ? String(lp.js).trim() : '';
+    const stamp = String((lp && lp.updatedAt) || '') + '_' + jsCode.length;
+    if (jsCode && lastJsStamp !== stamp) {
+      lastJsStamp = stamp;
+      try {
+        const fn = new Function('portalKey', 'toast', 'db', jsCode);
+        fn(PORTAL_KEY, typeof toast === 'function' ? toast : function(){}, typeof db !== 'undefined' ? db : null);
+      } catch(err) {
+        console.error('SkyLivePatch JS Error:', err);
+      }
+    }
+  }
+
+  function initCache() {
+    if (isSafeMode()) {
+      apply(null);
+      setTimeout(function() {
+        if (typeof toast === 'function') toast('🛡️ وضع الطوارئ (?safe=1) مفعّل — تم تعطيل الكود المخصص');
+      }, 400);
+      return;
+    }
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached) apply(cached);
+    } catch(e) {}
+  }
+
+  function subscribe(firestoreDb) {
+    if (!firestoreDb) return;
+    try {
+      firestoreDb.collection('public_config').doc('live_patch').onSnapshot(function(doc) {
+        if (!doc.exists) {
+          localStorage.removeItem(CACHE_KEY);
+          apply(null);
+          return;
+        }
+        const d = doc.data() || {};
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch(e) {}
+        apply(d);
+      }, function() {});
+    } catch(e) {}
+  }
+
+  return { initCache, subscribe, apply };
+})();
+
 function initCloud() {
   try {
     if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     db = firebase.firestore();
+    SkyLivePatch.subscribe(db);
 
     db.collection('public_config').doc('main').onSnapshot(doc => {
       document.getElementById('syncDot').classList.remove('off');
@@ -2856,6 +2944,7 @@ if (!initProf || !initProf.name) {
 }
 renderTrackAndIdeas();
   refreshPartnerNotifications();
+SkyLivePatch.initCache();
 initCloud();
 SkyTour.maybeAutoStart(850);
 </script>

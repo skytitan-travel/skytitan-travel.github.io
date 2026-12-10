@@ -551,6 +551,65 @@ img:not(.no-lightbox) { cursor: zoom-in; }
   background: rgba(198,40,40,0.12); border: 1.5px dashed #c62828; border-radius: 12px;
   padding: 8px 11px; margin-bottom: 10px; font-size: 12px; font-weight: 800; color: #c62828;
 }
+.lp-targets-wrap {
+  border: 1.5px solid var(--border); border-radius: 15px; padding: 10px;
+  background: var(--card-solid); margin: 8px 0 10px;
+}
+.lp-select-all {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 11px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: rgba(21, 88, 168, 0.05); cursor: pointer; margin-bottom: 9px;
+  transition: all .22s ease; user-select: none;
+}
+.lp-select-all.is-checked {
+  border-color: #2563eb;
+  background: linear-gradient(135deg, rgba(37,99,235,0.16), rgba(56,189,248,0.14));
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.32), inset 0 0 10px rgba(56, 189, 248, 0.16);
+}
+.lp-portals-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+}
+@media (max-width: 460px) { .lp-portals-grid { grid-template-columns: 1fr; } }
+.lp-portal-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--border);
+  background: var(--card); cursor: pointer; margin: 0;
+  transition: all .22s ease; user-select: none;
+}
+.lp-portal-item.is-checked {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(56,189,248,0.12));
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.36), inset 0 0 8px rgba(56, 189, 248, 0.14);
+}
+.lp-portal-left {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+}
+.lp-portal-left input[type="checkbox"] {
+  width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: #2563eb; cursor: pointer;
+}
+.lp-portal-name {
+  font-size: 12.5px; font-weight: 800; line-height: 1.25;
+}
+.lp-portal-file {
+  display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; direction: ltr; text-align: right;
+}
+.lp-glow-dot {
+  width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(148, 163, 184, 0.45); border: 1px solid rgba(148, 163, 184, 0.65);
+  transition: all .22s ease;
+}
+.is-checked .lp-glow-dot {
+  background: #38bdf8;
+  border-color: #e0f2fe;
+  box-shadow: 0 0 8px #38bdf8, 0 0 16px rgba(37, 99, 235, 0.95);
+}
+.lp-cnt-pill {
+  font-size: 11px; font-weight: 900; padding: 2px 9px; border-radius: 999px;
+  background: rgba(37,99,235,0.12); color: #2563eb; white-space: nowrap;
+}
+body.dark .lp-cnt-pill {
+  background: rgba(56,189,248,0.18); color: #7dd3fc;
+}
 
 </style>
 </head>
@@ -1005,21 +1064,91 @@ img:not(.no-lightbox) { cursor: zoom-in; }
       </div>
       <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">ضع هنا أي كود <strong>CSS</strong> أو <strong>JavaScript</strong> لتعديل الألوان أو الشكل أو إضافة ميزة مباشرة في النظام دون إعادة رفع الملفات. يُحفظ الكود سحابياً في <code>public_config/live_patch</code>.</p>
 
-      <div class="grid-2">
-        <div>
-          <label>تطبيق الكود على:</label>
-          <select id="lp_target">
-            <option value="all">🌐 جميع البوابات (افتراضي)</option>
-            <option value="admin">👑 لوحة الإدارة فقط (admin.html)</option>
-            <option value="clients">✈️ بوابة الزبائن (index.html)</option>
-            <option value="partners_mosques">🤝 المسوّقين والجوامع</option>
-            <option value="cashiers">💼 بوابة المحاسبين (cashier.html)</option>
-          </select>
-        </div>
-        <div style="display:flex; align-items:flex-end; padding-bottom:6px;">
-          <label style="display:flex; align-items:center; gap:7px; margin:0; font-size:12.5px; cursor:pointer;">
-            <input type="checkbox" id="lp_enabled" checked style="width:auto;">
-            تفعيل تشغيل الكود المخصص الآن
+      <label style="display:flex; align-items:center; gap:7px; margin:6px 0 8px; font-size:12.5px; cursor:pointer;">
+        <input type="checkbox" id="lp_enabled" checked style="width:auto; accent-color:#2563eb;">
+        تفعيل تشغيل الكود المخصص الآن
+      </label>
+
+      <label style="margin-top:4px;">اختر البوابات التي تريد تفعيل الكود عليها:</label>
+      <div class="lp-targets-wrap">
+        <label class="lp-select-all is-checked" id="lpSelectAllRow">
+          <div class="lp-portal-left">
+            <input type="checkbox" id="lp_selectAll" checked onchange="toggleAllLpPortals(this.checked)">
+            <div>
+              <div class="lp-portal-name">🌐 تحديد الكل (تفعيل على جميع الواجهات)</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span class="lp-cnt-pill" id="lpSelectedCount">6 / 6</span>
+            <span class="lp-glow-dot"></span>
+          </div>
+        </label>
+
+        <div class="lp-portals-grid" id="lpPortalsGrid">
+          <label class="lp-portal-item is-checked" data-portal="admin">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="lp-portal-chk" value="admin" checked onchange="onLpPortalToggle()">
+              <div>
+                <span class="lp-portal-name">👑 لوحة الإدارة</span>
+                <span class="lp-portal-file">admin.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
+          </label>
+
+          <label class="lp-portal-item is-checked" data-portal="index">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="lp-portal-chk" value="index" checked onchange="onLpPortalToggle()">
+              <div>
+                <span class="lp-portal-name">✈️ بوابة الزبائن</span>
+                <span class="lp-portal-file">index.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
+          </label>
+
+          <label class="lp-portal-item is-checked" data-portal="mosques">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="lp-portal-chk" value="mosques" checked onchange="onLpPortalToggle()">
+              <div>
+                <span class="lp-portal-name">🕌 بوابة الجوامع (رجال)</span>
+                <span class="lp-portal-file">mosques.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
+          </label>
+
+          <label class="lp-portal-item is-checked" data-portal="umrah_women">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="lp-portal-chk" value="umrah_women" checked onchange="onLpPortalToggle()">
+              <div>
+                <span class="lp-portal-name">🌸 العمرة النسائية</span>
+                <span class="lp-portal-file">umrah-women.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
+          </label>
+
+          <label class="lp-portal-item is-checked" data-portal="partner">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="lp-portal-chk" value="partner" checked onchange="onLpPortalToggle()">
+              <div>
+                <span class="lp-portal-name">🤝 الشركاء والمسوّقين</span>
+                <span class="lp-portal-file">partner.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
+          </label>
+
+          <label class="lp-portal-item is-checked" data-portal="cashier">
+            <div class="lp-portal-left">
+              <input type="checkbox" class="lp-portal-chk" value="cashier" checked onchange="onLpPortalToggle()">
+              <div>
+                <span class="lp-portal-name">💼 المحاسبين والصناديق</span>
+                <span class="lp-portal-file">cashier.html</span>
+              </div>
+            </div>
+            <span class="lp-glow-dot"></span>
           </label>
         </div>
       </div>
@@ -2207,9 +2336,11 @@ const DEFAULT_AI_CONFIG = {
   autoWebhook: false,
   systemPrompt: 'أنت المساعد الذكي الرسمي لإدارة سكاي تايتن للسفر والشحن وسكاي تورز للعمرة. أجب بالعربية بوضوح واختصار، واعتمد دائماً على القواعد والأسعار الثابتة في النظام دون اختراع أسعار أو أكواد من عندك.'
 };
+const LP_ALL_PORTALS = ['admin', 'index', 'mosques', 'umrah_women', 'partner', 'cashier'];
 const DEFAULT_LIVE_PATCH = {
   enabled: true,
   target: 'all',
+  targets: LP_ALL_PORTALS.slice(),
   css: '',
   js: '',
   updatedAt: 0
@@ -5833,7 +5964,7 @@ function copyClientTrackLink() {
 }
 
 
-// === LIVE CODE STUDIO (CSS & JS PATCH + ?safe=1 EMERGENCY MODE) ===
+// === LIVE CODE STUDIO (CSS & JS PATCH + MULTI-PORTAL GLOW SELECTOR + ?safe=1) ===
 function isSafeModeActive() {
   try {
     const p = new URLSearchParams(window.location.search);
@@ -5841,17 +5972,66 @@ function isSafeModeActive() {
   } catch(e) { return false; }
 }
 
+function resolveLivePatchTargets(lp) {
+  if (!lp) return LP_ALL_PORTALS.slice();
+  if (Array.isArray(lp.targets)) {
+    return lp.targets.filter(k => LP_ALL_PORTALS.includes(k));
+  }
+  const t = lp.target || 'all';
+  if (t === 'all') return LP_ALL_PORTALS.slice();
+  if (t === 'admin') return ['admin'];
+  if (t === 'clients' || t === 'index') return ['index'];
+  if (t === 'partners_mosques') return ['partner', 'mosques', 'umrah_women'];
+  if (t === 'cashiers' || t === 'cashier') return ['cashier'];
+  return LP_ALL_PORTALS.includes(t) ? [t] : LP_ALL_PORTALS.slice();
+}
+
+function syncLpTargetsVisuals() {
+  const chks = Array.from(document.querySelectorAll('.lp-portal-chk'));
+  let checkedCnt = 0;
+  chks.forEach(c => {
+    if (c.checked) checkedCnt++;
+    const card = c.closest('.lp-portal-item');
+    if (card) card.classList.toggle('is-checked', c.checked);
+  });
+  const allChecked = chks.length > 0 && checkedCnt === chks.length;
+  const allChk = document.getElementById('lp_selectAll');
+  const allRow = document.getElementById('lpSelectAllRow');
+  const cntEl = document.getElementById('lpSelectedCount');
+  if (allChk) allChk.checked = allChecked;
+  if (allRow) allRow.classList.toggle('is-checked', allChecked);
+  if (cntEl) cntEl.textContent = checkedCnt + ' / ' + chks.length;
+}
+
+function toggleAllLpPortals(checked) {
+  document.querySelectorAll('.lp-portal-chk').forEach(c => { c.checked = Boolean(checked); });
+  syncLpTargetsVisuals();
+}
+
+function onLpPortalToggle() {
+  syncLpTargetsVisuals();
+}
+
+function getSelectedLpTargets() {
+  return Array.from(document.querySelectorAll('.lp-portal-chk'))
+    .filter(c => c.checked)
+    .map(c => c.value);
+}
+
 function loadLivePatchUI() {
   const lp = state.livePatch || DEFAULT_LIVE_PATCH;
   const safe = isSafeModeActive();
   const safeBan = document.getElementById('lpSafeModeBanner');
   if (safeBan) safeBan.style.display = safe ? 'block' : 'none';
-  const tgt = document.getElementById('lp_target');
+  const targets = resolveLivePatchTargets(lp);
+  document.querySelectorAll('.lp-portal-chk').forEach(c => {
+    c.checked = targets.includes(c.value);
+  });
+  syncLpTargetsVisuals();
   const en = document.getElementById('lp_enabled');
   const cssEl = document.getElementById('lp_css');
   const jsEl = document.getElementById('lp_js');
   const badge = document.getElementById('lpStatusBadge');
-  if (tgt) tgt.value = lp.target || 'all';
   if (en) en.checked = lp.enabled !== false;
   if (cssEl && document.activeElement !== cssEl) cssEl.value = lp.css || '';
   if (jsEl && document.activeElement !== jsEl) jsEl.value = lp.js || '';
@@ -5860,8 +6040,8 @@ function loadLivePatchUI() {
     if (safe) {
       badge.textContent = '🛡️ وضع الطوارئ';
       badge.className = 'badge red';
-    } else if (hasCode && lp.enabled !== false) {
-      badge.textContent = '✅ مفعّل ومطبّق';
+    } else if (hasCode && lp.enabled !== false && targets.length > 0) {
+      badge.textContent = '✅ مفعّل (' + targets.length + '/' + LP_ALL_PORTALS.length + ')';
       badge.className = 'badge green';
     } else if (hasCode) {
       badge.textContent = '⏸️ معطّل مؤقتاً';
@@ -5886,7 +6066,8 @@ function applyLivePatch() {
     return;
   }
   const lp = state.livePatch || DEFAULT_LIVE_PATCH;
-  const appliesToAdmin = (lp.target || 'all') === 'all' || lp.target === 'admin';
+  const targets = resolveLivePatchTargets(lp);
+  const appliesToAdmin = targets.includes('admin');
   if (!lp.enabled || !appliesToAdmin) {
     styleEl.textContent = '';
     return;
@@ -5907,9 +6088,11 @@ function applyLivePatch() {
 }
 
 async function saveLivePatch() {
+  const targets = getSelectedLpTargets();
   const lp = {
     enabled: Boolean(document.getElementById('lp_enabled')?.checked),
-    target: (document.getElementById('lp_target')?.value || 'all'),
+    targets: targets,
+    target: targets.length === LP_ALL_PORTALS.length ? 'all' : (targets.length === 1 ? targets[0] : 'custom'),
     css: (document.getElementById('lp_css')?.value || ''),
     js: (document.getElementById('lp_js')?.value || ''),
     updatedAt: Date.now()
@@ -5925,7 +6108,7 @@ async function saveLivePatch() {
       await db.collection('public_config').doc('live_patch').set(lp, { merge: true });
     } catch(e) { console.error(e); }
   }
-  toast('💻 تم حفظ وتطبيق الكود المخصص ومزامنته سحابياً ☁️✅');
+  toast('💻 تم حفظ الكود وتعميمه على البوابات المحددة (' + targets.length + '/' + LP_ALL_PORTALS.length + ') ☁️✅');
 }
 
 async function disableLivePatch() {
