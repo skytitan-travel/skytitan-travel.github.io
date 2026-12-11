@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>بوابة مورّدي العمرة — سكاي تايتن | سكاي تورز</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(145deg, #ebe6e2 0%, #dfe7f4 50%, #ede5f5 100%);
+      --card: rgba(255, 255, 255, 0.72);
+      --card-solid: #ffffff;
+      --border: rgba(198, 147, 47, 0.34);
+      --text: #161824;
+      --muted: #525b70;
+      --maroon: #7a1838;
+      --maroon-dark: #4f0c20;
+      --gold: #c6932f;
+      --green: #0d7a5b;
+      --danger: #b91c1c;
+      --shadow: 0 12px 30px rgba(32, 26, 62, 0.12);
+    }
+    body.dark {
+      --bg-grad: radial-gradient(circle at 20% 10%, #1d1638 0%, #0b0e1a 52%, #060811 100%);
+      --card: rgba(22, 26, 46, 0.78);
+      --card-solid: #181d32;
+      --border: rgba(212, 175, 55, 0.28);
+      --text: #f3f6ff;
+      --muted: #a6b2cc;
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.52);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff8e7;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-ico {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #f7d67e, #b47e1a);
+      color: #2b0914; font-size: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 14px; font-weight: 900; line-height: 1.2; }
+    .brand-sub { font-size: 11px; opacity: 0.9; }
+    .top-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .t-btn {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; padding: 6px 10px; border-radius: 10px;
+      font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.3px solid var(--border);
+      border-radius: 20px; padding: 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .item-card {
+      background: var(--card-solid);
+      border: 1.2px solid var(--border);
+      border-radius: 16px; padding: 12px; margin-bottom: 10px;
+    }
+    .sec-title {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 14.5px; font-weight: 900; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 900;
+      background: rgba(198,147,47,0.18); color: var(--gold);
+    }
+    .badge.green { background: rgba(16,185,129,0.16); color: #059669; }
+    body.dark .badge.green { color: #6ee7b7; }
+    .badge.blue { background: rgba(37,99,235,0.15); color: #2563eb; }
+    body.dark .badge.blue { color: #93c5fd; }
+    .badge.red { background: rgba(185,28,28,0.15); color: #dc2626; }
+    body.dark .badge.red { color: #fca5a5; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi {
+      background: var(--card-solid); border: 1.2px solid var(--border);
+      border-radius: 15px; padding: 10px 8px; text-align: center;
+    }
+    .kpi span { display: block; font-size: 11px; color: var(--muted); font-weight: 800; }
+    .kpi strong { display: block; font-size: 20px; font-weight: 900; margin-top: 2px; color: var(--maroon); }
+    body.dark .kpi strong { color: #f7d67e; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 13px; border-radius: 12px; border: none;
+      font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer;
+      transition: transform .13s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-green { background: linear-gradient(135deg, #0d7a5b, #16a34a); color: #fff; }
+    .btn-maroon { background: linear-gradient(135deg, #7a1838, #4f0c20); color: #fff8e7; border: 1px solid var(--gold); }
+    .btn-gold { background: linear-gradient(135deg, #d9a43b, #b47e1a); color: #fff; }
+    .btn-outline { background: var(--card-solid); color: var(--text); border: 1.2px solid var(--border); }
+    .btn-danger { background: rgba(185,28,28,0.12); color: var(--danger); border: 1px solid rgba(185,28,28,0.35); }
+    body.dark .btn-danger { color: #fca5a5; }
+    .btn-sm { padding: 7px 10px; font-size: 11.5px; }
+    .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 8px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1.3px solid var(--border); background: var(--card-solid);
+      color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 700;
+    }
+    label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin: 8px 0 4px; }
+    .thumbs {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 9px 0;
+    }
+    .thumb-box {
+      border: 1px solid var(--border); border-radius: 12px; padding: 6px;
+      text-align: center; background: rgba(198,147,47,0.06); cursor: pointer;
+    }
+    .thumb-box img {
+      width: 100%; height: 78px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 4px;
+    }
+    .thumb-lbl { font-size: 10.5px; font-weight: 900; }
+    .bottom-nav {
+      position: fixed; bottom: 8px; left: 10px; right: 10px; max-width: 720px; margin: 0 auto;
+      z-index: 60; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 6px; border-radius: 18px;
+      background: var(--card-solid); border: 1.4px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+    .nav-btn {
+      padding: 8px 6px; border-radius: 13px; border: none; background: transparent;
+      color: var(--text); font-family: inherit; font-size: 11.5px; font-weight: 900;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: #fff8e7;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 999; display: none;
+      align-items: center; justify-content: center; padding: 14px;
+      background: rgba(8, 10, 22, 0.78); backdrop-filter: blur(8px);
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+      background: var(--card-solid); border: 1.5px solid var(--gold);
+      border-radius: 20px; padding: 15px;
+    }
+    .toast {
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%) translateY(16px);
+      z-index: 1200; background: #141826; color: #fff; border: 1.4px solid var(--gold);
+      padding: 10px 16px; border-radius: 14px; font-size: 12.5px; font-weight: 800;
+      opacity: 0; pointer-events: none; transition: all .22s ease; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .notice {
+      padding: 9px 11px; border-radius: 13px; font-size: 12px; font-weight: 800; line-height: 1.55;
+      background: rgba(13, 122, 91, 0.11); border: 1.3px dashed #0d7a5b; color: #065f46; margin-bottom: 10px;
+    }
+    body.dark .notice { color: #6ee7b7; }
+    .empty { text-align: center; padding: 26px 12px; color: var(--muted); font-size: 13px; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-ico">🕋</div>
+      <div>
+        <div class="brand-title">بوابة مورّدي العمرة — سكاي تايتن | سكاي تورز</div>
+        <div class="brand-sub" id="supHeaderSub">قروب الطلبات المؤكدة للدفع • احجز الطلب وابدأ التنفيذ</div>
+      </div>
+    </div>
+    <div class="top-btns">
+      <button type="button" class="t-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+      <button type="button" class="t-btn" id="logoutBtn" style="display:none;" onclick="logoutSupplier()">🚪 خروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN GATE -->
+    <section id="loginView" class="card" style="max-width:460px; margin:24px auto;">
+      <div style="text-align:center; margin-bottom:12px;">
+        <div style="font-size:40px;">🏪</div>
+        <h2 style="margin:6px 0 4px; font-size:18px;">دخول المورّد المعتمد (فيز العمرة)</h2>
+        <div style="font-size:12px; color:var(--muted);">أدخل رمز الدخول الخاص بمكتبك لاستعراض قروب الطلبات المؤكدة الدفع وحجزها مباشرة</div>
+      </div>
+      <div id="connStatus" class="notice">⏳ جاري الاتصال بالسحابة الحية (skytitan-system)...</div>
+      <form id="loginForm">
+        <label>🔐 رمز دخول المورّد السري</label>
+        <input type="text" id="supCodeInp" dir="ltr" required placeholder="مثال: SUP-4821" style="text-align:center; font-size:16px; letter-spacing:2px;">
+        <button type="submit" class="btn btn-maroon" style="width:100%; margin-top:12px;" id="loginSubmitBtn">🔓 دخول إلى قروب طلبات العمرة</button>
+      </form>
+      <div id="manualCfgWrap" style="display:none; margin-top:14px; padding-top:10px; border-top:1px dashed var(--border);">
+        <div style="font-size:11.5px; color:var(--danger); font-weight:800; margin-bottom:6px;">
+          ⚠️ لم يتم العثور على إعدادات Firebase تلقائياً (افتح الملف من رابط الموقع الرسمي skytitan-travel.github.io/supplier.html أو الصق firebaseConfig هنا):
+        </div>
+        <textarea id="manualCfgTxt" rows="3" dir="ltr" placeholder='{"apiKey":"AIza...","projectId":"skytitan-system"}'></textarea>
+        <button type="button" class="btn btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="saveManualFirebaseCfg()">💾 حفظ الإعداد والاتصال</button>
+      </div>
+    </section>
+
+    <!-- MAIN SUPPLIER WORKSPACE -->
+    <section id="appView" style="display:none;">
+      <div class="kpi-grid">
+        <div class="kpi"><span>🔥 متاح في القروب</span><strong id="kPool">0</strong></div>
+        <div class="kpi"><span>⚙️ قيد تنفيذي</span><strong id="kMine">0</strong></div>
+        <div class="kpi"><span>✅ منجز لدي</span><strong id="kDone">0</strong></div>
+      </div>
+      <div id="mainList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav" style="display:none;">
+    <button type="button" class="nav-btn active" data-tab="pool" onclick="switchTab('pool')">
+      <span style="font-size:17px;">🔥</span><span>قروب المتاح</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="mine" onclick="switchTab('mine')">
+      <span style="font-size:17px;">⚙️</span><span>قيد التنفيذ</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="done" onclick="switchTab('done')">
+      <span style="font-size:17px;">✅</span><span>المنجزة</span>
+    </button>
+  </nav>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="modal-bg" id="imgModal" onclick="this.classList.remove('open')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong id="imgModalTitle">🖼️ معاينة</strong>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('imgModal').classList.remove('open')">✕</button>
+      </div>
+      <img id="imgModalEl" src="" alt="preview" style="width:100%; max-height:74vh; object-fit:contain; border-radius:12px;">
+    </div>
+  </div>
+
+  <!-- ISSUED VISA UPLOAD MODAL -->
+  <div class="modal-bg" id="visaModal" onclick="this.classList.remove('open')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:15px;">🎉 تحديث حالة التنفيذ / رفع التأشيرة الصادرة</strong>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('visaModal').classList.remove('open')">✕</button>
+      </div>
+      <div id="visaOrdMeta" class="notice"></div>
+      <label>حالة التنفيذ الحالية</label>
+      <select id="visaStageSel">
+        <option value="تم استلام الملف وجاري التدقيق">تم استلام الملف وجاري التدقيق</option>
+        <option value="تم الرفع على منصة العمرة بانتظار الصدور">تم الرفع على منصة العمرة بانتظار الصدور</option>
+        <option value="صدرت التأشيرة بنجاح ✅">صدرت التأشيرة بنجاح ✅</option>
+      </select>
+      <label>ملاحظة للإدارة (اختياري)</label>
+      <input type="text" id="visaNoteInp" placeholder="مثال: رقم التأشيرة أو موعد التفعيل...">
+      <label>📎 رفع ملف أو صورة التأشيرة الصادرة (PDF أو صورة)</label>
+      <input type="file" id="visaFileInp" accept="image/*,.pdf,application/pdf">
+      <div id="visaFileInfo" style="font-size:11.5px; color:var(--green); font-weight:800; margin-top:5px;"></div>
+      <div class="row" style="margin-top:12px;">
+        <button type="button" class="btn btn-green" style="flex:1;" id="visaSaveBtn" onclick="saveSupplierProgress()">💾 حفظ وتحديث الحالة الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const LS_THEME = 'st_sup_theme';
+      const LS_SESSION = 'st_sup_session_v1';
+      const LS_FB_CFG = 'st_v131_fb_config_v1';
+
+      let db = null;
+      let suppliersCfg = { suppliers: [] };
+      let currentSupplier = null;
+      let allOrders = [];
+      let activeTab = 'pool';
+      let editingOrderId = '';
+      let stagedVisaData = '';
+      let stagedVisaName = '';
+
+      if (localStorage.getItem(LS_THEME) === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('themeBtn').textContent = '☀️';
+      }
+
+      window.toggleTheme = function () {
+        const d = document.body.classList.toggle('dark');
+        localStorage.setItem(LS_THEME, d ? 'dark' : 'light');
+        document.getElementById('themeBtn').textContent = d ? '☀️' : '🌙';
+      };
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 3300);
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function fmtTime(ts) {
+        if (!ts) return '';
+        try { return new Date(ts).toLocaleString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+        catch (e) { return ''; }
+      }
+
+      function parseFirebaseCfg(txt) {
+        if (!txt) return null;
+        const mKey = txt.match(/["']?apiKey["']?\s*[:=]\s*["'](AIza[0-9A-Za-z_\-]{20,})["']/);
+        if (!mKey) return null;
+        const getF = (n) => {
+          const m = txt.match(new RegExp(`["']?${n}["']?\\s*[:=]\\s*["']([^"']+)["']`));
+          return m ? m[1].trim() : '';
+        };
+        const projectId = getF('projectId') || 'skytitan-system';
+        return {
+          apiKey: mKey[1].trim(),
+          authDomain: getF('authDomain') || (projectId + '.firebaseapp.com'),
+          projectId
+        };
+      }
+
+      async function discoverFirebaseConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(LS_FB_CFG) || 'null');
+          if (saved && saved.apiKey) return saved;
+        } catch (e) {}
+
+        for (const rel of ['./index.html', './cashier.html', './partner.html', './admin.html']) {
+          try {
+            const resp = await fetch(rel, { cache: 'no-store' });
+            if (!resp.ok) continue;
+            const txt = await resp.text();
+            const cfg = parseFirebaseCfg(txt);
+            if (cfg) {
+              try { localStorage.setItem(LS_FB_CFG, JSON.stringify(cfg)); } catch (e) {}
+              return cfg;
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      window.saveManualFirebaseCfg = function () {
+        const txt = document.getElementById('manualCfgTxt').value || '';
+        const cfg = parseFirebaseCfg(txt);
+        if (!cfg) { toast('❌ لم يتم العثور على apiKey صالح داخل النص'); return; }
+        localStorage.setItem(LS_FB_CFG, JSON.stringify(cfg));
+        location.reload();
+      };
+
+      async function initFirebase() {
+        const stEl = document.getElementById('connStatus');
+        const cfg = await discoverFirebaseConfig();
+        if (!cfg) {
+          stEl.textContent = '⚠️ تعذر اكتشاف إعدادات السحابة تلقائياً — ارفع هذا الملف بجانب index.html على GitHub Pages.';
+          document.getElementById('manualCfgWrap').style.display = 'block';
+          return;
+        }
+        try {
+          if (!firebase.apps.length) firebase.initializeApp(cfg);
+          db = firebase.firestore();
+          stEl.textContent = '🟢 متصل بسحابة سكاي تايتن الحية — أدخل رمز المورّد للدخول';
+          startCloudListeners();
+        } catch (e) {
+          stEl.textContent = '❌ خطأ في تهيئة الاتصال: ' + ((e && e.message) || '');
+        }
+      }
+
+      function startCloudListeners() {
+        if (!db) return;
+        db.collection('public_config').doc('suppliers_hub').onSnapshot(snap => {
+          if (snap && snap.exists && snap.data()) {
+            suppliersCfg = snap.data();
+            tryAutoRestoreSession();
+          }
+        }, (err) => {
+          console.warn('suppliers_hub err:', err && err.code);
+        });
+
+        db.collection('umrah_orders').onSnapshot(snap => {
+          const arr = [];
+          snap.forEach(doc => arr.push(Object.assign({ id: doc.id }, doc.data() || {})));
+          arr.sort((a, b) => (b.cashierConfirmedAt || b.createdAt || 0) - (a.cashierConfirmedAt || a.createdAt || 0));
+          allOrders = arr;
+          if (currentSupplier) renderApp();
+        }, (err) => {
+          if (err && err.code === 'permission-denied') {
+            toast('⚠️ يجب تحديث قواعد Firebase (V15) من لوحة الإدارة للسماح بقراءة طلبات العمرة');
+          }
+        });
+      }
+
+      function tryAutoRestoreSession() {
+        if (currentSupplier) return;
+        try {
+          const saved = JSON.parse(localStorage.getItem(LS_SESSION) || 'null');
+          if (!saved || !saved.code) return;
+          const match = (suppliersCfg.suppliers || []).find(s =>
+            s && s.active !== false && String(s.code || '').trim().toUpperCase() === String(saved.code).trim().toUpperCase()
+          );
+          if (match) enterSupplierWorkspace(match);
+        } catch (e) {}
+      }
+
+      function enterSupplierWorkspace(sup) {
+        currentSupplier = sup;
+        localStorage.setItem(LS_SESSION, JSON.stringify({ id: sup.id, name: sup.name, code: sup.code }));
+        document.getElementById('loginView').style.display = 'none';
+        document.getElementById('appView').style.display = 'block';
+        document.getElementById('bottomNav').style.display = 'grid';
+        document.getElementById('logoutBtn').style.display = 'inline-block';
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • الطلبات المؤكدة الدفع فقط`;
+        renderApp();
+      }
+
+      window.logoutSupplier = function () {
+        if (!confirm('تسجيل الخروج من بوابة المورّدين؟')) return;
+        localStorage.removeItem(LS_SESSION);
+        currentSupplier = null;
+        document.getElementById('loginView').style.display = 'block';
+        document.getElementById('appView').style.display = 'none';
+        document.getElementById('bottomNav').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'none';
+        document.getElementById('supCodeInp').value = '';
+      };
+
+      document.getElementById('loginForm').onsubmit = async function (e) {
+        e.preventDefault();
+        if (!db) { toast('⚠️ انتظر اكتمال الاتصال بالسحابة أولاً'); return; }
+        const code = (document.getElementById('supCodeInp').value || '').trim().toUpperCase();
+        if (!code) return;
+        // Fetch fresh suppliers list in case snapshot hasn't arrived yet
+        try {
+          const snap = await db.collection('public_config').doc('suppliers_hub').get();
+          if (snap && snap.exists && snap.data()) suppliersCfg = snap.data();
+        } catch (e2) {}
+        const found = (suppliersCfg.suppliers || []).find(s =>
+          s && String(s.code || '').trim().toUpperCase() === code
+        );
+        if (!found) {
+          toast('❌ رمز الدخول غير صحيح — تواصل مع إدارة سكاي تايتن');
+          return;
+        }
+        if (found.active === false) {
+          toast('⏸️ تم إيقاف هذا الحساب مؤقتاً من الإدارة');
+          return;
+        }
+        enterSupplierWorkspace(found);
+        toast(`✅ أهلاً بك ${found.name}!`);
+      };
+
+      window.switchTab = function (t) {
+        activeTab = t;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+        renderApp();
+      };
+
+      window.previewImg = function (src, title) {
+        if (!src) return;
+        document.getElementById('imgModalEl').src = src;
+        document.getElementById('imgModalTitle').textContent = '🖼️ ' + (title || 'معاينة');
+        document.getElementById('imgModal').classList.add('open');
+      };
+
+      window.dlField = function (orderId, key, fname) {
+        const o = allOrders.find(x => x.id === orderId);
+        if (!o || !o[key]) { toast('⚠️ الملف غير مرفق في هذا الطلب'); return; }
+        const a = document.createElement('a');
+        a.href = o[key];
+        a.download = fname || (o.code + '_' + key);
+        a.click();
+        toast('⬇️ تم بدء تنزيل الملف');
+      };
+
+      // ATOMIC CLAIM TRANSACTION (Prevents 2 suppliers from claiming the same order!)
+      window.claimOrderNow = async function (orderId) {
+        if (!db || !currentSupplier) return;
+        const ord = allOrders.find(x => x.id === orderId);
+        if (!ord) return;
+        if (!confirm(`هل تريد حجز طلب المعتمر «${ord.pilgrimName}» (${ord.code}) والبدء بالتنفيذ فوراً؟\nبمجرد الحجز سيختفي من قروب باقي المورّدين وينتقل لقائمة «قيد التنفيذ» الخاصة بك.`)) return;
+
+        const ref = db.collection('umrah_orders').doc(orderId);
+        try {
+          await db.runTransaction(async (tx) => {
+            const snap = await tx.get(ref);
+            if (!snap.exists) throw new Error('not_found');
+            const data = snap.data() || {};
+            if (data.status !== 'ready_for_suppliers' || data.claimedBySupplierId) {
+              throw new Error('already_claimed');
+            }
+            tx.update(ref, {
+              status: 'claimed_in_progress',
+              claimedBySupplierId: currentSupplier.id,
+              claimedBySupplierName: currentSupplier.name,
+              claimedAt: Date.now(),
+              supplierStage: 'تم استلام الملف وجاري التدقيق',
+              updatedAt: Date.now()
+            });
+          });
+          toast(`🎉 تم حجز الطلب (${ord.code}) باسمك بنجاح! انتقل الآن إلى «قيد التنفيذ»`);
+          switchTab('mine');
+        } catch (err) {
+          if (err && err.message === 'already_claimed') {
+            toast('⚡ عذراً! سبقك مورّد آخر وحجز هذا الطلب للتو.');
+          } else {
+            toast('❌ تعذر الحجز: ' + ((err && err.message) || ''));
+          }
+        }
+      };
+
+      window.releaseOrderBack = async function (orderId) {
+        if (!db || !currentSupplier) return;
+        if (!confirm('إرجاع هذا الطلب إلى قروب المورّدين ليتمكن مورّد آخر من أخذه؟')) return;
+        try {
+          await db.collection('umrah_orders').doc(orderId).update({
+            status: 'ready_for_suppliers',
+            claimedBySupplierId: '',
+            claimedBySupplierName: '',
+            claimedAt: 0,
+            supplierStage: '',
+            updatedAt: Date.now()
+          });
+          toast('↩️ تم إرجاع الطلب إلى قروب المتاح');
+        } catch (e) { toast('❌ تعذر الإرجاع'); }
+      };
+
+      window.openVisaUpdateModal = function (orderId) {
+        const o = allOrders.find(x => x.id === orderId);
+        if (!o) return;
+        editingOrderId = orderId;
+        stagedVisaData = o.visaFile || '';
+        stagedVisaName = o.visaFileName || '';
+        document.getElementById('visaOrdMeta').innerHTML = `<strong>${esc(o.code)}</strong> — المعتمر: <strong>${esc(o.pilgrimName)}</strong> (${esc(o.umrahType || 'فيزا عمرة')})`;
+        document.getElementById('visaStageSel').value = o.supplierStage || 'تم استلام الملف وجاري التدقيق';
+        document.getElementById('visaNoteInp').value = o.supplierNote || '';
+        document.getElementById('visaFileInp').value = '';
+        document.getElementById('visaFileInfo').textContent = stagedVisaData ? ('✅ ملف التأشيرة محفوظ: ' + (stagedVisaName || 'visa')) : '';
+        document.getElementById('visaModal').classList.add('open');
+      };
+
+      document.getElementById('visaFileInp').onchange = function () {
+        const f = this.files && this.files[0];
+        if (!f) return;
+        if (f.size > 480000 && f.type === 'application/pdf') {
+          toast('⚠️ ملف PDF أكبر من 450KB — يرجى تصغيره قليلاً');
+          this.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (f.type.startsWith('image/')) {
+            const img = new Image();
+            img.onload = () => {
+              const sc = Math.max(img.width, img.height) > 1000 ? (1000 / Math.max(img.width, img.height)) : 1;
+              const cvs = document.createElement('canvas');
+              cvs.width = Math.round(img.width * sc);
+              cvs.height = Math.round(img.height * sc);
+              cvs.getContext('2d').drawImage(img, 0, 0, cvs.width, cvs.height);
+              stagedVisaData = cvs.toDataURL('image/jpeg', 0.78);
+              stagedVisaName = f.name || 'visa.jpg';
+              document.getElementById('visaFileInfo').textContent = '✅ جاهز للرفع: ' + stagedVisaName;
+            };
+            img.src = String(reader.result || '');
+          } else {
+            stagedVisaData = String(reader.result || '');
+            stagedVisaName = f.name || 'visa.pdf';
+            document.getElementById('visaFileInfo').textContent = '✅ جاهز للرفع: ' + stagedVisaName;
+          }
+        };
+        reader.readAsDataURL(f);
+      };
+
+      window.saveSupplierProgress = async function () {
+        if (!db || !editingOrderId) return;
+        const stage = document.getElementById('visaStageSel').value;
+        const note = (document.getElementById('visaNoteInp').value || '').trim();
+        const isIssued = stage.includes('صدرت التأشيرة') || Boolean(stagedVisaData);
+        const btn = document.getElementById('visaSaveBtn');
+        btn.disabled = true; btn.textContent = '⏳ جاري الحفظ...';
+        try {
+          await db.collection('umrah_orders').doc(editingOrderId).update({
+            supplierStage: stage,
+            supplierNote: note,
+            visaFile: stagedVisaData || '',
+            visaFileName: stagedVisaName || '',
+            status: isIssued ? 'visa_issued' : 'claimed_in_progress',
+            updatedAt: Date.now()
+          });
+          document.getElementById('visaModal').classList.remove('open');
+          toast(isIssued ? '🎉 تم رفع التأشيرة وتحديث الطلب كمنجز بنجاح!' : '✅ تم تحديث حالة التنفيذ');
+        } catch (e) {
+          toast('❌ تعذر التحديث: ' + ((e && e.message) || ''));
+        } finally {
+          btn.disabled = false; btn.textContent = '💾 حفظ وتحديث الحالة الآن';
+        }
+      };
+
+      function renderOrderAttachments(o) {
+        // NOTE: Strictly NO customer phone, NO selling price, NO marketer info!
+        const hasImgs = o.passportImg || o.pilgrimImg || o.receiptImg;
+        return `
+          ${hasImgs ? `
+            <div class="thumbs">
+              <div class="thumb-box" onclick="${o.passportImg ? `previewImg(window.__ord('${esc(o.id)}').passportImg,'جواز سفر: ${esc(o.pilgrimName)}')` : ''}">
+                ${o.passportImg ? `<img src="${o.passportImg}" alt="passport">` : '<div style="height:78px;display:flex;align-items:center;justify-content:center;font-size:24px;">🛂</div>'}
+                <div class="thumb-lbl">🛂 صورة الجواز</div>
+              </div>
+              <div class="thumb-box" onclick="${o.pilgrimImg ? `previewImg(window.__ord('${esc(o.id)}').pilgrimImg,'صورة المسافر: ${esc(o.pilgrimName)}')` : ''}">
+                ${o.pilgrimImg ? `<img src="${o.pilgrimImg}" alt="pilgrim">` : '<div style="height:78px;display:flex;align-items:center;justify-content:center;font-size:24px;">🤳</div>'}
+                <div class="thumb-lbl">🤳 صورة المسافر</div>
+              </div>
+              <div class="thumb-box" onclick="${o.receiptImg ? `previewImg(window.__ord('${esc(o.id)}').receiptImg,'إيصال دفع مؤكد: ${esc(o.code)}')` : ''}">
+                ${o.receiptImg ? `<img src="${o.receiptImg}" alt="receipt">` : '<div style="height:78px;display:flex;align-items:center;justify-content:center;font-size:24px;">🧾</div>'}
+                <div class="thumb-lbl">🧾 إيصال الدفع</div>
+              </div>
+            </div>
+          ` : ''}
+          <div class="row">
+            ${o.passportImg ? `<button type="button" class="btn btn-outline btn-sm" onclick="dlField('${esc(o.id)}','passportImg','${esc(o.code)}_passport.jpg')">⬇ الجواز</button>` : ''}
+            ${o.pilgrimImg ? `<button type="button" class="btn btn-outline btn-sm" onclick="dlField('${esc(o.id)}','pilgrimImg','${esc(o.code)}_photo.jpg')">⬇ الصورة</button>` : ''}
+            ${o.pdfData ? `<button type="button" class="btn btn-gold btn-sm" onclick="dlField('${esc(o.id)}','pdfData','${esc(o.pdfName || (o.code + '.pdf'))}')">📄 تحميل ملف PDF</button>` : ''}
+            ${o.receiptImg ? `<button type="button" class="btn btn-outline btn-sm" onclick="dlField('${esc(o.id)}','receiptImg','${esc(o.code)}_receipt.jpg')">⬇ إيصال الدفع</button>` : ''}
+          </div>
+        `;
+      }
+
+      window.__ord = (id) => allOrders.find(x => x.id === id) || {};
+
+      function renderApp() {
+        if (!currentSupplier) return;
+        const pool = allOrders.filter(o => o.status === 'ready_for_suppliers' && o.paymentConfirmed);
+        const mine = allOrders.filter(o => o.status === 'claimed_in_progress' && o.claimedBySupplierId === currentSupplier.id);
+        const done = allOrders.filter(o => o.status === 'visa_issued' && o.claimedBySupplierId === currentSupplier.id);
+
+        document.getElementById('kPool').textContent = pool.length;
+        document.getElementById('kMine').textContent = mine.length;
+        document.getElementById('kDone').textContent = done.length;
+
+        const listEl = document.getElementById('mainList');
+        if (activeTab === 'pool') {
+          listEl.innerHTML = `
+            <div class="card">
+              <div class="sec-title">
+                <span>🔥 قروب طلبات العمرة الجاهزة والمؤكدة الدفع (${pool.length})</span>
+                <span class="badge green">أول مورّد يحجز الطلب يأخذه فوراً</span>
+              </div>
+              ${pool.length === 0 ? '<div class="empty">✨ لا توجد طلبات جديدة متاحة للحجز حالياً — سيتم التحديث لحظياً فور تأكيد المحاسب لأي طلب.</div>' :
+                pool.map(o => `
+                  <div class="item-card" style="border:1.6px solid #10b981;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <div><span class="badge blue">${esc(o.code)}</span> <strong style="font-size:15px;">👤 ${esc(o.pilgrimName)}</strong></div>
+                      <span class="badge green">✅ مؤكد استلام الدفع من المحاسب</span>
+                    </div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:5px;">
+                      🎯 <strong>${esc(o.umrahType || 'فيزا عمرة')}</strong> • 🌍 الجنسية: ${esc(o.nationality || 'غير محددة')}
+                      ${o.passportNo ? ` • 🛂 الجواز: <span dir="ltr">${esc(o.passportNo)}</span>` : ''}
+                      <br>🕒 تأكيد المحاسب: ${fmtTime(o.cashierConfirmedAt)} ${o.notes ? `<br>📝 ملاحظات: ${esc(o.notes)}` : ''}
+                    </div>
+                    ${renderOrderAttachments(o)}
+                    <button type="button" class="btn btn-green" style="width:100%; margin-top:10px;" onclick="claimOrderNow('${esc(o.id)}')">✋ حجز هذا الطلب والبدء بالتنفيذ مباشرة</button>
+                  </div>
+                `).join('')}
+            </div>
+          `;
+        } else if (activeTab === 'mine') {
+          listEl.innerHTML = `
+            <div class="card">
+              <div class="sec-title"><span>⚙️ طلباتي المحجوزة قيد التنفيذ (${mine.length})</span></div>
+              ${mine.length === 0 ? '<div class="empty">لم تحجز أي طلب بعد — ادخل إلى «🔥 قروب المتاح» لحجز الطلبات الجاهزة.</div>' :
+                mine.map(o => `
+                  <div class="item-card" style="border:1.6px solid #2563eb;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <div><span class="badge blue">${esc(o.code)}</span> <strong style="font-size:15px;">👤 ${esc(o.pilgrimName)}</strong></div>
+                      <span class="badge green">✅ الدفع مؤكد</span>
+                    </div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:5px;">
+                      🎯 ${esc(o.umrahType || 'فيزا عمرة')} • 🌍 ${esc(o.nationality || '—')} ${o.passportNo ? `• 🛂 <span dir="ltr">${esc(o.passportNo)}</span>` : ''}
+                      <br>📌 المرحلة: <strong style="color:var(--green);">${esc(o.supplierStage || 'قيد التنفيذ')}</strong>
+                      ${o.notes ? `<br>📝 ملاحظات: ${esc(o.notes)}` : ''}
+                    </div>
+                    ${renderOrderAttachments(o)}
+                    <div class="row" style="margin-top:10px;">
+                      <button type="button" class="btn btn-maroon" style="flex:1;" onclick="openVisaUpdateModal('${esc(o.id)}')">🎉 تحديث الحالة / رفع التأشيرة الصادرة</button>
+                      <button type="button" class="btn btn-danger btn-sm" onclick="releaseOrderBack('${esc(o.id)}')">↩️ إرجاع للقروب</button>
+                    </div>
+                  </div>
+                `).join('')}
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = `
+            <div class="card">
+              <div class="sec-title"><span>✅ طلباتي المنجزة — صدرت التأشيرة (${done.length})</span></div>
+              ${done.length === 0 ? '<div class="empty">لا توجد طلبات منجزة بعد.</div>' :
+                done.map(o => `
+                  <div class="item-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <div><span class="badge green">${esc(o.code)}</span> <strong>👤 ${esc(o.pilgrimName)}</strong></div>
+                      <span class="badge green">✅ صدرت التأشيرة</span>
+                    </div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:4px;">🎯 ${esc(o.umrahType)} • 🕒 ${fmtTime(o.updatedAt)}</div>
+                    <div class="row">
+                      ${o.visaFile ? `<button type="button" class="btn btn-green btn-sm" onclick="dlField('${esc(o.id)}','visaFile','${esc(o.visaFileName || (o.code + '_visa'))}')">🎉 تحميل التأشيرة المرفوعة ⬇</button>` : ''}
+                      <button type="button" class="btn btn-outline btn-sm" onclick="openVisaUpdateModal('${esc(o.id)}')">✏️ تعديل</button>
+                    </div>
+                  </div>
+                `).join('')}
+            </div>
+          `;
+        }
+      }
+
+      initFirebase();
+    })();
+  </script>
+</body>
+</html>
