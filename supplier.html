@@ -1087,7 +1087,7 @@
   
 .wa156-upbar{display:none;flex-direction:column;gap:5px;padding:8px 11px;background:var(--wa-head,#1f2c34);color:var(--wa-head-text,#e9edef);border-top:1px solid var(--wa-border,rgba(255,255,255,0.1));font-size:11.5px;font-weight:800;flex-shrink:0;}
 .wa156-upbar.show{display:flex;}
-.wa156-upbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.wa156-upbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}.wa156-upbar-txt{min-width:0;flex:1;word-break:break-word;line-height:1.35;}
 .wa156-upbar-track{width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,0.18);overflow:hidden;}
 .wa156-upbar-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#00a884,#53bdeb);transition:width .18s ease;}
 .wa156-upbar.err .wa156-upbar-fill{background:#ef4444;}
@@ -1111,7 +1111,7 @@
       <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
       <div class="brand-text">
         <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.6.1 • قروب الطلبات المؤكدة الدفع</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.6.2 • قروب الطلبات المؤكدة الدفع</div>
       </div>
       <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
         <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
@@ -1790,7 +1790,7 @@ return out;
 }
 function v156Uint8ToB64(u8) {
 let bin = '';
-const step = 0x4000;
+const step = 0x2000;
 for (let i = 0; i < u8.length; i += step) {
 const sub = u8.subarray(i, Math.min(i + step, u8.length));
 bin += String.fromCharCode.apply(null, sub);
@@ -1865,7 +1865,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         if (file.size > MAX_CLOUD_FILE_BYTES) {
           throw new Error(`حجم الملف (${fmtBytes(file.size)}) أكبر من الحد الأقصى (25 MB)`);
         }
-        const mime = file.type || (file.name && file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream');
+        const extM = String((file.name || '').split('.').pop() || '').toLowerCase(); const mimeMap = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', zip: 'application/zip' }; const mime = file.type || mimeMap[extM] || 'application/octet-stream';
         const name = file.name || 'document.pdf';
         const allBytes = await v156ReadFileBytes(file);
         if (!allBytes || !allBytes.length) throw new Error('الملف فارغ أو تعذرت قراءته من الجهاز');
@@ -1890,7 +1890,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
             const docId = fileId + '_p' + j;
             const payload = { v: 2, fileId, idx: j, total, b64, name, mime, size: allBytes.length, createdAt: Date.now() };
             jobs.push((async () => {
-              await retryAsync(() => v156RestCreateDoc('umrah_chats/__files__/messages', docId, payload, 22000), 3);
+              await retryAsync(() => v156RestCreateDoc('umrah_chats/st_files_vault/messages', docId, payload, 22000), 3);
               done++;
               if (onPct) onPct(Math.min(96, Math.round((done / total) * 96)), done, total);
             })());
@@ -1899,7 +1899,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         }
 
         if (onPct) onPct(100, total, total);
-        const fileRef = { v: 2, fileId, total, name, mime, size: allBytes.length };
+        const fileRef = { v: 2, vault: 'st_files_vault', fileId, total, name, mime, size: allBytes.length };
         try { fileBlobCache.set(fileId, { blob: new Blob([allBytes], { type: mime }), name, mime }); } catch (e) {}
         return { inlineData: '', fileRef, name, mime, size: allBytes.length };
       }
@@ -1922,9 +1922,9 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
           for (let j = i; j < Math.min(total, i + 3); j++) {
             const docId = fileRef.fileId + '_p' + j;
             jobs.push(retryAsync(async () => {
-              let data = await v156RestGetDoc('umrah_chats/__files__/messages/' + encodeURIComponent(docId), 18000);
+              let data = await v156RestGetDoc('umrah_chats/st_files_vault/messages/' + encodeURIComponent(docId), 18000);
               if (!data && db) {
-                const snap = await db.collection('umrah_chats').doc('__files__').collection('messages').doc(docId).get();
+                const snap = await db.collection('umrah_chats').doc('st_files_vault').collection('messages').doc(docId).get();
                 if (snap && snap.exists) data = snap.data();
               }
               if (!data) throw new Error('جزء مفقود من الملف');
@@ -2394,7 +2394,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         document.getElementById('bottomNav').style.display = 'flex';
         document.getElementById('pinnedBar').style.display = 'grid';
         document.getElementById('topLogoutBtn').style.display = 'flex';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.6.1`;
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.6.2`;
         syncTopSupUI();
         renderWatermark();
         subscribeAdminChat();
@@ -2769,7 +2769,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
           `✅ *صدرت اليوم:* ${todayDone.length} تأشيرة\n` +
           `⚙️ *قيد التنفيذ حالياً:* ${mineNow.length} طلب\n` +
           (lines ? `━━━━━━━━━━━━━━━━━━\n${lines}\n` : '') +
-          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.6.1 ✅`;
+          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.6.2 ✅`;
         const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
         window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
       };
