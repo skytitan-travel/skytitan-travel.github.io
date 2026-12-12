@@ -464,6 +464,69 @@
     .v152-file-head { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 900; }
     .v152-file-size { font-size: 10.5px; opacity: 0.78; font-weight: 800; direction: ltr; display: inline-block; }
 
+  
+    /* V15.4 SUPPLIER PRO ENHANCEMENTS */
+    .sec-title { padding-bottom: 6px; border-bottom: 1px dashed rgba(198,147,47,0.26); }
+    .sync-dot:not(.off) { animation: v154PulseDot 2.2s ease-in-out infinite; }
+    @keyframes v154PulseDot {
+      0%, 100% { box-shadow: 0 0 6px rgba(22,163,74,0.75); }
+      50% { box-shadow: 0 0 14px rgba(16,185,129,1); }
+    }
+    .v154-copy-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 4px; }
+    .v154-copy-chip {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 9px;
+      border: 1px solid var(--glass-border); background: rgba(37, 99, 235, 0.08);
+      color: var(--text); font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    body.dark .v154-copy-chip { background: rgba(59, 130, 246, 0.16); }
+    .v154-copy-chip:active { transform: scale(0.95); }
+    .v154-sla { font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 3px; }
+    .v154-sla.ok { background: rgba(16,185,129,0.15); color: #059669; }
+    .v154-sla.warn { background: rgba(217,119,6,0.16); color: #b45309; }
+    .v154-sla.late { background: rgba(220,38,38,0.16); color: #dc2626; }
+    body.dark .v154-sla.ok { color: #6ee7b7; }
+    body.dark .v154-sla.warn { color: #fcd34d; }
+    body.dark .v154-sla.late { color: #fca5a5; }
+    .v154-batch-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 10px; border-radius: 14px; margin-bottom: 9px;
+      background: rgba(198,147,47,0.10); border: 1.2px solid rgba(198,147,47,0.38);
+    }
+    .v154-chk-wrap { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-size: 11.5px; font-weight: 900; }
+    .v154-chk-wrap input { width: 17px !important; height: 17px !important; margin: 0 !important; accent-color: var(--maroon); cursor: pointer; }
+    .v154-lb-stage {
+      width: 100%; min-height: 220px; max-height: 66vh; overflow: auto;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(15,23,42,0.08); border-radius: 14px; padding: 6px;
+    }
+    body.dark .v154-lb-stage { background: rgba(0,0,0,0.35); }
+    #imgModalEl { transition: transform .22s ease, filter .2s ease; max-height: 62vh !important; }
+    .v154-lb-tools { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; margin-top: 10px; }
+    @media (min-width: 500px) { .v154-lb-tools { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    .v154-qreplies { display: flex; gap: 5px; overflow-x: auto; padding: 6px 8px; background: rgba(0,0,0,0.04); border-top: 1px solid rgba(0,0,0,0.06); scrollbar-width: none; }
+    .v154-qreplies::-webkit-scrollbar { display: none; }
+    body.dark .v154-qreplies { background: rgba(255,255,255,0.04); border-top-color: rgba(255,255,255,0.08); }
+    .v154-qr-chip {
+      flex: 0 0 auto; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--glass-border);
+      background: var(--card-solid); color: var(--text); font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .v154-qr-chip:active { transform: scale(0.95); }
+    .v154-issue-grid { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 10px; }
+    .v154-issue-btn {
+      width: 100%; text-align: right; padding: 10px 12px; border-radius: 13px;
+      border: 1.2px solid var(--glass-border); background: var(--card-solid); color: var(--text);
+      font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .v154-issue-btn:hover { border-color: var(--gold); }
+    .v154-sort-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .v154-sort-row input { flex: 1; margin-bottom: 0 !important; }
+    .v154-sort-row select { width: auto; min-width: 118px; padding: 9px 8px; font-size: 11.5px; }
+    @media print {
+      .topbar, .bottom-nav, .st-glass-orbs, .v12-watermark, #filterCard, .row-actions, .v154-batch-bar, .btn, .ord-btn, .v154-copy-row { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .card, .item-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+    }
+
   </style>
 </head>
 <body>
@@ -483,7 +546,7 @@
       <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
       <div class="brand-text">
         <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.3 • قروب الطلبات المؤكدة الدفع</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.4 • قروب الطلبات المؤكدة الدفع</div>
       </div>
       <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
         <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
@@ -584,7 +647,13 @@
 
       <!-- Search & Filter Bar (Shown for order tabs) -->
       <div class="card" id="filterCard" style="padding:10px 12px;">
-        <input type="search" id="orderSearchInp" placeholder="🔍 ابحث باسم المعتمر، رقم الجواز، الكود (UMR-)، أو الجنسية..." oninput="renderApp()" style="margin-bottom:8px;">
+        <div class="v154-sort-row">
+          <input type="search" id="orderSearchInp" placeholder="🔍 ابحث بالاسم، رقم الجواز، الكود (UMR-)..." oninput="renderApp()">
+          <select id="orderSortSel" onchange="renderApp()" title="ترتيب الطلبات">
+            <option value="oldest">⏱️ الأقدم (الأعجل)</option>
+            <option value="newest">🆕 الأحدث أولاً</option>
+          </select>
+        </div>
         <div class="filter-bar" id="typeFilterBar" style="margin-bottom:0;">
           <button type="button" class="s-pill active" data-f="all" onclick="setTypeFilter('all', this)">الكل</button>
           <button type="button" class="s-pill" data-f="فيزا عمرة فقط" onclick="setTypeFilter('فيزا عمرة فقط', this)">🛂 فيزا فقط</button>
@@ -613,6 +682,7 @@
     </button>
     <button type="button" class="nav-item" data-tab="chat" onclick="switchTab('chat')">
       <span>💬</span><span>الإدارة</span>
+      <span class="nav-badge" id="nbChat" style="display:none; background:#16a34a;">0</span>
     </button>
     <button type="button" class="nav-item" data-tab="profile" onclick="switchTab('profile')">
       <span>🏪</span><span>ملفي</span>
@@ -626,10 +696,14 @@
         <strong id="imgModalTitle">🖼️ معاينة المرفق</strong>
         <button type="button" class="ord-btn" onclick="closeModal('imgModal')">✕</button>
       </div>
-      <img id="imgModalEl" src="" alt="preview" style="width:100%; max-height:70vh; object-fit:contain; border-radius:13px;">
-      <div class="grid-2" style="margin-top:10px;">
-        <button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="saveLightboxImage()">⬇️ حفظ الصورة على الجهاز</button>
-        <button type="button" class="btn btn-gold btn-sm" style="width:100%;" onclick="shareLightboxImage()">📤 مشاركة / إرسال</button>
+      <div class="v154-lb-stage">
+        <img id="imgModalEl" src="" alt="preview" style="width:100%; object-fit:contain; border-radius:12px;">
+      </div>
+      <div class="v154-lb-tools">
+        <button type="button" class="btn btn-outline btn-sm" onclick="rotateLightboxImg()">🔄 تدوير 90°</button>
+        <button type="button" class="btn btn-outline btn-sm" id="lbClarityBtn" onclick="toggleLightboxClarity()">☀️ توضيح النص</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="saveLightboxImage()">⬇️ حفظ</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="shareLightboxImage()">📤 مشاركة</button>
       </div>
     </div>
   </div>
@@ -648,14 +722,48 @@
         <option value="تم الرفع على منصة العمرة بانتظار الصدور">📤 تم الرفع على منصة العمرة بانتظار الصدور</option>
         <option value="صدرت التأشيرة بنجاح ✅">🎉 صدرت التأشيرة بنجاح ✅</option>
       </select>
+      <div class="grid-2">
+        <div>
+          <label>🛂 رقم التأشيرة / MOFA (اختياري)</label>
+          <input type="text" id="visaNoInp" dir="ltr" placeholder="مثال: 6102938471">
+        </div>
+        <div>
+          <label>📅 تاريخ انتهاء الصلاحية</label>
+          <input type="date" id="visaExpInp" dir="ltr">
+        </div>
+      </div>
       <label>ملاحظة للإدارة والمسوّق (اختياري)</label>
-      <input type="text" id="visaNoteInp" placeholder="مثال: رقم التأشيرة أو موعد الصلاحية...">
+      <input type="text" id="visaNoteInp" placeholder="مثال: تم الإصدار بنجاح وجاهز للسفر...">
       <label>📎 رفع ملف أو صورة التأشيرة الصادرة (PDF حتى 15MB أو صورة)</label>
       <input type="file" id="visaFileInp" accept="image/*,.pdf,application/pdf">
       <div id="visaFileInfo" style="font-size:11.5px; color:var(--green); font-weight:800; margin-top:5px;"></div>
       <div class="row-actions" style="margin-top:12px;">
         <button type="button" class="btn btn-green" style="flex:1;" id="visaSaveBtn" onclick="saveSupplierProgress()">💾 حفظ وتحديث الحالة الآن</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('visaModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- V15.4 QUICK MISSING-DOCUMENT / ISSUE MODAL -->
+  <div class="modal-bg" id="issueModal" onclick="closeModal('issueModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:15px;">⚠️ إبلاغ الإدارة بنقص أو توضيح مطلوب</strong>
+        <button type="button" class="ord-btn" onclick="closeModal('issueModal')">✕</button>
+      </div>
+      <div id="issueOrdMeta" class="auto-notice"></div>
+      <div class="v154-issue-grid">
+        <button type="button" class="v154-issue-btn" onclick="submitQuickIssue('🛂 صورة الجواز غير واضحة أو مقصوصة — يرجى إرسال صورة واضحة كاملة')">🛂 صورة الجواز غير واضحة / مقصوصة</button>
+        <button type="button" class="v154-issue-btn" onclick="submitQuickIssue('🤳 الصورة الشخصية غير مطابقة — مطلوب صورة واضحة بخلفية بيضاء')">🤳 الصورة الشخصية غير مطابقة (خلفية بيضاء مطلوبة)</button>
+        <button type="button" class="v154-issue-btn" onclick="submitQuickIssue('📅 صلاحية الجواز أقل من 6 أشهر أو تاريخ الميلاد غير واضح')">📅 صلاحية الجواز أقل من 6 أشهر / بيانات ناقصة</button>
+        <button type="button" class="v154-issue-btn" onclick="submitQuickIssue('📄 ملف PDF لا يفتح أو ناقص الصفحات — يرجى إعادة الرفع')">📄 ملف PDF ناقص أو لا يفتح</button>
+      </div>
+      <label>أو اكتب ملاحظة مخصصة للإدارة:</label>
+      <input type="text" id="customIssueInp" placeholder="اكتب السبب هنا...">
+      <div class="row-actions" style="margin-top:10px;">
+        <button type="button" class="btn btn-gold" style="flex:1;" onclick="submitQuickIssue()">📨 إرسال الملاحظة للإدارة فوراً</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('issueModal')">إلغاء</button>
       </div>
     </div>
   </div>
@@ -765,6 +873,11 @@
       let activeTab = 'pool';
       let typeFilter = 'all';
       let editingOrderId = '';
+      let issueOrderId = '';
+      let lbDeg = 0;
+      let lbClarity = false;
+      let selectedOrderIds = new Set();
+      let lastSeenChatCount = 0;
       let stagedVisaFile = null;
       let stagedVisaData = '';
       let stagedVisaRef = null;
@@ -1350,7 +1463,7 @@
         document.getElementById('bottomNav').style.display = 'flex';
         document.getElementById('pinnedBar').style.display = 'grid';
         document.getElementById('topLogoutBtn').style.display = 'flex';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.3`;
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.4`;
         syncTopSupUI();
         renderWatermark();
         subscribeAdminChat();
@@ -1390,6 +1503,11 @@
 
       window.switchTab = function (t) {
         activeTab = t;
+        if (t === 'chat') {
+          lastSeenChatCount = chatMsgs.filter(m => m.senderRole === 'admin').length;
+          const nbChat = document.getElementById('nbChat');
+          if (nbChat) nbChat.style.display = 'none';
+        }
         document.querySelectorAll('.bottom-nav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
         document.getElementById('filterCard').style.display = (t === 'pool' || t === 'mine' || t === 'done') ? 'block' : 'none';
         document.getElementById('kpiSection').style.display = (t === 'chat') ? 'none' : 'grid';
@@ -1417,8 +1535,22 @@
           .onSnapshot(snap => {
             const arr = [];
             snap.forEach(d => arr.push(Object.assign({ id: d.id }, d.data() || {})));
+            const prevLen = chatMsgs.length;
             chatMsgs = arr;
-            if (activeTab === 'chat') paintChatMessages();
+            const adminCount = arr.filter(m => m.senderRole === 'admin').length;
+            const nbChat = document.getElementById('nbChat');
+            if (activeTab === 'chat') {
+              lastSeenChatCount = adminCount;
+              if (nbChat) nbChat.style.display = 'none';
+              paintChatMessages();
+            } else {
+              const unread = Math.max(0, adminCount - lastSeenChatCount);
+              if (nbChat) { nbChat.textContent = unread; nbChat.style.display = unread > 0 ? 'inline-flex' : 'none'; }
+              if (prevLen > 0 && unread > 0 && arr.length > prevLen && arr[arr.length - 1].senderRole === 'admin') {
+                playChime();
+                toast('💬 رسالة جديدة من إدارة سكاي تايتن!');
+              }
+            }
           }, () => {});
       }
 
@@ -1455,6 +1587,11 @@
           return false;
         }
       }
+
+      window.sendQuickReply = async function (txt) {
+        if (!txt) return;
+        await sendSupplierChatMsg({ text: txt });
+      };
 
       function paintChatMessages() {
         const wrap = document.getElementById('supWaMsgs');
@@ -1533,11 +1670,94 @@
         });
       }
 
+      function paintLightboxFx() {
+        const im = document.getElementById('imgModalEl');
+        if (!im) return;
+        im.style.transform = lbDeg ? `rotate(${lbDeg}deg)` : 'none';
+        im.style.filter = lbClarity ? 'contrast(1.38) brightness(1.09) saturate(1.1)' : 'none';
+        const cb = document.getElementById('lbClarityBtn');
+        if (cb) cb.textContent = lbClarity ? '☀️ التوضيح: شغّال' : '☀️ توضيح النص';
+      }
+      window.rotateLightboxImg = function () { lbDeg = (lbDeg + 90) % 360; paintLightboxFx(); };
+      window.toggleLightboxClarity = function () { lbClarity = !lbClarity; paintLightboxFx(); };
       window.previewImg = function (src, title) {
         if (!src) return;
+        lbDeg = 0; lbClarity = false; paintLightboxFx();
         document.getElementById('imgModalEl').src = src;
         document.getElementById('imgModalTitle').textContent = '🖼️ ' + (title || 'معاينة');
         document.getElementById('imgModal').classList.add('open');
+      };
+
+      window.copyFieldVal = function (val, lbl) {
+        const txt = String(val || '').trim();
+        if (!txt) { toast('⚠️ الحقل فارغ'); return; }
+        navigator.clipboard.writeText(txt).then(() => toast(`📋 تم نسخ ${lbl}: ${txt} ✅`)).catch(() => toast('⚠️ تعذر النسخ'));
+      };
+
+      function fmtSlaBadge(ts) {
+        if (!ts) return '';
+        const mins = Math.max(1, Math.round((Date.now() - Number(ts)) / 60000));
+        if (mins < 60) return `<span class="v154-sla ok">⏱️ منذ ${mins} د</span>`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 6) return `<span class="v154-sla warn">⚡ منذ ${hrs} س</span>`;
+        if (hrs < 24) return `<span class="v154-sla late">🔥 منذ ${hrs} س</span>`;
+        const days = Math.floor(hrs / 24);
+        return `<span class="v154-sla late">🔥 منذ ${days} يوم</span>`;
+      }
+
+      window.toggleSelectOrder = function (id, checked) {
+        if (checked) selectedOrderIds.add(id);
+        else selectedOrderIds.delete(id);
+        const cntEl = document.getElementById('batchSelCnt');
+        if (cntEl) cntEl.textContent = selectedOrderIds.size;
+      };
+
+      window.toggleSelectAllTab = function (tabKind) {
+        const list = getTabOrdersFiltered(tabKind);
+        const allSelected = list.length > 0 && list.every(o => selectedOrderIds.has(o.id));
+        if (allSelected) list.forEach(o => selectedOrderIds.delete(o.id));
+        else list.forEach(o => selectedOrderIds.add(o.id));
+        renderApp();
+      };
+
+      window.exportOrdersCsv = function (tabKind) {
+        const list = getTabOrdersFiltered(tabKind);
+        const chosen = list.filter(o => selectedOrderIds.has(o.id));
+        const target = chosen.length ? chosen : list;
+        if (!target.length) { toast('⚠️ لا توجد طلبات للتصدير'); return; }
+        const header = ['كود الطلب', 'اسم المعتمر الثلاثي', 'رقم الجواز', 'الجنسية', 'نوع العمرة', 'المرحلة الحالية', 'رقم التأشيرة', 'تاريخ الصلاحية', 'ملاحظات'];
+        const rows = [header].concat(target.map(o => [
+          o.code || '', o.pilgrimName || '', o.passportNo || '', o.nationality || '',
+          o.umrahType || '', o.supplierStage || o.status || '', o.visaNo || '', o.visaExpiry || '', o.notes || ''
+        ]));
+        const csv = '\uFEFF' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        triggerBlobDownload(blob, safeFilename(`SkyTitan_Umrah_${tabKind}_${new Date().toISOString().slice(0,10)}`, 'csv'));
+        toast(`📊 تم تصدير ${target.length} معتمر إلى ملف Excel/CSV بنجاح ✅`);
+      };
+
+      window.printOrdersManifest = function () {
+        toast('🖨️ جاري تجهيز كشف المعتمرين للطباعة / PDF...');
+        setTimeout(() => window.print(), 200);
+      };
+
+      window.shareDailySupplierReport = function () {
+        if (!currentSupplier) return;
+        const startDay = new Date(); startDay.setHours(0, 0, 0, 0);
+        const todayDone = allOrders.filter(o => o.status === 'visa_issued' && o.claimedBySupplierId === currentSupplier.id && Number(o.updatedAt || 0) >= startDay.getTime());
+        const mineNow = allOrders.filter(o => o.status === 'claimed_in_progress' && o.claimedBySupplierId === currentSupplier.id);
+        const lines = todayDone.map((o, i) => `${i+1}. ${o.pilgrimName} (${o.code})${o.visaNo ? ' — فيزا: ' + o.visaNo : ''}`).join('\n');
+        const msg =
+          `📊 *ملخص إنجاز المورّد اليومي — سكاي تايتن | سكاي تورز*\n` +
+          `🏪 *المورّد:* ${currentSupplier.name}\n` +
+          `📅 *التاريخ:* ${new Date().toLocaleDateString('ar-EG')}\n` +
+          `━━━━━━━━━━━━━━━━━━\n` +
+          `✅ *صدرت اليوم:* ${todayDone.length} تأشيرة\n` +
+          `⚙️ *قيد التنفيذ حالياً:* ${mineNow.length} طلب\n` +
+          (lines ? `━━━━━━━━━━━━━━━━━━\n${lines}\n` : '') +
+          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.4 ✅`;
+        const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
+        window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
       };
 
       window.dlField = async function (orderId, key, fname) {
@@ -1592,18 +1812,28 @@
         navigator.clipboard.writeText(txt).then(() => toast('📋 تم نسخ بيانات المعتمر جاهزة للنسخ في المنصة ✅'));
       };
 
-      window.reportOrderIssue = async function (orderId) {
+      window.reportOrderIssue = function (orderId) {
         const o = allOrders.find(x => x.id === orderId);
+        if (!o) return;
+        issueOrderId = orderId;
+        document.getElementById('issueOrdMeta').innerHTML = `<strong>${esc(o.code)}</strong> — المعتمر: <strong>${esc(o.pilgrimName)}</strong>`;
+        document.getElementById('customIssueInp').value = '';
+        document.getElementById('issueModal').classList.add('open');
+      };
+
+      window.submitQuickIssue = async function (presetTxt) {
+        const o = allOrders.find(x => x.id === issueOrderId);
         if (!o || !db) return;
-        const issue = prompt(`اكتب الملاحظة أو النقص المطلوب للإدارة بخصوص طلب «${o.pilgrimName}» (${o.code}):`, 'صورة الجواز غير واضحة، يرجى إرسال صورة أوضح');
-        if (!issue || !issue.trim()) return;
-        const txt = `⚠️ تنبيه نقص/توضيح للطلب ${o.code} (${o.pilgrimName}):\n${issue.trim()}`;
-        await db.collection('umrah_orders').doc(orderId).update({
-          supplierStage: '⚠️ ' + issue.trim(),
+        const reason = (presetTxt || document.getElementById('customIssueInp').value || '').trim();
+        if (!reason) { toast('⚠️ اختر سبباً أو اكتب الملاحظة'); return; }
+        closeModal('issueModal');
+        const txt = `⚠️ تنبيه نقص/توضيح للطلب ${o.code} (${o.pilgrimName}):\n${reason}`;
+        await db.collection('umrah_orders').doc(issueOrderId).update({
+          supplierStage: '⚠️ ' + reason.slice(0, 90),
           updatedAt: Date.now()
         }).catch(() => {});
         await sendSupplierChatMsg({ text: txt });
-        toast('📨 تم إرسال الملاحظة مباشرة إلى محادثة الإدارة!');
+        toast('📨 تم تحديث المرحلة وإرسال الملاحظة مباشرة لمحادثة الإدارة!');
       };
 
       window.quickStageUpdate = async function (orderId, stageText) {
@@ -1669,6 +1899,8 @@
         stagedVisaName = o.visaFileName || '';
         document.getElementById('visaOrdMeta').innerHTML = `<strong>${esc(o.code)}</strong> — المعتمر: <strong>${esc(o.pilgrimName)}</strong> (${esc(o.umrahType || 'فيزا عمرة')})`;
         document.getElementById('visaStageSel').value = o.supplierStage || 'تم استلام الملف وجاري التدقيق';
+        document.getElementById('visaNoInp').value = o.visaNo || '';
+        document.getElementById('visaExpInp').value = o.visaExpiry || '';
         document.getElementById('visaNoteInp').value = o.supplierNote || '';
         document.getElementById('visaFileInp').value = '';
         document.getElementById('visaFileInfo').textContent = (stagedVisaData || stagedVisaRef) ? ('✅ ملف التأشيرة محفوظ: ' + (stagedVisaName || 'visa.pdf')) : '';
@@ -1711,9 +1943,12 @@
             stagedVisaRef = up.fileRef || null;
             stagedVisaName = up.name || stagedVisaName;
           }
+          const visaNo = (document.getElementById('visaNoInp')?.value || '').trim();
+          const visaExpiry = (document.getElementById('visaExpInp')?.value || '').trim();
           const isIssued = stage.includes('صدرت التأشيرة') || Boolean(stagedVisaData || stagedVisaRef);
           await db.collection('umrah_orders').doc(editingOrderId).update({
             supplierStage: stage, supplierNote: note,
+            visaNo: visaNo, visaExpiry: visaExpiry,
             visaFile: stagedVisaData || '',
             visaFileRef: stagedVisaRef || null,
             visaFileName: stagedVisaName || '',
@@ -1761,9 +1996,14 @@
               <div class="thumb-lbl">🧾 إيصال الدفع</div>
             </div>
           </div>
-          <div class="row-actions" style="margin-top:6px;">
-            <button type="button" class="ord-btn" onclick="copyPilgrimCard('${esc(o.id)}')">📋 نسخ البيانات</button>
-            <button type="button" class="ord-btn" onclick="downloadAllDocs('${esc(o.id)}')">📦 تحميل الكل</button>
+          <div class="v154-copy-row">
+            <button type="button" class="v154-copy-chip" onclick="copyFieldVal('${esc(o.pilgrimName)}','الاسم')">📋 الاسم</button>
+            ${o.passportNo ? `<button type="button" class="v154-copy-chip" onclick="copyFieldVal('${esc(o.passportNo)}','رقم الجواز')">🛂 نسخ الجواز</button>` : ''}
+            <button type="button" class="v154-copy-chip" onclick="copyFieldVal('${esc(o.code)}','الكود')">🔖 الكود</button>
+            <button type="button" class="v154-copy-chip" onclick="copyPilgrimCard('${esc(o.id)}')">📑 نسخ الكل</button>
+          </div>
+          <div class="row-actions" style="margin-top:5px;">
+            <button type="button" class="ord-btn" onclick="downloadAllDocs('${esc(o.id)}')">📦 تحميل كل المرفقات</button>
             ${(o.pdfData || o.pdfRef) ? `<button type="button" class="ord-btn" style="border-color:var(--gold);" onclick="dlField('${esc(o.id)}','pdfData','${esc(o.pdfName || (o.code + '.pdf'))}')">📄 تنزيل PDF ⬇</button>` : ''}
           </div>
         `;
@@ -1771,14 +2011,28 @@
 
       function filterOrders(list) {
         const q = (document.getElementById('orderSearchInp')?.value || '').trim().toLowerCase();
-        return list.filter(o => {
+        const sortBy = document.getElementById('orderSortSel')?.value || 'oldest';
+        const filtered = list.filter(o => {
           if (typeFilter !== 'all' && !String(o.umrahType || '').includes(typeFilter)) return false;
           if (q) {
-            const hay = `${o.code || ''} ${o.pilgrimName || ''} ${o.passportNo || ''} ${o.nationality || ''} ${o.umrahType || ''}`.toLowerCase();
+            const hay = `${o.code || ''} ${o.pilgrimName || ''} ${o.passportNo || ''} ${o.nationality || ''} ${o.umrahType || ''} ${o.visaNo || ''}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
         });
+        return filtered.slice().sort((a, b) => {
+          const ta = Number(a.cashierConfirmedAt || a.createdAt || 0);
+          const tb = Number(b.cashierConfirmedAt || b.createdAt || 0);
+          return sortBy === 'oldest' ? (ta - tb) : (tb - ta);
+        });
+      }
+
+      function getTabOrdersFiltered(tabKind) {
+        if (!currentSupplier) return [];
+        if (tabKind === 'pool') return filterOrders(allOrders.filter(o => o.status === 'ready_for_suppliers' && o.paymentConfirmed));
+        if (tabKind === 'mine') return filterOrders(allOrders.filter(o => o.status === 'claimed_in_progress' && o.claimedBySupplierId === currentSupplier.id));
+        if (tabKind === 'done') return filterOrders(allOrders.filter(o => o.status === 'visa_issued' && o.claimedBySupplierId === currentSupplier.id));
+        return [];
       }
 
       function renderApp() {
@@ -1819,7 +2073,7 @@
                   <div class="item-card" style="border:1.5px solid rgba(16,185,129,0.55);">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                       <div><span class="badge blue">${esc(o.code)}</span> <strong style="font-size:15px;">👤 ${esc(o.pilgrimName)}</strong></div>
-                      <span class="badge green">✅ مؤكد استلام الدفع من المحاسب</span>
+                      <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">${fmtSlaBadge(o.cashierConfirmedAt || o.createdAt)}<span class="badge green">✅ دفع مؤكد</span></div>
                     </div>
                     <div style="font-size:12px; color:var(--muted); margin-top:5px;">
                       🎯 <strong>${esc(o.umrahType || 'فيزا عمرة')}</strong> • 🌍 ${esc(o.nationality || 'غير محددة')}
@@ -1838,11 +2092,23 @@
           listEl.innerHTML = `
             <div class="card">
               <div class="sec-title"><span>⚙️ طلباتي المحجوزة قيد التنفيذ (${items.length})</span></div>
+              ${items.length ? `<div class="v154-batch-bar">
+                <label class="v154-chk-wrap" style="margin:0;"><input type="checkbox" ${items.every(x => selectedOrderIds.has(x.id)) ? 'checked' : ''} onchange="toggleSelectAllTab('mine')"> تحديد الكل (<span id="batchSelCnt">${items.filter(x => selectedOrderIds.has(x.id)).length}</span>)</label>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-green btn-sm" onclick="exportOrdersCsv('mine')">📊 تصدير Excel / CSV</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="printOrdersManifest()">🖨️ طباعة كشف</button>
+                </div>
+              </div>` : ''}
               ${items.length === 0 ? '<div class="empty">لم تحجز أي طلب حالياً — ادخل إلى «🔥 القروب» لحجز الطلبات الجاهزة.</div>' :
                 items.map(o => `
                   <div class="item-card" style="border:1.5px solid rgba(37,99,235,0.45);">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <div><span class="badge blue">${esc(o.code)}</span> <strong style="font-size:15px;">👤 ${esc(o.pilgrimName)}</strong></div>
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <label class="v154-chk-wrap" style="margin:0;"><input type="checkbox" ${selectedOrderIds.has(o.id) ? 'checked' : ''} onchange="toggleSelectOrder('${esc(o.id)}', this.checked)"></label>
+                        <span class="badge blue">${esc(o.code)}</span>
+                        <strong style="font-size:15px;">👤 ${esc(o.pilgrimName)}</strong>
+                        ${fmtSlaBadge(o.claimedAt || o.cashierConfirmedAt)}
+                      </div>
                       <span class="badge green">✅ الدفع مؤكد</span>
                     </div>
                     <div style="font-size:12px; color:var(--muted); margin-top:5px;">
@@ -1868,7 +2134,10 @@
           const items = filterOrders(doneAll);
           listEl.innerHTML = `
             <div class="card">
-              <div class="sec-title"><span>✅ طلباتي المنجزة — صدرت التأشيرة (${items.length})</span></div>
+              <div class="sec-title">
+                <span>✅ طلباتي المنجزة — صدرت التأشيرة (${items.length})</span>
+                ${items.length ? `<button type="button" class="btn btn-green btn-sm" onclick="exportOrdersCsv('done')">📊 تصدير Excel</button>` : ''}
+              </div>
               ${items.length === 0 ? '<div class="empty">لا توجد طلبات منجزة بعد.</div>' :
                 items.map(o => `
                   <div class="item-card">
@@ -1876,7 +2145,7 @@
                       <div><span class="badge green">${esc(o.code)}</span> <strong>👤 ${esc(o.pilgrimName)}</strong></div>
                       <span class="badge green">✅ صدرت التأشيرة</span>
                     </div>
-                    <div style="font-size:12px; color:var(--muted); margin-top:4px;">🎯 ${esc(o.umrahType)} • 🕒 ${fmtTime(o.updatedAt)}</div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:4px;">🎯 ${esc(o.umrahType)} • 🕒 ${fmtTime(o.updatedAt)}${o.visaNo ? `<br>🛂 رقم التأشيرة: <strong dir="ltr" style="color:var(--blue);">${esc(o.visaNo)}</strong>${o.visaExpiry ? " • الصلاحية: " + esc(o.visaExpiry) : ""}` : ""}</div>
                     ${renderStepper(o)}
                     <div class="row-actions">
                       ${(o.visaFile || o.visaFileRef) ? `<button type="button" class="btn btn-green btn-sm" onclick="dlField('${esc(o.id)}','visaFile','${esc(o.visaFileName || (o.code + '_visa.pdf'))}')">🎉 تحميل التأشيرة المرفوعة ⬇</button>` : ''}
@@ -1900,6 +2169,12 @@
                 <button type="button" class="ord-btn" style="background:rgba(255,255,255,0.18); color:#fff; border:none;" onclick="openManagerWa()">📲 واتساب</button>
               </div>
               <div class="wa-msgs" id="supWaMsgs"></div>
+              <div class="v154-qreplies">
+                <button type="button" class="v154-qr-chip" onclick="sendQuickReply('✅ تم استلام الطلب وجاري التدقيق الآن')">✅ تم الاستلام</button>
+                <button type="button" class="v154-qr-chip" onclick="sendQuickReply('📤 تم رفع الطلب على منصة العمرة بانتظار الصدور')">📤 مرفوع على المنصة</button>
+                <button type="button" class="v154-qr-chip" onclick="sendQuickReply('🎉 صدرت التأشيرة بنجاح وتم رفعها داخل الطلب')">🎉 صدرت التأشيرة</button>
+                <button type="button" class="v154-qr-chip" onclick="sendQuickReply('⚠️ يرجى إرسال صورة جواز سفر أوضح للمعتمر')">⚠️ نحتاج جواز أوضح</button>
+              </div>
               <div class="wa-composer">
                 <button type="button" class="wa-tool" id="supImgBtn" title="صورة">🖼️</button>
                 <button type="button" class="wa-tool" id="supPdfBtn" title="ملف PDF">📎</button>
@@ -2001,7 +2276,8 @@
               <div class="grid-2">
                 <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="openThemeModal()">🎨 المظهر والزجاج 3D</button>
                 <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="toggleSoundAlert()">${prefs.sound ? '🔊 كتم صوت التنبيه' : '🔇 تفعيل صوت التنبيه'}</button>
-                <button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="openBioModal()">🧬 تفعيل بصمة الإصبع</button>
+                <button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="shareDailySupplierReport()">📊 إرسال ملخص إنجاز اليوم واتساب</button>
+                <button type="button" class="btn btn-gold btn-sm" style="width:100%;" onclick="openBioModal()">🧬 تفعيل بصمة الإصبع</button>
                 <button type="button" class="btn btn-danger btn-sm" style="width:100%;" onclick="logoutSupplier()">🚪 تسجيل الخروج</button>
               </div>
             </div>
