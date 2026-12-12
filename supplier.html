@@ -546,6 +546,544 @@
     }
     .v155-msg-act:hover { opacity: 1; }
 
+  
+/* =========================================================
+   SKY TITAN V15.6 — AUTHENTIC WHATSAPP CHAT + VOICE WAVEFORM + COLOR THEMES
+   ========================================================= */
+.wa156-shell {
+  --wa-bg: #0b141a;
+  --wa-head: #1f2c34;
+  --wa-head-text: #e9edef;
+  --wa-me-bg: #005c4b;
+  --wa-me-text: #e9edef;
+  --wa-them-bg: #202c33;
+  --wa-them-text: #e9edef;
+  --wa-meta: rgba(233, 237, 239, 0.66);
+  --wa-comp-bg: #0b141a;
+  --wa-pill-bg: #2a3942;
+  --wa-pill-text: #e9edef;
+  --wa-accent: #00a884;
+  --wa-dot: #53bdeb;
+  --wa-wave: rgba(255, 255, 255, 0.34);
+  --wa-wave-active: #53bdeb;
+  --wa-quote-bg: rgba(0, 0, 0, 0.22);
+  --wa-border: rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  background-color: var(--wa-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 24l12-4-5 12-2-5-5-3z'/%3E%3Ccircle cx='78' cy='26' r='8'/%3E%3Cpath d='M75 26h6M78 23v6'/%3E%3Crect x='108' y='16' width='16' height='12' rx='3'/%3E%3Cpath d='M112 28l-2 4 5-4'/%3E%3Cpath d='M26 76c0-5 4-9 9-9s9 4 9 9-4 9-9 9'/%3E%3Cpath d='M35 85v5M30 90h10'/%3E%3Cpath d='M82 70a10 10 0 1 0 10 10 8 8 0 0 1-10-10z'/%3E%3Cpath d='M116 74l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3Crect x='18' y='112' width='18' height='13' rx='3'/%3E%3Ccircle cx='27' cy='118.5' r='3'/%3E%3Cpath d='M68 118c4-6 14-6 18 0-4 6-14 6-18 0z'/%3E%3Cpath d='M110 118h14M117 111v14'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  color: var(--wa-them-text);
+  position: relative;
+  overflow: hidden;
+}
+.wa156-shell.wa-light {
+  --wa-bg: #efeae2;
+  --wa-head: #008069;
+  --wa-head-text: #ffffff;
+  --wa-me-bg: #d9fdd3;
+  --wa-me-text: #111b21;
+  --wa-them-bg: #ffffff;
+  --wa-them-text: #111b21;
+  --wa-meta: rgba(17, 27, 33, 0.58);
+  --wa-comp-bg: #f0f2f5;
+  --wa-pill-bg: #ffffff;
+  --wa-pill-text: #111b21;
+  --wa-accent: #00a884;
+  --wa-dot: #53bdeb;
+  --wa-wave: rgba(17, 27, 33, 0.24);
+  --wa-wave-active: #00a884;
+  --wa-quote-bg: rgba(0, 0, 0, 0.06);
+  --wa-border: rgba(0, 0, 0, 0.08);
+}
+.wa156-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  background: var(--wa-head) !important;
+  color: var(--wa-head-text) !important;
+  border-bottom: 1px solid var(--wa-border);
+  flex-shrink: 0;
+}
+.wa156-head-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+.wa156-head-ava {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+}
+.wa156-head-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wa156-head-title {
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wa156-head-sub {
+  font-size: 10.5px;
+  opacity: 0.84;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wa156-hbtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--wa-head-text);
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: inherit;
+}
+.wa156-hbtn.pill {
+  width: auto;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  gap: 4px;
+}
+.wa156-hbtn:active { transform: scale(0.93); }
+
+/* Theme Customizer Drawer inside Chat */
+.wa156-theme-panel {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--wa-head);
+  color: var(--wa-head-text);
+  border-bottom: 1px solid var(--wa-border);
+  flex-shrink: 0;
+  z-index: 5;
+}
+.wa156-theme-panel.open { display: flex; }
+.wa156-swatches {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.wa156-swatches::-webkit-scrollbar { display: none; }
+.wa156-swatch {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--wa-head-text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.wa156-swatch.active {
+  border-color: #53bdeb;
+  background: rgba(83, 189, 235, 0.22);
+}
+.wa156-sw-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  display: inline-block;
+}
+.wa156-custom-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 800;
+}
+.wa156-custom-row label {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  margin: 0 !important;
+  color: var(--wa-head-text) !important;
+  font-size: 11px !important;
+}
+.wa156-custom-row input[type="color"] {
+  width: 28px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  border-radius: 7px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  background: transparent !important;
+  cursor: pointer;
+}
+
+/* Messages Area */
+.wa156-msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  -webkit-overflow-scrolling: touch;
+}
+.wa156-bubble {
+  max-width: 86%;
+  padding: 7px 10px 6px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  word-break: break-word;
+}
+.wa156-bubble.me {
+  align-self: flex-start;
+  background: var(--wa-me-bg);
+  color: var(--wa-me-text);
+  border-top-right-radius: 2px;
+  margin-right: 6px;
+}
+.wa156-bubble.me::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -7px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid var(--wa-me-bg);
+  border-left: 8px solid transparent;
+}
+.wa156-bubble.them {
+  align-self: flex-end;
+  background: var(--wa-them-bg);
+  color: var(--wa-them-text);
+  border-top-left-radius: 2px;
+  margin-left: 6px;
+}
+.wa156-bubble.them::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -7px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid var(--wa-them-bg);
+  border-right: 8px solid transparent;
+}
+.wa156-bubble.has-vn {
+  width: min(308px, 88%);
+  padding: 8px 10px 6px;
+}
+.wa156-sender {
+  font-size: 11px;
+  font-weight: 900;
+  color: #53bdeb;
+  margin-bottom: 3px;
+}
+.wa156-quote {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--wa-quote-bg);
+  border-right: 3.5px solid var(--wa-accent);
+  font-size: 11.5px;
+  margin-bottom: 5px;
+}
+.wa156-quote strong {
+  display: block;
+  font-size: 11px;
+  color: var(--wa-accent);
+}
+
+/* Authentic WhatsApp Voice Note Player (matches screenshot!) */
+.wa156-vn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  direction: ltr;
+  margin: 2px 0 3px;
+  user-select: none;
+}
+.wa156-vn-ava-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.wa156-vn-ava {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #253642, #374a57);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.wa156-vn-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wa156-vn-mic-badge {
+  position: absolute;
+  bottom: -2px;
+  left: -3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--wa-me-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wa-dot);
+}
+.wa156-bubble.them .wa156-vn-mic-badge { background: var(--wa-them-bg); }
+.wa156-vn-speed {
+  display: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(11, 20, 26, 0.82);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--wa-dot);
+}
+.wa156-vn.playing .wa156-vn-speed { display: flex; }
+.wa156-vn-play {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: var(--wa-meta);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+}
+.wa156-vn-play svg { width: 22px; height: 22px; fill: currentColor; }
+.wa156-vn.playing .wa156-vn-play { color: var(--wa-dot); }
+.wa156-vn-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wa156-vn-wave {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+.wa156-vn-bar {
+  flex: 1;
+  max-width: 3px;
+  border-radius: 99px;
+  background: var(--wa-wave);
+  transition: background .12s ease;
+}
+.wa156-vn-bar.lit {
+  background: var(--wa-wave-active);
+}
+.wa156-vn-dot {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--wa-dot);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 6px rgba(83, 189, 235, 0.7);
+  pointer-events: none;
+}
+.wa156-vn-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--wa-meta);
+  line-height: 1;
+}
+
+/* Meta Row + Blue Double Checks */
+.wa156-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--wa-meta);
+}
+.wa156-time-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  direction: rtl;
+}
+.wa156-ticks {
+  width: 15px;
+  height: 15px;
+  color: var(--wa-dot);
+  display: inline-block;
+  vertical-align: middle;
+}
+.wa156-act-btn {
+  border: none;
+  background: transparent;
+  color: var(--wa-meta);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.wa156-act-btn:hover { background: rgba(255, 255, 255, 0.10); color: var(--wa-me-text); }
+
+/* Authentic WhatsApp Bottom Composer */
+.wa156-composer-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  padding: 7px 8px 9px;
+  background: var(--wa-comp-bg);
+  flex-shrink: 0;
+}
+.wa156-pill {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border-radius: 24px;
+  background: var(--wa-pill-bg);
+  color: var(--wa-pill-text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.wa156-pill input {
+  flex: 1;
+  min-width: 0;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--wa-pill-text) !important;
+  font-size: 14px !important;
+  padding: 6px 4px !important;
+  backdrop-filter: none !important;
+}
+.wa156-pill input::placeholder { color: var(--wa-meta); }
+.wa156-pill-ico {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: var(--wa-meta);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  padding: 0;
+}
+.wa156-pill-ico:active { background: rgba(255, 255, 255, 0.10); }
+.wa156-pill-ico svg { width: 21px; height: 21px; }
+.wa156-rec-strip {
+  display: none;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #f87171;
+}
+.wa156-rec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  display: inline-block;
+  animation: wa156Blink 1s infinite;
+}
+@keyframes wa156Blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.wa156-pill.recording .wa156-normal-comp { display: none !important; }
+.wa156-pill.recording .wa156-rec-strip { display: flex !important; }
+
+.wa156-fab-action {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: var(--wa-accent);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+  transition: transform .13s ease, background .15s ease;
+}
+.wa156-fab-action:active { transform: scale(0.92); }
+.wa156-fab-action.recording { background: #dc2626; animation: v15Pulse 1s infinite; }
+.wa156-fab-action svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* Keep toast away from bottom WhatsApp composer */
+.toast {
+  top: 66px !important;
+  bottom: auto !important;
+  transform: translateX(-50%) translateY(-16px) !important;
+}
+.toast.show {
+  transform: translateX(-50%) translateY(0) !important;
+}
+
   </style>
 </head>
 <body>
@@ -565,7 +1103,7 @@
       <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
       <div class="brand-text">
         <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.5 • قروب الطلبات المؤكدة الدفع</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.6 • قروب الطلبات المؤكدة الدفع</div>
       </div>
       <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
         <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
@@ -906,6 +1444,186 @@
       const BINARY_CHUNK_BYTES = 380 * 1024;
       const fileBlobCache = new Map();
       let supReplyDraft = null;
+
+  /* ---------- V15.6 AUTHENTIC WHATSAPP THEME + VOICE WAVEFORM ENGINE ---------- */
+  const LS_WA_THEME = 'st_wa_chat_theme_v156';
+  const WA_THEMES = {
+    wa_dark:    { name: 'واتساب داكن',  light: false, bg: '#0b141a', head: '#1f2c34', headText: '#e9edef', me: '#005c4b', meText: '#e9edef', them: '#202c33', themText: '#e9edef', accent: '#00a884', dot: '#53bdeb', comp: '#0b141a', pill: '#2a3942', pillText: '#e9edef' },
+    wa_light:   { name: 'واتساب نهاري', light: true,  bg: '#efeae2', head: '#008069', headText: '#ffffff', me: '#d9fdd3', meText: '#111b21', them: '#ffffff', themText: '#111b21', accent: '#00a884', dot: '#53bdeb', comp: '#f0f2f5', pill: '#ffffff', pillText: '#111b21' },
+    st_royal:   { name: 'ملكي عنابي',   light: false, bg: '#140b12', head: '#4f0c20', headText: '#fff8e7', me: '#7a1838', meText: '#fff8e7', them: '#251722', themText: '#f8fafc', accent: '#c6932f', dot: '#f7d67e', comp: '#140b12', pill: '#2a1a26', pillText: '#fff8e7' },
+    navy_blue:  { name: 'أزرق ليلي',    light: false, bg: '#0b1324', head: '#172554', headText: '#f1f5f9', me: '#1d4ed8', meText: '#ffffff', them: '#1e293b', themText: '#f1f5f9', accent: '#2563eb', dot: '#38bdf8', comp: '#0b1324', pill: '#1e293b', pillText: '#f1f5f9' },
+    plum_lux:   { name: 'بنفسجي فاخر',  light: false, bg: '#130e24', head: '#2e1065', headText: '#f5f3ff', me: '#6d28d9', meText: '#ffffff', them: '#241c3d', themText: '#f5f3ff', accent: '#7c3aed', dot: '#c4b5fd', comp: '#130e24', pill: '#241c3d', pillText: '#f5f3ff' },
+    soft_rose:  { name: 'وردي ناعم',    light: true,  bg: '#faf0f5', head: '#9d174d', headText: '#ffffff', me: '#fce7f3', meText: '#3b0722', them: '#ffffff', themText: '#1f2937', accent: '#db2777', dot: '#ec4899', comp: '#f8e6ef', pill: '#ffffff', pillText: '#1f2937' }
+  };
+
+  const WA_SVG_MIC = '<svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>';
+  const WA_SVG_SEND = '<svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+  const WA_SVG_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  const WA_SVG_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+  const WA_SVG_CLIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>';
+  const WA_SVG_CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+  const WA_SVG_TICKS = '<svg class="wa156-ticks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12.5l4.2 4.2L14 8.4"/><path d="M8.5 12.5l4.2 4.2L21 8.4"/></svg>';
+  const WA_SVG_MINI_MIC = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>';
+
+  function waGetThemePref() {
+    try { return Object.assign({ key: 'wa_dark', customMe: '', customBg: '' }, JSON.parse(localStorage.getItem(LS_WA_THEME) || '{}')); }
+    catch (e) { return { key: 'wa_dark', customMe: '', customBg: '' }; }
+  }
+  function waSaveThemePref(obj) {
+    try { localStorage.setItem(LS_WA_THEME, JSON.stringify(obj)); } catch (e) {}
+  }
+  function waApplyThemeToAllShells() {
+    const pref = waGetThemePref();
+    const t = WA_THEMES[pref.key] || WA_THEMES.wa_dark;
+    const meBg = pref.customMe || t.me;
+    const bgCol = pref.customBg || t.bg;
+    document.querySelectorAll('.wa156-shell').forEach(sh => {
+      sh.classList.toggle('wa-light', Boolean(t.light && !pref.customBg));
+      sh.style.setProperty('--wa-bg', bgCol);
+      sh.style.setProperty('--wa-head', t.head);
+      sh.style.setProperty('--wa-head-text', t.headText);
+      sh.style.setProperty('--wa-me-bg', meBg);
+      sh.style.setProperty('--wa-me-text', pref.customMe ? '#ffffff' : t.meText);
+      sh.style.setProperty('--wa-them-bg', t.them);
+      sh.style.setProperty('--wa-them-text', t.themText);
+      sh.style.setProperty('--wa-accent', t.accent);
+      sh.style.setProperty('--wa-dot', t.dot);
+      sh.style.setProperty('--wa-comp-bg', t.comp);
+      sh.style.setProperty('--wa-pill-bg', t.pill);
+      sh.style.setProperty('--wa-pill-text', t.pillText);
+    });
+    document.querySelectorAll('.wa156-swatch').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-wath') === pref.key && !pref.customMe && !pref.customBg);
+    });
+  }
+  function waBuildThemePanelHtml() {
+    const pref = waGetThemePref();
+    const cur = WA_THEMES[pref.key] || WA_THEMES.wa_dark;
+    return `
+      <div class="wa156-theme-panel">
+        <div class="wa156-swatches">
+          ${Object.keys(WA_THEMES).map(k => {
+            const t = WA_THEMES[k];
+            return `<button type="button" class="wa156-swatch ${pref.key === k && !pref.customMe ? 'active' : ''}" data-wath="${k}" onclick="wa156PickTheme('${k}')"><span class="wa156-sw-dot" style="background:${t.me};"></span>${t.name}</button>`;
+          }).join('')}
+        </div>
+        <div class="wa156-custom-row">
+          <label>🎨 لون رسائلي: <input type="color" value="${pref.customMe || cur.me}" oninput="wa156PickCustomColor('me', this.value)"></label>
+          <label>🖼️ لون الخلفية: <input type="color" value="${pref.customBg || cur.bg}" oninput="wa156PickCustomColor('bg', this.value)"></label>
+          <button type="button" class="wa156-hbtn pill" onclick="wa156ToggleThemePanel(this)">✓ تم</button>
+        </div>
+      </div>
+    `;
+  }
+  window.wa156ToggleThemePanel = function (btnEl) {
+    const sh = btnEl && btnEl.closest ? btnEl.closest('.wa156-shell') : document.querySelector('.wa156-shell');
+    const p = sh ? sh.querySelector('.wa156-theme-panel') : document.querySelector('.wa156-theme-panel');
+    if (p) p.classList.toggle('open');
+  };
+  window.wa156PickTheme = function (key) {
+    waSaveThemePref({ key: key || 'wa_dark', customMe: '', customBg: '' });
+    waApplyThemeToAllShells();
+  };
+  window.wa156PickCustomColor = function (part, hex) {
+    const pref = waGetThemePref();
+    if (part === 'me') pref.customMe = hex;
+    else pref.customBg = hex;
+    waSaveThemePref(pref);
+    waApplyThemeToAllShells();
+  };
+
+  /* ---------- WHATSAPP AUDIO WAVEFORM ENGINE (1-ACTIVE PLAYER + SEEK + SPEED) ---------- */
+  const waAudioMap = new Map();
+  let waPlayingId = '';
+  const waSpeeds = [1, 1.5, 2];
+
+  function waFmtDur(sec) {
+    const s = Math.max(0, Math.round(Number(sec || 0)));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m + ':' + (r < 10 ? '0' + r : r);
+  }
+  function waParseInitialDur(m) {
+    const mt = String((m && m.text) || '').match(/(\d+)\s*ث/);
+    if (mt) return waFmtDur(Number(mt[1]));
+    return '0:05';
+  }
+  function waBuildBarsHtml(seedId) {
+    let h = 2166136261;
+    const s = String(seedId || 'msg');
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    const bars = [];
+    for (let i = 0; i < 28; i++) {
+      h = Math.imul(h ^ (i * 31 + 17), 16777619);
+      const pct = 22 + (Math.abs(h) % 74);
+      bars.push(`<span class="wa156-vn-bar" style="height:${pct}%;"></span>`);
+    }
+    return bars.join('');
+  }
+  function waSyncVoiceUI(msgId) {
+    const el = document.querySelector(`.wa156-vn[data-vn-id="${CSS.escape ? CSS.escape(msgId) : msgId}"]`);
+    const audio = waAudioMap.get(msgId);
+    if (!el || !audio) return;
+    const isPlay = !audio.paused && !audio.ended;
+    el.classList.toggle('playing', isPlay);
+    const playBtn = el.querySelector('.wa156-vn-play');
+    if (playBtn) playBtn.innerHTML = isPlay ? WA_SVG_PAUSE : WA_SVG_PLAY;
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : 0;
+    const cur = audio.currentTime || 0;
+    const ratio = dur > 0 ? Math.min(1, Math.max(0, cur / dur)) : 0;
+    const dot = el.querySelector('.wa156-vn-dot');
+    if (dot) dot.style.left = (ratio * 100).toFixed(1) + '%';
+    const bars = el.querySelectorAll('.wa156-vn-bar');
+    const litCount = Math.round(ratio * bars.length);
+    bars.forEach((b, idx) => b.classList.toggle('lit', idx < litCount));
+    const durEl = el.querySelector('.wa156-vn-dur');
+    if (durEl) durEl.textContent = isPlay ? waFmtDur(cur) : (dur > 0 ? waFmtDur(dur) : durEl.getAttribute('data-init') || '0:05');
+    const spdEl = el.querySelector('.wa156-vn-speed');
+    if (spdEl) spdEl.textContent = (audio.playbackRate || 1) + 'x';
+  }
+  window.wa156ToggleVoice = function (msgId, srcGetter) {
+    let audio = waAudioMap.get(msgId);
+    if (!audio) {
+      const src = typeof srcGetter === 'function' ? srcGetter() : '';
+      if (!src) return;
+      audio = new Audio(src);
+      audio.preload = 'metadata';
+      audio.addEventListener('timeupdate', () => waSyncVoiceUI(msgId));
+      audio.addEventListener('loadedmetadata', () => waSyncVoiceUI(msgId));
+      audio.addEventListener('ended', () => { audio.currentTime = 0; waPlayingId = ''; waSyncVoiceUI(msgId); });
+      waAudioMap.set(msgId, audio);
+    }
+    if (!audio.paused) {
+      audio.pause();
+      waPlayingId = '';
+      waSyncVoiceUI(msgId);
+      return;
+    }
+    if (waPlayingId && waPlayingId !== msgId) {
+      const prev = waAudioMap.get(waPlayingId);
+      if (prev) { prev.pause(); waSyncVoiceUI(waPlayingId); }
+    }
+    waPlayingId = msgId;
+    audio.play().catch(() => {});
+    waSyncVoiceUI(msgId);
+  };
+  window.wa156SeekVoice = function (ev, msgId) {
+    const wave = ev.currentTarget;
+    const audio = waAudioMap.get(msgId);
+    if (!wave || !audio || !audio.duration || !isFinite(audio.duration)) return;
+    const rect = wave.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width));
+    audio.currentTime = ratio * audio.duration;
+    waSyncVoiceUI(msgId);
+  };
+  window.wa156CycleSpeed = function (msgId) {
+    const audio = waAudioMap.get(msgId);
+    if (!audio) return;
+    const idx = waSpeeds.indexOf(audio.playbackRate || 1);
+    audio.playbackRate = waSpeeds[(idx + 1) % waSpeeds.length];
+    waSyncVoiceUI(msgId);
+  };
+
 
       function fmtBytes(bytes) {
         const n = Number(bytes || 0);
@@ -1538,7 +2256,7 @@
         document.getElementById('bottomNav').style.display = 'flex';
         document.getElementById('pinnedBar').style.display = 'grid';
         document.getElementById('topLogoutBtn').style.display = 'flex';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.5`;
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.6`;
         syncTopSupUI();
         renderWatermark();
         subscribeAdminChat();
@@ -1704,29 +2422,44 @@
         } catch (e) { toast('❌ تعذر الحذف'); }
       };
 
+
+      window.supToggleVoice = function (msgId) {
+        window.wa156ToggleVoice(msgId, () => {
+          const m = (chatMsgs || []).find(x => x.id === msgId);
+          return m ? m.audioData : '';
+        });
+      };
+
       function paintChatMessages() {
         const wrap = document.getElementById('supWaMsgs');
         if (!wrap) return;
         const visible = (chatMsgs || []).filter(m => !m.deletedForUsers);
         if (!visible.length) {
-          wrap.innerHTML = '<div class="empty">💬 محادثة مباشرة مع إدارة سكاي تايتن (موسى) — يدعم الصور وملفات PDF حتى 25MB والتسجيل الصوتي والرد والحذف الفوري.</div>';
+          wrap.innerHTML = '<div class="empty" style="color:var(--wa-meta);">💬 ابدأ المحادثة المباشرة مع إدارة سكاي تايتن (موسى) — صور، ملفات PDF حتى 25MB، وتسجيل صوتي بشكل واتساب الأصلي.</div>';
           return;
         }
+        const myAva = getSupplierAvatar();
         wrap.innerHTML = visible.map(m => {
           const isMe = (m.senderRole !== 'admin');
           const hasFile = Boolean(m.fileData || (m.fileRef && m.fileRef.fileId));
+          const hasVoice = Boolean(m.audioData);
           const fSize = m.fileSize || (m.fileRef && m.fileRef.size) || 0;
           const fName = m.fileName || (m.fileRef && m.fileRef.name) || 'ملف PDF';
+          const isAutoVoiceTxt = hasVoice && /^🎤\s*رسالة صوتية/.test(String(m.text || '').trim());
+          const initDur = waParseInitialDur(m);
+          const avaHtml = isMe
+            ? (myAva ? `<img src="${myAva}" alt="me">` : '🏪')
+            : '👑';
           return `
-            <div class="wa-bubble ${isMe ? 'me' : 'them'}">
-              ${!isMe ? '<div style="font-size:10.5px; font-weight:900; color:#b45309; margin-bottom:2px;">👑 إدارة سكاي تايتن</div>' : ''}
-              ${m.replyTo ? `<div class="v155-quote-box"><strong>↩️ ${esc(m.replyTo.senderName)}</strong><div>${esc(m.replyTo.preview)}</div></div>` : ''}
-              ${m.text ? `<div>${esc(m.text).replace(/\n/g, '<br>')}</div>` : ''}
+            <div class="wa156-bubble ${isMe ? 'me' : 'them'} ${hasVoice ? 'has-vn' : ''}">
+              ${!isMe ? '<div class="wa156-sender">👑 إدارة سكاي تايتن</div>' : ''}
+              ${m.replyTo ? `<div class="wa156-quote"><strong>${esc(m.replyTo.senderName)}</strong><div>${esc(m.replyTo.preview)}</div></div>` : ''}
+              ${(m.text && !isAutoVoiceTxt) ? `<div>${esc(m.text).replace(/\n/g, '<br>')}</div>` : ''}
               ${m.imgData ? `
                 <img class="wa-img" src="${m.imgData}" onclick="previewImg(this.src,'صورة من المحادثة')">
                 <div class="v152-media-bar">
                   <button type="button" class="v152-mbtn save" onclick="handleSupChatMedia('${esc(m.id)}','img','save')">⬇️ حفظ</button>
-                  <button type="button" class="v152-mbtn" onclick="previewImg(this.closest('.wa-bubble').querySelector('.wa-img').src,'صورة من المحادثة')">🔍 تكبير</button>
+                  <button type="button" class="v152-mbtn" onclick="previewImg(this.closest('.wa156-bubble').querySelector('.wa-img').src,'صورة من المحادثة')">🔍 تكبير</button>
                   <button type="button" class="v152-mbtn" onclick="handleSupChatMedia('${esc(m.id)}','img','share')">📤 مشاركة</button>
                 </div>
               ` : ''}
@@ -1736,7 +2469,7 @@
                     <span style="font-size:20px;">📄</span>
                     <div style="min-width:0; flex:1;">
                       <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(fName)}</div>
-                      ${fSize ? `<span class="v152-file-size">${fmtBytes(fSize)} ${m.fileRef ? '• سحابة 25MB ☁️' : ''}</span>` : ''}
+                      ${fSize ? `<span class="v152-file-size">${fmtBytes(fSize)} ${m.fileRef ? '• 25MB ☁️' : ''}</span>` : ''}
                     </div>
                   </div>
                   <div class="v152-media-bar">
@@ -1746,17 +2479,34 @@
                   </div>
                 </div>
               ` : ''}
-              ${m.audioData ? `
-                <audio class="wa-audio" controls preload="metadata" src="${m.audioData}"></audio>
-                <div class="v152-media-bar">
-                  <button type="button" class="v152-mbtn save" onclick="handleSupChatMedia('${esc(m.id)}','audio','save')">⬇️ حفظ الصوت</button>
+              ${hasVoice ? `
+                <div class="wa156-vn" data-vn-id="${esc(m.id)}">
+                  <button type="button" class="wa156-vn-play" onclick="supToggleVoice('${esc(m.id)}')" title="تشغيل / إيقاف">${WA_SVG_PLAY}</button>
+                  <div class="wa156-vn-center">
+                    <div class="wa156-vn-wave" onclick="wa156SeekVoice(event,'${esc(m.id)}')">
+                      ${waBuildBarsHtml(m.id)}
+                      <span class="wa156-vn-dot"></span>
+                    </div>
+                    <div class="wa156-vn-foot">
+                      <span class="wa156-vn-dur" data-init="${esc(initDur)}">${esc(initDur)}</span>
+                      <button type="button" class="wa156-act-btn" onclick="handleSupChatMedia('${esc(m.id)}','audio','save')" title="حفظ الصوت">⬇️</button>
+                    </div>
+                  </div>
+                  <div class="wa156-vn-ava-wrap" onclick="wa156CycleSpeed('${esc(m.id)}')" title="تغيير السرعة 1x / 1.5x / 2x">
+                    <div class="wa156-vn-ava">${avaHtml}</div>
+                    <span class="wa156-vn-mic-badge">${WA_SVG_MINI_MIC}</span>
+                    <span class="wa156-vn-speed">1x</span>
+                  </div>
                 </div>
               ` : ''}
-              <div class="wa-meta">
-                <span>${fmtTime(m.createdAt)} ${isMe ? '✓✓' : ''}</span>
-                <span style="display:inline-flex; gap:5px;">
-                  <button type="button" class="v155-msg-act" onclick="replySupMsg('${esc(m.id)}')" title="رد">↩️</button>
-                  ${isMe ? `<button type="button" class="v155-msg-act" onclick="deleteSupMsg('${esc(m.id)}')" title="حذف">🗑️</button>` : ''}
+              <div class="wa156-meta">
+                <span style="display:inline-flex; gap:4px; align-items:center;">
+                  <button type="button" class="wa156-act-btn" onclick="replySupMsg('${esc(m.id)}')" title="رد">↩️</button>
+                  ${isMe ? `<button type="button" class="wa156-act-btn" onclick="deleteSupMsg('${esc(m.id)}')" title="حذف">🗑️</button>` : ''}
+                </span>
+                <span class="wa156-time-grp">
+                  <span>${fmtTime(m.createdAt)}</span>
+                  ${isMe ? WA_SVG_TICKS : ''}
                 </span>
               </div>
             </div>
@@ -1765,7 +2515,7 @@
         wrap.scrollTop = wrap.scrollHeight;
       }
 
-            /* ---------- IMAGE COMPRESSION & HELPERS ---------- */
+                  /* ---------- IMAGE COMPRESSION & HELPERS ---------- */
       function compressImage(file, maxDim, q) {
         return new Promise((resolve) => {
           const r = new FileReader();
@@ -1874,7 +2624,7 @@
           `✅ *صدرت اليوم:* ${todayDone.length} تأشيرة\n` +
           `⚙️ *قيد التنفيذ حالياً:* ${mineNow.length} طلب\n` +
           (lines ? `━━━━━━━━━━━━━━━━━━\n${lines}\n` : '') +
-          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.5 ✅`;
+          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.6 ✅`;
         const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
         window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
       };
@@ -2287,53 +3037,119 @@
           `;
         } else if (activeTab === 'chat') {
           listEl.innerHTML = `
-            <div class="wa-shell">
-              <div class="wa-head">
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <div style="width:36px;height:36px;border-radius:50%;background:#fff;color:#075e54;display:flex;align-items:center;justify-content:center;font-size:18px;">👑</div>
-                  <div>
-                    <div style="font-size:13.5px; font-weight:900;">الإدارة — سكاي تايتن | سكاي تورز</div>
-                    <div style="font-size:10.5px; opacity:0.9;">محادثة مباشرة • صور، PDF (حتى 25MB) وصوت + حفظ فوري</div>
+            <div class="wa156-shell" style="height:calc(100vh - 178px); min-height:420px; border-radius:18px; border:1px solid var(--glass-border);">
+              <div class="wa156-head">
+                <div class="wa156-head-left">
+                  <div class="wa156-head-ava">👑</div>
+                  <div style="min-width:0;">
+                    <div class="wa156-head-title">الإدارة — سكاي تايتن | سكاي تورز</div>
+                    <div class="wa156-head-sub">متصل الآن • صور وPDF (25MB) ورسائل صوتية</div>
                   </div>
                 </div>
-                <button type="button" class="ord-btn" style="background:rgba(255,255,255,0.18); color:#fff; border:none;" onclick="openManagerWa()">📲 واتساب</button>
+                <div style="display:flex; align-items:center; gap:5px;">
+                  <button type="button" class="wa156-hbtn" onclick="wa156ToggleThemePanel(this)" title="تغيير ألوان المحادثة">🎨</button>
+                  <button type="button" class="wa156-hbtn pill" onclick="openManagerWa()">📲 واتساب</button>
+                </div>
               </div>
-              <div class="wa-msgs" id="supWaMsgs"></div>
+              ${waBuildThemePanelHtml()}
+              <div class="wa156-msgs" id="supWaMsgs"></div>
               <div class="v155-reply-preview" id="supReplyPreview"></div>
-              <div class="v154-qreplies">
+              <div class="v154-qreplies" style="background:var(--wa-comp-bg); border-top:1px solid var(--wa-border);">
                 <button type="button" class="v154-qr-chip" onclick="sendQuickReply('✅ تم استلام الطلب وجاري التدقيق الآن')">✅ تم الاستلام</button>
                 <button type="button" class="v154-qr-chip" onclick="sendQuickReply('📤 تم رفع الطلب على منصة العمرة بانتظار الصدور')">📤 مرفوع على المنصة</button>
                 <button type="button" class="v154-qr-chip" onclick="sendQuickReply('🎉 صدرت التأشيرة بنجاح وتم رفعها داخل الطلب')">🎉 صدرت التأشيرة</button>
-                <button type="button" class="v154-qr-chip" onclick="sendQuickReply('⚠️ يرجى إرسال صورة جواز سفر أوضح للمعتمر')">⚠️ نحتاج جواز أوضح</button>
+                <button type="button" class="v154-qr-chip" onclick="sendQuickReply('⚠️ يرجى إرسال صورة جواز سفر أوضح للمعتمر')">⚠️ جواز أوضح</button>
               </div>
-              <div class="wa-composer">
-                <button type="button" class="wa-tool" id="supImgBtn" title="صورة">🖼️</button>
-                <button type="button" class="wa-tool" id="supPdfBtn" title="ملف PDF">📎</button>
-                <button type="button" class="wa-tool" id="supMicBtn" title="تسجيل صوتي">🎤</button>
-                <input type="text" id="supChatInp" placeholder="اكتب رسالتك للإدارة..." style="border-radius:20px; padding:9px 12px;">
-                <button type="button" class="wa-send" id="supSendBtn">➤</button>
+              <div class="wa156-composer-bar">
+                <div class="wa156-pill" id="supWaPill">
+                  <input type="text" class="wa156-normal-comp" id="supChatInp" placeholder="مراسلة...">
+                  <button type="button" class="wa156-pill-ico wa156-normal-comp" id="supPdfBtn" title="إرسال ملف PDF حتى 25MB">${WA_SVG_CLIP}</button>
+                  <button type="button" class="wa156-pill-ico wa156-normal-comp" id="supImgBtn" title="إرسال صورة">${WA_SVG_CAM}</button>
+                  <div class="wa156-rec-strip">
+                    <span style="display:inline-flex; align-items:center; gap:7px;"><span class="wa156-rec-dot"></span><span id="supRecTimer">0:00</span> جاري التسجيل...</span>
+                    <button type="button" class="wa156-hbtn pill" id="supRecCancelBtn" style="background:rgba(239,68,68,0.18); color:#fca5a5;">🗑️ إلغاء</button>
+                  </div>
+                </div>
+                <button type="button" class="wa156-fab-action" id="supActionBtn" title="تسجيل صوتي / إرسال">${WA_SVG_MIC}</button>
                 <input type="file" id="supImgInp" accept="image/*" style="display:none;">
                 <input type="file" id="supPdfInp" accept=".pdf,application/pdf,image/*" style="display:none;">
               </div>
             </div>
           `;
+          waApplyThemeToAllShells();
           paintChatMessages();
+
           const inp = document.getElementById('supChatInp');
-          const doSend = async () => {
+          const pill = document.getElementById('supWaPill');
+          const actBtn = document.getElementById('supActionBtn');
+          const recTimerEl = document.getElementById('supRecTimer');
+          let cancelRecFlag = false;
+
+          const syncFabIcon = () => {
+            if (mediaRec && mediaRec.state === 'recording') {
+              actBtn.innerHTML = WA_SVG_SEND;
+              actBtn.classList.add('recording');
+              return;
+            }
+            actBtn.classList.remove('recording');
+            actBtn.innerHTML = (inp.value || '').trim() ? WA_SVG_SEND : WA_SVG_MIC;
+          };
+          inp.addEventListener('input', syncFabIcon);
+
+          const doSendText = async () => {
             const t = (inp.value || '').trim();
             if (!t) return;
             inp.value = '';
+            syncFabIcon();
             await sendSupplierChatMsg({ text: t });
           };
-          document.getElementById('supSendBtn').onclick = doSend;
-          inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); doSend(); } };
+          inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); doSendText(); } };
+
+          document.getElementById('supRecCancelBtn').onclick = () => {
+            cancelRecFlag = true;
+            if (mediaRec && mediaRec.state === 'recording') mediaRec.stop();
+          };
+
+          actBtn.onclick = async () => {
+            if ((inp.value || '').trim()) { await doSendText(); return; }
+            if (mediaRec && mediaRec.state === 'recording') { cancelRecFlag = false; mediaRec.stop(); return; }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('⚠️ التسجيل الصوتي غير مدعوم في هذا المتصفح'); return; }
+            try {
+              const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+              recChunks = []; recSec = 0; cancelRecFlag = false;
+              const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+              mediaRec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 24000 }) : new MediaRecorder(stream);
+              pill.classList.add('recording');
+              if (recTimerEl) recTimerEl.textContent = '0:00';
+              syncFabIcon();
+              recTimer = setInterval(() => {
+                recSec++;
+                if (recTimerEl) recTimerEl.textContent = waFmtDur(recSec);
+                if (recSec >= 45 && mediaRec.state === 'recording') mediaRec.stop();
+              }, 1000);
+              mediaRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+              mediaRec.onstop = () => {
+                clearInterval(recTimer);
+                pill.classList.remove('recording');
+                stream.getTracks().forEach(t => t.stop());
+                syncFabIcon();
+                if (cancelRecFlag) { toast('🗑️ تم إلغاء التسجيل الصوتي'); return; }
+                const blob = new Blob(recChunks, { type: mediaRec.mimeType || 'audio/webm' });
+                if (blob.size > 400000) { toast('⚠️ التسجيل طويل جداً — اجعله أقل من 40 ثانية'); return; }
+                const r = new FileReader();
+                r.onload = () => sendSupplierChatMsg({ audioData: String(r.result || ''), text: `🎤 رسالة صوتية (${recSec || 1}ث)` });
+                r.readAsDataURL(blob);
+              };
+              mediaRec.start();
+            } catch (e) { toast('⚠️ اسمح بصلاحية الميكروفون للتسجيل'); }
+          };
 
           const imgInp = document.getElementById('supImgInp');
           document.getElementById('supImgBtn').onclick = () => imgInp.click();
           imgInp.onchange = async () => {
             const f = imgInp.files && imgInp.files[0]; if (!f) return;
             toast('⏳ جاري إرسال الصورة...');
-            await sendSupplierChatMsg({ imgData: await compressImage(f, 900, 0.72) });
+            await sendSupplierChatMsg({ imgData: await compressImage(f, 960, 0.74) });
             imgInp.value = '';
           };
 
@@ -2359,31 +3175,6 @@
               if (ok) toast(`✅ تم إرسال الملف بنجاح (${fmtBytes(up.size)})!`);
             } catch (e) { toast('❌ تعذر رفع الملف: ' + ((e && e.message) || '')); }
             pdfInp.value = '';
-          };
-
-          const micBtn = document.getElementById('supMicBtn');
-          micBtn.onclick = async () => {
-            if (mediaRec && mediaRec.state === 'recording') { mediaRec.stop(); return; }
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('⚠️ التسجيل الصوتي غير مدعوم في هذا المتصفح'); return; }
-            try {
-              const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-              recChunks = []; recSec = 0;
-              mediaRec = new MediaRecorder(stream);
-              micBtn.classList.add('rec'); micBtn.textContent = '⏹️';
-              toast('🎤 جاري التسجيل... اضغط ⏹️ للإرسال');
-              recTimer = setInterval(() => { recSec++; if (recSec >= 40 && mediaRec.state === 'recording') mediaRec.stop(); }, 1000);
-              mediaRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
-              mediaRec.onstop = () => {
-                clearInterval(recTimer);
-                micBtn.classList.remove('rec'); micBtn.textContent = '🎤';
-                stream.getTracks().forEach(t => t.stop());
-                const blob = new Blob(recChunks, { type: mediaRec.mimeType || 'audio/webm' });
-                const r = new FileReader();
-                r.onload = () => sendSupplierChatMsg({ audioData: String(r.result || ''), text: `🎤 رسالة صوتية (${recSec || 1}ث)` });
-                r.readAsDataURL(blob);
-              };
-              mediaRec.start();
-            } catch (e) { toast('⚠️ اسمح بصلاحية الميكروفون للتسجيل'); }
           };
         } else if (activeTab === 'profile') {
           const ava = getSupplierAvatar();
