@@ -527,6 +527,25 @@
       .card, .item-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
     }
 
+  
+    /* V15.5 SUPPLIER CHAT REPLY + INSTANT DELETE (SECRET ADMIN ARCHIVE) */
+    .v155-reply-preview {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 10px; background: rgba(13,122,91,0.12);
+      border-top: 1px solid rgba(13,122,91,0.25); border-right: 3.5px solid #0d7a5b;
+      font-size: 11.5px; color: var(--text);
+    }
+    .v155-quote-box {
+      padding: 5px 8px; border-radius: 9px; background: rgba(0,0,0,0.07);
+      border-right: 3px solid #0d7a5b; font-size: 11px; margin-bottom: 5px;
+    }
+    body.dark .v155-quote-box { background: rgba(255,255,255,0.08); }
+    .v155-msg-act {
+      border: none; background: transparent; cursor: pointer; font-size: 12px;
+      padding: 1px 3px; opacity: 0.72;
+    }
+    .v155-msg-act:hover { opacity: 1; }
+
   </style>
 </head>
 <body>
@@ -546,7 +565,7 @@
       <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
       <div class="brand-text">
         <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.4 • قروب الطلبات المؤكدة الدفع</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.5 • قروب الطلبات المؤكدة الدفع</div>
       </div>
       <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
         <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
@@ -734,7 +753,7 @@
       </div>
       <label>ملاحظة للإدارة والمسوّق (اختياري)</label>
       <input type="text" id="visaNoteInp" placeholder="مثال: تم الإصدار بنجاح وجاهز للسفر...">
-      <label>📎 رفع ملف أو صورة التأشيرة الصادرة (PDF حتى 15MB أو صورة)</label>
+      <label>📎 رفع ملف أو صورة التأشيرة الصادرة (PDF حتى 25MB أو صورة)</label>
       <input type="file" id="visaFileInp" accept="image/*,.pdf,application/pdf">
       <div id="visaFileInfo" style="font-size:11.5px; color:var(--green); font-weight:800; margin-top:5px;"></div>
       <div class="row-actions" style="margin-top:12px;">
@@ -882,10 +901,11 @@
       let stagedVisaData = '';
       let stagedVisaRef = null;
       let stagedVisaName = '';
-      const MAX_CLOUD_FILE_BYTES = 15 * 1024 * 1024;
-      const INLINE_DATAURL_MAX = 320000;
-      const CHUNK_CHARS = 520000;
+      const MAX_CLOUD_FILE_BYTES = 25 * 1024 * 1024;
+      const INLINE_BYTES_MAX = 210 * 1024;
+      const BINARY_CHUNK_BYTES = 380 * 1024;
       const fileBlobCache = new Map();
+      let supReplyDraft = null;
 
       function fmtBytes(bytes) {
         const n = Number(bytes || 0);
@@ -901,16 +921,19 @@
         return clean;
       }
 
+      function b64ToUint8(b64) {
+        const bstr = atob(b64);
+        const len = bstr.length;
+        const u8 = new Uint8Array(len);
+        for (let i = 0; i < len; i++) u8[i] = bstr.charCodeAt(i);
+        return u8;
+      }
+
       function dataUrlToBlob(dataUrl, fallbackMime) {
         const s = String(dataUrl || '');
         const m = s.match(/^data:([^;]+);base64,(.*)$/s);
         if (!m) return new Blob([s], { type: fallbackMime || 'application/octet-stream' });
-        const mime = m[1] || fallbackMime || 'application/octet-stream';
-        const bstr = atob(m[2]);
-        const len = bstr.length;
-        const u8 = new Uint8Array(len);
-        for (let i = 0; i < len; i++) u8[i] = bstr.charCodeAt(i);
-        return new Blob([u8], { type: mime });
+        return new Blob([b64ToUint8(m[2])], { type: m[1] || fallbackMime || 'application/octet-stream' });
       }
 
       async function srcToBlob(src, fallbackMime) {
@@ -931,7 +954,7 @@
         setTimeout(() => {
           try { a.remove(); } catch (e) {}
           try { URL.revokeObjectURL(url); } catch (e) {}
-        }, 10000);
+        }, 12000);
       }
 
       async function shareOrDownloadBlob(blob, filename, title) {
@@ -961,45 +984,71 @@
         });
       }
 
+      function blobSliceToBase64(sliceBlob) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => {
+            const res = String(r.result || '');
+            const idx = res.indexOf(',');
+            resolve(idx >= 0 ? res.slice(idx + 1) : res);
+          };
+          r.onerror = () => reject(new Error('slice_read_error'));
+          r.readAsDataURL(sliceBlob);
+        });
+      }
+
+      async function retryAsync(fn, tries) {
+        let lastErr;
+        for (let a = 1; a <= (tries || 3); a++) {
+          try { return await fn(); }
+          catch (e) {
+            lastErr = e;
+            if (a < (tries || 3)) await new Promise(r => setTimeout(r, a * 650));
+          }
+        }
+        throw lastErr;
+      }
+
       async function uploadFileSmartToCloud(file, onPct) {
         if (!file) throw new Error('لا يوجد ملف');
         if (file.size > MAX_CLOUD_FILE_BYTES) {
-          throw new Error(`حجم الملف (${fmtBytes(file.size)}) أكبر من الحد الأقصى (15 MB)`);
+          throw new Error(`حجم الملف (${fmtBytes(file.size)}) أكبر من الحد الأقصى (25 MB)`);
         }
         if (!db) throw new Error('لا يوجد اتصال بالسحابة');
-        const dataUrl = await readFileDataUrl(file);
         const mime = file.type || (file.name && file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream');
         const name = file.name || 'document.pdf';
 
-        if (dataUrl.length <= INLINE_DATAURL_MAX) {
+        if (file.size <= INLINE_BYTES_MAX) {
+          const dataUrl = await readFileDataUrl(file);
           if (onPct) onPct(100);
           return { inlineData: dataUrl, fileRef: null, name, mime, size: file.size };
         }
 
-        const total = Math.ceil(dataUrl.length / CHUNK_CHARS);
-        const fileId = 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        const total = Math.ceil(file.size / BINARY_CHUNK_BYTES);
+        const fileId = 'f25_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
         const col = db.collection('umrah_chats').doc('__files__').collection('messages');
         let done = 0;
 
-        for (let i = 0; i < total; i += 3) {
+        for (let i = 0; i < total; i += 2) {
           const jobs = [];
-          for (let j = i; j < Math.min(total, i + 3); j++) {
-            const part = dataUrl.slice(j * CHUNK_CHARS, (j + 1) * CHUNK_CHARS);
-            jobs.push(
-              col.doc(fileId + '_p' + j).set({
-                fileId, idx: j, total, data: part, name, mime, size: file.size, createdAt: Date.now()
-              }).then(() => {
-                done++;
-                if (onPct) onPct(Math.min(99, Math.round((done / total) * 100)));
-              })
-            );
+          for (let j = i; j < Math.min(total, i + 2); j++) {
+            const start = j * BINARY_CHUNK_BYTES;
+            const end = Math.min(file.size, start + BINARY_CHUNK_BYTES);
+            jobs.push((async () => {
+              const b64 = await blobSliceToBase64(file.slice(start, end));
+              await retryAsync(() => col.doc(fileId + '_p' + j).set({
+                v: 2, fileId, idx: j, total, b64, name, mime, size: file.size, createdAt: Date.now()
+              }), 3);
+              done++;
+              if (onPct) onPct(Math.min(99, Math.round((done / total) * 100)));
+            })());
           }
           await Promise.all(jobs);
         }
 
         if (onPct) onPct(100);
-        const fileRef = { fileId, total, name, mime, size: file.size };
-        try { fileBlobCache.set(fileId, { blob: dataUrlToBlob(dataUrl, mime), name, mime }); } catch (e) {}
+        const fileRef = { v: 2, fileId, total, name, mime, size: file.size };
+        try { fileBlobCache.set(fileId, { blob: file, name, mime }); } catch (e) {}
         return { inlineData: '', fileRef, name, mime, size: file.size };
       }
 
@@ -1014,32 +1063,58 @@
 
         const total = Number(fileRef.total);
         const col = db.collection('umrah_chats').doc('__files__').collection('messages');
-        const parts = new Array(total);
+        const docs = new Array(total);
         let loaded = 0;
         toast(`⏳ جاري تحميل الملف (${fmtBytes(fileRef.size)})... 0%`);
 
-        for (let i = 0; i < total; i += 4) {
+        for (let i = 0; i < total; i += 3) {
           const jobs = [];
-          for (let j = i; j < Math.min(total, i + 4); j++) {
-            jobs.push(
-              col.doc(fileRef.fileId + '_p' + j).get().then(snap => {
-                if (!snap || !snap.exists) throw new Error('جزء مفقود من الملف');
-                parts[j] = (snap.data() || {}).data || '';
-                loaded++;
-                toast(`⏳ جاري تجهيز الملف... ${Math.round((loaded / total) * 100)}%`);
-              })
-            );
+          for (let j = i; j < Math.min(total, i + 3); j++) {
+            jobs.push(retryAsync(() => col.doc(fileRef.fileId + '_p' + j).get(), 3).then(snap => {
+              if (!snap || !snap.exists) throw new Error('جزء مفقود من الملف');
+              docs[j] = snap.data() || {};
+              loaded++;
+              toast(`⏳ جاري تجهيز الملف... ${Math.round((loaded / total) * 100)}%`);
+            }));
           }
           await Promise.all(jobs);
         }
 
-        const fullDataUrl = parts.join('');
         const mime = fileRef.mime || fallbackMime || 'application/pdf';
         const name = safeFilename(fileRef.name || fallbackName || 'SkyTitan_Doc', mime.includes('pdf') ? 'pdf' : '');
-        const blob = dataUrlToBlob(fullDataUrl, mime);
+        const blob = (docs[0] && (docs[0].v === 2 || docs[0].b64))
+          ? new Blob(docs.map(d => b64ToUint8(d.b64 || '')), { type: mime })
+          : dataUrlToBlob(docs.map(d => d.data || '').join(''), mime);
         const entry = { blob, name, mime };
         fileBlobCache.set(fileRef.fileId, entry);
         return entry;
+      }
+
+      async function syncOrderToPublicTracking(o) {
+        if (!db || !o || !o.code) return;
+        try {
+          const cleanCode = String(o.code).trim().toUpperCase();
+          await db.collection('public_orders').doc(cleanCode).set({
+            source: 'umrah_v15',
+            orderId: o.id || '',
+            code: cleanCode,
+            clientName: o.pilgrimName || '',
+            service: o.umrahType || 'فيزا عمرة',
+            nationality: o.nationality || '',
+            passportNo: o.passportNo || '',
+            status: o.status || 'claimed_in_progress',
+            supplierStage: o.supplierStage || '',
+            travelDate: o.travelDate || '',
+            departureDetails: o.departureDetails || '',
+            tripNotes: o.tripNotes || '',
+            visaNo: o.visaNo || '',
+            visaExpiry: o.visaExpiry || '',
+            visaFile: o.visaFile || '',
+            visaFileRef: o.visaFileRef || null,
+            visaFileName: o.visaFileName || '',
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (e) {}
       }
 
       window.saveLightboxImage = async function () {
@@ -1463,7 +1538,7 @@
         document.getElementById('bottomNav').style.display = 'flex';
         document.getElementById('pinnedBar').style.display = 'grid';
         document.getElementById('topLogoutBtn').style.display = 'flex';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.4`;
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.5`;
         syncTopSupUI();
         renderWatermark();
         subscribeAdminChat();
@@ -1562,6 +1637,8 @@
           senderRole: 'marketer',
           senderName: '🏪 ' + currentSupplier.name,
           text: '', imgData: '', fileData: '', fileRef: null, fileName: '', fileSize: 0, audioData: '',
+          replyTo: supReplyDraft ? { id: supReplyDraft.id, senderName: supReplyDraft.senderName, preview: supReplyDraft.preview } : null,
+          deletedForUsers: false,
           createdAt: now
         }, payload || {});
         if (JSON.stringify(msgObj).length > 860000) {
@@ -1581,6 +1658,8 @@
             unreadAdmin: firebase.firestore.FieldValue.increment(1)
           }, { merge: true });
           await db.collection('umrah_chats').doc(cid).collection('messages').add(msgObj);
+          supReplyDraft = null;
+          refreshSupReplyBar();
           return true;
         } catch (e) {
           toast('❌ تعذر إرسال الرسالة: ' + ((e && e.code) || ''));
@@ -1593,14 +1672,47 @@
         await sendSupplierChatMsg({ text: txt });
       };
 
+      function refreshSupReplyBar() {
+        const el = document.getElementById('supReplyPreview');
+        if (!el) return;
+        if (supReplyDraft) {
+          el.style.display = 'flex';
+          el.innerHTML = `<div style="min-width:0;flex:1;"><strong>↩️ رد على ${esc(supReplyDraft.senderName)}:</strong> ${esc(supReplyDraft.preview)}</div><button type="button" class="ord-btn" onclick="clearSupReply()">✕</button>`;
+        } else {
+          el.style.display = 'none';
+          el.innerHTML = '';
+        }
+      }
+      window.clearSupReply = function () { supReplyDraft = null; refreshSupReplyBar(); };
+      window.replySupMsg = function (msgId) {
+        const m = chatMsgs.find(x => x.id === msgId);
+        if (!m) return;
+        const prev = (m.text || (m.imgData ? '🖼️ صورة' : (m.audioData ? '🎤 صوت' : ('📄 ' + (m.fileName || 'ملف PDF'))))).slice(0, 70);
+        supReplyDraft = { id: m.id, senderName: m.senderRole === 'admin' ? '👑 الإدارة' : currentSupplier.name, preview: prev };
+        refreshSupReplyBar();
+      };
+      window.deleteSupMsg = async function (msgId) {
+        if (!db || !currentSupplier) return;
+        if (!confirm('حذف هذه الرسالة من المحادثة الآن؟')) return;
+        try {
+          await db.collection('umrah_chats').doc(getSupChatId()).collection('messages').doc(msgId).update({
+            deletedForUsers: true,
+            deletedAt: Date.now(),
+            deletedBy: '🏪 ' + currentSupplier.name
+          });
+          toast('🗑️ تم حذف الرسالة بنجاح');
+        } catch (e) { toast('❌ تعذر الحذف'); }
+      };
+
       function paintChatMessages() {
         const wrap = document.getElementById('supWaMsgs');
         if (!wrap) return;
-        if (!chatMsgs.length) {
-          wrap.innerHTML = '<div class="empty">💬 محادثة مباشرة مع إدارة سكاي تايتن — يدعم الصور وملفات PDF حتى 15MB والتسجيل الصوتي مع الحفظ والتنزيل.</div>';
+        const visible = (chatMsgs || []).filter(m => !m.deletedForUsers);
+        if (!visible.length) {
+          wrap.innerHTML = '<div class="empty">💬 محادثة مباشرة مع إدارة سكاي تايتن (موسى) — يدعم الصور وملفات PDF حتى 25MB والتسجيل الصوتي والرد والحذف الفوري.</div>';
           return;
         }
-        wrap.innerHTML = chatMsgs.map(m => {
+        wrap.innerHTML = visible.map(m => {
           const isMe = (m.senderRole !== 'admin');
           const hasFile = Boolean(m.fileData || (m.fileRef && m.fileRef.fileId));
           const fSize = m.fileSize || (m.fileRef && m.fileRef.size) || 0;
@@ -1608,11 +1720,12 @@
           return `
             <div class="wa-bubble ${isMe ? 'me' : 'them'}">
               ${!isMe ? '<div style="font-size:10.5px; font-weight:900; color:#b45309; margin-bottom:2px;">👑 إدارة سكاي تايتن</div>' : ''}
+              ${m.replyTo ? `<div class="v155-quote-box"><strong>↩️ ${esc(m.replyTo.senderName)}</strong><div>${esc(m.replyTo.preview)}</div></div>` : ''}
               ${m.text ? `<div>${esc(m.text).replace(/\n/g, '<br>')}</div>` : ''}
               ${m.imgData ? `
                 <img class="wa-img" src="${m.imgData}" onclick="previewImg(this.src,'صورة من المحادثة')">
                 <div class="v152-media-bar">
-                  <button type="button" class="v152-mbtn save" onclick="handleSupChatMedia('${esc(m.id)}','img','save')">⬇️ حفظ الصورة</button>
+                  <button type="button" class="v152-mbtn save" onclick="handleSupChatMedia('${esc(m.id)}','img','save')">⬇️ حفظ</button>
                   <button type="button" class="v152-mbtn" onclick="previewImg(this.closest('.wa-bubble').querySelector('.wa-img').src,'صورة من المحادثة')">🔍 تكبير</button>
                   <button type="button" class="v152-mbtn" onclick="handleSupChatMedia('${esc(m.id)}','img','share')">📤 مشاركة</button>
                 </div>
@@ -1623,7 +1736,7 @@
                     <span style="font-size:20px;">📄</span>
                     <div style="min-width:0; flex:1;">
                       <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(fName)}</div>
-                      ${fSize ? `<span class="v152-file-size">${fmtBytes(fSize)} ${m.fileRef ? '• سحابة ملفات كبيرة ☁️' : ''}</span>` : ''}
+                      ${fSize ? `<span class="v152-file-size">${fmtBytes(fSize)} ${m.fileRef ? '• سحابة 25MB ☁️' : ''}</span>` : ''}
                     </div>
                   </div>
                   <div class="v152-media-bar">
@@ -1639,14 +1752,20 @@
                   <button type="button" class="v152-mbtn save" onclick="handleSupChatMedia('${esc(m.id)}','audio','save')">⬇️ حفظ الصوت</button>
                 </div>
               ` : ''}
-              <div class="wa-meta"><span>${fmtTime(m.createdAt)}</span>${isMe ? '<span>✓✓</span>' : ''}</div>
+              <div class="wa-meta">
+                <span>${fmtTime(m.createdAt)} ${isMe ? '✓✓' : ''}</span>
+                <span style="display:inline-flex; gap:5px;">
+                  <button type="button" class="v155-msg-act" onclick="replySupMsg('${esc(m.id)}')" title="رد">↩️</button>
+                  ${isMe ? `<button type="button" class="v155-msg-act" onclick="deleteSupMsg('${esc(m.id)}')" title="حذف">🗑️</button>` : ''}
+                </span>
+              </div>
             </div>
           `;
         }).join('');
         wrap.scrollTop = wrap.scrollHeight;
       }
 
-      /* ---------- IMAGE COMPRESSION & HELPERS ---------- */
+            /* ---------- IMAGE COMPRESSION & HELPERS ---------- */
       function compressImage(file, maxDim, q) {
         return new Promise((resolve) => {
           const r = new FileReader();
@@ -1755,7 +1874,7 @@
           `✅ *صدرت اليوم:* ${todayDone.length} تأشيرة\n` +
           `⚙️ *قيد التنفيذ حالياً:* ${mineNow.length} طلب\n` +
           (lines ? `━━━━━━━━━━━━━━━━━━\n${lines}\n` : '') +
-          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.4 ✅`;
+          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.5 ✅`;
         const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
         window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
       };
@@ -1843,6 +1962,8 @@
             supplierStage: stageText,
             updatedAt: Date.now()
           });
+          const _o = allOrders.find(x => x.id === orderId);
+          if (_o) await syncOrderToPublicTracking(Object.assign({}, _o, { supplierStage: stageText }));
           toast('✅ تم تحديث مرحلة الطلب: ' + stageText);
         } catch (e) { toast('❌ تعذر التحديث'); }
       };
@@ -1869,6 +1990,7 @@
               updatedAt: Date.now()
             });
           });
+          await syncOrderToPublicTracking(Object.assign({}, ord, { status: 'claimed_in_progress', supplierStage: 'تم استلام الملف وجاري التدقيق' }));
           toast(`🎉 تم حجز الطلب (${ord.code}) باسمك بنجاح!`);
           switchTab('mine');
         } catch (err) {
@@ -1911,7 +2033,7 @@
         const f = this.files && this.files[0];
         if (!f) return;
         if (f.size > MAX_CLOUD_FILE_BYTES) {
-          toast(`⚠️ الملف (${fmtBytes(f.size)}) أكبر من الحد الأقصى 15 MB`);
+          toast(`⚠️ الملف (${fmtBytes(f.size)}) أكبر من الحد الأقصى 25 MB`);
           this.value = ''; return;
         }
         if (f.type.startsWith('image/')) {
@@ -1955,8 +2077,16 @@
             status: isIssued ? 'visa_issued' : 'claimed_in_progress',
             updatedAt: Date.now()
           });
+          const _ordV = allOrders.find(x => x.id === editingOrderId);
+          if (_ordV) {
+            await syncOrderToPublicTracking(Object.assign({}, _ordV, {
+              supplierStage: stage, visaNo, visaExpiry,
+              visaFile: stagedVisaData || '', visaFileRef: stagedVisaRef || null, visaFileName: stagedVisaName || '',
+              status: isIssued ? 'visa_issued' : 'claimed_in_progress'
+            }));
+          }
           closeModal('visaModal');
-          toast(isIssued ? '🎉 تم رفع التأشيرة وتحديث الطلب كمنجز بنجاح!' : '✅ تم تحديث المرحلة');
+          toast(isIssued ? '🎉 تم رفع التأشيرة (25MB) ومزامنتها فوراً لبوابة التتبع والمسوّقين!' : '✅ تم تحديث المرحلة');
         } catch (e) { toast('❌ تعذر التحديث: ' + ((e && e.message) || '')); }
         finally { btn.disabled = false; btn.textContent = '💾 حفظ وتحديث الحالة الآن'; }
       };
@@ -2163,12 +2293,13 @@
                   <div style="width:36px;height:36px;border-radius:50%;background:#fff;color:#075e54;display:flex;align-items:center;justify-content:center;font-size:18px;">👑</div>
                   <div>
                     <div style="font-size:13.5px; font-weight:900;">الإدارة — سكاي تايتن | سكاي تورز</div>
-                    <div style="font-size:10.5px; opacity:0.9;">محادثة مباشرة • صور، PDF (حتى 15MB) وصوت + حفظ فوري</div>
+                    <div style="font-size:10.5px; opacity:0.9;">محادثة مباشرة • صور، PDF (حتى 25MB) وصوت + حفظ فوري</div>
                   </div>
                 </div>
                 <button type="button" class="ord-btn" style="background:rgba(255,255,255,0.18); color:#fff; border:none;" onclick="openManagerWa()">📲 واتساب</button>
               </div>
               <div class="wa-msgs" id="supWaMsgs"></div>
+              <div class="v155-reply-preview" id="supReplyPreview"></div>
               <div class="v154-qreplies">
                 <button type="button" class="v154-qr-chip" onclick="sendQuickReply('✅ تم استلام الطلب وجاري التدقيق الآن')">✅ تم الاستلام</button>
                 <button type="button" class="v154-qr-chip" onclick="sendQuickReply('📤 تم رفع الطلب على منصة العمرة بانتظار الصدور')">📤 مرفوع على المنصة</button>
@@ -2215,7 +2346,7 @@
               await sendSupplierChatMsg({ imgData: await compressImage(f, 1080, 0.78) });
               pdfInp.value = ''; return;
             }
-            if (f.size > MAX_CLOUD_FILE_BYTES) { toast(`⚠️ حجم الملف (${fmtBytes(f.size)}) أكبر من 15 MB`); pdfInp.value = ''; return; }
+            if (f.size > MAX_CLOUD_FILE_BYTES) { toast(`⚠️ حجم الملف (${fmtBytes(f.size)}) أكبر من 25 MB`); pdfInp.value = ''; return; }
             toast(`⏳ جاري رفع الملف (${fmtBytes(f.size)})...`);
             try {
               const up = await uploadFileSmartToCloud(f, (pct) => toast(`⏳ جاري رفع الملف (${fmtBytes(f.size)})... ${pct}%`));
