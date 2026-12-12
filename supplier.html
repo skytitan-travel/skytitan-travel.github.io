@@ -1084,6 +1084,14 @@
   transform: translateX(-50%) translateY(0) !important;
 }
 
+  
+.wa156-upbar{display:none;flex-direction:column;gap:5px;padding:8px 11px;background:var(--wa-head,#1f2c34);color:var(--wa-head-text,#e9edef);border-top:1px solid var(--wa-border,rgba(255,255,255,0.1));font-size:11.5px;font-weight:800;flex-shrink:0;}
+.wa156-upbar.show{display:flex;}
+.wa156-upbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.wa156-upbar-track{width:100%;height:6px;border-radius:999px;background:rgba(255,255,255,0.18);overflow:hidden;}
+.wa156-upbar-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#00a884,#53bdeb);transition:width .18s ease;}
+.wa156-upbar.err .wa156-upbar-fill{background:#ef4444;}
+
   </style>
 </head>
 <body>
@@ -1103,7 +1111,7 @@
       <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
       <div class="brand-text">
         <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.6 • قروب الطلبات المؤكدة الدفع</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.6.1 • قروب الطلبات المؤكدة الدفع</div>
       </div>
       <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
         <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
@@ -1441,7 +1449,7 @@
       let stagedVisaName = '';
       const MAX_CLOUD_FILE_BYTES = 25 * 1024 * 1024;
       const INLINE_BYTES_MAX = 210 * 1024;
-      const BINARY_CHUNK_BYTES = 380 * 1024;
+      const BINARY_CHUNK_BYTES = 220 * 1024;
       const fileBlobCache = new Map();
       let supReplyDraft = null;
 
@@ -1727,47 +1735,173 @@
         throw lastErr;
       }
 
+
+function v156GetProjectId() {
+try {
+if (window.firebase && firebase.apps && firebase.apps.length && firebase.app().options && firebase.app().options.projectId) {
+return firebase.app().options.projectId;
+}
+} catch (e) {}
+return 'skytitan-system';
+}
+function v156RestBase() {
+return 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(v156GetProjectId()) + '/databases/(default)/documents';
+}
+function v156EncFsVal(val) {
+if (val === null || val === undefined) return { nullValue: null };
+if (typeof val === 'string') return { stringValue: val };
+if (typeof val === 'boolean') return { booleanValue: val };
+if (typeof val === 'number') {
+if (!isFinite(val)) return { integerValue: '0' };
+return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
+}
+if (Array.isArray(val)) return { arrayValue: { values: val.map(v156EncFsVal) } };
+if (typeof val === 'object') {
+const fields = {};
+Object.keys(val).forEach(k => { if (val[k] !== undefined) fields[k] = v156EncFsVal(val[k]); });
+return { mapValue: { fields: fields } };
+}
+return { stringValue: String(val) };
+}
+function v156DecFsVal(v) {
+if (!v || typeof v !== 'object') return null;
+if ('stringValue' in v) return v.stringValue;
+if ('integerValue' in v) return Number(v.integerValue);
+if ('doubleValue' in v) return Number(v.doubleValue);
+if ('booleanValue' in v) return Boolean(v.booleanValue);
+if ('nullValue' in v) return null;
+if ('mapValue' in v) {
+const out = {};
+const f = (v.mapValue && v.mapValue.fields) || {};
+Object.keys(f).forEach(k => { out[k] = v156DecFsVal(f[k]); });
+return out;
+}
+if ('arrayValue' in v) {
+const arr = (v.arrayValue && v.arrayValue.values) || [];
+return arr.map(v156DecFsVal);
+}
+return null;
+}
+function v156DecFsDoc(doc) {
+if (!doc || !doc.fields) return null;
+const out = {};
+Object.keys(doc.fields).forEach(k => { out[k] = v156DecFsVal(doc.fields[k]); });
+return out;
+}
+function v156Uint8ToB64(u8) {
+let bin = '';
+const step = 0x4000;
+for (let i = 0; i < u8.length; i += step) {
+const sub = u8.subarray(i, Math.min(i + step, u8.length));
+bin += String.fromCharCode.apply(null, sub);
+}
+return btoa(bin);
+}
+async function v156FetchTimeout(url, opts, ms) {
+const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+const t = ctrl ? setTimeout(() => ctrl.abort(), ms || 22000) : null;
+try {
+const finalOpts = Object.assign({}, opts || {});
+if (ctrl) finalOpts.signal = ctrl.signal;
+return await fetch(url, finalOpts);
+} finally {
+if (t) clearTimeout(t);
+}
+}
+async function v156RestCreateDoc(colPath, docId, dataObj, timeoutMs) {
+const fields = {};
+Object.keys(dataObj || {}).forEach(k => { if (dataObj[k] !== undefined) fields[k] = v156EncFsVal(dataObj[k]); });
+const qs = docId ? ('?documentId=' + encodeURIComponent(docId)) : '';
+const url = v156RestBase() + '/' + colPath + qs;
+const resp = await v156FetchTimeout(url, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ fields: fields })
+}, timeoutMs || 22000);
+if (resp.status === 409 && docId) return { id: docId, already: true };
+if (!resp.ok) {
+let txt = 'HTTP ' + resp.status;
+try { const j = await resp.json(); txt = (j && j.error && (j.error.status + ': ' + j.error.message)) || txt; } catch (e) {}
+throw new Error(txt);
+}
+const out = await resp.json();
+const createdId = (out && out.name) ? out.name.split('/').pop() : (docId || '');
+return { id: createdId };
+}
+async function v156RestGetDoc(docPath, timeoutMs) {
+const url = v156RestBase() + '/' + docPath;
+const resp = await v156FetchTimeout(url, { method: 'GET', cache: 'no-store' }, timeoutMs || 18000);
+if (resp.status === 404) return null;
+if (!resp.ok) throw new Error('HTTP ' + resp.status);
+return v156DecFsDoc(await resp.json());
+}
+async function v156ReadFileBytes(file) {
+if (typeof file.arrayBuffer === 'function') {
+const ab = await file.arrayBuffer();
+return new Uint8Array(ab);
+}
+return await new Promise((resolve, reject) => {
+const r = new FileReader();
+r.onload = () => resolve(new Uint8Array(r.result));
+r.onerror = () => reject(new Error('تعذرت قراءة الملف من الجهاز'));
+r.readAsArrayBuffer(file);
+});
+}
+function v156SetChatUploadBar(visible, titleTxt, pct, isErr) {
+document.querySelectorAll('.wa156-upbar').forEach(bar => {
+bar.classList.toggle('show', Boolean(visible));
+bar.classList.toggle('err', Boolean(isErr));
+const t = bar.querySelector('.wa156-upbar-txt');
+const p = bar.querySelector('.wa156-upbar-pct');
+const f = bar.querySelector('.wa156-upbar-fill');
+if (t && titleTxt !== undefined) t.textContent = titleTxt;
+if (p && pct !== undefined) p.textContent = isErr ? '!' : (Math.round(pct) + '%');
+if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round(pct))) + '%';
+});
+}
+
       async function uploadFileSmartToCloud(file, onPct) {
         if (!file) throw new Error('لا يوجد ملف');
         if (file.size > MAX_CLOUD_FILE_BYTES) {
           throw new Error(`حجم الملف (${fmtBytes(file.size)}) أكبر من الحد الأقصى (25 MB)`);
         }
-        if (!db) throw new Error('لا يوجد اتصال بالسحابة');
         const mime = file.type || (file.name && file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream');
         const name = file.name || 'document.pdf';
+        const allBytes = await v156ReadFileBytes(file);
+        if (!allBytes || !allBytes.length) throw new Error('الملف فارغ أو تعذرت قراءته من الجهاز');
 
-        if (file.size <= INLINE_BYTES_MAX) {
-          const dataUrl = await readFileDataUrl(file);
-          if (onPct) onPct(100);
-          return { inlineData: dataUrl, fileRef: null, name, mime, size: file.size };
+        if (allBytes.length <= INLINE_BYTES_MAX) {
+          const inlineUrl = 'data:' + mime + ';base64,' + v156Uint8ToB64(allBytes);
+          if (onPct) onPct(100, 1, 1);
+          return { inlineData: inlineUrl, fileRef: null, name, mime, size: allBytes.length };
         }
 
-        const total = Math.ceil(file.size / BINARY_CHUNK_BYTES);
+        const total = Math.ceil(allBytes.length / BINARY_CHUNK_BYTES);
         const fileId = 'f25_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-        const col = db.collection('umrah_chats').doc('__files__').collection('messages');
         let done = 0;
+        if (onPct) onPct(3, 0, total);
 
         for (let i = 0; i < total; i += 2) {
           const jobs = [];
           for (let j = i; j < Math.min(total, i + 2); j++) {
             const start = j * BINARY_CHUNK_BYTES;
-            const end = Math.min(file.size, start + BINARY_CHUNK_BYTES);
+            const end = Math.min(allBytes.length, start + BINARY_CHUNK_BYTES);
+            const b64 = v156Uint8ToB64(allBytes.subarray(start, end));
+            const docId = fileId + '_p' + j;
+            const payload = { v: 2, fileId, idx: j, total, b64, name, mime, size: allBytes.length, createdAt: Date.now() };
             jobs.push((async () => {
-              const b64 = await blobSliceToBase64(file.slice(start, end));
-              await retryAsync(() => col.doc(fileId + '_p' + j).set({
-                v: 2, fileId, idx: j, total, b64, name, mime, size: file.size, createdAt: Date.now()
-              }), 3);
+              await retryAsync(() => v156RestCreateDoc('umrah_chats/__files__/messages', docId, payload, 22000), 3);
               done++;
-              if (onPct) onPct(Math.min(99, Math.round((done / total) * 100)));
+              if (onPct) onPct(Math.min(96, Math.round((done / total) * 96)), done, total);
             })());
           }
           await Promise.all(jobs);
         }
 
-        if (onPct) onPct(100);
-        const fileRef = { v: 2, fileId, total, name, mime, size: file.size };
-        try { fileBlobCache.set(fileId, { blob: file, name, mime }); } catch (e) {}
-        return { inlineData: '', fileRef, name, mime, size: file.size };
+        if (onPct) onPct(100, total, total);
+        const fileRef = { v: 2, fileId, total, name, mime, size: allBytes.length };
+        try { fileBlobCache.set(fileId, { blob: new Blob([allBytes], { type: mime }), name, mime }); } catch (e) {}
+        return { inlineData: '', fileRef, name, mime, size: allBytes.length };
       }
 
       async function resolveCloudFileToBlob(inlineData, fileRef, fallbackName, fallbackMime) {
@@ -1777,10 +1911,8 @@
         }
         if (!fileRef || !fileRef.fileId || !fileRef.total) throw new Error('الملف غير متوفر');
         if (fileBlobCache.has(fileRef.fileId)) return fileBlobCache.get(fileRef.fileId);
-        if (!db) throw new Error('لا يوجد اتصال بالسحابة');
 
         const total = Number(fileRef.total);
-        const col = db.collection('umrah_chats').doc('__files__').collection('messages');
         const docs = new Array(total);
         let loaded = 0;
         toast(`⏳ جاري تحميل الملف (${fmtBytes(fileRef.size)})... 0%`);
@@ -1788,12 +1920,18 @@
         for (let i = 0; i < total; i += 3) {
           const jobs = [];
           for (let j = i; j < Math.min(total, i + 3); j++) {
-            jobs.push(retryAsync(() => col.doc(fileRef.fileId + '_p' + j).get(), 3).then(snap => {
-              if (!snap || !snap.exists) throw new Error('جزء مفقود من الملف');
-              docs[j] = snap.data() || {};
+            const docId = fileRef.fileId + '_p' + j;
+            jobs.push(retryAsync(async () => {
+              let data = await v156RestGetDoc('umrah_chats/__files__/messages/' + encodeURIComponent(docId), 18000);
+              if (!data && db) {
+                const snap = await db.collection('umrah_chats').doc('__files__').collection('messages').doc(docId).get();
+                if (snap && snap.exists) data = snap.data();
+              }
+              if (!data) throw new Error('جزء مفقود من الملف');
+              docs[j] = data;
               loaded++;
               toast(`⏳ جاري تجهيز الملف... ${Math.round((loaded / total) * 100)}%`);
-            }));
+            }, 3));
           }
           await Promise.all(jobs);
         }
@@ -1808,7 +1946,7 @@
         return entry;
       }
 
-      async function syncOrderToPublicTracking(o) {
+            async function syncOrderToPublicTracking(o) {
         if (!db || !o || !o.code) return;
         try {
           const cleanCode = String(o.code).trim().toUpperCase();
@@ -2256,7 +2394,7 @@
         document.getElementById('bottomNav').style.display = 'flex';
         document.getElementById('pinnedBar').style.display = 'grid';
         document.getElementById('topLogoutBtn').style.display = 'flex';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.6`;
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.6.1`;
         syncTopSupUI();
         renderWatermark();
         subscribeAdminChat();
@@ -2348,7 +2486,7 @@
       }
 
       async function sendSupplierChatMsg(payload) {
-        if (!db || !currentSupplier) { toast('⚠️ لا يوجد اتصال بالسحابة'); return false; }
+        if (!currentSupplier) { toast('⚠️ سجّل دخولك أولاً'); return false; }
         const cid = getSupChatId();
         const now = Date.now();
         const msgObj = Object.assign({
@@ -2365,27 +2503,34 @@
         }
         const previewLbl = msgObj.text || (msgObj.audioData ? '🎤 رسالة صوتية' : (msgObj.imgData ? '🖼️ صورة' : ('📄 ' + (msgObj.fileName || 'ملف PDF'))));
         try {
-          await db.collection('umrah_chats').doc(cid).set({
-            marketerId: cid,
-            marketerName: '🏪 المورّد: ' + currentSupplier.name,
-            marketerPhone: currentSupplier.phone || '',
-            marketerAvatar: getSupplierAvatar(),
-            portal: 'supplier',
-            lastMsg: previewLbl,
-            lastMsgAt: now,
-            unreadAdmin: firebase.firestore.FieldValue.increment(1)
-          }, { merge: true });
-          await db.collection('umrah_chats').doc(cid).collection('messages').add(msgObj);
+          const msgDocId = 'm_' + now + '_' + Math.random().toString(36).slice(2, 7);
+          await retryAsync(() => v156RestCreateDoc('umrah_chats/' + encodeURIComponent(cid) + '/messages', msgDocId, msgObj, 18000), 2);
+          if (db) {
+            db.collection('umrah_chats').doc(cid).set({
+              marketerId: cid,
+              marketerName: '🏪 المورّد: ' + currentSupplier.name,
+              marketerPhone: currentSupplier.phone || '',
+              marketerAvatar: getSupplierAvatar(),
+              portal: 'supplier',
+              lastMsg: previewLbl,
+              lastMsgAt: now,
+              unreadAdmin: firebase.firestore.FieldValue.increment(1)
+            }, { merge: true }).catch(() => {});
+          }
           supReplyDraft = null;
           refreshSupReplyBar();
+          if (!chatMsgs.some(x => x.id === msgDocId)) {
+            chatMsgs.push(Object.assign({ id: msgDocId }, msgObj));
+            if (activeTab === 'chat') paintChatMessages();
+          }
           return true;
         } catch (e) {
-          toast('❌ تعذر إرسال الرسالة: ' + ((e && e.code) || ''));
+          toast('❌ تعذر إرسال الرسالة: ' + ((e && e.message) || (e && e.code) || ''));
           return false;
         }
       }
 
-      window.sendQuickReply = async function (txt) {
+            window.sendQuickReply = async function (txt) {
         if (!txt) return;
         await sendSupplierChatMsg({ text: txt });
       };
@@ -2624,7 +2769,7 @@
           `✅ *صدرت اليوم:* ${todayDone.length} تأشيرة\n` +
           `⚙️ *قيد التنفيذ حالياً:* ${mineNow.length} طلب\n` +
           (lines ? `━━━━━━━━━━━━━━━━━━\n${lines}\n` : '') +
-          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.6 ✅`;
+          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.6.1 ✅`;
         const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
         window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
       };
@@ -3060,6 +3205,7 @@
                 <button type="button" class="v154-qr-chip" onclick="sendQuickReply('🎉 صدرت التأشيرة بنجاح وتم رفعها داخل الطلب')">🎉 صدرت التأشيرة</button>
                 <button type="button" class="v154-qr-chip" onclick="sendQuickReply('⚠️ يرجى إرسال صورة جواز سفر أوضح للمعتمر')">⚠️ جواز أوضح</button>
               </div>
+              <div class="wa156-upbar"><div class="wa156-upbar-row"><span class="wa156-upbar-txt">جاري الرفع...</span><span class="wa156-upbar-pct" dir="ltr">0%</span></div><div class="wa156-upbar-track"><div class="wa156-upbar-fill"></div></div></div>
               <div class="wa156-composer-bar">
                 <div class="wa156-pill" id="supWaPill">
                   <input type="text" class="wa156-normal-comp" id="supChatInp" placeholder="مراسلة...">
@@ -3072,7 +3218,7 @@
                 </div>
                 <button type="button" class="wa156-fab-action" id="supActionBtn" title="تسجيل صوتي / إرسال">${WA_SVG_MIC}</button>
                 <input type="file" id="supImgInp" accept="image/*" style="display:none;">
-                <input type="file" id="supPdfInp" accept=".pdf,application/pdf,image/*" style="display:none;">
+                <input type="file" id="supPdfInp" accept="application/pdf,.pdf,image/*,.doc,.docx,.xls,.xlsx,.zip" style="display:none;">
               </div>
             </div>
           `;
@@ -3158,22 +3304,41 @@
           pdfInp.onchange = async () => {
             const f = pdfInp.files && pdfInp.files[0]; if (!f) return;
             if (f.type && f.type.startsWith('image/')) {
-              toast('⏳ جاري إرسال الصورة...');
-              await sendSupplierChatMsg({ imgData: await compressImage(f, 1080, 0.78) });
+              v156SetChatUploadBar(true, '🖼️ جاري ضغط وإرسال الصورة...', 40, false);
+              const ok = await sendSupplierChatMsg({ imgData: await compressImage(f, 1080, 0.78) });
+              v156SetChatUploadBar(true, ok ? '✅ تم إرسال الصورة بنجاح!' : '❌ تعذر إرسال الصورة', 100, !ok);
+              setTimeout(() => v156SetChatUploadBar(false), ok ? 1600 : 3500);
               pdfInp.value = ''; return;
             }
             if (f.size > MAX_CLOUD_FILE_BYTES) { toast(`⚠️ حجم الملف (${fmtBytes(f.size)}) أكبر من 25 MB`); pdfInp.value = ''; return; }
-            toast(`⏳ جاري رفع الملف (${fmtBytes(f.size)})...`);
+            const fnShort = (f.name || 'ملف').slice(0, 28);
+            v156SetChatUploadBar(true, `📤 جاري تجهيز ${fnShort} (${fmtBytes(f.size)})...`, 4, false);
             try {
-              const up = await uploadFileSmartToCloud(f, (pct) => toast(`⏳ جاري رفع الملف (${fmtBytes(f.size)})... ${pct}%`));
+              const up = await uploadFileSmartToCloud(f, (pct, dC, tC) => {
+                const pt = tC > 1 ? ` — ${dC}/${tC}` : '';
+                v156SetChatUploadBar(true, `📤 جاري رفع ${fnShort} (${fmtBytes(f.size)})${pt}`, pct, false);
+              });
+              v156SetChatUploadBar(true, `📨 جاري إدراج ${fnShort} في المحادثة...`, 98, false);
               const ok = await sendSupplierChatMsg({
                 fileData: up.inlineData || '',
                 fileRef: up.fileRef || null,
                 fileName: up.name,
                 fileSize: up.size
               });
-              if (ok) toast(`✅ تم إرسال الملف بنجاح (${fmtBytes(up.size)})!`);
-            } catch (e) { toast('❌ تعذر رفع الملف: ' + ((e && e.message) || '')); }
+              if (ok) {
+                v156SetChatUploadBar(true, `✅ تم إرسال ${fnShort} بنجاح (${fmtBytes(up.size)})`, 100, false);
+                toast(`✅ تم إرسال الملف بنجاح (${fmtBytes(up.size)})!`);
+                setTimeout(() => v156SetChatUploadBar(false), 1800);
+              } else {
+                v156SetChatUploadBar(true, '❌ تعذر إدراج الملف في المحادثة', 100, true);
+                setTimeout(() => v156SetChatUploadBar(false), 4000);
+              }
+            } catch (e) {
+              const em = (e && e.name === 'AbortError') ? 'انتهت مهلة الشبكة — أعد المحاولة' : ((e && e.message) || 'خطأ في الرفع');
+              v156SetChatUploadBar(true, '❌ تعذر رفع الملف: ' + em, 100, true);
+              toast('❌ تعذر رفع الملف: ' + em);
+              setTimeout(() => v156SetChatUploadBar(false), 4500);
+            }
             pdfInp.value = '';
           };
         } else if (activeTab === 'profile') {
