@@ -10,29 +10,37 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --bg-grad: linear-gradient(145deg, #ebe6e2 0%, #dfe7f4 50%, #ede5f5 100%);
-      --card: rgba(255, 255, 255, 0.72);
-      --card-solid: #ffffff;
-      --border: rgba(198, 147, 47, 0.34);
+      --bg-grad: linear-gradient(145deg, #ebe6e2 0%, #dfe7f4 48%, #ede5f5 100%);
+      --card: rgba(255, 255, 255, 0.58);
+      --card-solid: rgba(255, 255, 255, 0.86);
+      --glass-blur: 18px;
+      --glass-border: rgba(255, 255, 255, 0.84);
+      --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 2px rgba(90, 15, 36, 0.06);
+      --glass-shadow: 0 14px 32px rgba(42, 34, 68, 0.12), 0 3px 10px rgba(42, 34, 68, 0.05);
       --text: #161824;
       --muted: #525b70;
       --maroon: #7a1838;
-      --maroon-dark: #4f0c20;
+      --maroon-light: #5a0f24;
       --gold: #c6932f;
       --green: #0d7a5b;
+      --blue: #2563eb;
       --danger: #b91c1c;
-      --shadow: 0 12px 30px rgba(32, 26, 62, 0.12);
     }
     body.dark {
-      --bg-grad: radial-gradient(circle at 20% 10%, #1d1638 0%, #0b0e1a 52%, #060811 100%);
-      --card: rgba(22, 26, 46, 0.78);
-      --card-solid: #181d32;
-      --border: rgba(212, 175, 55, 0.28);
+      --bg-grad: radial-gradient(circle at 18% 12%, #1d1638 0%, #0b0e1a 46%, #060811 100%);
+      --card: rgba(20, 24, 42, 0.64);
+      --card-solid: rgba(24, 29, 50, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(198, 147, 47, 0.18);
+      --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.54), 0 0 0 1px rgba(255, 255, 255, 0.05);
       --text: #f3f6ff;
       --muted: #a6b2cc;
-      --shadow: 0 16px 38px rgba(0, 0, 0, 0.52);
     }
-    * { box-sizing: border-box; }
+    body.st-acc-emerald { --maroon: #0d6e52; --maroon-light: #15946f; }
+    body.st-acc-sapphire { --maroon: #1558a8; --maroon-light: #2563eb; }
+    body.st-acc-gold { --maroon: #9a6b16; --maroon-light: #c6932f; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -40,173 +48,493 @@
       background: var(--bg-grad);
       background-attachment: fixed;
       color: var(--text);
-      padding-bottom: 84px;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 92px;
     }
+
+    /* 3D Floating Glass Orbs & Rings (Unified with Admin & All Portals) */
+    .st-glass-orbs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+      transition: opacity .3s ease;
+    }
+    body.st-no-orbs .st-glass-orbs { opacity: 0 !important; }
+    .st-orb {
+      position: absolute; border-radius: 50%;
+      animation: stOrbFloat 16s ease-in-out infinite alternate;
+    }
+    .st-orb-1 {
+      width: 220px; height: 220px; top: -40px; right: -55px;
+      background: radial-gradient(circle at 30% 28%, #ffbe98 0%, #ff6b3d 48%, #a32648 100%);
+      box-shadow: 0 28px 65px rgba(255, 107, 61, 0.30);
+      opacity: 0.34;
+    }
+    .st-orb-2 {
+      width: 240px; height: 240px; bottom: 8%; left: -75px;
+      background: radial-gradient(circle at 32% 28%, #7be8ff 0%, #4b5eff 52%, #231b7a 100%);
+      box-shadow: 0 28px 70px rgba(75, 94, 255, 0.28);
+      opacity: 0.30; animation-delay: -5s; animation-duration: 20s;
+    }
+    .st-orb-3 {
+      width: 150px; height: 150px; top: 45%; right: 8%;
+      background: radial-gradient(circle at 35% 30%, #b5fff2 0%, #2dd4bf 52%, #0d6e52 100%);
+      opacity: 0.22; animation-delay: -9s; animation-duration: 18s;
+    }
+    .st-ring-3d {
+      position: absolute; width: 68px; height: 68px; border-radius: 50%;
+      border: 7px solid transparent;
+      background: linear-gradient(135deg, #fff1b8, #d4a038, #8c5d11, #f7d67e) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      filter: drop-shadow(0 12px 18px rgba(198, 147, 47, 0.36));
+      opacity: 0.46; animation: stOrbFloat 14s ease-in-out infinite alternate-reverse;
+    }
+    .st-ring-a { top: 20%; left: 10%; }
+    .st-ring-b { bottom: 24%; right: 6%; width: 52px; height: 52px; border-width: 6px; }
+    body.dark .st-orb-1 { opacity: 0.58; }
+    body.dark .st-orb-2 { opacity: 0.54; }
+    body.dark .st-ring-3d { opacity: 0.78; }
+    @keyframes stOrbFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(12px, -16px, 0) scale(1.04); }
+      100% { transform: translate3d(-10px, 12px, 0) scale(0.97); }
+    }
+    @media (max-width: 759px) {
+      .st-orb, .st-ring-3d { animation: none !important; }
+    }
+
+    /* Anti-Leak Subtle Watermark */
+    .v12-watermark {
+      position: fixed; inset: 0; pointer-events: none; z-index: 35; overflow: hidden;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 58px 20px; padding: 24px 8px;
+      align-content: space-around; justify-items: center; opacity: 0.045;
+      user-select: none; -webkit-user-select: none;
+    }
+    body.dark .v12-watermark { opacity: 0.07; }
+    .v12-wm-item { transform: rotate(-24deg); font-size: 11px; font-weight: 900; color: var(--text); white-space: nowrap; }
+
+    /* Unified Glass Surfaces */
+    .topbar, .card, .item-card, .kpi-box, .modal-box, .bottom-nav {
+      background: var(--card);
+      backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+      border: 1.2px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-rim);
+    }
+    @media (max-width: 759px) {
+      .item-card, .kpi-box { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--card-solid); }
+      .topbar, .card, .bottom-nav, .modal-box { backdrop-filter: blur(10px) saturate(145%); -webkit-backdrop-filter: blur(10px) saturate(145%); }
+    }
+
+    /* Unified Sticky Frosted Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 14px;
-      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
-      color: #fff8e7;
-      border-bottom: 2px solid var(--gold);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+      padding: 7px 10px; border-radius: 0 0 18px 18px;
     }
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .brand-ico {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, #f7d67e, #b47e1a);
-      color: #2b0914; font-size: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    .brand-box {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px;
     }
-    .brand-title { font-size: 14px; font-weight: 900; line-height: 1.2; }
-    .brand-sub { font-size: 11px; opacity: 0.9; }
-    .top-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .t-btn {
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
-      color: #fff; padding: 6px 10px; border-radius: 10px;
-      font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    .brand-logo-wrap {
+      width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; overflow: hidden;
+      background: linear-gradient(135deg, #3e0a18, #7a1838);
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; color: #f7d67e;
+      box-shadow: 0 4px 12px rgba(90, 15, 36, 0.25);
     }
-    .container { max-width: 920px; margin: 0 auto; padding: 12px; }
-    .card {
-      background: var(--card);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1.3px solid var(--border);
-      border-radius: 20px; padding: 14px; margin-bottom: 12px;
-      box-shadow: var(--shadow);
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-text { min-width: 0; flex: 1; }
+    .brand-title {
+      font-size: 13.5px; font-weight: 900; line-height: 1.2;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .item-card {
-      background: var(--card-solid);
-      border: 1.2px solid var(--border);
-      border-radius: 16px; padding: 12px; margin-bottom: 10px;
+    .brand-sub {
+      font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1.25;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .st-dock-toggle {
+      height: 32px; padding: 0 10px; border-radius: 10px;
+      border: 1.2px solid var(--gold);
+      background: linear-gradient(135deg, rgba(217,164,59,0.22), rgba(122,24,56,0.14));
+      color: var(--text); font-family: inherit; font-size: 11px; font-weight: 900;
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .st-dock-arrow { display: inline-block; transition: transform .2s ease; }
+    .topbar:not(.st-dock-collapsed) .st-dock-arrow { transform: rotate(180deg); }
+    .topbar.st-dock-collapsed .top-actions { display: none !important; }
+
+    .st-pinned-bar {
+      width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+      padding: 6px 0 1px; border-top: 1px dashed rgba(120, 130, 160, 0.24);
+    }
+    .top-actions {
+      width: 100%; padding: 6px 0 2px; border-top: 1px dashed rgba(120, 130, 160, 0.24);
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .top-actions .pill-btn { flex: 1 1 calc(33.333% - 6px); min-width: 92px; min-height: 36px; }
+    .pill-btn {
+      border-radius: 12px; min-height: 35px; padding: 5px 6px;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      position: relative; text-align: center; cursor: pointer; font-family: inherit;
+      background: var(--card-solid); color: var(--text); border: 1.2px solid var(--glass-border);
+      box-shadow: 0 4px 10px rgba(28, 24, 58, 0.08), inset 0 1px 0 rgba(255,255,255,0.65);
+      transition: transform .13s ease, border-color .16s ease;
+    }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn:hover { border-color: var(--gold); }
+    .pill-btn.role-pill {
+      background: linear-gradient(145deg, rgba(226, 178, 72, 0.28), rgba(122, 24, 56, 0.16));
+      border-color: rgba(198, 147, 47, 0.72);
+    }
+    .pill-btn.logout-pill {
+      background: rgba(185, 28, 28, 0.12); border-color: rgba(185, 28, 28, 0.42); color: var(--danger);
+    }
+    body.dark .pill-btn.logout-pill { color: #fca5a5; }
+    .st-ti-ico { font-size: 13.5px; line-height: 1; display: inline-flex; align-items: center; }
+    .st-ti-lbl { font-size: 10px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90%; }
+    .sync-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #16a34a;
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.85); display: inline-block;
+    }
+    .sync-dot.off { background: #d97706; box-shadow: 0 0 8px rgba(217, 119, 6, 0.85); }
+    .bell-cnt {
+      position: absolute; top: -5px; left: -3px; min-width: 17px; height: 17px; padding: 0 4px;
+      border-radius: 999px; background: #dc2626; color: #fff; font-size: 9.5px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1.5px solid rgba(255,255,255,0.9); box-shadow: 0 2px 8px rgba(198,40,40,0.42);
+    }
+    .bell-cnt.zero { background: rgba(120,130,150,0.34); color: var(--text); box-shadow: none; }
+
+    /* Container & Cards */
+    .container { position: relative; z-index: 2; padding: 9px 10px; max-width: 980px; margin: 0 auto; }
+    .card { border-radius: 20px; padding: 13px; margin-bottom: 10px; }
+    .item-card { border-radius: 16px; background: var(--card-solid); padding: 11px 12px; margin-bottom: 10px; }
     .sec-title {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 14.5px; font-weight: 900; margin-bottom: 10px; flex-wrap: wrap;
+      font-size: 14px; font-weight: 900; margin-bottom: 9px; flex-wrap: wrap;
     }
+    .auto-notice {
+      background: rgba(13, 110, 82, 0.12); border: 1.4px dashed #0d6e52;
+      border-radius: 14px; padding: 9px 11px; font-size: 12px; font-weight: 800;
+      color: #065f46; line-height: 1.55; margin-bottom: 10px;
+    }
+    body.dark .auto-notice { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.45); }
+
+    /* KPI 2x2 Glass Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .kpi-box {
+      border-radius: 16px; padding: 11px 10px; position: relative; overflow: hidden;
+      text-align: center; cursor: pointer; transition: transform .15s ease;
+    }
+    .kpi-box:active { transform: scale(0.97); }
+    .kpi-box::before {
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 40%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0)); pointer-events: none;
+    }
+    body.dark .kpi-box::before { background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0)); }
+    .kpi-lbl { font-size: 11px; font-weight: 800; color: var(--muted); }
+    .kpi-val { font-size: 21px; font-weight: 900; color: var(--maroon); margin-top: 2px; line-height: 1.15; }
+    body.dark .kpi-val { color: #f7d67e; }
+
+    /* Badges & Buttons */
     .badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 900;
-      background: rgba(198,147,47,0.18); color: var(--gold);
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+      border-radius: 999px; font-size: 10.5px; font-weight: 900;
+      background: rgba(198,147,47,0.18); color: #9a6b16;
     }
+    body.dark .badge { color: #f7d67e; }
     .badge.green { background: rgba(16,185,129,0.16); color: #059669; }
     body.dark .badge.green { color: #6ee7b7; }
     .badge.blue { background: rgba(37,99,235,0.15); color: #2563eb; }
     body.dark .badge.blue { color: #93c5fd; }
     .badge.red { background: rgba(185,28,28,0.15); color: #dc2626; }
     body.dark .badge.red { color: #fca5a5; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi {
-      background: var(--card-solid); border: 1.2px solid var(--border);
-      border-radius: 15px; padding: 10px 8px; text-align: center;
+
+    .btn, .s-pill, .ord-btn {
+      font-family: inherit; cursor: pointer; font-weight: 900; border: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform .13s ease, box-shadow .16s ease;
     }
-    .kpi span { display: block; font-size: 11px; color: var(--muted); font-weight: 800; }
-    .kpi strong { display: block; font-size: 20px; font-weight: 900; margin-top: 2px; color: var(--maroon); }
-    body.dark .kpi strong { color: #f7d67e; }
+    .btn:active, .s-pill:active, .ord-btn:active { transform: scale(0.97); }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 13px; border-radius: 12px; border: none;
-      font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer;
-      transition: transform .13s ease;
+      padding: 10px 14px; border-radius: 13px; font-size: 12.5px;
+      box-shadow: 0 6px 15px rgba(25, 22, 52, 0.12), inset 0 1.5px 0 rgba(255,255,255,0.38);
     }
-    .btn:active { transform: scale(0.97); }
-    .btn-green { background: linear-gradient(135deg, #0d7a5b, #16a34a); color: #fff; }
-    .btn-maroon { background: linear-gradient(135deg, #7a1838, #4f0c20); color: #fff8e7; border: 1px solid var(--gold); }
-    .btn-gold { background: linear-gradient(135deg, #d9a43b, #b47e1a); color: #fff; }
-    .btn-outline { background: var(--card-solid); color: var(--text); border: 1.2px solid var(--border); }
-    .btn-danger { background: rgba(185,28,28,0.12); color: var(--danger); border: 1px solid rgba(185,28,28,0.35); }
+    .btn-sm { padding: 7px 10px; font-size: 11.5px; border-radius: 11px; }
+    .btn-maroon { background: linear-gradient(135deg, var(--maroon), var(--maroon-light)); color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #16a87e, #0d6e52); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #e3b244, #b47e1a); color: #fff; }
+    .btn-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
+    .btn-outline { background: var(--card-solid); color: var(--text); border: 1.2px solid var(--glass-border); }
+    .btn-danger { background: rgba(185,28,28,0.13); color: var(--danger); border: 1.2px solid rgba(185,28,28,0.38); }
     body.dark .btn-danger { color: #fca5a5; }
-    .btn-sm { padding: 7px 10px; font-size: 11.5px; }
-    .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 8px; }
+    .ord-btn {
+      border: 1px solid var(--glass-border); background: var(--card-solid); color: var(--text);
+      border-radius: 9px; padding: 5px 9px; font-size: 11px;
+    }
+
+    /* Filter Pills & Inputs */
+    .filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; margin-bottom: 8px; }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .s-pill {
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; white-space: nowrap;
+      background: var(--card-solid); color: var(--text); border: 1.2px solid var(--glass-border);
+    }
+    .s-pill.active {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-light)); color: #fff; border-color: var(--gold);
+    }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
-      border: 1.3px solid var(--border); background: var(--card-solid);
-      color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 700;
+      width: 100%; padding: 10px 12px; border-radius: 13px;
+      background: rgba(255, 255, 255, 0.72); border: 1.2px solid var(--glass-border);
+      color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700;
+      box-shadow: inset 0 2px 5px rgba(24, 28, 48, 0.05);
     }
-    label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin: 8px 0 4px; }
-    .thumbs {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 9px 0;
+    body.dark input, body.dark select, body.dark textarea { background: rgba(14, 18, 34, 0.76); color: #f3f6ff; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(198,147,47,0.22); }
+    label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 8px 0 4px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+
+    /* Password Eye Wrapper */
+    .pw-wrap { position: relative; width: 100%; }
+    .pw-wrap input { padding-left: 44px; padding-right: 44px; }
+    .pw-eye {
+      position: absolute; top: 50%; left: 7px; transform: translateY(-50%);
+      width: 34px; height: 34px; border: none; background: transparent;
+      color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
     }
+
+    /* Visual Order Stepper */
+    .v152-stepper {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 8px 0;
+    }
+    .v152-step {
+      padding: 5px 3px; border-radius: 9px; text-align: center; font-size: 9.5px; font-weight: 900;
+      background: rgba(120, 130, 155, 0.12); color: var(--muted); border: 1px solid transparent;
+    }
+    .v152-step.done { background: rgba(16, 185, 129, 0.16); color: #059669; border-color: rgba(16, 185, 129, 0.35); }
+    body.dark .v152-step.done { color: #6ee7b7; }
+    .v152-step.now { background: rgba(217, 164, 59, 0.22); color: #9a6b16; border-color: var(--gold); }
+    body.dark .v152-step.now { color: #fde68a; }
+
+    /* Attachment Thumbs */
+    .thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 9px 0; }
     .thumb-box {
-      border: 1px solid var(--border); border-radius: 12px; padding: 6px;
+      border: 1.2px solid var(--glass-border); border-radius: 13px; padding: 6px;
       text-align: center; background: rgba(198,147,47,0.06); cursor: pointer;
     }
-    .thumb-box img {
-      width: 100%; height: 78px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 4px;
-    }
+    .thumb-box img { width: 100%; height: 76px; object-fit: cover; border-radius: 9px; display: block; margin-bottom: 4px; }
     .thumb-lbl { font-size: 10.5px; font-weight: 900; }
+
+    /* WhatsApp-Style Chat inside Supplier Portal */
+    .wa-shell {
+      display: flex; flex-direction: column; height: 67vh; border-radius: 18px; overflow: hidden;
+      border: 1.3px solid var(--glass-border); background: #ece5dd;
+    }
+    body.dark .wa-shell { background: #0b141a; }
+    .wa-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; background: linear-gradient(135deg, #075e54, #128c7e); color: #fff;
+    }
+    .wa-msgs { flex: 1; overflow-y: auto; padding: 11px 9px; display: flex; flex-direction: column; gap: 8px; }
+    .wa-bubble {
+      max-width: 85%; padding: 8px 11px; border-radius: 14px; font-size: 13px; line-height: 1.55;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.10); word-break: break-word;
+    }
+    .wa-bubble.me { align-self: flex-start; background: #dcf8c6; color: #111b21; border-top-right-radius: 4px; }
+    body.dark .wa-bubble.me { background: #005c4b; color: #e9edef; }
+    .wa-bubble.them { align-self: flex-end; background: #ffffff; color: #111b21; border-top-left-radius: 4px; }
+    body.dark .wa-bubble.them { background: #202c33; color: #e9edef; }
+    .wa-meta { font-size: 10px; opacity: 0.72; margin-top: 4px; display: flex; justify-content: space-between; gap: 8px; }
+    .wa-img { max-width: 230px; width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; margin-top: 5px; cursor: zoom-in; display: block; }
+    .wa-file { display: inline-flex; align-items: center; gap: 5px; padding: 7px 10px; border-radius: 10px; background: rgba(0,0,0,0.08); color: inherit; text-decoration: none; font-size: 12px; font-weight: 800; margin-top: 5px; }
+    .wa-audio { width: 220px; max-width: 100%; height: 36px; margin-top: 5px; display: block; }
+    .wa-composer {
+      display: flex; align-items: center; gap: 6px; padding: 8px; background: #f0f2f5;
+      border-top: 1px solid rgba(0,0,0,0.10);
+    }
+    body.dark .wa-composer { background: #1f2c34; border-top-color: rgba(255,255,255,0.08); }
+    .wa-tool {
+      width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--card-solid);
+      color: var(--text); font-size: 16px; cursor: pointer; flex-shrink: 0;
+    }
+    .wa-tool.rec { background: #dc2626 !important; color: #fff !important; animation: v15Pulse 1s infinite; }
+    .wa-send {
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #0d7a5b, #16a34a); color: #fff; font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    }
+    @keyframes v15Pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+    /* Profile Avatar */
+    .avatar-circle {
+      width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid var(--gold);
+      background: linear-gradient(135deg, rgba(122,24,56,0.18), rgba(217,164,59,0.24));
+      overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 30px;
+      cursor: pointer; flex-shrink: 0; box-shadow: 0 8px 18px rgba(90,15,36,0.18);
+    }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Floating Glass Bottom Nav (Exact Match with Admin & Portals) */
     .bottom-nav {
-      position: fixed; bottom: 8px; left: 10px; right: 10px; max-width: 720px; margin: 0 auto;
-      z-index: 60; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      padding: 6px; border-radius: 18px;
-      background: var(--card-solid); border: 1.4px solid var(--border);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      position: fixed; bottom: 6px; left: 8px; right: 8px; z-index: 60;
+      display: flex; align-items: center; gap: 4px; padding: 5px 6px; border-radius: 18px;
+      max-height: 62px;
     }
-    .nav-btn {
-      padding: 8px 6px; border-radius: 13px; border: none; background: transparent;
-      color: var(--text); font-family: inherit; font-size: 11.5px; font-weight: 900;
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    .nav-item {
+      flex: 1 1 0%; min-width: 0; padding: 6px 4px; border-radius: 13px; border: none;
+      background: transparent; color: var(--text); font-family: inherit; font-size: 10px; font-weight: 800;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; position: relative; white-space: nowrap; transition: all .15s ease;
     }
-    .nav-btn.active {
-      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
-      color: #fff8e7;
+    .nav-item span:first-child { font-size: 16px; line-height: 1; }
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-light)); color: #fff;
+      box-shadow: 0 6px 16px rgba(90, 15, 36, 0.32), inset 0 1px 0 rgba(255,255,255,0.32);
     }
+    .nav-badge {
+      position: absolute; top: 1px; left: 6px; min-width: 16px; height: 16px; padding: 0 4px;
+      border-radius: 999px; background: #dc2626; color: #fff; font-size: 9px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Theme Studio Cards */
+    .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 10px; }
+    .theme-card {
+      border: 2px solid var(--glass-border); border-radius: 15px; padding: 11px 8px;
+      text-align: center; cursor: pointer; background: var(--card-solid);
+    }
+    .theme-card.active { border-color: var(--gold); box-shadow: 0 0 14px rgba(198,147,47,0.30); }
+    .acc-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 7px 0 10px; }
+    .acc-chip {
+      flex: 1 1 68px; border: 2px solid transparent; border-radius: 11px; padding: 7px 5px;
+      font-family: inherit; font-size: 11px; font-weight: 900; color: #fff; cursor: pointer;
+    }
+    .acc-chip.active { border-color: #fff; box-shadow: 0 0 0 2.5px var(--gold); }
+
+    /* Modals & Toast */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 999; display: none;
-      align-items: center; justify-content: center; padding: 14px;
-      background: rgba(8, 10, 22, 0.78); backdrop-filter: blur(8px);
+      position: fixed; inset: 0; z-index: 1000; display: none;
+      align-items: center; justify-content: center; padding: 12px;
+      background: rgba(8, 10, 22, 0.74); backdrop-filter: blur(8px);
     }
     .modal-bg.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
-      background: var(--card-solid); border: 1.5px solid var(--gold);
-      border-radius: 20px; padding: 15px;
+      width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto;
+      border-radius: 20px; padding: 15px; background: var(--card-solid);
     }
     .toast {
-      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%) translateY(16px);
-      z-index: 1200; background: #141826; color: #fff; border: 1.4px solid var(--gold);
-      padding: 10px 16px; border-radius: 14px; font-size: 12.5px; font-weight: 800;
-      opacity: 0; pointer-events: none; transition: all .22s ease; max-width: 90vw; text-align: center;
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(16px);
+      z-index: 1200; background: rgba(20, 24, 38, 0.94); color: #fff;
+      border: 1.3px solid var(--gold); padding: 10px 16px; border-radius: 14px;
+      font-size: 12.5px; font-weight: 800; opacity: 0; pointer-events: none;
+      transition: all .22s ease; max-width: 92vw; text-align: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.38);
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .notice {
-      padding: 9px 11px; border-radius: 13px; font-size: 12px; font-weight: 800; line-height: 1.55;
-      background: rgba(13, 122, 91, 0.11); border: 1.3px dashed #0d7a5b; color: #065f46; margin-bottom: 10px;
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .empty { text-align: center; padding: 28px 12px; color: var(--muted); font-size: 13px; font-weight: 800; line-height: 1.65; }
+
+    /* Desktop Enhancement */
+    @media (min-width: 760px) {
+      .topbar { max-width: 980px; margin: 8px auto 0; border-radius: 18px; padding: 10px 14px; }
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .bottom-nav { left: 50%; right: auto; transform: translateX(-50%); width: 640px; bottom: 12px; }
+      .nav-item { flex-direction: row; gap: 6px; font-size: 12px; padding: 9px 12px; }
+      .topbar.st-dock-collapsed .top-actions { display: flex !important; }
+      .st-dock-toggle { display: none !important; }
     }
-    body.dark .notice { color: #6ee7b7; }
-    .empty { text-align: center; padding: 26px 12px; color: var(--muted); font-size: 13px; font-weight: 800; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-ico">🕋</div>
-      <div>
-        <div class="brand-title">بوابة مورّدي العمرة — سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">قروب الطلبات المؤكدة للدفع • احجز الطلب وابدأ التنفيذ</div>
+  <!-- 3D Liquid Glass Background Orbs -->
+  <div class="st-glass-orbs">
+    <div class="st-orb st-orb-1"></div>
+    <div class="st-orb st-orb-2"></div>
+    <div class="st-orb st-orb-3"></div>
+    <div class="st-ring-3d st-ring-a"></div>
+    <div class="st-ring-3d st-ring-b"></div>
+  </div>
+  <div class="v12-watermark" id="wmLayer"></div>
+
+  <!-- UNIFIED FROSTED GLASS TOPBAR -->
+  <header class="topbar st-dock-collapsed" id="mainTopbar">
+    <div class="brand-box">
+      <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
+      <div class="brand-text">
+        <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.2 • قروب الطلبات المؤكدة الدفع</div>
       </div>
+      <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
+        <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
+      </button>
     </div>
-    <div class="top-btns">
-      <button type="button" class="t-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
-      <button type="button" class="t-btn" id="logoutBtn" style="display:none;" onclick="logoutSupplier()">🚪 خروج</button>
+
+    <!-- 4-Column Pinned Action Bar (Matches Admin & All Portals) -->
+    <div class="st-pinned-bar" id="pinnedBar" style="display:none;">
+      <button type="button" class="pill-btn role-pill" onclick="switchTab('profile')">
+        <span class="st-ti-ico" id="topSupAva">🏪</span>
+        <span class="st-ti-lbl" id="topSupName">المورّد</span>
+      </button>
+      <button type="button" class="pill-btn" onclick="openQuickSearch()">
+        <span class="st-ti-ico">🔍</span><span class="st-ti-lbl">بحث</span>
+      </button>
+      <button type="button" class="pill-btn" onclick="openAlertsModal()">
+        <span class="st-ti-ico">🔔</span><span class="st-ti-lbl">التنبيهات</span>
+        <span class="bell-cnt zero" id="bellCnt">0</span>
+      </button>
+      <button type="button" class="pill-btn" onclick="openCloudModal()">
+        <span class="st-ti-ico"><span class="sync-dot" id="syncDot"></span></span>
+        <span class="st-ti-lbl" id="syncTxt">سحابي حي</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Tools Drawer -->
+    <div class="top-actions" id="toolsDrawer">
+      <button type="button" class="pill-btn" onclick="openThemeModal()">
+        <span class="st-ti-ico">🎨</span><span class="st-ti-lbl">المظهر 3D</span>
+      </button>
+      <button type="button" class="pill-btn" id="soundToggleBtn" onclick="toggleSoundAlert()">
+        <span class="st-ti-ico">🔊</span><span class="st-ti-lbl">صوت التنبيه</span>
+      </button>
+      <button type="button" class="pill-btn" onclick="openBioModal()">
+        <span class="st-ti-ico">🧬</span><span class="st-ti-lbl">البصمة</span>
+      </button>
+      <button type="button" class="pill-btn" onclick="openManagerWa()">
+        <span class="st-ti-ico">📲</span><span class="st-ti-lbl">واتساب الإدارة</span>
+      </button>
+      <button type="button" class="pill-btn" onclick="location.reload()">
+        <span class="st-ti-ico">🔄</span><span class="st-ti-lbl">تحديث</span>
+      </button>
+      <button type="button" class="pill-btn logout-pill" id="topLogoutBtn" style="display:none;" onclick="logoutSupplier()">
+        <span class="st-ti-ico">🚪</span><span class="st-ti-lbl">خروج</span>
+      </button>
     </div>
   </header>
 
   <main class="container">
     <!-- LOGIN GATE -->
-    <section id="loginView" class="card" style="max-width:460px; margin:24px auto;">
+    <section id="loginView" class="card" style="max-width:460px; margin:20px auto;">
       <div style="text-align:center; margin-bottom:12px;">
-        <div style="font-size:40px;">🏪</div>
-        <h2 style="margin:6px 0 4px; font-size:18px;">دخول المورّد المعتمد (فيز العمرة)</h2>
-        <div style="font-size:12px; color:var(--muted);">أدخل رمز الدخول الخاص بمكتبك لاستعراض قروب الطلبات المؤكدة الدفع وحجزها مباشرة</div>
+        <div style="font-size:44px; line-height:1;">🕋</div>
+        <h2 style="margin:8px 0 4px; font-size:18px;">دخول المورّد المعتمد — فيز العمرة</h2>
+        <div style="font-size:12px; color:var(--muted); line-height:1.6;">
+          أدخل رمز الدخول الخاص بمكتبك لاستعراض قروب طلبات العمرة المؤكدة الدفع، حجزها مباشرة، والتواصل الحي مع الإدارة.
+        </div>
       </div>
-      <div id="connStatus" class="notice">⏳ جاري الاتصال بالسحابة الحية (skytitan-system)...</div>
+      <div id="connStatus" class="auto-notice">⏳ جاري الاتصال بسحابة سكاي تايتن الحية...</div>
       <form id="loginForm">
         <label>🔐 رمز دخول المورّد السري</label>
-        <input type="text" id="supCodeInp" dir="ltr" required placeholder="مثال: SUP-4821" style="text-align:center; font-size:16px; letter-spacing:2px;">
-        <button type="submit" class="btn btn-maroon" style="width:100%; margin-top:12px;" id="loginSubmitBtn">🔓 دخول إلى قروب طلبات العمرة</button>
+        <div class="pw-wrap">
+          <input type="password" id="supCodeInp" dir="ltr" required placeholder="مثال: SUP-4821" style="text-align:center; font-size:16px; letter-spacing:2px;">
+          <button type="button" class="pw-eye" onclick="toggleCodeEye(this)" title="إظهار/إخفاء الرمز">👁️</button>
+        </div>
+        <button type="submit" class="btn btn-maroon" style="width:100%; margin-top:12px;">🔓 دخول إلى قروب طلبات العمرة</button>
+        <button type="button" class="btn btn-green" id="bioLoginBtn" style="width:100%; margin-top:8px; display:none;" onclick="loginWithFingerprint()">👆 الدخول السريع ببصمة الإصبع</button>
       </form>
-      <div id="manualCfgWrap" style="display:none; margin-top:14px; padding-top:10px; border-top:1px dashed var(--border);">
+      <div id="manualCfgWrap" style="display:none; margin-top:14px; padding-top:10px; border-top:1px dashed var(--glass-border);">
         <div style="font-size:11.5px; color:var(--danger); font-weight:800; margin-bottom:6px;">
-          ⚠️ لم يتم العثور على إعدادات Firebase تلقائياً (افتح الملف من رابط الموقع الرسمي skytitan-travel.github.io/supplier.html أو الصق firebaseConfig هنا):
+          ⚠️ لم يُعثر على إعدادات Firebase تلقائياً — الصق firebaseConfig هنا مرة واحدة:
         </div>
         <textarea id="manualCfgTxt" rows="3" dir="ltr" placeholder='{"apiKey":"AIza...","projectId":"skytitan-system"}'></textarea>
         <button type="button" class="btn btn-gold btn-sm" style="width:100%; margin-top:6px;" onclick="saveManualFirebaseCfg()">💾 حفظ الإعداد والاتصال</button>
@@ -215,91 +543,229 @@
 
     <!-- MAIN SUPPLIER WORKSPACE -->
     <section id="appView" style="display:none;">
-      <div class="kpi-grid">
-        <div class="kpi"><span>🔥 متاح في القروب</span><strong id="kPool">0</strong></div>
-        <div class="kpi"><span>⚙️ قيد تنفيذي</span><strong id="kMine">0</strong></div>
-        <div class="kpi"><span>✅ منجز لدي</span><strong id="kDone">0</strong></div>
+      <div class="kpi-grid" id="kpiSection">
+        <div class="kpi-box" onclick="switchTab('pool')">
+          <div class="kpi-lbl">🔥 متاح في القروب</div>
+          <div class="kpi-val" id="kPool">0</div>
+        </div>
+        <div class="kpi-box" onclick="switchTab('mine')">
+          <div class="kpi-lbl">⚙️ قيد تنفيذي</div>
+          <div class="kpi-val" id="kMine" style="color:var(--blue);">0</div>
+        </div>
+        <div class="kpi-box" onclick="switchTab('done')">
+          <div class="kpi-lbl">✅ منجز لدي</div>
+          <div class="kpi-val" id="kDone" style="color:var(--green);">0</div>
+        </div>
+        <div class="kpi-box" onclick="switchTab('profile')">
+          <div class="kpi-lbl">📈 نسبة إنجازي</div>
+          <div class="kpi-val" id="kRate" style="color:var(--gold);">100%</div>
+        </div>
       </div>
+
+      <!-- Search & Filter Bar (Shown for order tabs) -->
+      <div class="card" id="filterCard" style="padding:10px 12px;">
+        <input type="search" id="orderSearchInp" placeholder="🔍 ابحث باسم المعتمر، رقم الجواز، الكود (UMR-)، أو الجنسية..." oninput="renderApp()" style="margin-bottom:8px;">
+        <div class="filter-bar" id="typeFilterBar" style="margin-bottom:0;">
+          <button type="button" class="s-pill active" data-f="all" onclick="setTypeFilter('all', this)">الكل</button>
+          <button type="button" class="s-pill" data-f="فيزا عمرة فقط" onclick="setTypeFilter('فيزا عمرة فقط', this)">🛂 فيزا فقط</button>
+          <button type="button" class="s-pill" data-f="عمرة كاملة" onclick="setTypeFilter('عمرة كاملة', this)">🕋 عمرة كاملة</button>
+          <button type="button" class="s-pill" data-f="عمرة نسائية" onclick="setTypeFilter('عمرة نسائية', this)">🧕 عمرة نسائية</button>
+          <button type="button" class="s-pill" data-f="الجوامع" onclick="setTypeFilter('الجوامع', this)">🕌 مبادرة الجوامع</button>
+        </div>
+      </div>
+
       <div id="mainList"></div>
     </section>
   </main>
 
+  <!-- UNIFIED FLOATING GLASS BOTTOM NAVIGATION -->
   <nav class="bottom-nav" id="bottomNav" style="display:none;">
-    <button type="button" class="nav-btn active" data-tab="pool" onclick="switchTab('pool')">
-      <span style="font-size:17px;">🔥</span><span>قروب المتاح</span>
+    <button type="button" class="nav-item active" data-tab="pool" onclick="switchTab('pool')">
+      <span>🔥</span><span>القروب</span>
+      <span class="nav-badge" id="nbPool" style="display:none;">0</span>
     </button>
-    <button type="button" class="nav-btn" data-tab="mine" onclick="switchTab('mine')">
-      <span style="font-size:17px;">⚙️</span><span>قيد التنفيذ</span>
+    <button type="button" class="nav-item" data-tab="mine" onclick="switchTab('mine')">
+      <span>⚙️</span><span>قيد التنفيذ</span>
+      <span class="nav-badge" id="nbMine" style="display:none; background:#2563eb;">0</span>
     </button>
-    <button type="button" class="nav-btn" data-tab="done" onclick="switchTab('done')">
-      <span style="font-size:17px;">✅</span><span>المنجزة</span>
+    <button type="button" class="nav-item" data-tab="done" onclick="switchTab('done')">
+      <span>✅</span><span>المنجزة</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="chat" onclick="switchTab('chat')">
+      <span>💬</span><span>الإدارة</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="profile" onclick="switchTab('profile')">
+      <span>🏪</span><span>ملفي</span>
     </button>
   </nav>
 
-  <!-- IMAGE LIGHTBOX -->
-  <div class="modal-bg" id="imgModal" onclick="this.classList.remove('open')">
+  <!-- IMAGE LIGHTBOX MODAL -->
+  <div class="modal-bg" id="imgModal" onclick="closeModal('imgModal')">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong id="imgModalTitle">🖼️ معاينة</strong>
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('imgModal').classList.remove('open')">✕</button>
+        <strong id="imgModalTitle">🖼️ معاينة المرفق</strong>
+        <button type="button" class="ord-btn" onclick="closeModal('imgModal')">✕</button>
       </div>
-      <img id="imgModalEl" src="" alt="preview" style="width:100%; max-height:74vh; object-fit:contain; border-radius:12px;">
+      <img id="imgModalEl" src="" alt="preview" style="width:100%; max-height:72vh; object-fit:contain; border-radius:13px;">
     </div>
   </div>
 
-  <!-- ISSUED VISA UPLOAD MODAL -->
-  <div class="modal-bg" id="visaModal" onclick="this.classList.remove('open')">
+  <!-- ISSUED VISA / STAGE UPDATE MODAL -->
+  <div class="modal-bg" id="visaModal" onclick="closeModal('visaModal')">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong style="font-size:15px;">🎉 تحديث حالة التنفيذ / رفع التأشيرة الصادرة</strong>
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('visaModal').classList.remove('open')">✕</button>
+        <strong style="font-size:15px;">🎉 تحديث المرحلة / رفع التأشيرة الصادرة</strong>
+        <button type="button" class="ord-btn" onclick="closeModal('visaModal')">✕</button>
       </div>
-      <div id="visaOrdMeta" class="notice"></div>
+      <div id="visaOrdMeta" class="auto-notice"></div>
       <label>حالة التنفيذ الحالية</label>
       <select id="visaStageSel">
-        <option value="تم استلام الملف وجاري التدقيق">تم استلام الملف وجاري التدقيق</option>
-        <option value="تم الرفع على منصة العمرة بانتظار الصدور">تم الرفع على منصة العمرة بانتظار الصدور</option>
-        <option value="صدرت التأشيرة بنجاح ✅">صدرت التأشيرة بنجاح ✅</option>
+        <option value="تم استلام الملف وجاري التدقيق">📋 تم استلام الملف وجاري التدقيق</option>
+        <option value="تم الرفع على منصة العمرة بانتظار الصدور">📤 تم الرفع على منصة العمرة بانتظار الصدور</option>
+        <option value="صدرت التأشيرة بنجاح ✅">🎉 صدرت التأشيرة بنجاح ✅</option>
       </select>
-      <label>ملاحظة للإدارة (اختياري)</label>
-      <input type="text" id="visaNoteInp" placeholder="مثال: رقم التأشيرة أو موعد التفعيل...">
+      <label>ملاحظة للإدارة والمسوّق (اختياري)</label>
+      <input type="text" id="visaNoteInp" placeholder="مثال: رقم التأشيرة أو موعد الصلاحية...">
       <label>📎 رفع ملف أو صورة التأشيرة الصادرة (PDF أو صورة)</label>
       <input type="file" id="visaFileInp" accept="image/*,.pdf,application/pdf">
       <div id="visaFileInfo" style="font-size:11.5px; color:var(--green); font-weight:800; margin-top:5px;"></div>
-      <div class="row" style="margin-top:12px;">
+      <div class="row-actions" style="margin-top:12px;">
         <button type="button" class="btn btn-green" style="flex:1;" id="visaSaveBtn" onclick="saveSupplierProgress()">💾 حفظ وتحديث الحالة الآن</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('visaModal')">إلغاء</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- 3D GLASS THEME STUDIO MODAL (Exact Match with Admin) -->
+  <div class="modal-bg" id="themeModal" onclick="closeModal('themeModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:15.5px;">🎨 استوديو المظهر والزجاج البلوري 3D</h3>
+        <button type="button" class="ord-btn" onclick="closeModal('themeModal')">✕</button>
+      </div>
+      <div class="theme-grid">
+        <div class="theme-card" id="thLight" onclick="setDarkMode(false)">
+          <div style="font-size:24px;">☀️</div>
+          <strong style="font-size:12.5px;">الزجاج السائل النهاري</strong>
+          <div style="font-size:10.5px; color:var(--muted);">Liquid Glass مشرق</div>
+        </div>
+        <div class="theme-card" id="thDark" onclick="setDarkMode(true)">
+          <div style="font-size:24px;">🌙</div>
+          <strong style="font-size:12.5px;">الزجاج الليلي 3D</strong>
+          <div style="font-size:10.5px; color:var(--muted);">Obsidian Crystal داكن</div>
+        </div>
+      </div>
+      <label>🎨 لون الهوية الملكي</label>
+      <div class="acc-row">
+        <button type="button" class="acc-chip" data-acc="maroon" style="background:linear-gradient(135deg,#7a1838,#5a0f24);" onclick="setAccent('maroon')">عنابي ملكي</button>
+        <button type="button" class="acc-chip" data-acc="emerald" style="background:linear-gradient(135deg,#15946f,#0d6e52);" onclick="setAccent('emerald')">زمردي</button>
+        <button type="button" class="acc-chip" data-acc="sapphire" style="background:linear-gradient(135deg,#2563eb,#1558a8);" onclick="setAccent('sapphire')">ياقوتي</button>
+        <button type="button" class="acc-chip" data-acc="gold" style="background:linear-gradient(135deg,#d9a43b,#9a6b16);" onclick="setAccent('gold')">ذهبي فاخر</button>
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+        <input type="checkbox" id="orbsChk" checked style="width:auto;" onchange="toggleOrbs(this.checked)">
+        تفعيل الكرات والحلقات الذهبية ثلاثية الأبعاد (3D)
+      </label>
+      <button type="button" class="btn btn-gold" style="width:100%; margin-top:12px;" onclick="closeModal('themeModal')">✅ تم الاعتماد</button>
+    </div>
+  </div>
+
+  <!-- ALERTS MODAL -->
+  <div class="modal-bg" id="alertsModal" onclick="closeModal('alertsModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:15.5px;">🔔 التنبيهات الحية لطلبات العمرة</h3>
+        <button type="button" class="ord-btn" onclick="closeModal('alertsModal')">✕</button>
+      </div>
+      <div id="alertsBody"></div>
+    </div>
+  </div>
+
+  <!-- CLOUD STATUS MODAL -->
+  <div class="modal-bg" id="cloudModal" onclick="closeModal('cloudModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:15.5px;">☁️ حالة السحابة والاتصال الحي</h3>
+        <button type="button" class="ord-btn" onclick="closeModal('cloudModal')">✕</button>
+      </div>
+      <div id="cloudBody" class="auto-notice"></div>
+      <button type="button" class="btn btn-green" style="width:100%;" onclick="location.reload()">🔄 تحديث ومزامنة الآن</button>
+    </div>
+  </div>
+
+  <!-- BIOMETRIC FINGERPRINT MODAL -->
+  <div class="modal-bg" id="bioModal" onclick="closeModal('bioModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:15.5px;">🧬 الدخول السريع ببصمة الإصبع</h3>
+        <button type="button" class="ord-btn" onclick="closeModal('bioModal')">✕</button>
+      </div>
+      <div class="auto-notice">
+        سجّل بصمة إصبعك على هذا الهاتف لتسجيل الدخول إلى بوابة المورّدين بلمسة واحدة دون كتابة الرمز كل مرة.
+      </div>
+      <div id="bioStatusTxt" style="font-size:12.5px; font-weight:800; margin-bottom:10px;"></div>
+      <div class="grid-2">
+        <button type="button" class="btn btn-green btn-sm" onclick="registerFingerprint()">🧬 تسجيل بصمتي الآن</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="clearFingerprint()">🗑️ إلغاء البصمة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAINTENANCE CURTAIN (Synced with Admin Holiday Mode if supplier locked) -->
+  <div class="modal-bg" id="maintCurtain" style="z-index:1100; background:rgba(10,13,28,0.96);">
+    <div class="modal-box" style="text-align:center; border:2px solid var(--gold);">
+      <div style="font-size:44px; margin-bottom:8px;">🛠️🏖️</div>
+      <h2 id="maintTitle" style="margin:0 0 8px; font-size:18px; color:var(--gold);">النظام متوقف مؤقتاً للصيانة</h2>
+      <p id="maintMsg" style="font-size:13px; line-height:1.7; color:var(--muted); font-weight:700;"></p>
+      <button type="button" class="btn btn-green" style="width:100%; margin-top:10px;" onclick="openManagerWa()">📲 تواصل عاجل مع الإدارة واتساب</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" onclick="this.classList.remove('show')"></div>
 
   <script>
     (function () {
       'use strict';
-      const LS_THEME = 'st_sup_theme';
+      const LS_PREFS = 'st_sup_v152_prefs';
       const LS_SESSION = 'st_sup_session_v1';
       const LS_FB_CFG = 'st_v131_fb_config_v1';
+      const LS_AVATAR = 'st_sup_avatar_v1';
+      const LS_BIO = 'st_sup_bio_v1';
 
       let db = null;
-      let suppliersCfg = { suppliers: [] };
+      let suppliersCfg = { suppliers: [], managerWhatsApp: '96176684703' };
       let currentSupplier = null;
       let allOrders = [];
+      let knownPoolIds = new Set();
+      let firstOrderLoadDone = false;
       let activeTab = 'pool';
+      let typeFilter = 'all';
       let editingOrderId = '';
       let stagedVisaData = '';
       let stagedVisaName = '';
+      let chatMsgs = [];
+      let unsubChat = null;
+      let mediaRec = null;
+      let recChunks = [];
+      let recTimer = null;
+      let recSec = 0;
 
-      if (localStorage.getItem(LS_THEME) === 'dark') {
-        document.body.classList.add('dark');
-        document.getElementById('themeBtn').textContent = '☀️';
+      let prefs = { dark: false, accent: 'maroon', orbs: true, sound: true };
+      try { prefs = Object.assign(prefs, JSON.parse(localStorage.getItem(LS_PREFS) || '{}')); } catch (e) {}
+
+      function savePrefs() {
+        try { localStorage.setItem(LS_PREFS, JSON.stringify(prefs)); } catch (e) {}
       }
 
-      window.toggleTheme = function () {
-        const d = document.body.classList.toggle('dark');
-        localStorage.setItem(LS_THEME, d ? 'dark' : 'light');
-        document.getElementById('themeBtn').textContent = d ? '☀️' : '🌙';
-      };
+      function applyPrefs() {
+        document.body.classList.toggle('dark', Boolean(prefs.dark));
+        document.body.classList.toggle('st-no-orbs', prefs.orbs === false);
+        document.body.classList.remove('st-acc-emerald', 'st-acc-sapphire', 'st-acc-gold');
+        if (prefs.accent && prefs.accent !== 'maroon') document.body.classList.add('st-acc-' + prefs.accent);
+        const sb = document.getElementById('soundToggleBtn');
+        if (sb) sb.innerHTML = `<span class="st-ti-ico">${prefs.sound ? '🔊' : '🔇'}</span><span class="st-ti-lbl">${prefs.sound ? 'الصوت شغّال' : 'الصوت صامت'}</span>`;
+      }
+      applyPrefs();
 
       function toast(msg) {
         const el = document.getElementById('toast');
@@ -307,7 +773,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.remove('show'), 3300);
+        el._t = setTimeout(() => el.classList.remove('show'), 3400);
       }
 
       function esc(s) {
@@ -322,6 +788,165 @@
         catch (e) { return ''; }
       }
 
+      function playChime() {
+        if (!prefs.sound) return;
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          [660, 880].forEach((freq, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.value = freq;
+            g.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+            g.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.14 + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.25);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(ctx.currentTime + idx * 0.14);
+            o.stop(ctx.currentTime + idx * 0.14 + 0.26);
+          });
+        } catch (e) {}
+      }
+
+      window.closeModal = function (id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.remove('open');
+      };
+
+      window.toggleCodeEye = function (btn) {
+        const inp = document.getElementById('supCodeInp');
+        if (!inp) return;
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        btn.textContent = inp.type === 'password' ? '👁️' : '🙈';
+      };
+
+      window.openThemeModal = function () {
+        document.getElementById('thLight').classList.toggle('active', !prefs.dark);
+        document.getElementById('thDark').classList.toggle('active', Boolean(prefs.dark));
+        document.getElementById('orbsChk').checked = prefs.orbs !== false;
+        document.querySelectorAll('.acc-chip').forEach(c => c.classList.toggle('active', c.dataset.acc === (prefs.accent || 'maroon')));
+        document.getElementById('themeModal').classList.add('open');
+      };
+      window.setDarkMode = function (d) { prefs.dark = Boolean(d); savePrefs(); applyPrefs(); openThemeModal(); };
+      window.setAccent = function (a) { prefs.accent = a; savePrefs(); applyPrefs(); openThemeModal(); toast('🎨 تم تحديث لون الواجهة'); };
+      window.toggleOrbs = function (v) { prefs.orbs = Boolean(v); savePrefs(); applyPrefs(); };
+      window.toggleSoundAlert = function () {
+        prefs.sound = !prefs.sound;
+        savePrefs(); applyPrefs();
+        if (prefs.sound) playChime();
+        toast(prefs.sound ? '🔊 تم تفعيل التنبيه الصوتي للطلبات الجديدة' : '🔇 تم كتم صوت التنبيهات');
+      };
+
+      window.openManagerWa = function () {
+        const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
+        const txt = currentSupplier ? `مرحباً إدارة سكاي تايتن، معكم المورّد: ${currentSupplier.name}` : 'مرحباً إدارة سكاي تايتن (بوابة المورّدين)';
+        window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(txt), '_blank');
+      };
+
+      window.openQuickSearch = function () {
+        if (activeTab === 'chat' || activeTab === 'profile') switchTab('pool');
+        const inp = document.getElementById('orderSearchInp');
+        if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => inp.focus(), 180); }
+      };
+
+      window.openAlertsModal = function () {
+        const pool = allOrders.filter(o => o.status === 'ready_for_suppliers' && o.paymentConfirmed);
+        const body = document.getElementById('alertsBody');
+        body.innerHTML = pool.length === 0
+          ? '<div class="empty">✨ لا توجد طلبات عمرة جديدة بانتظار الحجز حالياً.</div>'
+          : pool.slice(0, 12).map(o => `
+            <div class="item-card" style="border-color:#10b981;">
+              <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
+                <strong>🔥 ${esc(o.pilgrimName)}</strong>
+                <span class="badge blue">${esc(o.code)}</span>
+              </div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">🎯 ${esc(o.umrahType)} • مؤكد الدفع ${fmtTime(o.cashierConfirmedAt)}</div>
+              <button type="button" class="btn btn-green btn-sm" style="width:100%; margin-top:7px;" onclick="closeModal('alertsModal'); switchTab('pool');">عرض وحجز الطلب ↗</button>
+            </div>
+          `).join('');
+        document.getElementById('alertsModal').classList.add('open');
+      };
+
+      window.openCloudModal = function () {
+        const on = navigator.onLine && Boolean(db);
+        document.getElementById('cloudBody').innerHTML = on
+          ? `🟢 <strong>متصل بسحابة سكاي تايتن الحية (Cloud Firestore)</strong><br>المشروع: <code dir="ltr">skytitan-system</code><br>إجمالي الطلبات المتزامنة: <strong>${allOrders.length}</strong><br>الصوت التلقائي للطلبات الجديدة: <strong>${prefs.sound ? 'مفعّل 🔊' : 'صامت 🔇'}</strong>`
+          : '🟠 وضع عدم الاتصال المؤقت — تحقق من الإنترنت.';
+        document.getElementById('cloudModal').classList.add('open');
+      };
+
+      /* ---------- BIOMETRIC (WEBAUTHN) ---------- */
+      function bufToB64(buf) {
+        const b = new Uint8Array(buf); let s = '';
+        for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+        return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+      function b64ToBuf(b64) {
+        const pad = '='.repeat((4 - (b64.length % 4)) % 4);
+        const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+        const a = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i);
+        return a.buffer;
+      }
+      function getSavedBio() {
+        try { return JSON.parse(localStorage.getItem(LS_BIO) || 'null'); } catch (e) { return null; }
+      }
+      function refreshBioButtons() {
+        const bio = getSavedBio();
+        const btn = document.getElementById('bioLoginBtn');
+        if (btn) btn.style.display = (bio && bio.rawId && bio.code && window.PublicKeyCredential && window.isSecureContext) ? 'inline-flex' : 'none';
+      }
+      window.openBioModal = function () {
+        const bio = getSavedBio();
+        const ok = Boolean(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
+        document.getElementById('bioStatusTxt').textContent = !ok
+          ? '⚠️ المتصفح الحالي لا يدعم البصمة (استخدم Chrome على HTTPS).'
+          : (bio ? `✅ البصمة مفعّلة ومربوطة بحساب: ${bio.name || 'المورّد'}` : 'ℹ️ لم يتم تسجيل بصمة على هذا الجهاز بعد.');
+        document.getElementById('bioModal').classList.add('open');
+      };
+      window.registerFingerprint = async function () {
+        if (!currentSupplier) { toast('⚠️ سجّل دخولك برمز المورّد أولاً لتفعيل البصمة'); return; }
+        if (!window.PublicKeyCredential || !navigator.credentials) { toast('⚠️ جهازك لا يدعم بصمة الويب'); return; }
+        try {
+          const ch = new Uint8Array(32); const uid = new Uint8Array(16);
+          crypto.getRandomValues(ch); crypto.getRandomValues(uid);
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              rp: { name: 'SkyTitan Supplier', id: location.hostname || undefined },
+              user: { id: uid, name: 'sup_' + currentSupplier.id, displayName: currentSupplier.name },
+              challenge: ch,
+              pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+              authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+              timeout: 60000
+            }
+          });
+          localStorage.setItem(LS_BIO, JSON.stringify({ rawId: bufToB64(cred.rawId), code: currentSupplier.code, name: currentSupplier.name }));
+          refreshBioButtons(); openBioModal();
+          toast('🧬 تم تسجيل بصمة إصبعك للدخول السريع بنجاح ✅');
+        } catch (e) { toast('❌ لم يكتمل تسجيل البصمة'); }
+      };
+      window.clearFingerprint = function () {
+        localStorage.removeItem(LS_BIO);
+        refreshBioButtons(); openBioModal();
+        toast('🗑️ تم إلغاء البصمة من هذا الجهاز');
+      };
+      window.loginWithFingerprint = async function () {
+        const bio = getSavedBio();
+        if (!bio || !bio.rawId) return;
+        try {
+          const ch = new Uint8Array(32); crypto.getRandomValues(ch);
+          await navigator.credentials.get({
+            publicKey: {
+              challenge: ch, rpId: location.hostname || undefined,
+              allowCredentials: [{ type: 'public-key', id: b64ToBuf(bio.rawId), transports: ['internal'] }],
+              userVerification: 'required', timeout: 60000
+            }
+          });
+          document.getElementById('supCodeInp').value = bio.code;
+          document.getElementById('loginForm').dispatchEvent(new Event('submit', { cancelable: true }));
+        } catch (e) { toast('❌ تم إلغاء التحقق بالبصمة'); }
+      };
+
+      /* ---------- FIREBASE AUTO-DISCOVERY ---------- */
       function parseFirebaseCfg(txt) {
         if (!txt) return null;
         const mKey = txt.match(/["']?apiKey["']?\s*[:=]\s*["'](AIza[0-9A-Za-z_\-]{20,})["']/);
@@ -331,11 +956,7 @@
           return m ? m[1].trim() : '';
         };
         const projectId = getF('projectId') || 'skytitan-system';
-        return {
-          apiKey: mKey[1].trim(),
-          authDomain: getF('authDomain') || (projectId + '.firebaseapp.com'),
-          projectId
-        };
+        return { apiKey: mKey[1].trim(), authDomain: getF('authDomain') || (projectId + '.firebaseapp.com'), projectId };
       }
 
       async function discoverFirebaseConfig() {
@@ -343,26 +964,20 @@
           const saved = JSON.parse(localStorage.getItem(LS_FB_CFG) || 'null');
           if (saved && saved.apiKey) return saved;
         } catch (e) {}
-
         for (const rel of ['./index.html', './cashier.html', './partner.html', './admin.html']) {
           try {
             const resp = await fetch(rel, { cache: 'no-store' });
             if (!resp.ok) continue;
-            const txt = await resp.text();
-            const cfg = parseFirebaseCfg(txt);
-            if (cfg) {
-              try { localStorage.setItem(LS_FB_CFG, JSON.stringify(cfg)); } catch (e) {}
-              return cfg;
-            }
+            const cfg = parseFirebaseCfg(await resp.text());
+            if (cfg) { try { localStorage.setItem(LS_FB_CFG, JSON.stringify(cfg)); } catch (e) {} return cfg; }
           } catch (e) {}
         }
         return null;
       }
 
       window.saveManualFirebaseCfg = function () {
-        const txt = document.getElementById('manualCfgTxt').value || '';
-        const cfg = parseFirebaseCfg(txt);
-        if (!cfg) { toast('❌ لم يتم العثور على apiKey صالح داخل النص'); return; }
+        const cfg = parseFirebaseCfg(document.getElementById('manualCfgTxt').value || '');
+        if (!cfg) { toast('❌ لم يتم العثور على apiKey صالح'); return; }
         localStorage.setItem(LS_FB_CFG, JSON.stringify(cfg));
         location.reload();
       };
@@ -371,7 +986,7 @@
         const stEl = document.getElementById('connStatus');
         const cfg = await discoverFirebaseConfig();
         if (!cfg) {
-          stEl.textContent = '⚠️ تعذر اكتشاف إعدادات السحابة تلقائياً — ارفع هذا الملف بجانب index.html على GitHub Pages.';
+          stEl.textContent = '⚠️ ارفع هذا الملف بجانب index.html على GitHub Pages أو الصق إعدادات Firebase بالأسفل.';
           document.getElementById('manualCfgWrap').style.display = 'block';
           return;
         }
@@ -381,25 +996,66 @@
           stEl.textContent = '🟢 متصل بسحابة سكاي تايتن الحية — أدخل رمز المورّد للدخول';
           startCloudListeners();
         } catch (e) {
-          stEl.textContent = '❌ خطأ في تهيئة الاتصال: ' + ((e && e.message) || '');
+          stEl.textContent = '❌ خطأ في تهيئة السحابة: ' + ((e && e.message) || '');
         }
+      }
+
+      function loadBrandAssets() {
+        if (!db) return;
+        db.collection('public_config').doc('brand_assets').get().then(snap => {
+          if (snap && snap.exists && snap.data()) {
+            const d = snap.data();
+            const logo = d.logo || d.logoImage || d.brandLogo || d.icon;
+            if (logo && (/^data:image|^https?:\/\//i.test(logo))) {
+              document.getElementById('brandLogoWrap').innerHTML = `<img src="${logo}" alt="SkyTitan">`;
+            }
+          }
+        }).catch(() => {});
       }
 
       function startCloudListeners() {
         if (!db) return;
+        loadBrandAssets();
+
+        // System maintenance mode sync
+        db.collection('public_config').doc('system_mode').onSnapshot(snap => {
+          if (snap && snap.exists && snap.data()) {
+            const m = snap.data();
+            const locked = Array.isArray(m.lockedPortals) && m.lockedPortals.includes('supplier');
+            const curtain = document.getElementById('maintCurtain');
+            if (m.mode === 'holiday' && locked && !/[?&]safe=1/i.test(location.search)) {
+              document.getElementById('maintTitle').textContent = m.title || '🛠️ النظام متوقف مؤقتاً للصيانة';
+              document.getElementById('maintMsg').textContent = m.message || '';
+              curtain.classList.add('open');
+            } else {
+              curtain.classList.remove('open');
+            }
+          }
+        }, () => {});
+
         db.collection('public_config').doc('suppliers_hub').onSnapshot(snap => {
           if (snap && snap.exists && snap.data()) {
-            suppliersCfg = snap.data();
+            suppliersCfg = Object.assign(suppliersCfg, snap.data());
             tryAutoRestoreSession();
           }
-        }, (err) => {
-          console.warn('suppliers_hub err:', err && err.code);
-        });
+        }, () => {});
 
         db.collection('umrah_orders').onSnapshot(snap => {
           const arr = [];
           snap.forEach(doc => arr.push(Object.assign({ id: doc.id }, doc.data() || {})));
           arr.sort((a, b) => (b.cashierConfirmedAt || b.createdAt || 0) - (a.cashierConfirmedAt || a.createdAt || 0));
+
+          // Detect brand-new payment-confirmed pool orders for live chime alert!
+          const curPool = arr.filter(o => o.status === 'ready_for_suppliers' && o.paymentConfirmed);
+          if (firstOrderLoadDone && currentSupplier) {
+            const newlyArrived = curPool.filter(o => !knownPoolIds.has(o.id));
+            if (newlyArrived.length) {
+              playChime();
+              toast(`🔥 وصل طلب عمرة جديد مؤكد الدفع: ${newlyArrived[0].pilgrimName} (${newlyArrived[0].code})!`);
+            }
+          }
+          knownPoolIds = new Set(curPool.map(o => o.id));
+          firstOrderLoadDone = true;
           allOrders = arr;
           if (currentSupplier) renderApp();
         }, (err) => {
@@ -407,6 +1063,14 @@
             toast('⚠️ يجب تحديث قواعد Firebase (V15) من لوحة الإدارة للسماح بقراءة طلبات العمرة');
           }
         });
+      }
+
+      function renderWatermark() {
+        const wm = document.getElementById('wmLayer');
+        if (!wm || !currentSupplier) return;
+        const dt = new Date().toISOString().slice(0, 10);
+        const stamp = `SkyTitan • ${currentSupplier.name} • ${dt}`;
+        wm.innerHTML = Array.from({ length: 10 }, () => `<div class="v12-wm-item">${esc(stamp)}</div>`).join('');
       }
 
       function tryAutoRestoreSession() {
@@ -421,14 +1085,31 @@
         } catch (e) {}
       }
 
+      function getSupplierAvatar() {
+        try { return localStorage.getItem(LS_AVATAR + '_' + (currentSupplier ? currentSupplier.id : '')) || ''; } catch (e) { return ''; }
+      }
+
+      function syncTopSupUI() {
+        if (!currentSupplier) return;
+        const ava = getSupplierAvatar();
+        document.getElementById('topSupName').textContent = currentSupplier.name.slice(0, 14);
+        document.getElementById('topSupAva').innerHTML = ava
+          ? `<img src="${ava}" style="width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid #d4af37;">`
+          : '🏪';
+      }
+
       function enterSupplierWorkspace(sup) {
         currentSupplier = sup;
         localStorage.setItem(LS_SESSION, JSON.stringify({ id: sup.id, name: sup.name, code: sup.code }));
         document.getElementById('loginView').style.display = 'none';
         document.getElementById('appView').style.display = 'block';
-        document.getElementById('bottomNav').style.display = 'grid';
-        document.getElementById('logoutBtn').style.display = 'inline-block';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • الطلبات المؤكدة الدفع فقط`;
+        document.getElementById('bottomNav').style.display = 'flex';
+        document.getElementById('pinnedBar').style.display = 'grid';
+        document.getElementById('topLogoutBtn').style.display = 'flex';
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.2`;
+        syncTopSupUI();
+        renderWatermark();
+        subscribeAdminChat();
         renderApp();
       }
 
@@ -436,43 +1117,146 @@
         if (!confirm('تسجيل الخروج من بوابة المورّدين؟')) return;
         localStorage.removeItem(LS_SESSION);
         currentSupplier = null;
+        if (unsubChat) { try { unsubChat(); } catch (e) {} unsubChat = null; }
         document.getElementById('loginView').style.display = 'block';
         document.getElementById('appView').style.display = 'none';
         document.getElementById('bottomNav').style.display = 'none';
-        document.getElementById('logoutBtn').style.display = 'none';
+        document.getElementById('pinnedBar').style.display = 'none';
+        document.getElementById('topLogoutBtn').style.display = 'none';
+        document.getElementById('wmLayer').innerHTML = '';
         document.getElementById('supCodeInp').value = '';
+        refreshBioButtons();
       };
 
       document.getElementById('loginForm').onsubmit = async function (e) {
         e.preventDefault();
-        if (!db) { toast('⚠️ انتظر اكتمال الاتصال بالسحابة أولاً'); return; }
+        if (!db) { toast('⚠️ انتظر اكتمال الاتصال بالسحابة'); return; }
         const code = (document.getElementById('supCodeInp').value || '').trim().toUpperCase();
         if (!code) return;
-        // Fetch fresh suppliers list in case snapshot hasn't arrived yet
         try {
           const snap = await db.collection('public_config').doc('suppliers_hub').get();
-          if (snap && snap.exists && snap.data()) suppliersCfg = snap.data();
+          if (snap && snap.exists && snap.data()) suppliersCfg = Object.assign(suppliersCfg, snap.data());
         } catch (e2) {}
-        const found = (suppliersCfg.suppliers || []).find(s =>
-          s && String(s.code || '').trim().toUpperCase() === code
-        );
-        if (!found) {
-          toast('❌ رمز الدخول غير صحيح — تواصل مع إدارة سكاي تايتن');
-          return;
-        }
-        if (found.active === false) {
-          toast('⏸️ تم إيقاف هذا الحساب مؤقتاً من الإدارة');
-          return;
-        }
+        const found = (suppliersCfg.suppliers || []).find(s => s && String(s.code || '').trim().toUpperCase() === code);
+        if (!found) { toast('❌ رمز الدخول غير صحيح — تواصل مع إدارة سكاي تايتن'); return; }
+        if (found.active === false) { toast('⏸️ هذا الحساب موقوف مؤقتاً من الإدارة'); return; }
         enterSupplierWorkspace(found);
         toast(`✅ أهلاً بك ${found.name}!`);
       };
 
       window.switchTab = function (t) {
         activeTab = t;
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+        document.querySelectorAll('.bottom-nav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+        document.getElementById('filterCard').style.display = (t === 'pool' || t === 'mine' || t === 'done') ? 'block' : 'none';
+        document.getElementById('kpiSection').style.display = (t === 'chat') ? 'none' : 'grid';
         renderApp();
       };
+
+      window.setTypeFilter = function (f, btn) {
+        typeFilter = f;
+        document.querySelectorAll('#typeFilterBar .s-pill').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderApp();
+      };
+
+      /* ---------- DIRECT WHATSAPP-STYLE CHAT WITH MANAGEMENT (Uses umrah_chats) ---------- */
+      function getSupChatId() {
+        return currentSupplier ? ('sup_' + currentSupplier.id) : '';
+      }
+
+      function subscribeAdminChat() {
+        if (!db || !currentSupplier) return;
+        const cid = getSupChatId();
+        if (unsubChat) { try { unsubChat(); } catch (e) {} }
+        unsubChat = db.collection('umrah_chats').doc(cid).collection('messages')
+          .orderBy('createdAt', 'asc').limitToLast(60)
+          .onSnapshot(snap => {
+            const arr = [];
+            snap.forEach(d => arr.push(Object.assign({ id: d.id }, d.data() || {})));
+            chatMsgs = arr;
+            if (activeTab === 'chat') paintChatMessages();
+          }, () => {});
+      }
+
+      async function sendSupplierChatMsg(payload) {
+        if (!db || !currentSupplier) { toast('⚠️ لا يوجد اتصال بالسحابة'); return false; }
+        const cid = getSupChatId();
+        const now = Date.now();
+        const msgObj = Object.assign({
+          senderRole: 'marketer', // Maps cleanly into Admin's V15 chat thread viewer
+          senderName: '🏪 ' + currentSupplier.name,
+          text: '', imgData: '', fileData: '', fileName: '', audioData: '',
+          createdAt: now
+        }, payload || {});
+        if (JSON.stringify(msgObj).length > 820000) {
+          toast('⚠️ حجم المرفق كبير جداً (الحد الأقصى 500KB)');
+          return false;
+        }
+        try {
+          await db.collection('umrah_chats').doc(cid).set({
+            marketerId: cid,
+            marketerName: '🏪 المورّد: ' + currentSupplier.name,
+            marketerPhone: currentSupplier.phone || '',
+            marketerAvatar: getSupplierAvatar(),
+            portal: 'supplier',
+            lastMsg: msgObj.text || (msgObj.audioData ? '🎤 رسالة صوتية' : (msgObj.imgData ? '🖼️ صورة' : ('📎 ' + (msgObj.fileName || 'ملف')))),
+            lastMsgAt: now,
+            unreadAdmin: firebase.firestore.FieldValue.increment(1)
+          }, { merge: true });
+          await db.collection('umrah_chats').doc(cid).collection('messages').add(msgObj);
+          return true;
+        } catch (e) {
+          toast('❌ تعذر إرسال الرسالة: ' + ((e && e.code) || ''));
+          return false;
+        }
+      }
+
+      function paintChatMessages() {
+        const wrap = document.getElementById('supWaMsgs');
+        if (!wrap) return;
+        if (!chatMsgs.length) {
+          wrap.innerHTML = '<div class="empty">💬 محادثة مباشرة مع إدارة سكاي تايتن — أرسل استفسارك، صورة، ملف PDF، أو رسالة صوتية.</div>';
+          return;
+        }
+        wrap.innerHTML = chatMsgs.map(m => {
+          const isMe = (m.senderRole !== 'admin');
+          return `
+            <div class="wa-bubble ${isMe ? 'me' : 'them'}">
+              ${!isMe ? '<div style="font-size:10.5px; font-weight:900; color:#b45309; margin-bottom:2px;">👑 إدارة سكاي تايتن</div>' : ''}
+              ${m.text ? `<div>${esc(m.text).replace(/\n/g, '<br>')}</div>` : ''}
+              ${m.imgData ? `<img class="wa-img" src="${m.imgData}" onclick="previewImg(this.src,'صورة من المحادثة')">` : ''}
+              ${m.fileData ? `<a class="wa-file" href="${m.fileData}" download="${esc(m.fileName || 'doc.pdf')}">📄 ${esc(m.fileName || 'ملف')} ⬇</a>` : ''}
+              ${m.audioData ? `<audio class="wa-audio" controls preload="metadata" src="${m.audioData}"></audio>` : ''}
+              <div class="wa-meta"><span>${fmtTime(m.createdAt)}</span>${isMe ? '<span>✓✓</span>' : ''}</div>
+            </div>
+          `;
+        }).join('');
+        wrap.scrollTop = wrap.scrollHeight;
+      }
+
+      /* ---------- IMAGE COMPRESSION & HELPERS ---------- */
+      function compressImage(file, maxDim, q) {
+        return new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => {
+            const raw = String(r.result || '');
+            const img = new Image();
+            img.onload = () => {
+              const sc = Math.max(img.width, img.height) > maxDim ? (maxDim / Math.max(img.width, img.height)) : 1;
+              const cvs = document.createElement('canvas');
+              cvs.width = Math.max(1, Math.round(img.width * sc));
+              cvs.height = Math.max(1, Math.round(img.height * sc));
+              const ctx = cvs.getContext('2d');
+              ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cvs.width, cvs.height);
+              ctx.drawImage(img, 0, 0, cvs.width, cvs.height);
+              resolve(cvs.toDataURL('image/jpeg', q || 0.74));
+            };
+            img.onerror = () => resolve(raw);
+            img.src = raw;
+          };
+          r.readAsDataURL(file);
+        });
+      }
 
       window.previewImg = function (src, title) {
         if (!src) return;
@@ -483,30 +1267,83 @@
 
       window.dlField = function (orderId, key, fname) {
         const o = allOrders.find(x => x.id === orderId);
-        if (!o || !o[key]) { toast('⚠️ الملف غير مرفق في هذا الطلب'); return; }
+        if (!o || !o[key]) { toast('⚠️ الملف غير متوفر'); return; }
         const a = document.createElement('a');
-        a.href = o[key];
-        a.download = fname || (o.code + '_' + key);
-        a.click();
+        a.href = o[key]; a.download = fname || (o.code + '_' + key); a.click();
         toast('⬇️ تم بدء تنزيل الملف');
       };
 
-      // ATOMIC CLAIM TRANSACTION (Prevents 2 suppliers from claiming the same order!)
+      window.downloadAllDocs = function (orderId) {
+        const o = allOrders.find(x => x.id === orderId);
+        if (!o) return;
+        const items = [
+          ['passportImg', `${o.code}_passport.jpg`],
+          ['pilgrimImg', `${o.code}_photo.jpg`],
+          ['pdfData', o.pdfName || `${o.code}.pdf`],
+          ['receiptImg', `${o.code}_receipt.jpg`]
+        ].filter(([k]) => Boolean(o[k]));
+        if (!items.length) { toast('⚠️ لا توجد مرفقات للتحميل'); return; }
+        items.forEach(([k, fn], idx) => {
+          setTimeout(() => {
+            const a = document.createElement('a');
+            a.href = o[k]; a.download = fn; a.click();
+          }, idx * 350);
+        });
+        toast(`📦 جاري تحميل ${items.length} مرفقات لهذا المعتمر...`);
+      };
+
+      window.copyPilgrimCard = function (orderId) {
+        const o = allOrders.find(x => x.id === orderId);
+        if (!o) return;
+        const txt =
+          `🔖 رقم الطلب: ${o.code}\n` +
+          `👤 الاسم الثلاثي: ${o.pilgrimName}\n` +
+          `🎯 النوع: ${o.umrahType || 'فيزا عمرة'}\n` +
+          `🌍 الجنسية: ${o.nationality || '—'}\n` +
+          (o.passportNo ? `🛂 رقم الجواز: ${o.passportNo}\n` : '') +
+          (o.notes ? `📝 ملاحظات: ${o.notes}\n` : '') +
+          `✅ الدفع: مؤكد من المحاسب`;
+        navigator.clipboard.writeText(txt).then(() => toast('📋 تم نسخ بيانات المعتمر جاهزة للنسخ في المنصة ✅'));
+      };
+
+      window.reportOrderIssue = async function (orderId) {
+        const o = allOrders.find(x => x.id === orderId);
+        if (!o || !db) return;
+        const issue = prompt(`اكتب الملاحظة أو النقص المطلوب للإدارة بخصوص طلب «${o.pilgrimName}» (${o.code}):`, 'صورة الجواز غير واضحة، يرجى إرسال صورة أوضح');
+        if (!issue || !issue.trim()) return;
+        const txt = `⚠️ تنبيه نقص/توضيح للطلب ${o.code} (${o.pilgrimName}):\n${issue.trim()}`;
+        await db.collection('umrah_orders').doc(orderId).update({
+          supplierStage: '⚠️ ' + issue.trim(),
+          updatedAt: Date.now()
+        }).catch(() => {});
+        await sendSupplierChatMsg({ text: txt });
+        toast('📨 تم إرسال الملاحظة مباشرة إلى محادثة الإدارة!');
+      };
+
+      window.quickStageUpdate = async function (orderId, stageText) {
+        if (!db) return;
+        try {
+          await db.collection('umrah_orders').doc(orderId).update({
+            supplierStage: stageText,
+            updatedAt: Date.now()
+          });
+          toast('✅ تم تحديث مرحلة الطلب: ' + stageText);
+        } catch (e) { toast('❌ تعذر التحديث'); }
+      };
+
+      /* ---------- ATOMIC CLAIM TRANSACTION ---------- */
       window.claimOrderNow = async function (orderId) {
         if (!db || !currentSupplier) return;
         const ord = allOrders.find(x => x.id === orderId);
         if (!ord) return;
-        if (!confirm(`هل تريد حجز طلب المعتمر «${ord.pilgrimName}» (${ord.code}) والبدء بالتنفيذ فوراً؟\nبمجرد الحجز سيختفي من قروب باقي المورّدين وينتقل لقائمة «قيد التنفيذ» الخاصة بك.`)) return;
-
+        if (!confirm(`حجز طلب المعتمر «${ord.pilgrimName}» (${ord.code}) والبدء بالتنفيذ فوراً؟\nسيختفي الطلب فوراً من قروب باقي المورّدين.`)) return;
         const ref = db.collection('umrah_orders').doc(orderId);
         try {
           await db.runTransaction(async (tx) => {
             const snap = await tx.get(ref);
             if (!snap.exists) throw new Error('not_found');
             const data = snap.data() || {};
-            if (data.status !== 'ready_for_suppliers' || data.claimedBySupplierId) {
-              throw new Error('already_claimed');
-            }
+            if (data.status !== 'ready_for_suppliers' || data.claimedBySupplierId) throw new Error('already_claimed');
             tx.update(ref, {
               status: 'claimed_in_progress',
               claimedBySupplierId: currentSupplier.id,
@@ -516,28 +1353,21 @@
               updatedAt: Date.now()
             });
           });
-          toast(`🎉 تم حجز الطلب (${ord.code}) باسمك بنجاح! انتقل الآن إلى «قيد التنفيذ»`);
+          toast(`🎉 تم حجز الطلب (${ord.code}) باسمك بنجاح!`);
           switchTab('mine');
         } catch (err) {
-          if (err && err.message === 'already_claimed') {
-            toast('⚡ عذراً! سبقك مورّد آخر وحجز هذا الطلب للتو.');
-          } else {
-            toast('❌ تعذر الحجز: ' + ((err && err.message) || ''));
-          }
+          toast(err && err.message === 'already_claimed' ? '⚡ سبقك مورّد آخر وحجز هذا الطلب للتو!' : '❌ تعذر الحجز');
         }
       };
 
       window.releaseOrderBack = async function (orderId) {
         if (!db || !currentSupplier) return;
-        if (!confirm('إرجاع هذا الطلب إلى قروب المورّدين ليتمكن مورّد آخر من أخذه؟')) return;
+        if (!confirm('إرجاع هذا الطلب إلى قروب المورّدين ليأخذه مورّد آخر؟')) return;
         try {
           await db.collection('umrah_orders').doc(orderId).update({
             status: 'ready_for_suppliers',
-            claimedBySupplierId: '',
-            claimedBySupplierName: '',
-            claimedAt: 0,
-            supplierStage: '',
-            updatedAt: Date.now()
+            claimedBySupplierId: '', claimedBySupplierName: '', claimedAt: 0,
+            supplierStage: '', updatedAt: Date.now()
           });
           toast('↩️ تم إرجاع الطلب إلى قروب المتاح');
         } catch (e) { toast('❌ تعذر الإرجاع'); }
@@ -553,40 +1383,25 @@
         document.getElementById('visaStageSel').value = o.supplierStage || 'تم استلام الملف وجاري التدقيق';
         document.getElementById('visaNoteInp').value = o.supplierNote || '';
         document.getElementById('visaFileInp').value = '';
-        document.getElementById('visaFileInfo').textContent = stagedVisaData ? ('✅ ملف التأشيرة محفوظ: ' + (stagedVisaName || 'visa')) : '';
+        document.getElementById('visaFileInfo').textContent = stagedVisaData ? ('✅ ملف التأشيرة جاهز: ' + (stagedVisaName || 'visa')) : '';
         document.getElementById('visaModal').classList.add('open');
       };
 
-      document.getElementById('visaFileInp').onchange = function () {
+      document.getElementById('visaFileInp').onchange = async function () {
         const f = this.files && this.files[0];
         if (!f) return;
         if (f.size > 480000 && f.type === 'application/pdf') {
-          toast('⚠️ ملف PDF أكبر من 450KB — يرجى تصغيره قليلاً');
-          this.value = '';
-          return;
+          toast('⚠️ ملف PDF أكبر من 450KB — صغّره قليلاً');
+          this.value = ''; return;
         }
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (f.type.startsWith('image/')) {
-            const img = new Image();
-            img.onload = () => {
-              const sc = Math.max(img.width, img.height) > 1000 ? (1000 / Math.max(img.width, img.height)) : 1;
-              const cvs = document.createElement('canvas');
-              cvs.width = Math.round(img.width * sc);
-              cvs.height = Math.round(img.height * sc);
-              cvs.getContext('2d').drawImage(img, 0, 0, cvs.width, cvs.height);
-              stagedVisaData = cvs.toDataURL('image/jpeg', 0.78);
-              stagedVisaName = f.name || 'visa.jpg';
-              document.getElementById('visaFileInfo').textContent = '✅ جاهز للرفع: ' + stagedVisaName;
-            };
-            img.src = String(reader.result || '');
-          } else {
-            stagedVisaData = String(reader.result || '');
-            stagedVisaName = f.name || 'visa.pdf';
-            document.getElementById('visaFileInfo').textContent = '✅ جاهز للرفع: ' + stagedVisaName;
-          }
-        };
-        reader.readAsDataURL(f);
+        if (f.type.startsWith('image/')) {
+          stagedVisaData = await compressImage(f, 1050, 0.78);
+          stagedVisaName = f.name || 'visa.jpg';
+        } else {
+          stagedVisaData = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result || '')); r.readAsDataURL(f); });
+          stagedVisaName = f.name || 'visa.pdf';
+        }
+        document.getElementById('visaFileInfo').textContent = '✅ جاهز للرفع: ' + stagedVisaName;
       };
 
       window.saveSupplierProgress = async function () {
@@ -598,127 +1413,170 @@
         btn.disabled = true; btn.textContent = '⏳ جاري الحفظ...';
         try {
           await db.collection('umrah_orders').doc(editingOrderId).update({
-            supplierStage: stage,
-            supplierNote: note,
-            visaFile: stagedVisaData || '',
-            visaFileName: stagedVisaName || '',
+            supplierStage: stage, supplierNote: note,
+            visaFile: stagedVisaData || '', visaFileName: stagedVisaName || '',
             status: isIssued ? 'visa_issued' : 'claimed_in_progress',
             updatedAt: Date.now()
           });
-          document.getElementById('visaModal').classList.remove('open');
-          toast(isIssued ? '🎉 تم رفع التأشيرة وتحديث الطلب كمنجز بنجاح!' : '✅ تم تحديث حالة التنفيذ');
-        } catch (e) {
-          toast('❌ تعذر التحديث: ' + ((e && e.message) || ''));
-        } finally {
-          btn.disabled = false; btn.textContent = '💾 حفظ وتحديث الحالة الآن';
-        }
+          closeModal('visaModal');
+          toast(isIssued ? '🎉 تم رفع التأشيرة وتحديث الطلب كمنجز بنجاح!' : '✅ تم تحديث المرحلة');
+        } catch (e) { toast('❌ تعذر التحديث'); }
+        finally { btn.disabled = false; btn.textContent = '💾 حفظ وتحديث الحالة الآن'; }
       };
 
-      function renderOrderAttachments(o) {
-        // NOTE: Strictly NO customer phone, NO selling price, NO marketer info!
-        const hasImgs = o.passportImg || o.pilgrimImg || o.receiptImg;
+      window.__ord = (id) => allOrders.find(x => x.id === id) || {};
+
+      function renderStepper(o) {
+        const stg = String(o.supplierStage || '');
+        const s1 = true;
+        const s2 = o.status === 'claimed_in_progress' || o.status === 'visa_issued';
+        const s3 = o.status === 'visa_issued' || /منصة/.test(stg);
+        const s4 = o.status === 'visa_issued';
         return `
-          ${hasImgs ? `
-            <div class="thumbs">
-              <div class="thumb-box" onclick="${o.passportImg ? `previewImg(window.__ord('${esc(o.id)}').passportImg,'جواز سفر: ${esc(o.pilgrimName)}')` : ''}">
-                ${o.passportImg ? `<img src="${o.passportImg}" alt="passport">` : '<div style="height:78px;display:flex;align-items:center;justify-content:center;font-size:24px;">🛂</div>'}
-                <div class="thumb-lbl">🛂 صورة الجواز</div>
-              </div>
-              <div class="thumb-box" onclick="${o.pilgrimImg ? `previewImg(window.__ord('${esc(o.id)}').pilgrimImg,'صورة المسافر: ${esc(o.pilgrimName)}')` : ''}">
-                ${o.pilgrimImg ? `<img src="${o.pilgrimImg}" alt="pilgrim">` : '<div style="height:78px;display:flex;align-items:center;justify-content:center;font-size:24px;">🤳</div>'}
-                <div class="thumb-lbl">🤳 صورة المسافر</div>
-              </div>
-              <div class="thumb-box" onclick="${o.receiptImg ? `previewImg(window.__ord('${esc(o.id)}').receiptImg,'إيصال دفع مؤكد: ${esc(o.code)}')` : ''}">
-                ${o.receiptImg ? `<img src="${o.receiptImg}" alt="receipt">` : '<div style="height:78px;display:flex;align-items:center;justify-content:center;font-size:24px;">🧾</div>'}
-                <div class="thumb-lbl">🧾 إيصال الدفع</div>
-              </div>
-            </div>
-          ` : ''}
-          <div class="row">
-            ${o.passportImg ? `<button type="button" class="btn btn-outline btn-sm" onclick="dlField('${esc(o.id)}','passportImg','${esc(o.code)}_passport.jpg')">⬇ الجواز</button>` : ''}
-            ${o.pilgrimImg ? `<button type="button" class="btn btn-outline btn-sm" onclick="dlField('${esc(o.id)}','pilgrimImg','${esc(o.code)}_photo.jpg')">⬇ الصورة</button>` : ''}
-            ${o.pdfData ? `<button type="button" class="btn btn-gold btn-sm" onclick="dlField('${esc(o.id)}','pdfData','${esc(o.pdfName || (o.code + '.pdf'))}')">📄 تحميل ملف PDF</button>` : ''}
-            ${o.receiptImg ? `<button type="button" class="btn btn-outline btn-sm" onclick="dlField('${esc(o.id)}','receiptImg','${esc(o.code)}_receipt.jpg')">⬇ إيصال الدفع</button>` : ''}
+          <div class="v152-stepper">
+            <div class="v152-step ${s1 ? 'done' : ''}">1. دفع مؤكد</div>
+            <div class="v152-step ${s2 ? 'done' : 'now'}">2. حجز وتدقيق</div>
+            <div class="v152-step ${s3 ? 'done' : (s2 ? 'now' : '')}">3. رفع للمنصة</div>
+            <div class="v152-step ${s4 ? 'done' : ''}">4. صدور الفيزا</div>
           </div>
         `;
       }
 
-      window.__ord = (id) => allOrders.find(x => x.id === id) || {};
+      function renderAttachments(o) {
+        // Strictly NO customer phone, NO selling price, NO marketer info!
+        return `
+          <div class="thumbs">
+            <div class="thumb-box" onclick="${o.passportImg ? `previewImg(window.__ord('${esc(o.id)}').passportImg,'جواز سفر: ${esc(o.pilgrimName)}')` : ''}">
+              ${o.passportImg ? `<img src="${o.passportImg}" alt="passport">` : '<div style="height:76px;display:flex;align-items:center;justify-content:center;font-size:24px;">🛂</div>'}
+              <div class="thumb-lbl">🛂 الجواز</div>
+            </div>
+            <div class="thumb-box" onclick="${o.pilgrimImg ? `previewImg(window.__ord('${esc(o.id)}').pilgrimImg,'صورة المسافر: ${esc(o.pilgrimName)}')` : ''}">
+              ${o.pilgrimImg ? `<img src="${o.pilgrimImg}" alt="pilgrim">` : '<div style="height:76px;display:flex;align-items:center;justify-content:center;font-size:24px;">🤳</div>'}
+              <div class="thumb-lbl">🤳 الصورة</div>
+            </div>
+            <div class="thumb-box" onclick="${o.receiptImg ? `previewImg(window.__ord('${esc(o.id)}').receiptImg,'إيصال دفع مؤكد: ${esc(o.code)}')` : ''}">
+              ${o.receiptImg ? `<img src="${o.receiptImg}" alt="receipt">` : '<div style="height:76px;display:flex;align-items:center;justify-content:center;font-size:24px;">🧾</div>'}
+              <div class="thumb-lbl">🧾 إيصال الدفع</div>
+            </div>
+          </div>
+          <div class="row-actions" style="margin-top:6px;">
+            <button type="button" class="ord-btn" onclick="copyPilgrimCard('${esc(o.id)}')">📋 نسخ البيانات</button>
+            <button type="button" class="ord-btn" onclick="downloadAllDocs('${esc(o.id)}')">📦 تحميل الكل</button>
+            ${o.pdfData ? `<button type="button" class="ord-btn" style="border-color:var(--gold);" onclick="dlField('${esc(o.id)}','pdfData','${esc(o.pdfName || (o.code + '.pdf'))}')">📄 ملف PDF ⬇</button>` : ''}
+          </div>
+        `;
+      }
+
+      function filterOrders(list) {
+        const q = (document.getElementById('orderSearchInp')?.value || '').trim().toLowerCase();
+        return list.filter(o => {
+          if (typeFilter !== 'all' && !String(o.umrahType || '').includes(typeFilter)) return false;
+          if (q) {
+            const hay = `${o.code || ''} ${o.pilgrimName || ''} ${o.passportNo || ''} ${o.nationality || ''} ${o.umrahType || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
 
       function renderApp() {
         if (!currentSupplier) return;
-        const pool = allOrders.filter(o => o.status === 'ready_for_suppliers' && o.paymentConfirmed);
-        const mine = allOrders.filter(o => o.status === 'claimed_in_progress' && o.claimedBySupplierId === currentSupplier.id);
-        const done = allOrders.filter(o => o.status === 'visa_issued' && o.claimedBySupplierId === currentSupplier.id);
+        const poolAll = allOrders.filter(o => o.status === 'ready_for_suppliers' && o.paymentConfirmed);
+        const mineAll = allOrders.filter(o => o.status === 'claimed_in_progress' && o.claimedBySupplierId === currentSupplier.id);
+        const doneAll = allOrders.filter(o => o.status === 'visa_issued' && o.claimedBySupplierId === currentSupplier.id);
 
-        document.getElementById('kPool').textContent = pool.length;
-        document.getElementById('kMine').textContent = mine.length;
-        document.getElementById('kDone').textContent = done.length;
+        const totalHandled = mineAll.length + doneAll.length;
+        const rate = totalHandled > 0 ? Math.round((doneAll.length / totalHandled) * 100) : 100;
+
+        document.getElementById('kPool').textContent = poolAll.length;
+        document.getElementById('kMine').textContent = mineAll.length;
+        document.getElementById('kDone').textContent = doneAll.length;
+        document.getElementById('kRate').textContent = rate + '%';
+
+        const bell = document.getElementById('bellCnt');
+        bell.textContent = poolAll.length;
+        bell.classList.toggle('zero', poolAll.length === 0);
+
+        const nbPool = document.getElementById('nbPool');
+        nbPool.textContent = poolAll.length; nbPool.style.display = poolAll.length > 0 ? 'inline-flex' : 'none';
+        const nbMine = document.getElementById('nbMine');
+        nbMine.textContent = mineAll.length; nbMine.style.display = mineAll.length > 0 ? 'inline-flex' : 'none';
 
         const listEl = document.getElementById('mainList');
+
         if (activeTab === 'pool') {
+          const items = filterOrders(poolAll);
           listEl.innerHTML = `
             <div class="card">
               <div class="sec-title">
-                <span>🔥 قروب طلبات العمرة الجاهزة والمؤكدة الدفع (${pool.length})</span>
-                <span class="badge green">أول مورّد يحجز الطلب يأخذه فوراً</span>
+                <span>🔥 قروب طلبات العمرة الجاهزة والمؤكدة الدفع (${items.length})</span>
+                <span class="badge green">أول مورّد يحجز يأخذ الطلب فوراً</span>
               </div>
-              ${pool.length === 0 ? '<div class="empty">✨ لا توجد طلبات جديدة متاحة للحجز حالياً — سيتم التحديث لحظياً فور تأكيد المحاسب لأي طلب.</div>' :
-                pool.map(o => `
-                  <div class="item-card" style="border:1.6px solid #10b981;">
+              ${items.length === 0 ? '<div class="empty">✨ لا توجد طلبات جديدة متاحة للحجز حالياً.<br>سيصلك تنبيه صوتي ولحظي هنا فور تأكيد المحاسب لأي طلب جديد.</div>' :
+                items.map(o => `
+                  <div class="item-card" style="border:1.5px solid rgba(16,185,129,0.55);">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                       <div><span class="badge blue">${esc(o.code)}</span> <strong style="font-size:15px;">👤 ${esc(o.pilgrimName)}</strong></div>
                       <span class="badge green">✅ مؤكد استلام الدفع من المحاسب</span>
                     </div>
                     <div style="font-size:12px; color:var(--muted); margin-top:5px;">
-                      🎯 <strong>${esc(o.umrahType || 'فيزا عمرة')}</strong> • 🌍 الجنسية: ${esc(o.nationality || 'غير محددة')}
-                      ${o.passportNo ? ` • 🛂 الجواز: <span dir="ltr">${esc(o.passportNo)}</span>` : ''}
+                      🎯 <strong>${esc(o.umrahType || 'فيزا عمرة')}</strong> • 🌍 ${esc(o.nationality || 'غير محددة')}
+                      ${o.passportNo ? ` • 🛂 <span dir="ltr">${esc(o.passportNo)}</span>` : ''}
                       <br>🕒 تأكيد المحاسب: ${fmtTime(o.cashierConfirmedAt)} ${o.notes ? `<br>📝 ملاحظات: ${esc(o.notes)}` : ''}
                     </div>
-                    ${renderOrderAttachments(o)}
+                    ${renderStepper(o)}
+                    ${renderAttachments(o)}
                     <button type="button" class="btn btn-green" style="width:100%; margin-top:10px;" onclick="claimOrderNow('${esc(o.id)}')">✋ حجز هذا الطلب والبدء بالتنفيذ مباشرة</button>
                   </div>
                 `).join('')}
             </div>
           `;
         } else if (activeTab === 'mine') {
+          const items = filterOrders(mineAll);
           listEl.innerHTML = `
             <div class="card">
-              <div class="sec-title"><span>⚙️ طلباتي المحجوزة قيد التنفيذ (${mine.length})</span></div>
-              ${mine.length === 0 ? '<div class="empty">لم تحجز أي طلب بعد — ادخل إلى «🔥 قروب المتاح» لحجز الطلبات الجاهزة.</div>' :
-                mine.map(o => `
-                  <div class="item-card" style="border:1.6px solid #2563eb;">
+              <div class="sec-title"><span>⚙️ طلباتي المحجوزة قيد التنفيذ (${items.length})</span></div>
+              ${items.length === 0 ? '<div class="empty">لم تحجز أي طلب حالياً — ادخل إلى «🔥 القروب» لحجز الطلبات الجاهزة.</div>' :
+                items.map(o => `
+                  <div class="item-card" style="border:1.5px solid rgba(37,99,235,0.45);">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                       <div><span class="badge blue">${esc(o.code)}</span> <strong style="font-size:15px;">👤 ${esc(o.pilgrimName)}</strong></div>
                       <span class="badge green">✅ الدفع مؤكد</span>
                     </div>
                     <div style="font-size:12px; color:var(--muted); margin-top:5px;">
                       🎯 ${esc(o.umrahType || 'فيزا عمرة')} • 🌍 ${esc(o.nationality || '—')} ${o.passportNo ? `• 🛂 <span dir="ltr">${esc(o.passportNo)}</span>` : ''}
-                      <br>📌 المرحلة: <strong style="color:var(--green);">${esc(o.supplierStage || 'قيد التنفيذ')}</strong>
+                      <br>📌 المرحلة الحالية: <strong style="color:var(--green);">${esc(o.supplierStage || 'قيد التنفيذ')}</strong>
                       ${o.notes ? `<br>📝 ملاحظات: ${esc(o.notes)}` : ''}
                     </div>
-                    ${renderOrderAttachments(o)}
-                    <div class="row" style="margin-top:10px;">
-                      <button type="button" class="btn btn-maroon" style="flex:1;" onclick="openVisaUpdateModal('${esc(o.id)}')">🎉 تحديث الحالة / رفع التأشيرة الصادرة</button>
+                    ${renderStepper(o)}
+                    ${renderAttachments(o)}
+                    <div class="row-actions" style="margin-top:8px;">
+                      <button type="button" class="btn btn-blue btn-sm" onclick="quickStageUpdate('${esc(o.id)}','تم الرفع على منصة العمرة بانتظار الصدور')">📤 تم الرفع على المنصة</button>
+                      <button type="button" class="btn btn-gold btn-sm" onclick="reportOrderIssue('${esc(o.id)}')">⚠️ طلب صورة أوضح</button>
+                    </div>
+                    <div class="row-actions" style="margin-top:7px;">
+                      <button type="button" class="btn btn-maroon" style="flex:1;" onclick="openVisaUpdateModal('${esc(o.id)}')">🎉 رفع التأشيرة الصادرة / تحديث</button>
                       <button type="button" class="btn btn-danger btn-sm" onclick="releaseOrderBack('${esc(o.id)}')">↩️ إرجاع للقروب</button>
                     </div>
                   </div>
                 `).join('')}
             </div>
           `;
-        } else {
+        } else if (activeTab === 'done') {
+          const items = filterOrders(doneAll);
           listEl.innerHTML = `
             <div class="card">
-              <div class="sec-title"><span>✅ طلباتي المنجزة — صدرت التأشيرة (${done.length})</span></div>
-              ${done.length === 0 ? '<div class="empty">لا توجد طلبات منجزة بعد.</div>' :
-                done.map(o => `
+              <div class="sec-title"><span>✅ طلباتي المنجزة — صدرت التأشيرة (${items.length})</span></div>
+              ${items.length === 0 ? '<div class="empty">لا توجد طلبات منجزة بعد.</div>' :
+                items.map(o => `
                   <div class="item-card">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                       <div><span class="badge green">${esc(o.code)}</span> <strong>👤 ${esc(o.pilgrimName)}</strong></div>
                       <span class="badge green">✅ صدرت التأشيرة</span>
                     </div>
                     <div style="font-size:12px; color:var(--muted); margin-top:4px;">🎯 ${esc(o.umrahType)} • 🕒 ${fmtTime(o.updatedAt)}</div>
-                    <div class="row">
+                    ${renderStepper(o)}
+                    <div class="row-actions">
                       ${o.visaFile ? `<button type="button" class="btn btn-green btn-sm" onclick="dlField('${esc(o.id)}','visaFile','${esc(o.visaFileName || (o.code + '_visa'))}')">🎉 تحميل التأشيرة المرفوعة ⬇</button>` : ''}
                       <button type="button" class="btn btn-outline btn-sm" onclick="openVisaUpdateModal('${esc(o.id)}')">✏️ تعديل</button>
                     </div>
@@ -726,9 +1584,135 @@
                 `).join('')}
             </div>
           `;
+        } else if (activeTab === 'chat') {
+          listEl.innerHTML = `
+            <div class="wa-shell">
+              <div class="wa-head">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div style="width:36px;height:36px;border-radius:50%;background:#fff;color:#075e54;display:flex;align-items:center;justify-content:center;font-size:18px;">👑</div>
+                  <div>
+                    <div style="font-size:13.5px; font-weight:900;">الإدارة — سكاي تايتن | سكاي تورز</div>
+                    <div style="font-size:10.5px; opacity:0.9;">محادثة مباشرة • نصوص، صور، PDF وتسجيل صوتي</div>
+                  </div>
+                </div>
+                <button type="button" class="ord-btn" style="background:rgba(255,255,255,0.18); color:#fff; border:none;" onclick="openManagerWa()">📲 واتساب</button>
+              </div>
+              <div class="wa-msgs" id="supWaMsgs"></div>
+              <div class="wa-composer">
+                <button type="button" class="wa-tool" id="supImgBtn" title="صورة">🖼️</button>
+                <button type="button" class="wa-tool" id="supPdfBtn" title="ملف PDF">📎</button>
+                <button type="button" class="wa-tool" id="supMicBtn" title="تسجيل صوتي">🎤</button>
+                <input type="text" id="supChatInp" placeholder="اكتب رسالتك للإدارة..." style="border-radius:20px; padding:9px 12px;">
+                <button type="button" class="wa-send" id="supSendBtn">➤</button>
+                <input type="file" id="supImgInp" accept="image/*" style="display:none;">
+                <input type="file" id="supPdfInp" accept=".pdf,application/pdf,image/*" style="display:none;">
+              </div>
+            </div>
+          `;
+          paintChatMessages();
+          const inp = document.getElementById('supChatInp');
+          const doSend = async () => {
+            const t = (inp.value || '').trim();
+            if (!t) return;
+            inp.value = '';
+            await sendSupplierChatMsg({ text: t });
+          };
+          document.getElementById('supSendBtn').onclick = doSend;
+          inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); doSend(); } };
+
+          const imgInp = document.getElementById('supImgInp');
+          document.getElementById('supImgBtn').onclick = () => imgInp.click();
+          imgInp.onchange = async () => {
+            const f = imgInp.files && imgInp.files[0]; if (!f) return;
+            toast('⏳ جاري إرسال الصورة...');
+            await sendSupplierChatMsg({ imgData: await compressImage(f, 900, 0.72) });
+            imgInp.value = '';
+          };
+
+          const pdfInp = document.getElementById('supPdfInp');
+          document.getElementById('supPdfBtn').onclick = () => pdfInp.click();
+          pdfInp.onchange = async () => {
+            const f = pdfInp.files && pdfInp.files[0]; if (!f) return;
+            if (f.size > 480000 && f.type === 'application/pdf') { toast('⚠️ الحد الأقصى لملف PDF هو 450KB'); return; }
+            const data = f.type.startsWith('image/')
+              ? await compressImage(f, 900, 0.72)
+              : await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result || '')); r.readAsDataURL(f); });
+            await sendSupplierChatMsg(f.type.startsWith('image/') ? { imgData: data } : { fileData: data, fileName: f.name });
+            pdfInp.value = '';
+          };
+
+          const micBtn = document.getElementById('supMicBtn');
+          micBtn.onclick = async () => {
+            if (mediaRec && mediaRec.state === 'recording') { mediaRec.stop(); return; }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('⚠️ التسجيل الصوتي غير مدعوم في هذا المتصفح'); return; }
+            try {
+              const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+              recChunks = []; recSec = 0;
+              mediaRec = new MediaRecorder(stream);
+              micBtn.classList.add('rec'); micBtn.textContent = '⏹️';
+              toast('🎤 جاري التسجيل... اضغط ⏹️ للإرسال');
+              recTimer = setInterval(() => { recSec++; if (recSec >= 40 && mediaRec.state === 'recording') mediaRec.stop(); }, 1000);
+              mediaRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+              mediaRec.onstop = () => {
+                clearInterval(recTimer);
+                micBtn.classList.remove('rec'); micBtn.textContent = '🎤';
+                stream.getTracks().forEach(t => t.stop());
+                const blob = new Blob(recChunks, { type: mediaRec.mimeType || 'audio/webm' });
+                const r = new FileReader();
+                r.onload = () => sendSupplierChatMsg({ audioData: String(r.result || ''), text: `🎤 رسالة صوتية (${recSec || 1}ث)` });
+                r.readAsDataURL(blob);
+              };
+              mediaRec.start();
+            } catch (e) { toast('⚠️ اسمح بصلاحية الميكروفون للتسجيل'); }
+          };
+        } else if (activeTab === 'profile') {
+          const ava = getSupplierAvatar();
+          listEl.innerHTML = `
+            <div class="card">
+              <div class="sec-title"><span>🏪 ملف المورّد المعتمد وإعدادات الحساب</span><span class="badge green">حساب نشط ✅</span></div>
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                <div class="avatar-circle" onclick="document.getElementById('supAvaFile').click()" title="اضغط لتغيير شعار/صورة المكتب">
+                  ${ava ? `<img src="${ava}" alt="logo">` : '🏪'}
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <strong style="font-size:15.5px; display:block;">${esc(currentSupplier.name)}</strong>
+                  <div style="font-size:12px; color:var(--muted);">🎯 ${esc(currentSupplier.spec || 'فيز ورحلات عمرة')} • 📞 <span dir="ltr">${esc(currentSupplier.phone || '—')}</span></div>
+                  <button type="button" class="btn btn-gold btn-sm" style="margin-top:7px;" onclick="document.getElementById('supAvaFile').click()">📸 تغيير شعار / صورة المكتب</button>
+                  <input type="file" id="supAvaFile" accept="image/*" style="display:none;">
+                </div>
+              </div>
+              <div class="auto-notice">
+                🔐 <strong>سياسة حماية البيانات:</strong> تظهر لك بيانات المعتمر ومستنداته وإيصال الدفع المؤكد فقط لسرعة الإنجاز، وتُحفظ سرية أرقام الزبائن وحسابات الإدارة بالكامل.
+              </div>
+              <div class="grid-2">
+                <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="openThemeModal()">🎨 المظهر والزجاج 3D</button>
+                <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="toggleSoundAlert()">${prefs.sound ? '🔊 كتم صوت التنبيه' : '🔇 تفعيل صوت التنبيه'}</button>
+                <button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="openBioModal()">🧬 تفعيل بصمة الإصبع</button>
+                <button type="button" class="btn btn-danger btn-sm" style="width:100%;" onclick="logoutSupplier()">🚪 تسجيل الخروج</button>
+              </div>
+            </div>
+          `;
+          const avaInp = document.getElementById('supAvaFile');
+          avaInp.onchange = async () => {
+            const f = avaInp.files && avaInp.files[0]; if (!f) return;
+            const data = await compressImage(f, 260, 0.78);
+            try { localStorage.setItem(LS_AVATAR + '_' + currentSupplier.id, data); } catch (e) {}
+            syncTopSupUI(); renderApp();
+            toast('✅ تم تحديث شعار / صورة المكتب بنجاح');
+          };
         }
       }
 
+      window.addEventListener('online', () => {
+        document.getElementById('syncDot')?.classList.remove('off');
+        const st = document.getElementById('syncTxt'); if (st) st.textContent = 'سحابي حي';
+      });
+      window.addEventListener('offline', () => {
+        document.getElementById('syncDot')?.classList.add('off');
+        const st = document.getElementById('syncTxt'); if (st) st.textContent = 'محلي';
+      });
+
+      refreshBioButtons();
       initFirebase();
     })();
   </script>
