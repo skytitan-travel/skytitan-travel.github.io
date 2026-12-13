@@ -1218,6 +1218,220 @@
 body.dark .v157-autosync-pill { color: #6ee7b7; }
 @media print { #v157HealthBanner, #v157ReorderHint { display: none !important; } }
 
+  
+
+/* V15.8 TWO-TIER LUXURY CHAT & ORDER IDENTITY HEADER */
+.wa156-head {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  background: var(--wa-head) !important;
+  color: var(--wa-head-text) !important;
+  border-bottom: 1px solid var(--wa-border);
+  flex-shrink: 0;
+}
+.wa158-head-row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 10px 11px 8px;
+}
+.wa158-head-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.wa158-ava-wrap {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+.wa158-ava-ring {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, #f7d67e, #c6932f, #00a884);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+.wa158-ava-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #253642, #16202a);
+  color: #fff8e7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  overflow: hidden;
+}
+.wa158-ava-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.wa158-online-dot {
+  position: absolute;
+  bottom: 1px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid var(--wa-head, #1f2c34);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+}
+.wa158-id-block {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.wa158-id-name {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--wa-head-text, #ffffff);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+.wa158-id-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 10.5px;
+  font-weight: 800;
+  opacity: 0.90;
+  line-height: 1.2;
+}
+.wa158-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  background: rgba(212, 175, 55, 0.22);
+  color: #fde68a;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  white-space: nowrap;
+}
+.wa158-role-pill.sup { background: rgba(217, 164, 59, 0.24); color: #fde68a; border-color: rgba(245, 198, 92, 0.55); }
+.wa158-role-pill.mkt { background: rgba(56, 189, 248, 0.20); color: #bae6fd; border-color: rgba(56, 189, 248, 0.45); }
+.wa158-role-pill.cash { background: rgba(16, 185, 129, 0.24); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.50); }
+.wa158-role-pill.adm { background: rgba(245, 158, 11, 0.25); color: #fef08a; border-color: rgba(250, 204, 21, 0.55); }
+.wa156-shell.wa-light .wa158-role-pill { background: rgba(255, 255, 255, 0.22); color: #ffffff; border-color: rgba(255, 255, 255, 0.45); }
+
+.wa158-head-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 8px;
+  background: rgba(0, 0, 0, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.wa158-head-bar::-webkit-scrollbar { display: none; }
+.wa158-act-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.11);
+  color: var(--wa-head-text, #ffffff);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .12s ease, background .15s ease;
+}
+.wa158-act-pill:active { transform: scale(0.95); }
+.wa158-act-pill.gold { background: linear-gradient(135deg, #d9a43b, #a87518); color: #ffffff; border-color: rgba(254, 240, 138, 0.55); }
+.wa158-act-pill.green { background: linear-gradient(135deg, #0d7a5b, #16a34a); color: #ffffff; border-color: rgba(167, 243, 208, 0.55); }
+.wa158-act-pill.blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border-color: rgba(147, 197, 253, 0.55); }
+.wa158-act-pill.danger { background: rgba(220, 38, 38, 0.28); color: #fecaca; border-color: rgba(248, 113, 113, 0.50); }
+.wa158-act-pill.active-red { background: #dc2626; color: #ffffff; border-color: #fca5a5; }
+
+/* V15.8 POLISHED TWO-TIER ORDER SUBMISSION HEADER (.v15-head) */
+.v15-head.v158-order-head {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+.v158-order-row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 10px 12px 8px;
+}
+.v158-order-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 8px;
+  background: rgba(0, 0, 0, 0.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.v158-order-bar::-webkit-scrollbar { display: none; }
+
+/* V15.8 CONVERT/DISPATCH ORDER MODAL */
+#v158OrderModal { z-index: 10095 !important; }
+.v158-chat-files-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  border-radius: 13px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1.3px solid rgba(16, 185, 129, 0.45);
+  color: #065f46;
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+body.dark .v158-chat-files-pill { color: #6ee7b7; background: rgba(16, 185, 129, 0.18); }
+
+/* V15.8 CHAT LIST AVATAR UPGRADE */
+.v15-mini-avatar.v158-list-ava {
+  width: 44px !important;
+  height: 44px !important;
+  border: 2px solid #d4af37 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+  font-size: 19px !important;
+}
+
   </style>
 </head>
 <body>
@@ -1237,7 +1451,7 @@ body.dark .v157-autosync-pill { color: #6ee7b7; }
       <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
       <div class="brand-text">
         <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.7 • قروب الطلبات المؤكدة الدفع</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.9 • قروب الطلبات المؤكدة الدفع</div>
       </div>
       <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
         <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
@@ -2507,10 +2721,17 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
       function syncTopSupUI() {
         if (!currentSupplier) return;
         const ava = getSupplierAvatar();
-        document.getElementById('topSupName').textContent = currentSupplier.name.slice(0, 14);
+        document.getElementById('topSupName').textContent = currentSupplier.name.slice(0, 16);
         document.getElementById('topSupAva').innerHTML = ava
           ? `<img src="${ava}" style="width:18px;height:18px;border-radius:50%;object-fit:cover;border:1px solid #d4af37;">`
           : '🏪';
+        const titleEl = document.querySelector('.topbar .brand-title');
+        if (titleEl) titleEl.textContent = currentSupplier.name;
+        const logoWrap = document.getElementById('brandLogoWrap');
+        if (logoWrap && ava) {
+          logoWrap.innerHTML = `<img src="${ava}" alt="${esc(currentSupplier.name)}" style="border-radius:50%;">`;
+          logoWrap.style.borderRadius = '50%';
+        }
       }
 
       function enterSupplierWorkspace(sup) {
@@ -2521,7 +2742,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         document.getElementById('bottomNav').style.display = 'flex';
         document.getElementById('pinnedBar').style.display = 'grid';
         document.getElementById('topLogoutBtn').style.display = 'flex';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.7`;
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.9`;
         syncTopSupUI();
         renderWatermark();
         subscribeAdminChat();
@@ -2896,7 +3117,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
           `✅ *صدرت اليوم:* ${todayDone.length} تأشيرة\n` +
           `⚙️ *قيد التنفيذ حالياً:* ${mineNow.length} طلب\n` +
           (lines ? `━━━━━━━━━━━━━━━━━━\n${lines}\n` : '') +
-          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.7 ✅`;
+          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.9 ✅`;
         const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
         window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
       };
@@ -3311,16 +3532,28 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
           listEl.innerHTML = `
             <div class="wa156-shell" style="height:calc(100vh - 178px); min-height:420px; border-radius:18px; border:1px solid var(--glass-border);">
               <div class="wa156-head">
-                <div class="wa156-head-left">
-                  <div class="wa156-head-ava">👑</div>
-                  <div style="min-width:0;">
-                    <div class="wa156-head-title">الإدارة — سكاي تايتن | سكاي تورز</div>
-                    <div class="wa156-head-sub">متصل الآن • صور وPDF (25MB) ورسائل صوتية</div>
+                <div class="wa158-head-row1">
+                  <div class="wa158-head-main">
+                    <div class="wa158-ava-wrap">
+                      <div class="wa158-ava-ring">
+                        <div class="wa158-ava-inner">${(document.querySelector('#brandLogoWrap img')?.src) ? `<img src="${document.querySelector('#brandLogoWrap img').src}" alt="SkyTitan">` : '👑'}</div>
+                      </div>
+                      <span class="wa158-online-dot"></span>
+                    </div>
+                    <div class="wa158-id-block">
+                      <div class="wa158-id-name">إدارة سكاي تايتن | سكاي تورز</div>
+                      <div class="wa158-id-meta">
+                        <span class="wa158-role-pill adm">👑 الإدارة المباشرة</span>
+                        <span>متصل الآن • صور وPDF 25MB</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div style="display:flex; align-items:center; gap:5px;">
                   <button type="button" class="wa156-hbtn" onclick="wa156ToggleThemePanel(this)" title="تغيير ألوان المحادثة">🎨</button>
-                  <button type="button" class="wa156-hbtn pill" onclick="openManagerWa()">📲 واتساب</button>
+                </div>
+                <div class="wa158-head-bar">
+                  <button type="button" class="wa158-act-pill green" onclick="switchTab('pool')">🔥 قروب الطلبات</button>
+                  <button type="button" class="wa158-act-pill blue" onclick="switchTab('mine')">⚙️ قيد تنفيذي</button>
+                  <button type="button" class="wa158-act-pill gold" onclick="openManagerWa()">📲 واتساب الإدارة</button>
                 </div>
               </div>
               ${waBuildThemePanelHtml()}
@@ -3816,7 +4049,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         const sib = siblings[i];
         if (sib === activeItem) continue;
         const r = sib.getBoundingClientRect();
-        if (clientX >= r.left && clientX <= r.right) {
+        const pad = Math.min(8, r.width * 0.12); if (clientX >= (r.left + pad) && clientX <= (r.right - pad)) {
           if (i < curIdx) {
             nav.insertBefore(activeItem, sib);
             movedOrder = true;
@@ -4046,7 +4279,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
       return;
     }
 
-    if (!al || !al.active) {
+    if (!al || !al.active || (al.createdAt && (Date.now() - Number(al.createdAt)) > 86400000)) {
       banner.classList.remove('show');
       return;
     }
