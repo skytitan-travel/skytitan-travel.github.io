@@ -1092,6 +1092,132 @@
 .wa156-upbar-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#00a884,#53bdeb);transition:width .18s ease;}
 .wa156-upbar.err .wa156-upbar-fill{background:#ef4444;}
 
+  
+
+/* V15.7 LONG-PRESS REORDERABLE BOTTOM NAV */
+.bottom-nav.v157-dragging {
+  border-color: var(--gold, #c6932f) !important;
+  box-shadow: 0 0 0 2.5px rgba(198,147,47,0.45), 0 16px 36px rgba(0,0,0,0.32) !important;
+  touch-action: none !important;
+}
+.bottom-nav .nav-item {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.bottom-nav.v157-dragging .nav-item:not(.v157-drag-item) {
+  opacity: 0.72;
+  transition: transform .15s ease, opacity .15s ease;
+}
+.bottom-nav .nav-item.v157-drag-item {
+  transform: scale(1.13) translateY(-5px) !important;
+  background: linear-gradient(135deg, #d9a43b, #9a6b16) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #fff !important;
+  box-shadow: 0 10px 24px rgba(198,147,47,0.55) !important;
+  z-index: 9 !important;
+  position: relative;
+}
+#v157ReorderHint {
+  position: fixed;
+  left: 50%;
+  bottom: 74px;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 10150;
+  background: linear-gradient(135deg, rgba(20,24,42,0.95), rgba(79,12,32,0.95));
+  color: #fff8e7;
+  border: 1.5px solid #d4af37;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.42);
+}
+#v157ReorderHint.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* V15.7 CROSS-PORTAL HEALTH WARNING BANNER */
+#v157HealthBanner {
+  display: none;
+  position: relative;
+  z-index: 48;
+  margin: 8px auto 4px;
+  max-width: 980px;
+  width: calc(100% - 16px);
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(185,28,28,0.95), rgba(127,29,29,0.96));
+  color: #ffffff;
+  border: 1.5px solid #fca5a5;
+  box-shadow: 0 12px 28px rgba(185,28,28,0.34);
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  direction: rtl;
+}
+#v157HealthBanner.show { display: block; animation: v157SlideIn .22s ease; }
+@keyframes v157SlideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.v157-hb-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v157-hb-title { font-size: 12.5px; font-weight: 900; line-height: 1.35; }
+.v157-hb-msg { font-size: 11.5px; opacity: 0.94; margin-top: 3px; line-height: 1.45; word-break: break-word; }
+.v157-hb-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.v157-hb-btn {
+  border: 1px solid rgba(255,255,255,0.42);
+  background: rgba(255,255,255,0.16);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.v157-hb-btn.solid { background: #ffffff; color: #991b1b; border-color: #ffffff; }
+.v157-hb-btn:active { transform: scale(0.95); }
+
+/* V15.7 HEALTH CENTER MODAL */
+#v157HealthModal { z-index: 10085 !important; }
+.v157-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 8px 0 10px;
+}
+.v157-pcard {
+  padding: 8px 10px;
+  border-radius: 13px;
+  border: 1.2px solid var(--glass-border);
+  background: var(--card-solid);
+  font-size: 11.5px;
+}
+.v157-pcard.err { border-color: rgba(220,38,38,0.65); background: rgba(220,38,38,0.09); }
+.v157-pcard.ok { border-color: rgba(16,185,129,0.5); }
+.v157-autosync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16,185,129,0.16);
+  color: #059669;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+body.dark .v157-autosync-pill { color: #6ee7b7; }
+@media print { #v157HealthBanner, #v157ReorderHint { display: none !important; } }
+
   </style>
 </head>
 <body>
@@ -1111,7 +1237,7 @@
       <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
       <div class="brand-text">
         <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.6.2 • قروب الطلبات المؤكدة الدفع</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.7 • قروب الطلبات المؤكدة الدفع</div>
       </div>
       <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
         <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
@@ -1139,6 +1265,7 @@
 
     <!-- Collapsible Tools Drawer -->
     <div class="top-actions" id="toolsDrawer">
+      <button type="button" class="pill-btn" onclick="window.v157OpenHealthModal && window.v157OpenHealthModal()"><span class="st-ti-ico">🛡️</span><span class="st-ti-lbl">صحة البوابات</span></button>
       <button type="button" class="pill-btn" onclick="openThemeModal()">
         <span class="st-ti-ico">🎨</span><span class="st-ti-lbl">المظهر 3D</span>
       </button>
@@ -2394,7 +2521,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         document.getElementById('bottomNav').style.display = 'flex';
         document.getElementById('pinnedBar').style.display = 'grid';
         document.getElementById('topLogoutBtn').style.display = 'flex';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.6.2`;
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.7`;
         syncTopSupUI();
         renderWatermark();
         subscribeAdminChat();
@@ -2769,7 +2896,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
           `✅ *صدرت اليوم:* ${todayDone.length} تأشيرة\n` +
           `⚙️ *قيد التنفيذ حالياً:* ${mineNow.length} طلب\n` +
           (lines ? `━━━━━━━━━━━━━━━━━━\n${lines}\n` : '') +
-          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.6.2 ✅`;
+          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.7 ✅`;
         const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
         window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
       };
@@ -3392,6 +3519,894 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
       refreshBioButtons();
       initFirebase();
     })();
+  </script>
+  <script>
+
+(function () {
+  'use strict';
+  if (window.__SKYTITAN_V157_LOADED__) return;
+  window.__SKYTITAN_V157_LOADED__ = true;
+
+  const IS_ADMIN = Boolean(document.getElementById('adminOpsList'));
+  const IS_SUPPLIER = Boolean(document.getElementById('supCodeInp') && document.getElementById('kPool'));
+  const PORTAL_ID = IS_ADMIN ? 'admin'
+    : (IS_SUPPLIER ? 'supplier'
+    : (typeof portalKey === 'string' ? portalKey : (location.pathname.split('/').pop().replace('.html', '') || 'index')));
+
+  const PORTAL_LABELS = {
+    admin: '👑 لوحة الإدارة',
+    index: '✈️ بوابة الزبائن',
+    partner: '🤝 بوابة الشركاء والمسوّقين',
+    mosques: '🕌 بوابة مبادرة الجوامع',
+    umrah_women: '🕋 بوابة العمرة النسائية',
+    cashier: '🏦 بوابة المحاسب والصناديق',
+    supplier: '🏪 بوابة مورّدي العمرة'
+  };
+  const MY_PORTAL_LABEL = PORTAL_LABELS[PORTAL_ID] || PORTAL_ID;
+
+  const LS_NAV_ORDER = 'st_v157_bnav_order_' + PORTAL_ID;
+  const LS_MUTED_ALERT = 'st_v157_muted_alert_id';
+  const HEALTH_DOC_PATH = 'umrah_chats/st_health_monitor';
+  const HEALTH_MSGS_PATH = 'umrah_chats/st_health_monitor/messages';
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function notify(msg) {
+    if (typeof window.toast === 'function') { try { window.toast(msg); return; } catch (e) {} }
+    const el = document.getElementById('toast');
+    if (el) { el.textContent = msg; el.classList.add('show'); clearTimeout(el._v157t); el._v157t = setTimeout(() => el.classList.remove('show'), 3400); }
+  }
+  function getProjectId() {
+    try {
+      if (window.firebase && firebase.apps && firebase.apps.length && firebase.app().options && firebase.app().options.projectId) {
+        return firebase.app().options.projectId;
+      }
+    } catch (e) {}
+    return 'skytitan-system';
+  }
+  function fsRestBase() {
+    return 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(getProjectId()) + '/databases/(default)/documents';
+  }
+  function encVal(val) {
+    if (val === null || val === undefined) return { nullValue: null };
+    if (typeof val === 'string') return { stringValue: val };
+    if (typeof val === 'boolean') return { booleanValue: val };
+    if (typeof val === 'number') {
+      if (!isFinite(val)) return { integerValue: '0' };
+      return Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val };
+    }
+    if (Array.isArray(val)) return { arrayValue: { values: val.map(encVal) } };
+    if (typeof val === 'object') {
+      const fields = {};
+      Object.keys(val).forEach(k => { if (val[k] !== undefined) fields[k] = encVal(val[k]); });
+      return { mapValue: { fields: fields } };
+    }
+    return { stringValue: String(val) };
+  }
+  function decVal(v) {
+    if (!v || typeof v !== 'object') return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return Number(v.doubleValue);
+    if ('booleanValue' in v) return Boolean(v.booleanValue);
+    if ('nullValue' in v) return null;
+    if ('mapValue' in v) {
+      const out = {};
+      const f = (v.mapValue && v.mapValue.fields) || {};
+      Object.keys(f).forEach(k => { out[k] = decVal(f[k]); });
+      return out;
+    }
+    if ('arrayValue' in v) return ((v.arrayValue && v.arrayValue.values) || []).map(decVal);
+    return null;
+  }
+  function decDoc(doc) {
+    if (!doc || !doc.fields) return null;
+    const out = {};
+    Object.keys(doc.fields).forEach(k => { out[k] = decVal(doc.fields[k]); });
+    return out;
+  }
+  async function restFetch(url, opts, ms) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tm = ctrl ? setTimeout(() => ctrl.abort(), ms || 12000) : null;
+    try {
+      const o = Object.assign({}, opts || {});
+      if (ctrl) o.signal = ctrl.signal;
+      return await fetch(url, o);
+    } finally { if (tm) clearTimeout(tm); }
+  }
+  async function restPatchDoc(docPath, obj, fieldPaths) {
+    const fields = {};
+    Object.keys(obj || {}).forEach(k => { if (obj[k] !== undefined) fields[k] = encVal(obj[k]); });
+    const qs = (fieldPaths && fieldPaths.length)
+      ? ('?' + fieldPaths.map(fp => 'updateMask.fieldPaths=' + encodeURIComponent(fp)).join('&'))
+      : '';
+    const resp = await restFetch(fsRestBase() + '/' + docPath + qs, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: fields })
+    }, 12000);
+    return resp.ok;
+  }
+  async function restCreateDoc(colPath, docId, obj) {
+    const fields = {};
+    Object.keys(obj || {}).forEach(k => { if (obj[k] !== undefined) fields[k] = encVal(obj[k]); });
+    const qs = docId ? ('?documentId=' + encodeURIComponent(docId)) : '';
+    const resp = await restFetch(fsRestBase() + '/' + colPath + qs, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: fields })
+    }, 12000);
+    return resp.ok;
+  }
+  async function restGetDoc(docPath) {
+    const resp = await restFetch(fsRestBase() + '/' + docPath + '?t=' + Date.now(), { method: 'GET', cache: 'no-store' }, 10000);
+    if (!resp.ok) return null;
+    return decDoc(await resp.json());
+  }
+  function getFsDb() {
+    try {
+      if (window.firebase && firebase.apps && firebase.apps.length && typeof firebase.firestore === 'function') return firebase.firestore();
+      const d = (0, eval)('db');
+      if (d && typeof d.collection === 'function') return d;
+    } catch (e) {}
+    return null;
+  }
+  function getAdminStateObj() {
+    if (!IS_ADMIN) return null;
+    try { return (0, eval)('state') || null; } catch (e) { return null; }
+  }
+
+  /* ============================================================================
+     1) LONG-PRESS DRAG & DROP REORDERING FOR BOTTOM NAVIGATION BAR (PERSISTENT!)
+     ============================================================================ */
+  let navDragging = false;
+  let navSuppressClickUntil = 0;
+  let navApplyingOrder = false;
+
+  function computeNavKey(btn, idx) {
+    if (!btn) return 'nav_' + idx;
+    const existing = btn.getAttribute('data-st-nav-key');
+    if (existing) return existing;
+    let key = '';
+    if (btn.id) key = 'id:' + btn.id;
+    else if (btn.dataset && btn.dataset.tab) key = 'tab:' + btn.dataset.tab;
+    else {
+      const oc = (btn.getAttribute('onclick') || '').trim();
+      const m = oc.match(/switchTab\(\s*['"]([^'"]+)['"]\s*\)/);
+      if (m) key = 'tab:' + m[1];
+      else if (oc) key = 'oc:' + oc.replace(/\s+/g, '').slice(0, 42);
+    }
+    if (!key) {
+      const spans = btn.querySelectorAll('span');
+      const lbl = (spans.length > 1 ? spans[spans.length - 1].textContent : btn.textContent) || '';
+      key = 'lbl:' + lbl.replace(/[0-9]+/g, '').trim().slice(0, 24);
+    }
+    btn.setAttribute('data-st-nav-key', key);
+    return key;
+  }
+
+  function loadSavedNavOrder() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_NAV_ORDER) || 'null');
+      if (Array.isArray(raw) && raw.length) return raw;
+    } catch (e) {}
+    if (IS_ADMIN) {
+      const st = getAdminStateObj();
+      if (st && st.uiPrefs && Array.isArray(st.uiPrefs.bnavOrder) && st.uiPrefs.bnavOrder.length) {
+        try { localStorage.setItem(LS_NAV_ORDER, JSON.stringify(st.uiPrefs.bnavOrder)); } catch (e) {}
+        return st.uiPrefs.bnavOrder;
+      }
+    }
+    return null;
+  }
+
+  function saveNavOrder(orderArr) {
+    if (!Array.isArray(orderArr) || !orderArr.length) return;
+    try { localStorage.setItem(LS_NAV_ORDER, JSON.stringify(orderArr)); } catch (e) {}
+    if (IS_ADMIN) {
+      const st = getAdminStateObj();
+      if (st) {
+        if (!st.uiPrefs || typeof st.uiPrefs !== 'object') st.uiPrefs = {};
+        st.uiPrefs.bnavOrder = orderArr.slice();
+        try { if (typeof window.persistLocal === 'function') window.persistLocal(); } catch (e) {}
+        scheduleAdminAutoSync('nav_reorder');
+      }
+    }
+  }
+
+  function applySavedNavOrder() {
+    if (navDragging || navApplyingOrder) return;
+    const nav = document.querySelector('.bottom-nav');
+    if (!nav) return;
+    const items = Array.from(nav.querySelectorAll('.nav-item'));
+    if (items.length < 2) return;
+    items.forEach((el, i) => computeNavKey(el, i));
+
+    const saved = loadSavedNavOrder();
+    if (!saved || !saved.length) return;
+
+    const currentKeys = items.map(el => el.getAttribute('data-st-nav-key'));
+    const map = new Map();
+    items.forEach(el => map.set(el.getAttribute('data-st-nav-key'), el));
+
+    const desired = [];
+    saved.forEach(k => { if (map.has(k)) { desired.push(map.get(k)); map.delete(k); } });
+    map.forEach(el => desired.push(el));
+
+    const desiredKeys = desired.map(el => el.getAttribute('data-st-nav-key'));
+    if (currentKeys.join('|') === desiredKeys.join('|')) return;
+
+    navApplyingOrder = true;
+    try {
+      desired.forEach(el => nav.appendChild(el));
+    } finally {
+      navApplyingOrder = false;
+    }
+  }
+
+  window.v157ResetBottomNavOrder = function () {
+    try { localStorage.removeItem(LS_NAV_ORDER); } catch (e) {}
+    if (IS_ADMIN) {
+      const st = getAdminStateObj();
+      if (st && st.uiPrefs) {
+        delete st.uiPrefs.bnavOrder;
+        try { if (typeof window.persistLocal === 'function') window.persistLocal(); } catch (e) {}
+        scheduleAdminAutoSync('nav_reset');
+      }
+    }
+    notify('↺ تم مسح الترتيب المخصص — جاري إعادة تحميل الترتيب الافتراضي...');
+    setTimeout(() => location.reload(), 450);
+  };
+
+  function ensureReorderHintEl() {
+    let h = document.getElementById('v157ReorderHint');
+    if (!h) {
+      h = document.createElement('div');
+      h.id = 'v157ReorderHint';
+      h.className = 'notranslate';
+      h.textContent = '✋ اسحب الأيقونة يميناً أو يساراً للنقل — ارفع إصبعك للحفظ';
+      document.body.appendChild(h);
+    }
+    return h;
+  }
+
+  function bindBottomNavLongPress() {
+    const nav = document.querySelector('.bottom-nav');
+    if (!nav || nav._v157ReorderBound) return;
+    nav._v157ReorderBound = true;
+
+    let holdTimer = null;
+    let activeItem = null;
+    let startX = 0, startY = 0;
+    let movedOrder = false;
+
+    function clearHold() {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    }
+
+    function startDragMode(item) {
+      if (!item || !nav.contains(item)) return;
+      navDragging = true;
+      movedOrder = false;
+      activeItem = item;
+      Array.from(nav.querySelectorAll('.nav-item')).forEach((el, i) => computeNavKey(el, i));
+      nav.classList.add('v157-dragging');
+      item.classList.add('v157-drag-item');
+      try { if (navigator.vibrate) navigator.vibrate(28); } catch (e) {}
+      ensureReorderHintEl().classList.add('show');
+    }
+
+    function moveDraggedToX(clientX) {
+      if (!navDragging || !activeItem) return;
+      const navRect = nav.getBoundingClientRect();
+      // Auto-scroll bottom nav horizontally if dragged near edges
+      if (nav.scrollWidth > nav.clientWidth + 4) {
+        if (clientX < navRect.left + 36) nav.scrollLeft -= 14;
+        else if (clientX > navRect.right - 36) nav.scrollLeft += 14;
+      }
+
+      const siblings = Array.from(nav.querySelectorAll('.nav-item'));
+      const curIdx = siblings.indexOf(activeItem);
+      if (curIdx < 0) return;
+
+      for (let i = 0; i < siblings.length; i++) {
+        const sib = siblings[i];
+        if (sib === activeItem) continue;
+        const r = sib.getBoundingClientRect();
+        if (clientX >= r.left && clientX <= r.right) {
+          if (i < curIdx) {
+            nav.insertBefore(activeItem, sib);
+            movedOrder = true;
+            try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+          } else if (i > curIdx) {
+            nav.insertBefore(activeItem, sib.nextSibling);
+            movedOrder = true;
+            try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+          }
+          break;
+        }
+      }
+    }
+
+    function finishDragMode() {
+      clearHold();
+      if (!navDragging) { activeItem = null; return; }
+      navDragging = false;
+      navSuppressClickUntil = Date.now() + 400;
+      nav.classList.remove('v157-dragging');
+      if (activeItem) activeItem.classList.remove('v157-drag-item');
+      const hint = document.getElementById('v157ReorderHint');
+      if (hint) hint.classList.remove('show');
+
+      const newOrder = Array.from(nav.querySelectorAll('.nav-item')).map((el, i) => computeNavKey(el, i));
+      saveNavOrder(newOrder);
+      if (movedOrder) {
+        try { if (navigator.vibrate) navigator.vibrate([16, 30, 18]); } catch (e) {}
+        notify('✅ تم حفظ ترتيب الأيقونات الجديد وسيبقى ثابتاً عند الدخول والخروج');
+      }
+      activeItem = null;
+    }
+
+    // Suppress accidental tab click right after a long-press drag
+    nav.addEventListener('click', function (ev) {
+      if (Date.now() < navSuppressClickUntil) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+    }, true);
+
+    nav.addEventListener('contextmenu', function (ev) {
+      if (ev.target && ev.target.closest('.nav-item')) ev.preventDefault();
+    });
+
+    // Touch events (Mobile Chrome / Safari)
+    nav.addEventListener('touchstart', function (ev) {
+      if (!ev.touches || ev.touches.length !== 1) return;
+      const item = ev.target && ev.target.closest ? ev.target.closest('.nav-item') : null;
+      if (!item) return;
+      startX = ev.touches[0].clientX;
+      startY = ev.touches[0].clientY;
+      clearHold();
+      holdTimer = setTimeout(() => startDragMode(item), 420);
+    }, { passive: true });
+
+    nav.addEventListener('touchmove', function (ev) {
+      if (!ev.touches || !ev.touches.length) return;
+      const t = ev.touches[0];
+      if (!navDragging) {
+        if (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10) clearHold();
+        return;
+      }
+      ev.preventDefault();
+      moveDraggedToX(t.clientX);
+    }, { passive: false });
+
+    nav.addEventListener('touchend', finishDragMode, { passive: true });
+    nav.addEventListener('touchcancel', finishDragMode, { passive: true });
+
+    // Mouse events (Desktop / Laptop)
+    nav.addEventListener('mousedown', function (ev) {
+      if (ev.button !== 0) return;
+      const item = ev.target && ev.target.closest ? ev.target.closest('.nav-item') : null;
+      if (!item) return;
+      startX = ev.clientX; startY = ev.clientY;
+      clearHold();
+      holdTimer = setTimeout(() => startDragMode(item), 420);
+    });
+    window.addEventListener('mousemove', function (ev) {
+      if (!navDragging) {
+        if (holdTimer && (Math.abs(ev.clientX - startX) > 10 || Math.abs(ev.clientY - startY) > 10)) clearHold();
+        return;
+      }
+      moveDraggedToX(ev.clientX);
+    });
+    window.addEventListener('mouseup', finishDragMode);
+
+    // Watch for late-injected icons (الفوترة، عمرة ومورّدين، خروج...) and keep user's chosen order
+    try {
+      let obsTimer = null;
+      const obs = new MutationObserver(() => {
+        if (navDragging || navApplyingOrder) return;
+        if (obsTimer) clearTimeout(obsTimer);
+        obsTimer = setTimeout(applySavedNavOrder, 120);
+      });
+      obs.observe(nav, { childList: true });
+    } catch (e) {}
+
+    applySavedNavOrder();
+  }
+
+  /* ============================================================================
+     2) CROSS-PORTAL HEALTH MONITOR & REAL-TIME WARNINGS (ADMIN + ALL PORTALS)
+     ============================================================================ */
+  let healthState = { activeAlert: null, portals: {}, recent: [] };
+  const reportedErrorCooldown = new Map();
+  let lastHeartbeatAt = 0;
+
+  function isNoiseError(msg) {
+    const s = String(msg || '').toLowerCase();
+    if (!s || s.length < 4) return true;
+    return /resizeobserver|script error\.?$|non-error promise|cancelled-popup|popup-closed-by-user|translate\.googleapis|mymemory|aborterror.*signal/i.test(s);
+  }
+
+  async function sendPortalHeartbeat(status, errMsg) {
+    if (!navigator.onLine) return;
+    const now = Date.now();
+    if (status === 'ok' && (now - lastHeartbeatAt) < 55000) return;
+    lastHeartbeatAt = now;
+    try {
+      const pField = 'portals.' + PORTAL_ID;
+      await restPatchDoc(HEALTH_DOC_PATH, {
+        portals: {
+          [PORTAL_ID]: {
+            portal: PORTAL_ID,
+            label: MY_PORTAL_LABEL,
+            status: status || 'ok',
+            lastSeen: now,
+            lastError: errMsg || ''
+          }
+        },
+        updatedAt: now
+      }, [pField, 'updatedAt']);
+    } catch (e) {}
+  }
+
+  async function reportPortalIssue(title, details, severity) {
+    const rawMsg = String(details || title || '').trim().slice(0, 260);
+    if (!rawMsg || isNoiseError(rawMsg)) return;
+    const sig = PORTAL_ID + '::' + rawMsg.slice(0, 75);
+    const now = Date.now();
+    const lastTs = reportedErrorCooldown.get(sig) || 0;
+    if ((now - lastTs) < 90000) return;
+    reportedErrorCooldown.set(sig, now);
+
+    const alertId = 'al_' + now + '_' + Math.random().toString(36).slice(2, 6);
+    const alertObj = {
+      id: alertId,
+      active: true,
+      portal: PORTAL_ID,
+      portalLabel: MY_PORTAL_LABEL,
+      title: String(title || 'مشكلة تقنية أو مزامنة').slice(0, 90),
+      message: rawMsg,
+      severity: severity || 'error',
+      createdAt: now
+    };
+
+    // Paint locally immediately even if offline
+    healthState.activeAlert = alertObj;
+    renderHealthBanner();
+
+    if (!navigator.onLine) return;
+    try {
+      await restCreateDoc(HEALTH_MSGS_PATH, alertId, alertObj);
+      await restPatchDoc(HEALTH_DOC_PATH, {
+        activeAlert: alertObj,
+        portals: {
+          [PORTAL_ID]: {
+            portal: PORTAL_ID,
+            label: MY_PORTAL_LABEL,
+            status: 'error',
+            lastSeen: now,
+            lastError: rawMsg
+          }
+        },
+        updatedAt: now
+      }, ['activeAlert', 'portals.' + PORTAL_ID, 'updatedAt']);
+    } catch (e) {}
+  }
+  window.v157ReportPortalIssue = reportPortalIssue;
+
+  function ensureHealthBannerAndModal() {
+    if (!document.getElementById('v157HealthBanner')) {
+      const b = document.createElement('div');
+      b.id = 'v157HealthBanner';
+      b.className = 'notranslate';
+      const topbar = document.querySelector('.topbar');
+      if (topbar && topbar.parentNode) topbar.insertAdjacentElement('afterend', b);
+      else document.body.prepend(b);
+    }
+    if (!document.getElementById('v157HealthModal')) {
+      const m = document.createElement('div');
+      m.className = 'modal-bg';
+      m.id = 'v157HealthModal';
+      m.onclick = function () { m.classList.remove('open'); };
+      m.innerHTML = `
+        <div class="modal-box" onclick="event.stopPropagation()">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <h3 style="margin:0; font-size:15.5px;">🛡️ مركز المزامنة التلقائية ومراقبة صحة البوابات</h3>
+            <button type="button" class="ord-btn" onclick="document.getElementById('v157HealthModal').classList.remove('open')">✕</button>
+          </div>
+          <div id="v157HealthModalBody"></div>
+        </div>
+      `;
+      document.body.appendChild(m);
+    }
+  }
+
+  function renderHealthBanner() {
+    ensureHealthBannerAndModal();
+    const banner = document.getElementById('v157HealthBanner');
+    if (!banner) return;
+    const al = healthState.activeAlert;
+    const isOfflineNow = !navigator.onLine;
+
+    if (isOfflineNow) {
+      banner.classList.add('show');
+      banner.innerHTML = `
+        <div class="v157-hb-top">
+          <div>
+            <div class="v157-hb-title">🟠 انقطع الاتصال بالإنترنت في ${esc(MY_PORTAL_LABEL)}</div>
+            <div class="v157-hb-msg">المزامنة التلقائية متوقفة مؤقتاً — سيتم استئنافها فور عودة الشبكة دون فقدان بياناتك.</div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (!al || !al.active) {
+      banner.classList.remove('show');
+      return;
+    }
+
+    let mutedId = '';
+    try { mutedId = sessionStorage.getItem(LS_MUTED_ALERT) || ''; } catch (e) {}
+    if (!IS_ADMIN && mutedId === al.id) {
+      banner.classList.remove('show');
+      return;
+    }
+
+    const tStr = al.createdAt ? new Date(al.createdAt).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '';
+    banner.classList.add('show');
+    banner.innerHTML = `
+      <div class="v157-hb-top">
+        <div style="min-width:0; flex:1;">
+          <div class="v157-hb-title">🚨 تحذير نظام حي — ${esc(al.portalLabel || al.portal)} ${tStr ? ('(' + tStr + ')') : ''}</div>
+          <div class="v157-hb-msg"><strong>${esc(al.title || 'مشكلة تقنية')}:</strong> ${esc(al.message || '')}</div>
+        </div>
+        ${!IS_ADMIN ? `<button type="button" class="v157-hb-btn" onclick="v157MuteAlertLocal('${esc(al.id)}')">✕</button>` : ''}
+      </div>
+      <div class="v157-hb-acts">
+        <button type="button" class="v157-hb-btn solid" onclick="v157OpenHealthModal()">🛡️ عرض التفاصيل والحالة</button>
+        <button type="button" class="v157-hb-btn" onclick="v157TriggerAutoSyncNow(true)">🔄 إعادة مزامنة الآن</button>
+        ${IS_ADMIN ? `<button type="button" class="v157-hb-btn" onclick="v157ResolveActiveAlert()">✅ تم الحل (إخفاء من كل البوابات)</button>` : ''}
+      </div>
+    `;
+  }
+
+  window.v157MuteAlertLocal = function (id) {
+    try { sessionStorage.setItem(LS_MUTED_ALERT, id || ''); } catch (e) {}
+    const b = document.getElementById('v157HealthBanner');
+    if (b) b.classList.remove('show');
+  };
+
+  window.v157ResolveActiveAlert = async function () {
+    const now = Date.now();
+    const portalsPatch = {};
+    Object.keys(PORTAL_LABELS).forEach(pk => {
+      const prev = (healthState.portals && healthState.portals[pk]) || {};
+      portalsPatch[pk] = {
+        portal: pk,
+        label: PORTAL_LABELS[pk],
+        status: 'ok',
+        lastSeen: prev.lastSeen || 0,
+        lastError: ''
+      };
+    });
+    healthState.activeAlert = { active: false, resolvedAt: now };
+    renderHealthBanner();
+    try {
+      await restPatchDoc(HEALTH_DOC_PATH, {
+        activeAlert: { active: false, resolvedAt: now },
+        portals: portalsPatch,
+        updatedAt: now
+      }, ['activeAlert', 'portals', 'updatedAt']);
+      notify('✅ تم مسح التحذير وتحديث حالة كل البوابات إلى «سليم»');
+      if (document.getElementById('v157HealthModal')?.classList.contains('open')) v157RenderHealthModalBody();
+    } catch (e) {
+      notify('⚠️ تعذر تحديث حالة السحابة — تحقق من الإنترنت');
+    }
+  };
+
+  window.v157SendTestAlert = async function () {
+    reportedErrorCooldown.clear();
+    await reportPortalIssue('اختبار نظام التحذيرات الشامل 🧪', 'هذا تحذير تجريبي للتحقق من وصول التنبيهات فوراً إلى لوحة الإدارة وجميع البوابات.', 'warn');
+    notify('🧪 تم بث التحذير التجريبي إلى الإدارة وكل البوابات!');
+    if (document.getElementById('v157HealthModal')?.classList.contains('open')) v157RenderHealthModalBody();
+  };
+
+  function v157RenderHealthModalBody() {
+    const body = document.getElementById('v157HealthModalBody');
+    if (!body) return;
+    const al = healthState.activeAlert;
+    const portalsMap = healthState.portals || {};
+    const syncInfo = IS_ADMIN
+      ? '⚡ المزامنة التلقائية مفعّلة في الإدارة (ترفع كل تعديل تلقائياً خلال 3.5 ثوانٍ + فحص دوري كل 45 ثانية).'
+      : '⚡ المزامنة التلقائية مفعّلة في هذه البوابة (تحديث حي + فحص اتصال تلقائي كل 35 ثانية وعند العودة للتطبيق).';
+
+    body.innerHTML = `
+      <div class="auto-notice" style="display:block; margin-bottom:9px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+          <strong>🔄 حالة المزامنة الأوتوماتيكية</strong>
+          <span class="v157-autosync-pill">🟢 مفعّلة تلقائياً</span>
+        </div>
+        <div style="font-size:11.5px;">${syncInfo}</div>
+        ${window._v157LastAutoSyncAt ? `<div style="font-size:10.5px; opacity:0.85; margin-top:4px;">🕒 آخر مزامنة تلقائية ناجحة: ${new Date(window._v157LastAutoSyncAt).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</div>` : ''}
+      </div>
+      ${al && al.active ? `
+        <div class="item-card" style="border:1.5px solid #dc2626; background:rgba(220,38,38,0.10);">
+          <strong style="color:#dc2626;">🚨 تحذير نشط حالياً — ${esc(al.portalLabel || al.portal)}</strong>
+          <div style="font-size:12px; margin-top:4px; line-height:1.55;"><strong>${esc(al.title)}:</strong> ${esc(al.message)}</div>
+          ${IS_ADMIN ? `<button type="button" class="btn btn-green btn-sm" style="width:100%; margin-top:8px;" onclick="v157ResolveActiveAlert()">✅ تم حل المشكلة (إخفاء التحذير من كل البوابات)</button>` : ''}
+        </div>
+      ` : '<div class="item-card" style="border:1.3px solid #10b981; color:var(--green); font-weight:900; font-size:12.5px;">✅ جميع البوابات تعمل بكفاءة 100% ولا توجد تحذيرات نشطة.</div>'}
+      <div style="font-size:12px; font-weight:900; margin:8px 0 4px;">📡 حالة المنصات والبوابات الـ 7:</div>
+      <div class="v157-portal-grid">
+        ${Object.keys(PORTAL_LABELS).map(pk => {
+          const info = portalsMap[pk] || {};
+          const isErr = info.status === 'error';
+          const seen = info.lastSeen ? new Date(info.lastSeen).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : 'بانتظار الفتح';
+          return `
+            <div class="v157-pcard ${isErr ? 'err' : 'ok'}">
+              <div style="font-weight:900; font-size:11.5px;">${PORTAL_LABELS[pk]}</div>
+              <div style="font-size:10.5px; margin-top:3px; color:${isErr ? '#dc2626' : 'var(--green)'}; font-weight:800;">
+                ${isErr ? '🔴 توجد مشكلة' : '🟢 سليم ومتصل'}
+              </div>
+              <div style="font-size:10px; color:var(--muted); margin-top:2px;">آخر نبضة: ${seen}</div>
+              ${isErr && info.lastError ? `<div style="font-size:10px; color:#dc2626; margin-top:2px;">${esc(info.lastError).slice(0, 60)}</div>` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="v157TriggerAutoSyncNow(true)">🔄 مزامنة فورية الآن</button>
+        ${IS_ADMIN
+          ? `<button type="button" class="btn btn-gold btn-sm" style="width:100%;" onclick="v157SendTestAlert()">🧪 اختبار تحذير للجميع</button>`
+          : `<button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="document.getElementById('v157HealthModal').classList.remove('open')">إغلاق</button>`}
+      </div>
+    `;
+  }
+
+  window.v157OpenHealthModal = async function () {
+    ensureHealthBannerAndModal();
+    await pollHealthStatusOnce();
+    v157RenderHealthModalBody();
+    document.getElementById('v157HealthModal').classList.add('open');
+  };
+
+  async function pollHealthStatusOnce() {
+    if (!navigator.onLine) { renderHealthBanner(); return; }
+    try {
+      const data = await restGetDoc(HEALTH_DOC_PATH);
+      if (data) {
+        healthState.activeAlert = data.activeAlert || null;
+        healthState.portals = data.portals || {};
+        renderHealthBanner();
+      }
+    } catch (e) {}
+  }
+
+  function startHealthListener() {
+    ensureHealthBannerAndModal();
+    pollHealthStatusOnce();
+    const dbRef = getFsDb();
+    if (dbRef) {
+      try {
+        dbRef.collection('umrah_chats').doc('st_health_monitor').onSnapshot(snap => {
+          if (snap && snap.exists && snap.data()) {
+            const d = snap.data();
+            healthState.activeAlert = d.activeAlert || null;
+            healthState.portals = d.portals || {};
+            renderHealthBanner();
+            if (document.getElementById('v157HealthModal')?.classList.contains('open')) v157RenderHealthModalBody();
+          }
+        }, () => {});
+      } catch (e) {}
+    }
+
+    // Global runtime error & rejection detectors
+    window.addEventListener('error', function (ev) {
+      const msg = (ev && ev.message) || '';
+      if (!msg || isNoiseError(msg)) return;
+      reportPortalIssue('خطأ برمجي في البوابة', msg, 'error');
+    });
+    window.addEventListener('unhandledrejection', function (ev) {
+      const r = ev && ev.reason;
+      const msg = (r && (r.message || r.code)) || String(r || '');
+      if (!msg || isNoiseError(msg)) return;
+      if (/permission-denied|PERMISSION_DENIED|network|failed to fetch|quota|offline|firestore/i.test(msg)) {
+        reportPortalIssue('مشكلة اتصال أو صلاحيات بالسحابة', msg, 'error');
+      }
+    });
+  }
+
+  /* ============================================================================
+     3) AUTOMATIC SYNC ENGINE ACROSS ALL 7 PORTALS
+     ============================================================================ */
+  let adminDirty = false;
+  let adminAutoSyncTimer = null;
+  let autoSyncBusy = false;
+  let consecutiveSyncFails = 0;
+
+  function scheduleAdminAutoSync(reason) {
+    if (!IS_ADMIN) return;
+    adminDirty = true;
+    if (adminAutoSyncTimer) clearTimeout(adminAutoSyncTimer);
+    adminAutoSyncTimer = setTimeout(() => {
+      runAutoSyncCycle(false);
+    }, 3500);
+  }
+
+  function wrapAdminPersistForAutoSync() {
+    if (!IS_ADMIN) return;
+    if (typeof window.persistLocal === 'function' && !window.persistLocal._v157Auto) {
+      const origPersist = window.persistLocal;
+      const wrapped = function () {
+        const res = origPersist.apply(this, arguments);
+        scheduleAdminAutoSync('state_change');
+        return res;
+      };
+      wrapped._v157Auto = true;
+      window.persistLocal = wrapped;
+    }
+  }
+
+  function updateSyncIndicator(state) {
+    const dot = document.getElementById('syncDot');
+    const txt = document.getElementById('syncText') || document.getElementById('syncTxt');
+    const md = document.getElementById('stMiniSyncDot');
+    if (state === 'syncing') {
+      if (txt) txt.textContent = 'مزامنة...';
+    } else if (state === 'ok') {
+      if (dot) dot.classList.remove('off');
+      if (md) md.classList.remove('off');
+      if (txt) txt.textContent = 'سحابي حي';
+    } else {
+      if (dot) dot.classList.add('off');
+      if (md) md.classList.add('off');
+      if (txt) txt.textContent = navigator.onLine ? 'تنبيه سحابة' : 'محلي';
+    }
+  }
+
+  async function runAutoSyncCycle(userTriggered) {
+    if (autoSyncBusy) return;
+    if (!navigator.onLine) {
+      updateSyncIndicator('off');
+      renderHealthBanner();
+      return;
+    }
+    autoSyncBusy = true;
+    try {
+      if (IS_ADMIN) {
+        const hasAuth = Boolean(window.firebase && firebase.apps && firebase.apps.length && typeof firebase.auth === 'function' && firebase.auth().currentUser);
+        if (hasAuth && (adminDirty || userTriggered) && typeof window.pushAllToCloud === 'function') {
+          updateSyncIndicator('syncing');
+          const ok = await window.pushAllToCloud(Boolean(userTriggered));
+          if (ok) {
+            adminDirty = false;
+            consecutiveSyncFails = 0;
+            window._v157LastAutoSyncAt = Date.now();
+            updateSyncIndicator('ok');
+            sendPortalHeartbeat('ok', '');
+          } else {
+            consecutiveSyncFails++;
+            updateSyncIndicator('off');
+            if (consecutiveSyncFails >= 2 || userTriggered) {
+              reportPortalIssue('تعذر المزامنة التلقائية في الإدارة', 'فشلت محاولة رفع البيانات تلقائياً — تحقق من الإنترنت أو جلسة المالك.', 'error');
+            }
+          }
+        } else {
+          // Verify cloud health even when clean
+          const ping = await restGetDoc('public_config/system_mode');
+          if (ping !== null) {
+            consecutiveSyncFails = 0;
+            window._v157LastAutoSyncAt = Date.now();
+            updateSyncIndicator('ok');
+            sendPortalHeartbeat('ok', '');
+          }
+        }
+      } else {
+        // Non-admin portals & Supplier: pull fresh cloud configs & verify connectivity
+        if (typeof window.v134FetchPayHubViaRest === 'function') {
+          await window.v134FetchPayHubViaRest(Boolean(userTriggered)).catch(() => {});
+        }
+        const ping = await restGetDoc('public_config/system_mode');
+        if (ping !== null) {
+          consecutiveSyncFails = 0;
+          window._v157LastAutoSyncAt = Date.now();
+          updateSyncIndicator('ok');
+          sendPortalHeartbeat('ok', '');
+          if (userTriggered) notify('⚡ تمت المزامنة التلقائية وتحديث البيانات بنجاح ✅');
+        } else {
+          consecutiveSyncFails++;
+          updateSyncIndicator('off');
+          if (consecutiveSyncFails >= 2) {
+            reportPortalIssue('انقطاع مزامنة السحابة', 'تعذر الوصول إلى خادم البيانات (Firestore) في ' + MY_PORTAL_LABEL, 'error');
+          }
+        }
+      }
+      await pollHealthStatusOnce();
+    } catch (err) {
+      consecutiveSyncFails++;
+      updateSyncIndicator('off');
+      const em = (err && err.message) || 'خطأ غير متوقع في المزامنة';
+      if (consecutiveSyncFails >= 2 || userTriggered) {
+        reportPortalIssue('فشل المزامنة التلقائية', em, 'error');
+      }
+    } finally {
+      autoSyncBusy = false;
+      if (document.getElementById('v157HealthModal')?.classList.contains('open')) v157RenderHealthModalBody();
+    }
+  }
+  window.v157TriggerAutoSyncNow = function (showFeedback) { runAutoSyncCycle(Boolean(showFeedback)); };
+
+  function injectHealthControls() {
+    // 1. Add Health button to Admin top tools drawer
+    if (IS_ADMIN) {
+      const actions = document.querySelector('.topbar .top-actions');
+      if (actions && !document.getElementById('v157HealthTopBtn')) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.id = 'v157HealthTopBtn';
+        b.className = 'pill-btn';
+        b.title = 'مركز المزامنة التلقائية وصحة البوابات';
+        b.onclick = window.v157OpenHealthModal;
+        b.innerHTML = '<span class="st-ti-ico">🛡️</span><span class="st-ti-lbl">صحة البوابات</span>';
+        actions.prepend(b);
+      }
+    }
+    // 2. Add Reset Bottom Nav Order button inside Theme Studio modal (all portals + supplier)
+    const themeModal = document.getElementById('v102ThemeModal') || document.getElementById('themeModal');
+    const tBox = themeModal && themeModal.querySelector('.modal-box');
+    if (tBox && !document.getElementById('v157ResetNavBtn')) {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'margin-top:10px; padding-top:9px; border-top:1px dashed var(--glass-border);';
+      wrap.innerHTML = `
+        <div style="font-size:11.5px; color:var(--muted); font-weight:800; margin-bottom:6px;">
+          ✋ <strong>ترتيب الأيقونات السفلية:</strong> اضغط مطولاً على أي أيقونة في الشريط السفلي ثم اسحبها لمكانها الجديد.
+        </div>
+        <button type="button" id="v157ResetNavBtn" class="btn btn-outline btn-sm" style="width:100%;" onclick="v157ResetBottomNavOrder()">↺ استعادة الترتيب الافتراضي للأيقونات السفلية</button>
+      `;
+      tBox.appendChild(wrap);
+    }
+  }
+
+  function bootV157() {
+    bindBottomNavLongPress();
+    applySavedNavOrder();
+    wrapAdminPersistForAutoSync();
+    injectHealthControls();
+    startHealthListener();
+    setTimeout(() => { bindBottomNavLongPress(); applySavedNavOrder(); wrapAdminPersistForAutoSync(); injectHealthControls(); }, 900);
+    setTimeout(() => { applySavedNavOrder(); runAutoSyncCycle(false); }, 2500);
+
+    // Periodic automatic sync & health heartbeat
+    setInterval(() => {
+      if (document.visibilityState === 'visible') runAutoSyncCycle(false);
+    }, IS_ADMIN ? 45000 : 35000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        applySavedNavOrder();
+        runAutoSyncCycle(false);
+      }
+    });
+    window.addEventListener('online', () => {
+      renderHealthBanner();
+      setTimeout(() => runAutoSyncCycle(false), 1000);
+    });
+    window.addEventListener('offline', () => {
+      updateSyncIndicator('off');
+      renderHealthBanner();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV157);
+  else bootV157();
+})();
+
   </script>
 </body>
 </html>
