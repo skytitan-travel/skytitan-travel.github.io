@@ -1464,7 +1464,7 @@ body.dark select option { background: #14192d !important; color: #f3f6ff !import
       <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
       <div class="brand-text">
         <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V16.2 • قروب الطلبات المؤكدة الدفع</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V16.3 • قروب الطلبات المؤكدة الدفع</div>
       </div>
       <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
         <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
@@ -2755,7 +2755,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         document.getElementById('bottomNav').style.display = 'flex';
         document.getElementById('pinnedBar').style.display = 'grid';
         document.getElementById('topLogoutBtn').style.display = 'flex';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V16.2`;
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V16.3`;
         syncTopSupUI();
         renderWatermark();
         subscribeAdminChat();
@@ -2941,7 +2941,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         if (!wrap) return;
         const visible = (chatMsgs || []).filter(m => !m.deletedForUsers);
         if (!visible.length) {
-          wrap.innerHTML = '<div class="empty" style="color:var(--wa-meta);">💬 ابدأ المحادثة المباشرة مع إدارة سكاي تايتن (موسى) — صور، ملفات PDF حتى 25MB، وتسجيل صوتي بشكل واتساب الأصلي.</div>';
+          wrap.innerHTML = '<div class="empty" style="color:var(--wa-meta);">💬 ابدأ المحادثة المباشرة مع إدارة سكاي تايتن (سكندر تشيللو) — صور، ملفات PDF حتى 25MB، وتسجيل صوتي بشكل واتساب الأصلي.</div>';
           return;
         }
         const myAva = getSupplierAvatar();
@@ -3130,7 +3130,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
           `✅ *صدرت اليوم:* ${todayDone.length} تأشيرة\n` +
           `⚙️ *قيد التنفيذ حالياً:* ${mineNow.length} طلب\n` +
           (lines ? `━━━━━━━━━━━━━━━━━━\n${lines}\n` : '') +
-          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V16.2 ✅`;
+          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V16.3 ✅`;
         const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
         window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
       };
