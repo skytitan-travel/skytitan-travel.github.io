@@ -1451,7 +1451,7 @@ body.dark .v158-chat-files-pill { color: #6ee7b7; background: rgba(16, 185, 129,
       <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
       <div class="brand-text">
         <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V15.9 • قروب الطلبات المؤكدة الدفع</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V16.0 • قروب الطلبات المؤكدة الدفع</div>
       </div>
       <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
         <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
@@ -2742,7 +2742,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         document.getElementById('bottomNav').style.display = 'flex';
         document.getElementById('pinnedBar').style.display = 'grid';
         document.getElementById('topLogoutBtn').style.display = 'flex';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V15.9`;
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V16.0`;
         syncTopSupUI();
         renderWatermark();
         subscribeAdminChat();
@@ -3117,7 +3117,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
           `✅ *صدرت اليوم:* ${todayDone.length} تأشيرة\n` +
           `⚙️ *قيد التنفيذ حالياً:* ${mineNow.length} طلب\n` +
           (lines ? `━━━━━━━━━━━━━━━━━━\n${lines}\n` : '') +
-          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V15.9 ✅`;
+          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V16.0 ✅`;
         const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
         window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
       };
@@ -3734,8 +3734,17 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
             const f = avaInp.files && avaInp.files[0]; if (!f) return;
             const data = await compressImage(f, 260, 0.78);
             try { localStorage.setItem(LS_AVATAR + '_' + currentSupplier.id, data); } catch (e) {}
+            if (db && currentSupplier) {
+              db.collection('umrah_chats').doc(getSupChatId()).set({
+                marketerId: getSupChatId(),
+                marketerName: '🏪 المورّد: ' + currentSupplier.name,
+                marketerPhone: currentSupplier.phone || '',
+                marketerAvatar: data,
+                portal: 'supplier'
+              }, { merge: true }).catch(() => {});
+            }
             syncTopSupUI(); renderApp();
-            toast('✅ تم تحديث شعار / صورة المكتب بنجاح');
+            toast('✅ تم تحديث ومزامنة شعار / صورة المكتب بنجاح');
           };
         }
       }
