@@ -1432,6 +1432,19 @@ body.dark .v158-chat-files-pill { color: #6ee7b7; background: rgba(16, 185, 129,
   font-size: 19px !important;
 }
 
+  
+/* V16.2 SUPPLIER DARK MODE & BOTTOM-NAV ZERO-OVERLAP POLISH */
+.bottom-nav { overflow-x: auto !important; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.bottom-nav::-webkit-scrollbar { display: none; }
+.bottom-nav .nav-item { flex: 1 0 auto !important; min-width: 62px !important; padding: 6px 8px !important; }
+.bottom-nav .nav-item span:last-child { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+body.dark .s-pill, body.dark .btn-outline, body.dark .ord-btn, body.dark .v154-copy-chip, body.dark .v154-qr-chip {
+  background: rgba(30, 38, 66, 0.92) !important; color: #f3f6ff !important; border-color: rgba(255, 255, 255, 0.24) !important;
+}
+body.dark .s-pill.active, body.dark .nav-item.active { color: #ffffff !important; border-color: #d4af37 !important; }
+body.dark input::placeholder, body.dark textarea::placeholder { color: #94a3b8 !important; opacity: 1 !important; }
+body.dark select option { background: #14192d !important; color: #f3f6ff !important; }
+
   </style>
 </head>
 <body>
@@ -1451,7 +1464,7 @@ body.dark .v158-chat-files-pill { color: #6ee7b7; background: rgba(16, 185, 129,
       <div class="brand-logo-wrap" id="brandLogoWrap">🕋</div>
       <div class="brand-text">
         <div class="brand-title">بوابة مورّدي العمرة • سكاي تايتن | سكاي تورز</div>
-        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V16.0 • قروب الطلبات المؤكدة الدفع</div>
+        <div class="brand-sub" id="supHeaderSub">SUPPLIER PRO V16.2 • قروب الطلبات المؤكدة الدفع</div>
       </div>
       <button type="button" class="st-dock-toggle" onclick="document.getElementById('mainTopbar').classList.toggle('st-dock-collapsed')">
         <span>⚙️ الأدوات</span><span class="st-dock-arrow">▾</span>
@@ -2742,7 +2755,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         document.getElementById('bottomNav').style.display = 'flex';
         document.getElementById('pinnedBar').style.display = 'grid';
         document.getElementById('topLogoutBtn').style.display = 'flex';
-        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V16.0`;
+        document.getElementById('supHeaderSub').textContent = `مرحباً ${sup.name} • SUPPLIER PRO V16.2`;
         syncTopSupUI();
         renderWatermark();
         subscribeAdminChat();
@@ -3117,7 +3130,7 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
           `✅ *صدرت اليوم:* ${todayDone.length} تأشيرة\n` +
           `⚙️ *قيد التنفيذ حالياً:* ${mineNow.length} طلب\n` +
           (lines ? `━━━━━━━━━━━━━━━━━━\n${lines}\n` : '') +
-          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V16.0 ✅`;
+          `━━━━━━━━━━━━━━━━━━\nمُرسل من بوابة المورّدين SUPPLIER PRO V16.2 ✅`;
         const ph = String((suppliersCfg && suppliersCfg.managerWhatsApp) || '96176684703').replace(/[^\d]/g, '');
         window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank');
       };
@@ -3888,6 +3901,47 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
     if (!resp.ok) return null;
     return decDoc(await resp.json());
   }
+  async function restPingCloud() {
+    if (!navigator.onLine) return false;
+    const paths = ['public_config/live_patch', 'public_config/system_mode'];
+    for (let i = 0; i < paths.length; i++) {
+      try {
+        const resp = await restFetch(fsRestBase() + '/' + paths[i] + '?t=' + Date.now(), { method: 'GET', cache: 'no-store' }, 10000);
+        // Any 2xx OR 404 directly from firestore.googleapis.com proves Firestore IS reachable!
+        if (resp && (resp.ok || resp.status === 404)) return true;
+      } catch (e) {}
+    }
+    // Fallback: verify live Firestore SDK read
+    try {
+      const dbRef = getFsDb();
+      if (dbRef) {
+        await dbRef.collection('public_config').doc('live_patch').get();
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  let autoClearedStaleSyncAlert = false;
+  async function autoClearFalseSyncAlertIfHealthy() {
+    if (autoClearedStaleSyncAlert) return;
+    const al = healthState.activeAlert;
+    if (!al || !al.active) return;
+    const isOldSyncFalse = /انقطاع مزامنة السحابة|تعذر الوصول إلى خادم البيانات/.test((al.title || '') + ' ' + (al.message || ''));
+    if (!isOldSyncFalse) return;
+    autoClearedStaleSyncAlert = true;
+    const now = Date.now();
+    healthState.activeAlert = { active: false, resolvedAt: now };
+    renderHealthBanner();
+    try {
+      await restPatchDoc(HEALTH_DOC_PATH, {
+        activeAlert: { active: false, resolvedAt: now },
+        portals: {
+          [PORTAL_ID]: { portal: PORTAL_ID, label: MY_PORTAL_LABEL, status: 'ok', lastSeen: now, lastError: '' }
+        },
+        updatedAt: now
+      }, ['activeAlert', 'portals.' + PORTAL_ID, 'updatedAt']);
+    } catch (e) {}
+  }
   function getFsDb() {
     try {
       if (window.firebase && firebase.apps && firebase.apps.length && typeof firebase.firestore === 'function') return firebase.firestore();
@@ -4541,12 +4595,13 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
           }
         } else {
           // Verify cloud health even when clean
-          const ping = await restGetDoc('public_config/system_mode');
-          if (ping !== null) {
+          const okPing = await restPingCloud();
+          if (okPing) {
             consecutiveSyncFails = 0;
             window._v157LastAutoSyncAt = Date.now();
             updateSyncIndicator('ok');
             sendPortalHeartbeat('ok', '');
+            autoClearFalseSyncAlertIfHealthy();
           }
         }
       } else {
@@ -4554,17 +4609,18 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
         if (typeof window.v134FetchPayHubViaRest === 'function') {
           await window.v134FetchPayHubViaRest(Boolean(userTriggered)).catch(() => {});
         }
-        const ping = await restGetDoc('public_config/system_mode');
-        if (ping !== null) {
+        const okPing = await restPingCloud();
+        if (okPing) {
           consecutiveSyncFails = 0;
           window._v157LastAutoSyncAt = Date.now();
           updateSyncIndicator('ok');
           sendPortalHeartbeat('ok', '');
+          autoClearFalseSyncAlertIfHealthy();
           if (userTriggered) notify('⚡ تمت المزامنة التلقائية وتحديث البيانات بنجاح ✅');
         } else {
           consecutiveSyncFails++;
           updateSyncIndicator('off');
-          if (consecutiveSyncFails >= 2) {
+          if (consecutiveSyncFails >= 3) {
             reportPortalIssue('انقطاع مزامنة السحابة', 'تعذر الوصول إلى خادم البيانات (Firestore) في ' + MY_PORTAL_LABEL, 'error');
           }
         }
@@ -4648,7 +4704,110 @@ if (f && pct !== undefined) f.style.width = Math.max(0, Math.min(100, Math.round
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV157);
   else bootV157();
 })();
+(function () {
+  'use strict';
+  if (window.__SKYTITAN_V162_BACK_GUARD__) return;
+  window.__SKYTITAN_V162_BACK_GUARD__ = true;
 
+  let armed = false;
+  let armedWithGesture = false;
+  let lastBackAt = 0;
+  let allowExit = false;
+
+  function showBackToast(msg) {
+    if (typeof window.toast === 'function') { try { window.toast(msg); return; } catch (e) {} }
+    const el = document.getElementById('toast');
+    if (el) {
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._stBackT);
+      el._stBackT = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+  }
+
+  function pushSentinel(fromGesture) {
+    if (allowExit) return;
+    try {
+      if (!armed || (fromGesture && !armedWithGesture)) {
+        history.pushState({ stBackGuard: 1, t: Date.now() }, '', location.href);
+        armed = true;
+        if (fromGesture) armedWithGesture = true;
+      }
+    } catch (e) {}
+  }
+
+  function rearmSentinel() {
+    if (allowExit) return;
+    try {
+      history.pushState({ stBackGuard: 1, t: Date.now() }, '', location.href);
+      armed = true;
+    } catch (e) {}
+  }
+
+  function tryCloseTopOpenLayer() {
+    // 1) Close topmost non-lock modal if open
+    const lockedIds = new Set(['pinOverlay', 'v11LockScreen', 'v151MaintenanceCurtain', 'maintCurtain']);
+    const modals = Array.from(document.querySelectorAll('.modal-bg.open, .modal.open')).filter(el => !lockedIds.has(el.id));
+    if (modals.length) {
+      const top = modals[modals.length - 1];
+      top.classList.remove('open');
+      if (top.style && top.style.display === 'flex') top.style.display = 'none';
+      return true;
+    }
+    // 2) Close topmost full-screen V15 overlay if open
+    const overlays = Array.from(document.querySelectorAll('.v15-overlay.open'));
+    if (overlays.length) {
+      const topOv = overlays[overlays.length - 1];
+      topOv.classList.remove('open');
+      return true;
+    }
+    // 3) Close expanded topbar tools drawer on mobile if open
+    const tb = document.querySelector('.topbar:not(.st-dock-collapsed)');
+    if (tb && window.innerWidth < 760) {
+      tb.classList.add('st-dock-collapsed');
+      return true;
+    }
+    return false;
+  }
+
+  // Arm on initial load + re-arm on first user gesture (satisfies Chrome Android History Intervention)
+  pushSentinel(false);
+  const onFirstGesture = () => {
+    pushSentinel(true);
+    window.removeEventListener('pointerdown', onFirstGesture, true);
+    window.removeEventListener('touchstart', onFirstGesture, true);
+    window.removeEventListener('click', onFirstGesture, true);
+  };
+  window.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
+  window.addEventListener('touchstart', onFirstGesture, { capture: true, passive: true });
+  window.addEventListener('click', onFirstGesture, { capture: true, passive: true });
+
+  window.addEventListener('popstate', function () {
+    if (allowExit) return;
+
+    // First close any open modal or full-screen overlay cleanly
+    if (tryCloseTopOpenLayer()) {
+      lastBackAt = 0;
+      rearmSentinel();
+      return;
+    }
+
+    const now = Date.now();
+    if (lastBackAt && (now - lastBackAt) < 2500) {
+      // Second Back press within 2.5s -> exit cleanly!
+      allowExit = true;
+      showBackToast('👋 جاري الخروج من الموقع...');
+      setTimeout(() => { try { history.back(); } catch (e) {} }, 30);
+      return;
+    }
+
+    // First Back press -> warn & stay inside the site!
+    lastBackAt = now;
+    rearmSentinel();
+    try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(15); } catch (e) {}
+    showBackToast('↩️ اضغط رجوع مرة أخرى للخروج من الموقع');
+  });
+})();
   </script>
 </body>
 </html>
